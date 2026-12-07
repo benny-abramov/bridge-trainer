@@ -410,12 +410,22 @@ const SqueezeDiagram = (() => {
     };
     for (const [from, to, kind] of current.arrows) {
       const a = edges(from), b = edges(to);
-      // Leave from the side facing the target and arrive at the side facing the source.
-      const rightward = b.left > a.right;
-      const x1 = rightward ? a.right : a.left, x2 = rightward ? b.left : b.right;
+      let d;
+      if (b.left > a.right || b.right < a.left) {
+        // Side by side: leave from the side facing the target and arrive at the side facing the source.
+        const rightward = b.left > a.right;
+        const x1 = rightward ? a.right : a.left, x2 = rightward ? b.left : b.right;
+        d = `M${x1},${a.y} Q${x2 + (x1 - x2) * 0.15},${a.y} ${x2},${b.y}`;
+      } else {
+        // One above the other (North and South span the width on a phone): leave from the suit symbol
+        // and come into the guard from the table's side.
+        const toWest = (b.left + b.right) / 2 < base.width / 2;
+        const x1 = a.left, x2 = toWest ? b.right : b.left;
+        d = `M${x1},${a.y} C${x1},${(a.y + b.y) / 2} ${x2 + (toWest ? 40 : -40)},${b.y} ${x2},${b.y}`;
+      }
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('class', 'sq-arrow' + (kind ? ' ' + kind : ''));
-      path.setAttribute('d', `M${x1},${a.y} Q${x2 + (x1 - x2) * 0.15},${a.y} ${x2},${b.y}`);
+      path.setAttribute('d', d);
       path.setAttribute('marker-end', `url(#sq-head${kind ? '-' + kind : ''})`);
       svg.appendChild(path);
     }

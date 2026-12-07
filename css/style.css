@@ -824,3 +824,15 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .sq-arrows marker.shared path { fill: #7b3fa0; }
 .sq-text { text-align: start; }
 .sq-text p { margin: .4rem 0; }
+/* On a phone, West and East with their tags beside the table are wider than the screen, so shrink everything. */
+@media (max-width: 560px) {
+  .sq-dialog { padding: .8rem .5rem; }
+  /* North and South span the width, so their tags don't widen the middle column and push East off. */
+  .sq-diagram { grid-template-areas: "n n n" "w c e" "s s s"; gap: 1rem .2rem; padding: .8rem .2rem; }
+  .sq-hand { font-size: .9rem; }
+  .sq-row { gap: .2rem; }
+  .sq-suit { width: .9em; }
+  .sq-ranks { min-width: 1em; }
+  .sq-tag { font-size: .55rem; padding: .05rem .25rem; letter-spacing: 0; }
+  .sq-table { width: 1.4rem; height: 1.4rem; }
+}
