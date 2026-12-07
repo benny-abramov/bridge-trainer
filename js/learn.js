@@ -2818,7 +2818,11 @@ const FinesseLayouts = (() => {
     text.innerHTML = t(c.text);
     box.append(table, text);
     const rounds = (ROUNDS[dialog.dataset.kind] || [])[k.cases.indexOf(c)];
-    if (rounds) box.append(player(table, labels, cards, rounds, k));
+    if (rounds) {
+      // Room for the trick from the start, so the table doesn't grow when Play starts.
+      table.appendChild(Object.assign(document.createElement('div'), { className: 'fin-trick' }));
+      box.append(player(table, labels, cards, rounds, k));
+    }
     return box;
   }
 
@@ -2873,10 +2877,12 @@ const FinesseLayouts = (() => {
       const draw = () => {
         table.innerHTML = '';
         for (const seat of ['n', 'w', 'e', 's']) {
-          const shown = hands[seat].filter(c => !c.inTrick);
+          // A card in the trick leaves a hidden gap in its hand, so the other cards stay where they are.
+          const shown = hands[seat];
           const box = hand(seat, labels[seat], shown);
           box.querySelectorAll('.card').forEach((el, i) => {
-            if (shown[i].played) el.classList.add('played', shown[i].won ? 'won' : 'lost');
+            if (shown[i].inTrick) el.classList.add('in-trick');
+            else if (shown[i].played) el.classList.add('played', shown[i].won ? 'won' : 'lost');
           });
           table.appendChild(box);
         }

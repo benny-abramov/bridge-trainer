@@ -219,7 +219,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .tbl th { background: var(--accent-soft); font-weight: 600; }
 .holding { white-space: nowrap; } /* a card holding such as 9-7-5-2 stays on one line */
 .finesse-link { font: inherit; font-weight: 600; text-align: start; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.finesse-dialog { width: min(760px, calc(100% - 32px)); max-height: calc(100% - 32px); box-sizing: border-box; padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); text-align: center; }
+.finesse-dialog { width: min(760px, calc(100% - 32px)); max-height: calc(100% - 32px); scrollbar-gutter: stable; box-sizing: border-box; padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); text-align: center; }
 .finesse-dialog::backdrop { background: rgba(0, 0, 0, .55); }
 .finesse-dialog h3 { margin: 0 0 .75rem; }
 /* Example hands from the "Opening the bidding" table. */
@@ -786,7 +786,9 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .odds-table td[rowspan] { vertical-align: middle; }
 /* Finesse layouts: the "Play" button plays the suit out. The trick builds up in the middle of the
    table at full size; when it's complete, the winning partnership's cards get a green ring and the others a red one. */
-.fin-trick { grid-area: c; align-self: center; display: grid; grid-template-areas: ". n ." "w . e" ". s ."; gap: 2px; justify-items: center; min-height: calc(var(--cw) * 3.6); }
+/* Fixed cells, so the trick doesn't resize and move its cards as each one arrives. */
+.fin-trick { grid-area: c; align-self: center; display: grid; grid-template-areas: ". n ." "w . e" ". s ."; grid-template-columns: repeat(3, var(--cw)); grid-template-rows: repeat(3, calc(var(--cw) * 1.4)); gap: 2px; justify-items: center; }
+.fin-table .fin-hand .card.in-trick { visibility: hidden; }
 .fin-slot.n { grid-area: n; } .fin-slot.w { grid-area: w; } .fin-slot.e { grid-area: e; } .fin-slot.s { grid-area: s; }
 .fin-trick .card.won, .fin-table .fin-hand .card.played.won { box-shadow: 0 0 0 4px #1f9d48, 0 4px 10px rgba(0, 0, 0, .35); }
 .fin-trick .card.lost, .fin-table .fin-hand .card.played.lost { box-shadow: 0 0 0 4px #e0332f, 0 4px 10px rgba(0, 0, 0, .35); }
