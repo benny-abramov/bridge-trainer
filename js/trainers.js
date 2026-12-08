@@ -1115,7 +1115,9 @@ function makeBidDrill({ prefix, bids, generate, practice }) {
       $('hcp').hidden = !$('show-hcp').checked;
       $('feedback').className = 'feedback';
       $('feedback').innerHTML = '';
-      $('next').hidden = true;
+      // You can skip a hand without answering it; the button stays outlined until you answer.
+      $('next').hidden = false;
+      $('next').classList.add('secondary');
       renderBids();
     }
   }
@@ -1164,6 +1166,7 @@ function makeBidDrill({ prefix, bids, generate, practice }) {
       `<strong>${correct ? L('Correct!', 'נכון!') : L(`The suggested bid is ${bh(deal.answer.bid)}.`, `ההכרזה המומלצת היא ${bh(deal.answer.bid)}.`)}</strong>` +
       `<div>${deal.answer.why}</div>`;
     $('next').hidden = false;
+    $('next').classList.remove('secondary');
   }
 
   function init() {
