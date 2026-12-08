@@ -1054,6 +1054,7 @@ function practiceDeal(item, n, total, bids) {
     answer: { bid: item.answer, why: practiceText(item.why) },
     context,
     bids,
+    last: n === total, // no Next hand after it: the hands don't start over
     allowed: bid => bid === 'P' || (bid === 'X' && canDouble) || (bid === 'XX' && canRedouble)
       || (isBid(bid) && (lastBid < 0 || bidRank(bid) > bidRank(calls[lastBid]))),
   };
@@ -1116,7 +1117,7 @@ function makeBidDrill({ prefix, bids, generate, practice }) {
       $('feedback').className = 'feedback';
       $('feedback').innerHTML = '';
       // You can skip a hand without answering it; the button stays outlined until you answer.
-      $('next').hidden = false;
+      $('next').hidden = !!deal.last;
       $('next').classList.add('secondary');
       renderBids();
     }
@@ -1165,7 +1166,7 @@ function makeBidDrill({ prefix, bids, generate, practice }) {
     $('feedback').innerHTML =
       `<strong>${correct ? L('Correct!', 'נכון!') : L(`The suggested bid is ${bh(deal.answer.bid)}.`, `ההכרזה המומלצת היא ${bh(deal.answer.bid)}.`)}</strong>` +
       `<div>${deal.answer.why}</div>`;
-    $('next').hidden = false;
+    $('next').hidden = !!deal.last;
     $('next').classList.remove('secondary');
   }
 
