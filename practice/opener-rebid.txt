@@ -60,13 +60,21 @@ Answer: 2S
 Explanation: 13 HCP with 4 card support for partner's spades - support at the minimum level
 הסבר: 13 נק' ו-4 קלפי תמיכה בספייד של השותף: תמכו ברמה הנמוכה ביותר.
 
-Hand: S A432  H KQ1082  D K7  C A8
+Hand: S A432  H KQ1082  D Q7  C A8
 Dealer: S
 Auction: 1H  P  1S  P
          ?
 Answer: 3S
-Explanation: 16 HCP with 4 card support for partner's spades - support with a jump, invitation to 4S
-הסבר: 16 נק' ו-4 קלפי תמיכה בספייד של השותף: תמכו בקפיצה, הזמנה ל-4S.
+Explanation: 15 HCP with 4 card support for partner's spades - support with a jump, invitation to 4S
+הסבר: 15 נק' ו-4 קלפי תמיכה בספייד של השותף: תמכו בקפיצה, הזמנה ל-4S.
+
+Hand: S AJ32  H KQ1082  D A7  C A8
+Dealer: S
+Auction: 1H  P  1S  P
+         ?
+Answer: 4S
+Explanation: 18 HCP with 4 card support for partner's spades - enough to bid game (4S)
+הסבר: 18 נק' ו-4 קלפי תמיכה בספייד של השותף: מספיק כדי להכריז משחק מלא (4S).
 
 Hand: S A4  H KQ1082  D K732 C 32
 Dealer: S

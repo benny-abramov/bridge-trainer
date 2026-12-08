@@ -407,7 +407,7 @@ const PRACTICE = {
    }
   },
   {
-   "hand": "S:A432 H:KQT82 D:K7 C:A8",
+   "hand": "S:A432 H:KQT82 D:Q7 C:A8",
    "auction": [
     "1H",
     "P",
@@ -417,8 +417,23 @@ const PRACTICE = {
    ],
    "answer": "3S",
    "why": {
-    "en": "16 HCP with 4 card support for partner's spades - support with a jump, invitation to 4S",
-    "he": "16 נק' ו-4 קלפי תמיכה בספייד של השותף: תמכו בקפיצה, הזמנה ל-4S."
+    "en": "15 HCP with 4 card support for partner's spades - support with a jump, invitation to 4S",
+    "he": "15 נק' ו-4 קלפי תמיכה בספייד של השותף: תמכו בקפיצה, הזמנה ל-4S."
+   }
+  },
+  {
+   "hand": "S:AJ32 H:KQT82 D:A7 C:A8",
+   "auction": [
+    "1H",
+    "P",
+    "1S",
+    "P",
+    "?"
+   ],
+   "answer": "4S",
+   "why": {
+    "en": "18 HCP with 4 card support for partner's spades - enough to bid game (4S)",
+    "he": "18 נק' ו-4 קלפי תמיכה בספייד של השותף: מספיק כדי להכריז משחק מלא (4S)."
    }
   },
   {
