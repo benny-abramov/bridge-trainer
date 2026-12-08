@@ -332,6 +332,81 @@ const PRACTICE = {
  ],
  "openerRebid": [
   {
+   "hand": "S:A4 H:KQT62 D:K73 C:J85",
+   "auction": [
+    "1H",
+    "P",
+    "2H",
+    "P",
+    "?"
+   ],
+   "answer": "P",
+   "why": {
+    "en": "Responder supported hearts with 6-10 HCP. Bid pass with minimum range",
+    "he": "המשיב תמך בהארט עם 6-10 נק'. עם מינימום, הכריזו פאס."
+   }
+  },
+  {
+   "hand": "S:A4 H:KQT762 D:K7 C:A85",
+   "auction": [
+    "1H",
+    "P",
+    "2H",
+    "P",
+    "?"
+   ],
+   "answer": "3H",
+   "why": {
+    "en": "Responder supported hearts with 6-10 HCP. Invite game with 15-17 HCP (medium range)",
+    "he": "המשיב תמך בהארט עם 6-10 נק'. עם 15-17 נק' (בינוני), הזמינו למשחק מלא."
+   }
+  },
+  {
+   "hand": "S:A4 H:KQT76 D:KQ5 C:A85",
+   "auction": [
+    "1H",
+    "P",
+    "2H",
+    "P",
+    "?"
+   ],
+   "answer": "4H",
+   "why": {
+    "en": "Responder supported hearts with 6-10 HCP. Bid game with 18+ HCP (maximum range)",
+    "he": "המשיב תמך בהארט עם 6-10 נק'. עם 18 נק' ומעלה (מקסימום), הכריזו משחק מלא."
+   }
+  },
+  {
+   "hand": "S:A4 H:KJT62 D:K73 C:J85",
+   "auction": [
+    "1H",
+    "P",
+    "3H",
+    "P",
+    "?"
+   ],
+   "answer": "P",
+   "why": {
+    "en": "Responder supported hearts with 11-12 HCP. Bid pass with 12 HCP",
+    "he": "המשיב תמך בהארט עם 11-12 נק'. עם 12 נק', הכריזו פאס."
+   }
+  },
+  {
+   "hand": "S:A4 H:KJT62 D:K73 C:K85",
+   "auction": [
+    "1H",
+    "P",
+    "3H",
+    "P",
+    "?"
+   ],
+   "answer": "4H",
+   "why": {
+    "en": "Responder supported hearts with 11-12 HCP. Accept the invitation to game with 14 HCP",
+    "he": "המשיב תמך בהארט עם 11-12 נק'. עם 14 נק', קבלו את ההזמנה למשחק מלא."
+   }
+  },
+  {
    "hand": "S:A4 H:KQT62 D:K73 C:Q85",
    "auction": [
     "1H",
@@ -494,6 +569,111 @@ const PRACTICE = {
    "why": {
     "en": "17 HCP with 5-4 in D and H: bid H (reverse bid - as hearts are higher than diamonds).",
     "he": "17 נק' עם 5-4 בדיאמונד ובהארט: הכריזו הארט (הכרזת ריברס, כי הארט גבוה מדיאמונד)."
+   }
+  },
+  {
+   "hand": "S:K987 H:J76 D:KT C:AK32",
+   "auction": [
+    "1C",
+    "P",
+    "1H",
+    "P",
+    "?"
+   ],
+   "answer": "1S",
+   "why": {
+    "en": "14 HCP with 4 card spades. Responder showed 4 hearts but he can also have 4 spades. Bid 1S to find spade fit",
+    "he": "14 נק' ו-4 קלפי ספייד. המשיב הראה 4 הארט, אבל ייתכן שיש לו גם 4 ספייד. הכריזו 1S כדי למצוא התאמה בספייד."
+   }
+  },
+  {
+   "hand": "S:K987 H:J76 D:AKT3 C:K8",
+   "auction": [
+    "1D",
+    "P",
+    "1N",
+    "P",
+    "?"
+   ],
+   "answer": "P",
+   "why": {
+    "en": "Responder showed 6-10 HCP and denied 4 card major (otherwise he would have bid it). Even facing a maximum hand from partner there is no chance for game, so pass.",
+    "he": "המשיב הראה 6-10 נק' ושלל סדרת מייגור של 4 קלפים (אחרת היה מכריז אותה). גם מול מקסימום של השותף אין סיכוי למשחק מלא, ולכן הכריזו פאס."
+   }
+  },
+  {
+   "hand": "S:A987 H:A76 D:AKT3 C:K8",
+   "auction": [
+    "1D",
+    "P",
+    "1N",
+    "P",
+    "?"
+   ],
+   "answer": "2N",
+   "why": {
+    "en": "Responder showed 6-10 HCP and denied 4 card major. bid 2NT to show 18-19 HCP. Partner should bid 3NT unless he has 6 HCP, minimal hand.",
+    "he": "המשיב הראה 6-10 נק' ושלל סדרת מייגור של 4 קלפים. הכריזו 2NT כדי להראות 18-19 נק'. השותף יכריז 3NT, אלא אם יש לו מינימום של 6 נק'."
+   }
+  },
+  {
+   "hand": "S:J987 H:A76 D:AKT3 C:98",
+   "auction": [
+    "1D",
+    "P",
+    "2N",
+    "P",
+    "?"
+   ],
+   "answer": "P",
+   "why": {
+    "en": "Responder showed 11-12 HCP and denied 4 card major. Pass with a minimum hand.",
+    "he": "המשיב הראה 11-12 נק' ושלל סדרת מייגור של 4 קלפים. עם מינימום, הכריזו פאס."
+   }
+  },
+  {
+   "hand": "S:J987 H:K76 D:AKT3 C:K8",
+   "auction": [
+    "1D",
+    "P",
+    "2N",
+    "P",
+    "?"
+   ],
+   "answer": "3N",
+   "why": {
+    "en": "Responder showed 11-12 HCP and denied 4 card major. Accept the invitation and bid 3NT with 14 HCP.",
+    "he": "המשיב הראה 11-12 נק' ושלל סדרת מייגור של 4 קלפים. עם 14 נק', קבלו את ההזמנה והכריזו 3NT."
+   }
+  },
+  {
+   "hand": "S:J987 H:K76 D:AKT3 C:K8",
+   "auction": [
+    "1D",
+    "P",
+    "2C",
+    "P",
+    "?"
+   ],
+   "answer": "2N",
+   "why": {
+    "en": "Responder showed 11+ HCP. Bid 2NT to show 12-14 with balanced hand.",
+    "he": "המשיב הראה 11 נק' ומעלה. הכריזו 2NT כדי להראות 12-14 נק' ויד מאוזנת."
+   }
+  },
+  {
+   "hand": "S:AJ87 H:K76 D:AKT3 C:K8",
+   "auction": [
+    "1D",
+    "P",
+    "2C",
+    "P",
+    "?"
+   ],
+   "answer": "3N",
+   "why": {
+    "en": "Responder showed 11+ HCP. Bid 3NT to show 18-19 with balanced hand.",
+    "he": "המשיב הראה 11 נק' ומעלה. הכריזו 3NT כדי להראות 18-19 נק' ויד מאוזנת."
    }
   }
  ],

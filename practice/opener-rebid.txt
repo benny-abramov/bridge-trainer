@@ -20,6 +20,46 @@
 #
 # Examples (remove the # at the start of the lines to use them):
 #
+Hand: S A4  H KQ1062  D K73  C J85
+Dealer: S
+Auction: 1H  P  2H  P
+         ?
+Answer: Pass
+Explanation: Responder supported hearts with 6-10 HCP. Bid pass with minimum range
+הסבר: המשיב תמך בהארט עם 6-10 נק'. עם מינימום, הכריזו פאס.
+
+Hand: S A4  H KQ10762  D K7  C A85
+Dealer: S
+Auction: 1H  P  2H  P
+         ?
+Answer: 3H
+Explanation: Responder supported hearts with 6-10 HCP. Invite game with 15-17 HCP (medium range)
+הסבר: המשיב תמך בהארט עם 6-10 נק'. עם 15-17 נק' (בינוני), הזמינו למשחק מלא.
+
+Hand: S A4  H KQ1076  D KQ5  C A85
+Dealer: S
+Auction: 1H  P  2H  P
+         ?
+Answer: 4H
+Explanation: Responder supported hearts with 6-10 HCP. Bid game with 18+ HCP (maximum range)
+הסבר: המשיב תמך בהארט עם 6-10 נק'. עם 18 נק' ומעלה (מקסימום), הכריזו משחק מלא.
+
+Hand: S A4  H KJ1062  D K73  C J85
+Dealer: S
+Auction: 1H  P  3H  P
+         ?
+Answer: Pass
+Explanation: Responder supported hearts with 11-12 HCP. Bid pass with 12 HCP 
+הסבר: המשיב תמך בהארט עם 11-12 נק'. עם 12 נק', הכריזו פאס.
+
+Hand: S A4  H KJ1062  D K73  C K85
+Dealer: S
+Auction: 1H  P  3H  P
+         ?
+Answer: 4H
+Explanation: Responder supported hearts with 11-12 HCP. Accept the invitation to game with 14 HCP
+הסבר: המשיב תמך בהארט עם 11-12 נק'. עם 14 נק', קבלו את ההזמנה למשחק מלא.
+
 Hand: S A4  H KQ1062  D K73  C Q85
 Dealer: S
 Auction: 1H  P  1S  P
@@ -107,3 +147,59 @@ Auction: 1D  P  1S  P
 Answer: 2H
 Explanation: 17 HCP with 5-4 in D and H: bid H (reverse bid - as hearts are higher than diamonds).
 הסבר: 17 נק' עם 5-4 בדיאמונד ובהארט: הכריזו הארט (הכרזת ריברס, כי הארט גבוה מדיאמונד).
+
+Hand: S K987  H J76 D K10  C AK32
+Dealer: S
+Auction: 1C  P  1H  P
+         ?
+Answer: 1S
+Explanation: 14 HCP with 4 card spades. Responder showed 4 hearts but he can also have 4 spades. Bid 1S to find spade fit
+הסבר: 14 נק' ו-4 קלפי ספייד. המשיב הראה 4 הארט, אבל ייתכן שיש לו גם 4 ספייד. הכריזו 1S כדי למצוא התאמה בספייד.
+
+Hand: S K987  H J76 D AK103  C K8
+Dealer: S
+Auction: 1D  P  1NT  P
+         ?
+Answer: Pass
+Explanation: Responder showed 6-10 HCP and denied 4 card major (otherwise he would have bid it). Even facing a maximum hand from partner there is no chance for game, so pass.
+הסבר: המשיב הראה 6-10 נק' ושלל סדרת מייגור של 4 קלפים (אחרת היה מכריז אותה). גם מול מקסימום של השותף אין סיכוי למשחק מלא, ולכן הכריזו פאס.
+
+Hand: S A987  H A76 D AK103  C K8
+Dealer: S
+Auction: 1D  P  1NT  P
+         ?
+Answer: 2NT
+Explanation: Responder showed 6-10 HCP and denied 4 card major. bid 2NT to show 18-19 HCP. Partner should bid 3NT unless he has 6 HCP, minimal hand.
+הסבר: המשיב הראה 6-10 נק' ושלל סדרת מייגור של 4 קלפים. הכריזו 2NT כדי להראות 18-19 נק'. השותף יכריז 3NT, אלא אם יש לו מינימום של 6 נק'.
+
+Hand: S J987  H A76 D AK103  C 98
+Dealer: S
+Auction: 1D  P  2NT  P
+         ?
+Answer: Pass
+Explanation: Responder showed 11-12 HCP and denied 4 card major. Pass with a minimum hand.
+הסבר: המשיב הראה 11-12 נק' ושלל סדרת מייגור של 4 קלפים. עם מינימום, הכריזו פאס.
+
+Hand: S J987  H K76 D AK103  C K8
+Dealer: S
+Auction: 1D  P  2NT  P
+         ?
+Answer: 3NT
+Explanation: Responder showed 11-12 HCP and denied 4 card major. Accept the invitation and bid 3NT with 14 HCP.
+הסבר: המשיב הראה 11-12 נק' ושלל סדרת מייגור של 4 קלפים. עם 14 נק', קבלו את ההזמנה והכריזו 3NT.
+
+Hand: S J987  H K76 D AK103  C K8
+Dealer: S
+Auction: 1D  P  2C  P
+         ?
+Answer: 2NT
+Explanation: Responder showed 11+ HCP. Bid 2NT to show 12-14 with balanced hand.
+הסבר: המשיב הראה 11 נק' ומעלה. הכריזו 2NT כדי להראות 12-14 נק' ויד מאוזנת.
+
+Hand: S AJ87  H K76 D AK103  C K8
+Dealer: S
+Auction: 1D  P  2C  P
+         ?
+Answer: 3NT
+Explanation: Responder showed 11+ HCP. Bid 3NT to show 18-19 with balanced hand.
+הסבר: המשיב הראה 11 נק' ומעלה. הכריזו 3NT כדי להראות 18-19 נק' ויד מאוזנת.
