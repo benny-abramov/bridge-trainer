@@ -379,15 +379,19 @@ function responseBid(hand, open) {
       `${pts} נק' בלי התאמה ובלי סדרה חדשה להראות ברמת 1: השיבו 1NT (6-10 נק').`) };
   }
 
-  // 5. 11–12 HCP: a new suit at the 2-level, or 2NT.
+  // 5. 11–12 HCP: a new suit at the 2-level, or 2NT. The longest suit first; with two 5-card suits
+  // the higher-ranking one (bid the other next), with two 4-card suits the cheaper one.
   const twoLevel = SUITS
     .filter(s => SUITS.indexOf(s) > SUITS.indexOf(open) && len[s] >= (s === 'H' ? 5 : 4))
-    .sort((a, b) => len[b] - len[a] || SUITS.indexOf(b) - SUITS.indexOf(a));
+    .sort((a, b) => len[b] - len[a] || (len[a] >= 5 ? 1 : -1) * (SUITS.indexOf(a) - SUITS.indexOf(b)));
   if (twoLevel.length) {
     const s = twoLevel[0];
+    const five = twoLevel.length > 1 && len[s] >= 5 && len[twoLevel[1]] === len[s];
     return { bid: '2' + s, why: L(
-      `${pts} HCP with no fit for partner and ${len[s]} ${SUIT_NAME[s]}: bid ${bh('2' + s)}. A new suit at the 2-level needs 11+ HCP${s === 'H' ? ' (and 5 hearts)' : ''}.`,
-      `${pts} נק' בלי התאמה לשותף ו-${len[s]} ${SUIT_NAME[s]}: הכריזו ${bh('2' + s)}. סדרה חדשה ברמת 2 דורשת 11 נק' ומעלה${s === 'H' ? ' (וחמישה הארט)' : ''}.`) };
+      `${pts} HCP with no fit for partner and ${len[s]} ${SUIT_NAME[s]}: bid ${bh('2' + s)}. A new suit at the 2-level needs 11+ HCP${s === 'H' ? ' (and 5 hearts)' : ''}.`
+        + (five ? ` With two 5-card suits, bid the higher-ranking one first and the other one next.` : ''),
+      `${pts} נק' בלי התאמה לשותף ו-${len[s]} ${SUIT_NAME[s]}: הכריזו ${bh('2' + s)}. סדרה חדשה ברמת 2 דורשת 11 נק' ומעלה${s === 'H' ? ' (וחמישה הארט)' : ''}.`
+        + (five ? ` עם שתי סדרות של 5, הכריזו קודם את הגבוהה ואחר כך את השנייה.` : '')) };
   }
   return { bid: '2N', why: L(
     `${pts} HCP with no fit and no suit to show: bid 2NT, inviting game (11–12 HCP).`,
