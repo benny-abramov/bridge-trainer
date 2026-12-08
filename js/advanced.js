@@ -42,10 +42,27 @@ function makeSolver(trump) {
     return memo.get(k);
   }
 
+  // The legal cards worth trying: of cards in one hand that touch (no card still in play between
+  // them, counting the cards on the table), only the top one, since they all give the same result.
+  function distinct(hands, trick, turn) {
+    const legal = legalOf(hands[turn], trick);
+    if (legal.length < 2) return legal;
+    const mine = new Set(hands[turn]);
+    const inPlay = [...hands.flat(), ...trick.map(t => t.card)];
+    const out = [], tops = new Set();
+    for (const card of legal) {
+      const above = inPlay.filter(c => c.suit === card.suit && c.value > card.value).sort((a, b) => a.value - b.value);
+      let top = card;
+      for (const c of above) { if (!mine.has(c)) break; top = c; }
+      if (!tops.has(top)) { tops.add(top); out.push(card); }
+    }
+    return out;
+  }
+
   function explore(hands, trick, turn) {
     const ns = turn % 2 === 0;
     let best = ns ? -1 : Infinity;
-    for (const card of legalOf(hands[turn], trick)) {
+    for (const card of distinct(hands, trick, turn)) {
       const v = after(hands, trick, turn, card);
       if (ns ? v > best : v < best) best = v;
     }
