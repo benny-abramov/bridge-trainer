@@ -372,14 +372,24 @@ function responseBid(hand, open) {
       `${count}, בלי סדרת מייגור של 4, ותמיכה של ${len[open]} קלפים: קפצו ל-${bh('3' + open)}, תמיכה בקפיצה שמזמינה למשחק מלא.`) };
   }
 
-  // 4. Weak hand with nothing else to say.
+  // 4. 10 HCP with a strong long suit (6+ cards, two of the top three honors) is worth more than its
+  // points: bid the suit at the 2-level rather than 1NT.
+  const strong = SUITS.find(s => SUITS.indexOf(s) > SUITS.indexOf(open) && len[s] >= 6
+    && hand.filter(c => c.suit === s && 'AKQ'.includes(c.rank)).length >= 2);
+  if (pts === 10 && strong) {
+    return { bid: '2' + strong, why: L(
+      `${pts} HCP, but ${len[strong]} ${SUIT_NAME[strong]} headed by two of the top three honors: a strong suit like this will take several tricks, so the hand is worth more than its points. Bid ${bh('2' + strong)} rather than 1NT.`,
+      `${pts} נק', אבל ${len[strong]} ${SUIT_NAME[strong]} עם שניים משלושת ההונורים העליונים: סדרה חזקה כזו תיקח כמה לקיחות, ולכן היד שווה יותר מהנקודות שלה. הכריזו ${bh('2' + strong)} ולא 1NT.`) };
+  }
+
+  // 5. Weak hand with nothing else to say.
   if (pts <= 10) {
     return { bid: '1N', why: L(
       `${pts} HCP with no fit and no new suit to show at the 1-level: respond 1NT (6–10 HCP).`,
       `${pts} נק' בלי התאמה ובלי סדרה חדשה להראות ברמת 1: השיבו 1NT (6-10 נק').`) };
   }
 
-  // 5. 11–12 HCP: a new suit at the 2-level, or 2NT. The longest suit first; with two 5-card suits
+  // 6. 11–12 HCP: a new suit at the 2-level, or 2NT. The longest suit first; with two 5-card suits
   // the higher-ranking one (bid the other next), with two 4-card suits the cheaper one.
   const twoLevel = SUITS
     .filter(s => SUITS.indexOf(s) > SUITS.indexOf(open) && len[s] >= (s === 'H' ? 5 : 4))
