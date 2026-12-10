@@ -134,7 +134,7 @@ function openingLead(hand, trump) {
 
 const LeadTrainer = (() => {
   const stats = makeStats();
-  let hand, contract, answer, answered, item = null, practiceIndex = 0;
+  let hand, contract, answer, answered, item = null, practiceIndex = 0, last = false;
   const $ = id => document.getElementById(id);
   const AUCTION_COLUMNS = [3, 0, 1, 2]; // West, North, East, South
 
@@ -143,6 +143,7 @@ const LeadTrainer = (() => {
     if (list.length) {
       const i = practiceIndex++ % list.length;
       item = list[i];
+      last = i === list.length - 1; // no Next hand after your last hand: the hands don't start over
       hand = parseHand(item.hands[item.leader]);
       const strain = item.contract[1];
       const card = hand.find(c => c.suit === item.answer[0] && c.rank === item.answer[1]);
@@ -151,6 +152,7 @@ const LeadTrainer = (() => {
       $('lead-context').innerHTML = practiceCounter(i + 1, list.length) + practiceContext(item);
     } else {
       item = null;
+      last = false;
       ({ hands: [, , , hand], contract } = Play.dealTable());
       answer = openingLead(hand, contract.strain === 'N' ? null : contract.strain);
       const bid = bidHtml(contract.level + contract.strain);
@@ -162,7 +164,9 @@ const LeadTrainer = (() => {
     $('lead-feedback').className = 'feedback';
     $('lead-feedback').innerHTML = '';
     $('lead-deal').innerHTML = '';
-    $('lead-next').hidden = true;
+    // You can skip a hand without answering it; the button stays outlined until you answer.
+    $('lead-next').hidden = last;
+    $('lead-next').classList.add('secondary');
     renderHand();
   }
 
@@ -233,7 +237,8 @@ const LeadTrainer = (() => {
     $('lead-feedback').innerHTML = `<strong>${verdict}</strong>${answer.why ? `<div>${answer.why}</div>` : ''}`;
     $('lead-stats').textContent = statsText(stats);
     if (item) renderDeal();
-    $('lead-next').hidden = false;
+    $('lead-next').hidden = last;
+    $('lead-next').classList.remove('secondary');
     $('lead-next').focus({ preventScroll: true });
   }
 
