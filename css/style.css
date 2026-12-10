@@ -838,3 +838,5 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .sq-tag { font-size: .55rem; padding: .05rem .25rem; letter-spacing: 0; }
   .sq-table { width: 1.4rem; height: 1.4rem; }
 }
+/* A heading a lesson links to stops below the sticky top bar, not under it. */
+#lesson-body [id] { scroll-margin-top: 5rem; }
