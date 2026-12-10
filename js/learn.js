@@ -39,7 +39,7 @@ function contractChart() {
   const groups = [
     { kind: 'part', title: L('Part-scores', 'חוזים חלקיים'), note: L('fewer than 100 trick points', 'פחות מ-100 נקודות לקיחה'), bids: bids.filter(b => b[0] <= 5 && !isGame(b)) },
     { kind: 'game', title: L('Games', 'משחקים מלאים'), note: L('100 or more trick points', '100 נקודות לקיחה ומעלה'), bids: bids.filter(b => b[0] <= 5 && isGame(b)) },
-    { kind: 'small', title: L('Small slams', 'סלאם קטן'), note: L('12 tricks', '12 לקיחות'), bids: bids.filter(b => b[0] === '6') },
+    { kind: 'smallslam', title: L('Small slams', 'סלאם קטן'), note: L('12 tricks', '12 לקיחות'), bids: bids.filter(b => b[0] === '6') },
     { kind: 'grand', title: L('Grand slams', 'סלאם גדול'), note: L('all 13 tricks', 'כל 13 הלקיחות'), bids: bids.filter(b => b[0] === '7') },
   ];
   return `
