@@ -854,7 +854,10 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 #an-result { margin-top: 1rem; }
 .an-table { direction: ltr; margin: 0 auto; text-align: center; }
 .an-table th, .an-table td { padding: .35rem .7rem; }
-.an-table td { min-width: 2.8rem; }
+.an-table td { min-width: 2.8rem; text-align: center; vertical-align: top; }
+.an-table tr:first-child th:not(:first-child) { text-align: center; }
+.an-table th[dir] { text-align: start; }
+.an-title { text-align: center; margin: 1.2rem 0 .2rem; font-size: 1.05rem; }
 .an-tricks { display: block; font-size: 1.15rem; font-weight: 700; }
 .an-makes { display: block; font-size: .78rem; color: var(--muted); }
 .an-table td.an-yes { background: var(--good-soft); }

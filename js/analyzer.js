@@ -113,13 +113,15 @@ const Analyzer = (() => {
     const cell = (strain, seat) => {
       const n = t[strain][seat];
       const makes = n >= 7 ? `<span class="an-makes">${bidHtml((n - 6) + strain)}</span>` : '';
-      return `<td class="${n >= 7 ? 'an-yes' : 'an-no'}"><span class="an-tricks">${n}</span>${makes}</td>`;
+      return `<td class="${n >= 7 ? 'an-yes' : 'an-no'}"><span class="an-tricks">${n}</span>${makes || '<span class="an-makes">&nbsp;</span>'}</td>`;
     };
     const points = seat => L(`${hcp(hands[seat])} HCP`, `${hcp(hands[seat])} נק'`);
+    const dir = L('ltr', 'rtl'); // the table runs left to right; the Hebrew labels in it read right to left
     $('an-result').innerHTML = `
+      <h3 class="an-title">${L('Tricks for each declarer, with perfect play by both sides', 'לקיחות לכל כרוז, כששני הצדדים משחקים בצורה מושלמת')}</h3>
       <table class="tbl an-table">
-        <tr><th>${L('Declarer', 'כרוז')}</th>${STRAINS.map(z => `<th>${suitHtml(z)}</th>`).join('')}</tr>
-        ${seats.map(seat => `<tr><th>${SEAT_NAMES[seat]} <span class="muted an-hcp">${points(seat)}</span></th>${STRAINS.map(z => cell(z, seat)).join('')}</tr>`).join('')}
+        <tr><th dir="${dir}">${L('Declarer', 'כרוז')}</th>${STRAINS.map(z => `<th>${suitHtml(z)}</th>`).join('')}</tr>
+        ${seats.map(seat => `<tr><th dir="${dir}">${SEAT_NAMES[seat]} <span class="muted an-hcp">${points(seat)}</span></th>${STRAINS.map(z => cell(z, seat)).join('')}</tr>`).join('')}
       </table>
       <p class="muted an-note">${L(
         'Each number is how many tricks that player makes as declarer in that strain, when both sides play perfectly and can see all the cards (<em>double dummy</em>). Under it is the highest contract that makes. At the table, players can\'t see the other hands, so real results can be higher or lower.',
