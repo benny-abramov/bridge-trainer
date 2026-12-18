@@ -889,7 +889,9 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .dl-seat input { width: 100%; min-width: 0; font: inherit; text-align: center; padding: .25rem .2rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
 .dl-cards { display: inline-block; min-width: 8rem; font-weight: 600; letter-spacing: .03em; }
 .dl-deal .an-seat .an-hcp { opacity: .85; }
+.dl-rules { text-align: center; font-size: .9rem; margin: 1rem 0 -.4rem; }
 .dl-tries { text-align: center; font-size: .85rem; margin: 0; }
+.dl-seat input::placeholder { color: var(--muted); opacity: .6; font-size: .8rem; }
 @media (max-width: 760px) {
   .dl-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -147,11 +147,28 @@ const HandDealer = (() => {
       return;
     }
     lastDeal = found.cards.map(hand => hand.map(c => ({ suit: SUITS[(c / 13) | 0], rank: RANKS[c % 13], value: (c % 13) + 2 })));
-    showDeal(lastDeal, found.tries);
+    showDeal(lastDeal, found.tries, r);
     $('dl-analyze').hidden = false;
   }
 
-  function showDeal(hands, tries) {
+  // The restrictions in words, e.g. "South: 15–17 points, balanced · North: 5+ ♥", so it is
+  // easy to see which were used (and to notice a number typed into the wrong box).
+  function describe(r) {
+    const ltr = text => `<bdi dir="ltr">${text}</bdi>`; // keeps "15–17" and "5+" in this order in Hebrew too
+    const range = (lo, hi) => (lo !== null && hi !== null ? (lo === hi ? `${lo}` : ltr(`${lo}–${hi}`))
+      : lo !== null ? ltr(`${lo}+`) : L(`up to ${hi}`, `עד ${hi}`));
+    const parts = [0, 1, 2, 3].map(seat => {
+      const items = KEYS.filter(k => r.lo[seat][k] !== null || r.hi[seat][k] !== null).map(k => {
+        const span = range(r.lo[seat][k], r.hi[seat][k]);
+        return k === 'P' ? L(`${span} points`, `${span} נקודות`) : `${span} ${suitHtml(k)}`;
+      });
+      if (r.bal[seat]) items.push(L('balanced', 'מאוזנת'));
+      return items.length ? `<b>${SEAT_NAMES[seat]}:</b> ${items.join(', ')}` : '';
+    }).filter(Boolean);
+    return parts.length ? `${L('Restrictions', 'דרישות')} — ${parts.join(' · ')}` : L('No restrictions: a completely random deal.', 'ללא דרישות: חלוקה אקראית לגמרי.');
+  }
+
+  function showDeal(hands, tries, r) {
     const handHtml = seat => {
       const cards = hands[seat];
       return `<div class="an-hand ${['n', 'e', 's', 'w'][seat]}">
@@ -163,6 +180,7 @@ const HandDealer = (() => {
       </div>`;
     };
     $('dl-result').innerHTML = `
+      <p class="dl-rules">${describe(r)}</p>
       <div class="an-deal dl-deal">${[0, 3, 1, 2].map(handHtml).join('')}<div class="an-center" aria-hidden="true"></div></div>
       <p class="muted dl-tries">${tries === 1
         ? L('The first deal tried fits.', 'החלוקה הראשונה שנבדקה מתאימה.')
@@ -191,7 +209,7 @@ const HandDealer = (() => {
         <span></span><span class="dl-head">${L('from', 'מ־')}</span><span></span><span class="dl-head">${L('to', 'עד')}</span>
         ${KEYS.map(key => `
           <span class="dl-label">${key === 'P' ? L('Points', 'נקודות') : suitHtml(key)}</span>
-          ${['min', 'max'].map(end => `<input type="text" inputmode="numeric" maxlength="2" autocomplete="off" data-seat="${seat}" data-key="${key}" data-end="${end}"
+          ${['min', 'max'].map(end => `<input type="text" inputmode="numeric" maxlength="2" autocomplete="off" data-seat="${seat}" data-key="${key}" data-end="${end}" placeholder="${end === 'min' ? L('from', 'מ־') : L('to', 'עד')}"
             aria-label="${SEAT_NAMES[seat]} ${key === 'P' ? L('points', 'נקודות') : SUIT_NAME[key]} ${end === 'min' ? L('from', 'מ־') : L('to', 'עד')}">`).join('<span class="dl-dash">–</span>')}`).join('')}
         <label class="dl-bal"><input type="checkbox" id="dl-bal-${seat}"> ${L('Balanced', 'מאוזנת')}
           <span class="muted">${L('4-3-3-3, 4-4-3-2, 5-3-3-2', '4-3-3-3, 4-4-3-2, 5-3-3-2')}</span></label>
