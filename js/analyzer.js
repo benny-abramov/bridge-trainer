@@ -135,6 +135,13 @@ const Analyzer = (() => {
             aria-label="${SEAT_NAMES[seat]} ${SUIT_NAME[suit]}"></label>`).join('')}
       </div>`).join('') + '<div class="an-center" aria-hidden="true"></div>';
     $('an-analyze').addEventListener('click', analyze);
+    // A new random deal, analyzed right away.
+    $('an-random').addEventListener('click', () => {
+      const deck = shuffle(makeDeck());
+      for (const seat of [0, 1, 2, 3]) writeHand(seat, deck.slice(seat * 13, seat * 13 + 13));
+      $('an-paste').value = '';
+      analyze();
+    });
     $('an-clear').addEventListener('click', () => {
       document.querySelectorAll('#an-deal input').forEach(i => (i.value = ''));
       $('an-paste').value = '';
