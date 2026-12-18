@@ -1,6 +1,6 @@
 // Tab navigation and app start-up.
 
-const TABS = ['learn', 'hcp', 'opening', 'responding', 'rebid', 'rrebid', 'overcalls', 'conventions', 'declarer', 'defense', 'play'];
+const TABS = ['learn', 'hcp', 'opening', 'responding', 'rebid', 'rrebid', 'overcalls', 'conventions', 'declarer', 'defense', 'play', 'analyzer'];
 
 // `fromLesson` is the lesson whose "Practice" button opened the tab, if any.
 function showTab(name, fromLesson) {
@@ -12,11 +12,13 @@ function showTab(name, fromLesson) {
     if (active) btn.setAttribute('aria-current', 'page');
     else btn.removeAttribute('aria-current');
   });
-  // The Practice menu button is highlighted, and names the drill, while a drill is open.
-  const drill = document.querySelector(`.practice-menu [data-tab="${name}"]`);
-  document.querySelector('.practice-menu .menu-button').classList.toggle('active', !!drill);
-  document.getElementById('practice-label').innerHTML = drill
-    ? `<span class="practice-prefix">${L('Practice', 'תרגול')}: </span>${drill.textContent}` : L('Practice', 'תרגול');
+  // The Practice and Tools menu buttons are highlighted, and name the page, while one of their pages is open.
+  for (const [menu, label] of [['practice', L('Practice', 'תרגול')], ['tools', L('Tools', 'כלים')]]) {
+    const item = document.querySelector(`.${menu}-menu [data-tab="${name}"]`);
+    document.querySelector(`.${menu}-menu .menu-button`).classList.toggle('active', !!item);
+    document.getElementById(`${menu}-label`).innerHTML = item
+      ? `<span class="practice-prefix">${label}: </span>${item.textContent}` : label;
+  }
   TABS.forEach(t => (document.getElementById('tab-' + t).hidden = t !== name));
   if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
   Saved.set('tab', name);
@@ -43,5 +45,6 @@ initConventions();
 Play.init();
 LeadTrainer.init();
 DeclarerPlay.init();
+Analyzer.init();
 UpdateCheck.init();
 showTab(location.hash.slice(1) || Saved.get('tab')); // the address wins, else where you were last
