@@ -41,6 +41,7 @@ const HandDealer = (() => {
       }
     }
     if (problems.length) return { problems };
+    const bal = [0, 1, 2, 3].map(seat => $(`dl-bal-${seat}`).checked);
 
     // Restrictions that can never be met together.
     const min = (seat, key) => lo[seat][key] ?? 0;
@@ -52,6 +53,12 @@ const HandDealer = (() => {
         `${SEAT_NAMES[seat]}: הסדרות דורשות לפחות ${least} קלפים, אבל ביד יש 13.`));
       if (most < 13) problems.push(L(`${SEAT_NAMES[seat]}: the suits allow at most ${most} cards, but a hand has 13.`,
         `${SEAT_NAMES[seat]}: הסדרות מאפשרות לכל היותר ${most} קלפים, אבל ביד יש 13.`));
+      // Balanced = every suit 2-5 cards, at most one doubleton and at most one five-card suit.
+      if (bal[seat] && (SUITS.some(s => min(seat, s) > 5 || max(seat, s) < 2)
+        || SUITS.filter(s => max(seat, s) === 2).length > 1 || SUITS.filter(s => min(seat, s) === 5).length > 1)) {
+        problems.push(L(`${SEAT_NAMES[seat]}: a balanced hand (4-3-3-3, 4-4-3-2 or 5-3-3-2) can't meet these suit restrictions.`,
+          `${SEAT_NAMES[seat]}: יד מאוזנת (4-3-3-3, 4-4-3-2 או 5-3-3-2) לא יכולה לעמוד בדרישות הסדרות האלה.`));
+      }
     }
     for (const suit of SUITS) {
       const least = [0, 1, 2, 3].reduce((n, seat) => n + min(seat, suit), 0);
@@ -67,11 +74,12 @@ const HandDealer = (() => {
       `הידיים דורשות יחד לפחות ${leastP} נקודות, אבל בחפיסה יש 40.`));
     if (mostP < 40) problems.push(L(`The hands allow at most ${mostP} points together, but the deck has 40.`,
       `הידיים מאפשרות יחד לכל היותר ${mostP} נקודות, אבל בחפיסה יש 40.`));
-    return { lo, hi, problems };
+    return { lo, hi, bal, problems };
   }
 
   // Shuffles up to `count` deals and returns the first that fits (cards 0-51 by seat), or null.
-  // Only seats with restrictions are checked; limits are [♠ ♥ ♦ ♣ points] lo/hi arrays per seat.
+  // Only seats with restrictions are checked; limits are [♠ ♥ ♦ ♣ points] lo/hi arrays per seat,
+  // and `bal` asks for a balanced hand: no void or singleton and at most one doubleton.
   function tryDeals(checks, count, deck) {
     const len = [0, 0, 0, 0];
     for (let t = 1; t <= count; t++) {
@@ -80,7 +88,7 @@ const HandDealer = (() => {
         const x = deck[i]; deck[i] = deck[j]; deck[j] = x;
       }
       let ok = true;
-      for (const { seat, lo, hi } of checks) {
+      for (const { seat, lo, hi, bal } of checks) {
         len[0] = len[1] = len[2] = len[3] = 0;
         let points = 0;
         for (let k = seat * 13; k < seat * 13 + 13; k++) {
@@ -90,6 +98,8 @@ const HandDealer = (() => {
         }
         if (points < lo[4] || points > hi[4] || len[0] < lo[0] || len[0] > hi[0] || len[1] < lo[1] || len[1] > hi[1]
           || len[2] < lo[2] || len[2] > hi[2] || len[3] < lo[3] || len[3] > hi[3]) { ok = false; break; }
+        if (bal && (len[0] < 2 || len[1] < 2 || len[2] < 2 || len[3] < 2
+          || (len[0] === 2) + (len[1] === 2) + (len[2] === 2) + (len[3] === 2) > 1)) { ok = false; break; }
       }
       if (ok) return { tries: t, cards: [0, 1, 2, 3].map(seat => Array.from(deck.slice(seat * 13, seat * 13 + 13))) };
     }
@@ -111,8 +121,8 @@ const HandDealer = (() => {
     const checks = [];
     for (const seat of [0, 1, 2, 3]) {
       const keys = [...SUITS, 'P'];
-      if (keys.every(k => r.lo[seat][k] === null && r.hi[seat][k] === null)) continue;
-      checks.push({ seat, lo: keys.map(k => r.lo[seat][k] ?? 0), hi: keys.map(k => r.hi[seat][k] ?? TOP[k]) });
+      if (!r.bal[seat] && keys.every(k => r.lo[seat][k] === null && r.hi[seat][k] === null)) continue;
+      checks.push({ seat, bal: r.bal[seat], lo: keys.map(k => r.lo[seat][k] ?? 0), hi: keys.map(k => r.hi[seat][k] ?? TOP[k]) });
     }
     const id = ++searchId;
     const btn = $('dl-deal');
@@ -160,13 +170,17 @@ const HandDealer = (() => {
   }
 
   // The restrictions are kept in this browser, so they are still there next time.
+  const numberBoxes = () => document.querySelectorAll('#dl-form input[type="text"]');
+  const balancedBoxes = () => document.querySelectorAll('#dl-form input[type="checkbox"]');
   function save() {
-    Saved.set('dealer', JSON.stringify([...document.querySelectorAll('#dl-form input')].map(i => i.value)));
+    Saved.set('dealer', JSON.stringify({ values: [...numberBoxes()].map(i => i.value), balanced: [...balancedBoxes()].map(i => i.checked) }));
   }
   function restore() {
     try {
-      const values = JSON.parse(Saved.get('dealer') || '[]');
-      document.querySelectorAll('#dl-form input').forEach((i, n) => (i.value = values[n] ?? ''));
+      const saved = JSON.parse(Saved.get('dealer') || '{}');
+      const values = Array.isArray(saved) ? saved : saved.values || []; // the first version kept only the numbers
+      numberBoxes().forEach((i, n) => (i.value = values[n] ?? ''));
+      balancedBoxes().forEach((i, n) => (i.checked = !!(saved.balanced || [])[n]));
     } catch { /* nothing saved */ }
   }
 
@@ -179,6 +193,8 @@ const HandDealer = (() => {
           <span class="dl-label">${key === 'P' ? L('Points', 'נקודות') : suitHtml(key)}</span>
           ${['min', 'max'].map(end => `<input type="text" inputmode="numeric" maxlength="2" autocomplete="off" data-seat="${seat}" data-key="${key}" data-end="${end}"
             aria-label="${SEAT_NAMES[seat]} ${key === 'P' ? L('points', 'נקודות') : SUIT_NAME[key]} ${end === 'min' ? L('from', 'מ־') : L('to', 'עד')}">`).join('<span class="dl-dash">–</span>')}`).join('')}
+        <label class="dl-bal"><input type="checkbox" id="dl-bal-${seat}"> ${L('Balanced', 'מאוזנת')}
+          <span class="muted">${L('4-3-3-3, 4-4-3-2, 5-3-3-2', '4-3-3-3, 4-4-3-2, 5-3-3-2')}</span></label>
       </fieldset>`).join('');
     restore();
     $('dl-form').addEventListener('input', save);
@@ -187,7 +203,8 @@ const HandDealer = (() => {
     $('dl-clear').addEventListener('click', () => {
       searchId++;
       $('dl-deal').disabled = false;
-      document.querySelectorAll('#dl-form input').forEach(i => (i.value = ''));
+      numberBoxes().forEach(i => (i.value = ''));
+      balancedBoxes().forEach(i => (i.checked = false));
       save();
       lastDeal = null;
       $('dl-analyze').hidden = true;
