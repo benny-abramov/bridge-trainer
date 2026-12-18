@@ -160,5 +160,12 @@ const Analyzer = (() => {
     $('an-deal').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) analyze(); });
   }
 
-  return { init };
+  // Analyze a deal handed over from another tool (the Hand Dealer): four hands of cards, N E S W.
+  function load(hands) {
+    hands.forEach((cards, seat) => writeHand(seat, cards));
+    $('an-paste').value = '';
+    analyze();
+  }
+
+  return { init, load };
 })();

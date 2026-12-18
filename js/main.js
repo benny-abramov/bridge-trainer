@@ -1,6 +1,6 @@
 // Tab navigation and app start-up.
 
-const TABS = ['learn', 'hcp', 'opening', 'responding', 'rebid', 'rrebid', 'overcalls', 'conventions', 'declarer', 'defense', 'play', 'analyzer'];
+const TABS = ['learn', 'hcp', 'opening', 'responding', 'rebid', 'rrebid', 'overcalls', 'conventions', 'declarer', 'defense', 'play', 'analyzer', 'dealer'];
 
 // `fromLesson` is the lesson whose "Practice" button opened the tab, if any.
 function showTab(name, fromLesson) {
@@ -46,5 +46,6 @@ Play.init();
 LeadTrainer.init();
 DeclarerPlay.init();
 Analyzer.init();
+HandDealer.init();
 UpdateCheck.init();
 showTab(location.hash.slice(1) || Saved.get('tab')); // the address wins, else where you were last
