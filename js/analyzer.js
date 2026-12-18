@@ -125,7 +125,10 @@ const Analyzer = (() => {
       </table>
       <p class="muted an-note">${L(
         'Each number is how many tricks that player makes as declarer in that strain, when both sides play perfectly and can see all the cards (<em>double dummy</em>). Under it is the highest contract that makes. At the table, players can\'t see the other hands, so real results can be higher or lower.',
-        'כל מספר הוא מספר הלקיחות שהשחקן לוקח ככרוז בסדרה הזאת, כששני הצדדים משחקים בצורה מושלמת ורואים את כל הקלפים (<em>דאבל דאמי</em>). מתחתיו מופיע החוזה הגבוה ביותר שמצליח. ליד השולחן השחקנים לא רואים את הידיים האחרות, ולכן התוצאות בפועל יכולות להיות גבוהות או נמוכות יותר.')}</p>`;
+        'כל מספר הוא מספר הלקיחות שהשחקן לוקח ככרוז בסדרה הזאת, כששני הצדדים משחקים בצורה מושלמת ורואים את כל הקלפים (<em>דאבל דאמי</em>). מתחתיו מופיע החוזה הגבוה ביותר שמצליח. ליד השולחן השחקנים לא רואים את הידיים האחרות, ולכן התוצאות בפועל יכולות להיות גבוהות או נמוכות יותר.')}</p>
+      <p class="muted an-note an-credit">${L(
+        'Calculated with <a href="https://github.com/dds-bridge/dds" target="_blank" rel="noopener">DDS</a>, the double-dummy solver by Bo Haglund and Soren Hein.',
+        'החישוב נעשה בעזרת <a href="https://github.com/dds-bridge/dds" target="_blank" rel="noopener">DDS</a>, פותר הדאבל דאמי של בו הגלונד וסורן היין.')}</p>`;
   }
 
   function init() {

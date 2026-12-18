@@ -864,6 +864,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .an-table td.an-no .an-tricks { color: var(--muted); font-weight: 500; }
 .an-hcp { font-size: .75rem; font-weight: 400; }
 .an-note { font-size: .85rem; max-width: 40rem; margin: .8rem auto 0; }
+.an-credit { font-size: .75rem; margin-top: .4rem; }
+.an-credit a { color: var(--accent); }
 @media (max-width: 560px) {
   .an-deal { grid-template-areas: "n n" "w e" "s s"; grid-template-columns: 1fr 1fr; padding: .7rem .4rem; gap: .7rem .4rem; }
   .an-center { display: none; }
