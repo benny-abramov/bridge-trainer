@@ -121,6 +121,9 @@ function makePuzzleSection(prefix, topics, groups) {
   let st = null;
   let timer = null;
   let hideDefenders = Saved.get(prefix + '-hide') === '1'; // kept in this browser
+  // Whether West's and East's cards are face down right now. When the hand ends they're turned
+  // face up for review (st.showAll), but the button can still hide and show them.
+  const defendersHidden = () => hideDefenders && !st.showAll;
   const $ = id => document.getElementById(prefix + '-' + id);
 
   const puzzle = () => topics[topic].puzzles[index];
@@ -148,6 +151,7 @@ function makePuzzleSection(prefix, topics, groups) {
       verdict: null, // your last card: { good: true } or { good: false, cost: tricks lost }
       lost: 0, // tricks your mistakes have cost so far: the light stays red once this is above 0
       greenPoint: null, // the position before your last card while the light was still green
+      showAll: false, // the hand is over and West's and East's cards are turned face up
     };
     // Shown while the first position is solved (with DDS, that includes loading it).
     st.possible = st.bestAtStart = st.target = p.target ?? size;
@@ -262,6 +266,7 @@ function makePuzzleSection(prefix, topics, groups) {
       st.busy = false;
       if (!st.hands[w].length) {
         st.done = true;
+        st.showAll = true;
         if (st.tricks[0] >= st.target) Sound.correct();
       }
       render();
@@ -289,8 +294,8 @@ function makePuzzleSection(prefix, topics, groups) {
     // Once the hand is over, show the starting cards again so you can look back at the whole position.
     const hand = sortForTrump(st.done ? parseHand(puzzle().hands[seat]) : st.hands[seat], puzzle().trump);
     if (!hand.length) return;
-    // Hidden defenders: just the backs of their cards, until the hand is over.
-    if (!isHuman(seat) && hideDefenders && !st.done) {
+    // Hidden defenders: just the backs of their cards.
+    if (!isHuman(seat) && defendersHidden()) {
       const fan = document.createElement('div');
       fan.className = 'fan backs';
       hand.forEach(() => fan.appendChild(createCardEl(null, { faceDown: true })));
@@ -423,10 +428,10 @@ function makePuzzleSection(prefix, topics, groups) {
 
     $('seat-0').parentElement.classList.toggle('long-hands', longHands());
     renderMeter();
-    $('hide').textContent = hideDefenders
+    $('hide').textContent = defendersHidden()
       ? L("Show the defenders' cards", 'הצגת הקלפים של המגינים')
       : L("Hide the defenders' cards", 'הסתרת הקלפים של המגינים');
-    $('hide').setAttribute('aria-pressed', hideDefenders);
+    $('hide').setAttribute('aria-pressed', defendersHidden());
     [0, 1, 2, 3].forEach(renderSeat);
     renderCenter();
     // During a puzzle these only grow, never shrink, so the table doesn't jump up and down as
@@ -500,13 +505,20 @@ function makePuzzleSection(prefix, topics, groups) {
       clearTimeout(timer);
       Object.assign(st, {
         hands: [...g.hands], trick: [...g.trick], turn: g.turn, tricks: [...g.tricks], verdict: g.verdict,
-        values: g.values, possible: g.possible, lost: 0, busy: false, done: false, solving: false, hint: null,
+        values: g.values, possible: g.possible, lost: 0, busy: false, done: false, showAll: false, solving: false, hint: null,
       });
       render();
     });
     $('solution').addEventListener('click', () => { st.showSolution = true; render(); });
     $('hide').addEventListener('click', () => {
-      hideDefenders = !hideDefenders;
+      if (!defendersHidden()) {
+        hideDefenders = true;
+        st.showAll = false;
+      } else if (st.done) {
+        st.showAll = true; // just this finished hand; the setting stays for the next one
+      } else {
+        hideDefenders = false;
+      }
       Saved.set(prefix + '-hide', hideDefenders ? '1' : '0');
       releaseHeights();
       render();
