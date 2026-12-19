@@ -130,6 +130,7 @@ function makePuzzleSection(prefix, topics, groups) {
     clearTimeout(timer);
     const p = puzzle();
     if (!p) return;
+    releaseHeights();
     const size = parseHand(p.hands[0]).length;
     st = {
       hands: p.hands.map(parseHand),
@@ -360,13 +361,14 @@ function makePuzzleSection(prefix, topics, groups) {
     if (st.solving && !st.values) return st.dds
       ? L('Loading the double-dummy solver…', 'טוען את פותר הדאבל דאמי…')
       : L('Preparing the puzzle…', 'מכין את החידה…');
-    if (st.busy) return L(`${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} wins the trick.`, `${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} זוכה בלקיחה.`);
     let warn = '';
     if (st.possible < st.target) {
-      warn = ` <span class="warn">${L('A mistake cost a trick (✕), so the target can no longer be reached. Try Reset.', 'טעות עלתה בלקיחה (✕), וכבר אי אפשר להגיע ליעד. נסו להתחיל מחדש.')}</span>`;
+      warn = ` <span class="warn">${L('A mistake cost a trick (✕), so the target can no longer be reached. Press ↶ Back to before the mistake, or Reset.', 'טעות עלתה בלקיחה (✕), וכבר אי אפשר להגיע ליעד. לחצו על ↶ חזרה לפני הטעות, או התחילו מחדש.')}</span>`;
     } else if (st.possible < st.bestAtStart) {
       warn = ` <span class="warn">${L('A mistake cost a trick (✕), but you can still reach the target.', 'טעות עלתה בלקיחה (✕), אבל עדיין אפשר להגיע ליעד.')}</span>`;
     }
+    // The warning stays during the pause after a trick too, so the line doesn't change height.
+    if (st.busy) return L(`${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} wins the trick.`, `${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} זוכה בלקיחה.`) + warn;
     if (!isHuman(st.turn)) return L(`${SEAT_NAMES[st.turn]} is thinking…`, `${SEAT_NAMES[st.turn]} חושב…`) + warn;
     const from = st.turn === 2 ? L('your hand (South)', 'מהיד שלכם (דרום)') : L('dummy (North)', 'מהדומם (צפון)');
     const still = L(`You still need ${need} trick${need === 1 ? '' : 's'}.`, need === 1 ? 'נדרשת לכם עוד לקיחה אחת.' : `נדרשות לכם עוד ${need} לקיחות.`);
@@ -427,6 +429,22 @@ function makePuzzleSection(prefix, topics, groups) {
     $('hide').setAttribute('aria-pressed', hideDefenders);
     [0, 1, 2, 3].forEach(renderSeat);
     renderCenter();
+    // During a puzzle these only grow, never shrink, so the table doesn't jump up and down as
+    // the status text changes and the hands get shorter.
+    [$('status'), ...[0, 1, 2, 3].map(s => $('seat-' + s))].forEach(keepHeight);
+  }
+
+  function keepHeight(el) {
+    const h = el.offsetHeight;
+    if (h > (el._kept || 0)) {
+      el._kept = h;
+      el.style.minHeight = h + 'px';
+    }
+  }
+  // Called when the layout may legitimately get smaller: a new puzzle, the defenders' cards
+  // hidden or shown, or a different window size.
+  function releaseHeights() {
+    [$('status'), ...[0, 1, 2, 3].map(s => $('seat-' + s))].forEach(el => { el._kept = 0; el.style.minHeight = ''; });
   }
 
   function cardsLeftAtStart() {
@@ -490,11 +508,19 @@ function makePuzzleSection(prefix, topics, groups) {
     $('hide').addEventListener('click', () => {
       hideDefenders = !hideDefenders;
       Saved.set(prefix + '-hide', hideDefenders ? '1' : '0');
+      releaseHeights();
       render();
     });
     $('hint').addEventListener('click', () => {
       if (st.done || st.busy || st.solving || st.error || !isHuman(st.turn)) return;
       st.hint = bestCards(st.turn)[0];
+      render();
+    });
+    let width = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === width || !st) return; // phones fire resize on scroll (the address bar)
+      width = innerWidth;
+      releaseHeights();
       render();
     });
     const saved = Saved.get(prefix + '-topic');
