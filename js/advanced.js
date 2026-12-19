@@ -145,6 +145,7 @@ function makePuzzleSection(prefix, topics, groups) {
       solving: true,
       error: null,
       verdict: null, // your last card: { good: true } or { good: false, cost: tricks lost }
+      lost: 0, // tricks your mistakes have cost so far: the light stays red once this is above 0
     };
     // Shown while the first position is solved (with DDS, that includes loading it).
     st.possible = st.bestAtStart = st.target = p.target ?? size;
@@ -224,10 +225,12 @@ function makePuzzleSection(prefix, topics, groups) {
       const best = Math.max(...st.values.values());
       const cost = best - st.values.get(card);
       st.verdict = { good: cost === 0, cost };
+      st.lost += cost;
     }
     st.hands[seat] = st.hands[seat].filter(c => c !== card);
     st.trick.push({ seat, card });
     Sound.cardPlayed();
+    if (isHuman(seat) && !st.verdict.good) setTimeout(() => Sound.wrong(), 120); // after the card's own sound
     st.hint = null;
     if (st.trick.length < 4) {
       st.turn = (seat + 1) % 4;
@@ -304,14 +307,16 @@ function makePuzzleSection(prefix, topics, groups) {
     });
   }
 
-  // The light for your last card and the tricks each side has taken.
+  // The light and the tricks each side has taken. Green while every card you've played kept the
+  // best result; red from your first mistake until the end of the hand (or Reset).
   function renderMeter() {
     const v = st.verdict;
-    const caption = !v ? L('Your play', 'המהלך שלכם')
-      : v.good ? L('Good play', 'מהלך טוב')
-      : v.cost === 1 ? L('That cost a trick', 'זה עלה בלקיחה') : L(`That cost ${v.cost} tricks`, `זה עלה ב־${v.cost} לקיחות`);
+    const light = st.lost ? 'bad' : v ? 'good' : '';
+    const caption = st.lost
+      ? (st.lost === 1 ? L('A mistake cost a trick', 'טעות עלתה בלקיחה') : L(`Mistakes cost ${st.lost} tricks`, `טעויות עלו ב־${st.lost} לקיחות`))
+      : v ? L('Good play', 'מהלך טוב') : L('Your play', 'המהלך שלכם');
     $('meter').innerHTML = `
-      <div class="pm-verdict"><span class="pm-light ${v ? (v.good ? 'good' : 'bad') : ''}" aria-hidden="true">${v ? (v.good ? '✓' : '✕') : ''}</span>${caption}</div>
+      <div class="pm-verdict"><span class="pm-light ${light}" aria-hidden="true">${light === 'bad' ? '✕' : light ? '✓' : ''}</span>${caption}</div>
       <div class="pm-score" aria-label="${L(`Tricks: North-South ${st.tricks[0]}, East-West ${st.tricks[1]}`, `לקיחות: צפון-דרום ${st.tricks[0]}, מזרח-מערב ${st.tricks[1]}`)}">
         <span>${L('N-S', 'צ-ד')}</span><span>${L('E-W', 'מ-מ')}</span><b>${st.tricks[0]}</b><b>${st.tricks[1]}</b>
       </div>`;
