@@ -191,15 +191,15 @@ Section: finesse
 Title: Finesse in a trump suit
 כותרת: עקיפה בסדרת השליט
 Contract: 4S
-Leader: S
+Leader: W
 Need: 10
-North: S XXX   H XXXX D AXX C AJX
-East:  S KXX   H XXX  D XXX C XXXX 
-South: S AQJXX H JXX  D KQJ C KX
+North: S XXX   H XXXX D AXX  C AJX
+East:  S KXX   H XXX  D XXX  C XXXX 
+South: S AQJXX H JXX  D KQJ  C KX
 West:  S XX    H AKQ  D XXXX C QXXX
 Note: Finesse twice in the trump suit
 הערה: עקפו פעמיים בסדרת השליט
-Explanation: <p>Finesse twice in the trump suit</p>.
+Explanation: <p>Finesse twice in the trump suit</p>
 הסבר: <p>עקפו פעמיים בסדרת השליט</p>
 
 Section: draw

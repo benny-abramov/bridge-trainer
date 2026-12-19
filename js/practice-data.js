@@ -1506,16 +1506,16 @@ const PRACTICE = {
   {
    "section": "finesse",
    "contract": "4S",
-   "leader": 2,
+   "leader": 3,
    "hands": [
-    "S:982 H:T986 D:A52 C:AJ8",
-    "S:KT4 H:743 D:T93 C:T732",
-    "S:AQJ63 H:J52 D:KQJ C:K6",
-    "S:75 H:AKQ D:8764 C:Q954"
+    "S:853 H:T982 D:A94 C:AJ9",
+    "S:K92 H:654 D:T72 C:8762",
+    "S:AQJ64 H:J73 D:KQJ C:K5",
+    "S:T7 H:AKQ D:8653 C:QT43"
    ],
    "need": 10,
    "why": {
-    "en": "<p>Finesse twice in the trump suit</p>.",
+    "en": "<p>Finesse twice in the trump suit</p>",
     "he": "<p>עקפו פעמיים בסדרת השליט</p>"
    },
    "note": {
