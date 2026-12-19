@@ -549,8 +549,10 @@ search every possible way the hand can be played. Endings of up to 6 cards per h
 app's own small solver (`makeSolver`); hands with 7 to 13 cards use DDS (`js/dds.js`), which
 gives the same perfect answers but only runs on the website. They always pick a card that holds you to the
 fewest tricks. Among equally good cards, a defender:
-- plays its **lowest** card when leading or when partner is already winning;
-- otherwise plays the **cheapest card that wins** the trick so far, or its lowest card.
+- plays its **lowest** card when leading, when **second to play** (second hand low), or when
+  partner is already winning;
+- otherwise (third or fourth to play) plays the **cheapest card that wins** the trick so far, or
+  its lowest card.
 
 The same search gives your target (the most tricks perfect play can make), the ✕ marks for a
 trick lost through a mistake, and the Hint button.

@@ -14,11 +14,12 @@ function trickWinnerOf(trick, trump) {
   return best.seat;
 }
 
-// A defender's choice among equally good cards: take the trick with the cheapest card that wins it
-// so far, unless partner is already winning it; otherwise play the lowest card.
+// A defender's choice among equally good cards, so the play looks like real defence: lead the
+// lowest, second hand low, and when partner is already winning play the lowest; otherwise (third
+// or fourth hand) take the trick with the cheapest card that wins it so far, or play the lowest.
 function defenderChoice(options, trick, seat, trump) {
   const lowest = cards => cards.reduce((a, b) => (b.value < a.value ? b : a));
-  if (!trick.length || trickWinnerOf(trick, trump) === (seat + 2) % 4) return lowest(options);
+  if (trick.length < 2 || trickWinnerOf(trick, trump) === (seat + 2) % 4) return lowest(options);
   const winners = options.filter(c => trickWinnerOf([...trick, { seat, card: c }], trump) === seat);
   return lowest(winners.length ? winners : options);
 }
