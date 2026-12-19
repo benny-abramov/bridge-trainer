@@ -1504,6 +1504,30 @@ const PRACTICE = {
    }
   },
   {
+   "section": "finesse",
+   "contract": "4S",
+   "leader": 2,
+   "hands": [
+    "S:982 H:T986 D:A52 C:AJ8",
+    "S:KT4 H:743 D:T93 C:T732",
+    "S:AQJ63 H:J52 D:KQJ C:K6",
+    "S:75 H:AKQ D:8764 C:Q954"
+   ],
+   "need": 10,
+   "why": {
+    "en": "<p>Finesse twice in the trump suit</p>.",
+    "he": "<p>עקפו פעמיים בסדרת השליט</p>"
+   },
+   "note": {
+    "en": "Finesse twice in the trump suit",
+    "he": "עקפו פעמיים בסדרת השליט"
+   },
+   "title": {
+    "en": "Finesse in a trump suit",
+    "he": "עקיפה בסדרת השליט"
+   }
+  },
+  {
    "section": "draw",
    "contract": "4S",
    "leader": 2,

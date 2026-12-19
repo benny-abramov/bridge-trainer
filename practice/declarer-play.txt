@@ -187,6 +187,21 @@ Note: East has the ♣K. You have no clubs in hand, but you do have a trump, and
 Explanation: <p>Lead the <strong>♣Q</strong> from dummy right away:</p> <ul><li>If East covers with the king, ruff it. Then cross to dummy's ♦A and cash the ♣J, throwing your heart loser.</li> <li>If East plays low, let the queen win and throw your heart loser on it.</li></ul> <p>If you cash the ♦A first, you lose your way back to dummy for the ♣J.</p>
 הסבר: <p>הובילו מיד את ה-<strong>♣Q</strong> מהדומם:</p> <ul><li>אם מזרח מכסה עם המלך, חתכו אותו. אחר כך עברו ל-♦A של הדומם וממשו את ה-♣J, תוך השלכת המפסיד בהארט.</li> <li>אם מזרח משחק נמוך, תנו למלכה לזכות והשליכו עליה את המפסיד בהארט.</li></ul> <p>אם תממשו קודם את ה-♦A, תאבדו את הדרך חזרה לדומם בשביל ה-♣J.</p>
 
+Section: finesse
+Title: Finesse in a trump suit
+כותרת: עקיפה בסדרת השליט
+Contract: 4S
+Leader: S
+Need: 10
+North: S XXX   H XXXX D AXX C AJX
+East:  S KXX   H XXX  D XXX C XXXX 
+South: S AQJXX H JXX  D KQJ C KX
+West:  S XX    H AKQ  D XXXX C QXXX
+Note: Finesse twice in the trump suit
+הערה: עקפו פעמיים בסדרת השליט
+Explanation: <p>Finesse twice in the trump suit</p>.
+הסבר: <p>עקפו פעמיים בסדרת השליט</p>
+
 Section: draw
 Title: Draw trumps first
 כותרת: קודם הוציאו שליטים
