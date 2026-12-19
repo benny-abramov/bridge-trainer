@@ -120,6 +120,7 @@ function makePuzzleSection(prefix, topics, groups) {
   let index = 0;
   let st = null;
   let timer = null;
+  let hideDefenders = Saved.get(prefix + '-hide') === '1'; // kept in this browser
   const $ = id => document.getElementById(prefix + '-' + id);
 
   const puzzle = () => topics[topic].puzzles[index];
@@ -143,6 +144,7 @@ function makePuzzleSection(prefix, topics, groups) {
       showSolution: false,
       solving: true,
       error: null,
+      verdict: null, // your last card: { good: true } or { good: false, cost: tricks lost }
     };
     // Shown while the first position is solved (with DDS, that includes loading it).
     st.possible = st.bestAtStart = st.target = p.target ?? size;
@@ -218,6 +220,11 @@ function makePuzzleSection(prefix, topics, groups) {
   async function playCard(seat, card) {
     if (st.done || st.busy || st.solving || st.error || seat !== st.turn) return;
     const me = st;
+    if (isHuman(seat)) {
+      const best = Math.max(...st.values.values());
+      const cost = best - st.values.get(card);
+      st.verdict = { good: cost === 0, cost };
+    }
     st.hands[seat] = st.hands[seat].filter(c => c !== card);
     st.trick.push({ seat, card });
     Sound.cardPlayed();
@@ -269,6 +276,14 @@ function makePuzzleSection(prefix, topics, groups) {
     // Once the hand is over, show the starting cards again so you can look back at the whole position.
     const hand = sortForTrump(st.done ? parseHand(puzzle().hands[seat]) : st.hands[seat], puzzle().trump);
     if (!hand.length) return;
+    // Hidden defenders: just the backs of their cards, until the hand is over.
+    if (!isHuman(seat) && hideDefenders && !st.done) {
+      const fan = document.createElement('div');
+      fan.className = 'fan backs';
+      hand.forEach(() => fan.appendChild(createCardEl(null, { faceDown: true })));
+      el.appendChild(fan);
+      return;
+    }
 
     const myTurn = isHuman(seat) && !st.done && !st.busy && !st.solving && !st.error && st.turn === seat;
     const legal = myTurn ? legalOf(hand, st.trick) : [];
@@ -287,6 +302,19 @@ function makePuzzleSection(prefix, topics, groups) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playCard(seat, card); }
       });
     });
+  }
+
+  // The light for your last card and the tricks each side has taken.
+  function renderMeter() {
+    const v = st.verdict;
+    const caption = !v ? L('Your play', 'המהלך שלכם')
+      : v.good ? L('Good play', 'מהלך טוב')
+      : v.cost === 1 ? L('That cost a trick', 'זה עלה בלקיחה') : L(`That cost ${v.cost} tricks`, `זה עלה ב־${v.cost} לקיחות`);
+    $('meter').innerHTML = `
+      <div class="pm-verdict"><span class="pm-light ${v ? (v.good ? 'good' : 'bad') : ''}" aria-hidden="true">${v ? (v.good ? '✓' : '✕') : ''}</span>${caption}</div>
+      <div class="pm-score" aria-label="${L(`Tricks: North-South ${st.tricks[0]}, East-West ${st.tricks[1]}`, `לקיחות: צפון-דרום ${st.tricks[0]}, מזרח-מערב ${st.tricks[1]}`)}">
+        <span>${L('N-S', 'צ-ד')}</span><span>${L('E-W', 'מ-מ')}</span><b>${st.tricks[0]}</b><b>${st.tricks[1]}</b>
+      </div>`;
   }
 
   function renderCenter() {
@@ -376,6 +404,11 @@ function makePuzzleSection(prefix, topics, groups) {
     }
 
     $('seat-0').parentElement.classList.toggle('long-hands', longHands());
+    renderMeter();
+    $('hide').textContent = hideDefenders
+      ? L("Show the defenders' cards", 'הצגת הקלפים של המגינים')
+      : L("Hide the defenders' cards", 'הסתרת הקלפים של המגינים');
+    $('hide').setAttribute('aria-pressed', hideDefenders);
     [0, 1, 2, 3].forEach(renderSeat);
     renderCenter();
   }
@@ -427,6 +460,11 @@ function makePuzzleSection(prefix, topics, groups) {
     $('next').addEventListener('click', () => { index++; start(); });
     $('reset').addEventListener('click', start);
     $('solution').addEventListener('click', () => { st.showSolution = true; render(); });
+    $('hide').addEventListener('click', () => {
+      hideDefenders = !hideDefenders;
+      Saved.set(prefix + '-hide', hideDefenders ? '1' : '0');
+      render();
+    });
     $('hint').addEventListener('click', () => {
       if (st.done || st.busy || st.solving || st.error || !isHuman(st.turn)) return;
       st.hint = bestCards(st.turn)[0];
