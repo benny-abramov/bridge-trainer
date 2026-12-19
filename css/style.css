@@ -887,7 +887,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .dl-seat .dl-bal input { flex: none; padding: 0; width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); }
 .dl-bal .muted { font-size: .72rem; direction: ltr; white-space: nowrap; }
 .dl-seat input { width: 100%; min-width: 0; font: inherit; text-align: center; padding: .25rem .2rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
-.dl-cards { display: inline-block; min-width: 8rem; font-weight: 600; letter-spacing: .03em; }
+.dl-cards { font-weight: 600; letter-spacing: .03em; white-space: nowrap; }
 .dl-deal .an-seat .an-hcp { opacity: .85; }
 .dl-rules { text-align: center; font-size: .9rem; margin: 1rem 0 -.4rem; }
 .dl-tries { text-align: center; font-size: .85rem; margin: 0; }
@@ -896,5 +896,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .dl-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .dl-cards { min-width: 0; }
+  .dl-cards { font-size: .88rem; letter-spacing: 0; word-spacing: -.12em; white-space: normal; } /* fits a 9-card suit; a longer one may wrap */
+  .dl-deal .an-row { gap: .25rem; }
+  .dl-deal .an-suit { width: 1.4rem; height: 1.4rem; font-size: .9rem; }
 }
