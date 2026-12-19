@@ -117,6 +117,7 @@ ruff = חיתוך / לחתוך
 discard = השלכה / להשליך
 draw trumps = להוציא שליטים
 entry = כניסה
+overtake = לעלות על                # play higher than partner's winning card, e.g. to get to the other hand
 sure tricks = לקיחות בטוחות
 promotion = קידום
 length tricks = לקיחות אורך
