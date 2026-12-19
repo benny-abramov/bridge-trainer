@@ -116,8 +116,8 @@ p { margin: .6rem 0; }
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .5rem 1.5rem;
-  padding: .6rem 16px;
+  gap: .35rem 1rem;
+  padding: .35rem 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
@@ -136,7 +136,7 @@ p { margin: .6rem 0; }
   color: var(--muted);
   font: inherit;
   font-weight: 600;
-  padding: .45rem .8rem;
+  padding: .35rem .7rem;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -153,6 +153,8 @@ p { margin: .6rem 0; }
   padding: .3rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
 .menu-list[hidden] { display: none; }
+/* The last menu in the top bar opens toward the page, so it doesn't run past the window's edge. */
+.tools-menu .menu-list { inset-inline-start: auto; inset-inline-end: 0; }
 .menu-list button { font: inherit; text-align: start; white-space: nowrap; padding: .5rem .8rem; border: 0; border-radius: 7px; background: none; color: var(--text); cursor: pointer; }
 .menu-list button:hover, .menu-list button:focus-visible { background: var(--accent-soft); outline: none; }
 .menu-list button.active { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
