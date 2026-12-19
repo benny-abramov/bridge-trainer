@@ -107,6 +107,11 @@ const TRICK_SLOTS_LEGEND = L(
 // A puzzle section: `topics` maps a key to { label, intro, puzzles }, and `groups` lists the topic
 // keys under group labels for the menu. Each topic shows its intro and a "Practice hands" button
 // that opens the puzzle player.
+// Endings of up to SMALL_ENDING cards per hand are solved by makeSolver, instantly and offline.
+// Longer puzzles, up to full 13-card deals, are solved by DDS (js/dds.js), which loads the first
+// time it's needed and only runs on the website.
+const SMALL_ENDING = 6;
+
 function makePuzzleSection(prefix, topics, groups) {
   const TRICK_PAUSE = 1000;
   const AI_DELAY = 550;
@@ -119,10 +124,11 @@ function makePuzzleSection(prefix, topics, groups) {
   const puzzle = () => topics[topic].puzzles[index];
   const isHuman = seat => seat % 2 === 0;
 
-  function start() {
+  async function start() {
     clearTimeout(timer);
     const p = puzzle();
     if (!p) return;
+    const size = parseHand(p.hands[0]).length;
     st = {
       hands: p.hands.map(parseHand),
       trick: [],
@@ -131,10 +137,18 @@ function makePuzzleSection(prefix, topics, groups) {
       busy: false,
       done: false,
       hint: null,
-      solver: makeSolver(p.trump),
+      dds: size > SMALL_ENDING,
+      solver: size > SMALL_ENDING ? null : makeSolver(p.trump),
       showSolution: false,
+      solving: true,
+      error: null,
     };
-    updatePossible();
+    // Shown while the first position is solved (with DDS, that includes loading it).
+    st.possible = st.bestAtStart = st.target = p.target ?? size;
+    render();
+    const me = st;
+    if (!(await refresh())) return;
+    if (st !== me) return;
     st.bestAtStart = st.possible;
     // Without a "Need:" line, the target is the most that perfect play can make.
     st.target = p.target ?? st.bestAtStart;
@@ -142,30 +156,75 @@ function makePuzzleSection(prefix, topics, groups) {
     schedule();
   }
 
+  // The position being played: during the pause after a trick, the next trick's lead.
+  const position = () => ({ hands: st.hands, trick: st.trick.length === 4 ? [] : st.trick, turn: st.turn });
+
+  // North-South tricks from here on (the current trick included) for each legal card of the
+  // player on turn, with best play by both sides afterwards.
+  async function cardValues({ hands, trick, turn }) {
+    const legal = legalOf(hands[turn], trick);
+    if (!st.dds) return new Map(legal.map(c => [c, st.solver.after(hands, trick, turn, c)]));
+    const scores = await DDS.plays(hands, trick, turn, puzzle().trump || 'N'); // no-trump puzzles have trump null
+    const left = hands[turn].length; // tricks still to play, the current one included
+    return new Map(legal.map(c => {
+      const r = scores.find(x => x.suit === c.suit && x.value === c.value);
+      return [c, isHuman(turn) ? r.score : left - r.score];
+    }));
+  }
+
+  // Solves the current position: each legal card's value (for the defenders' choice and the
+  // hint) and the most tricks North-South can still end up with. Returns false if this puzzle
+  // was left meanwhile or the solver failed.
+  async function refresh() {
+    const me = st;
+    const pos = position();
+    if (pos.hands.every(h => !h.length)) {
+      st.values = new Map();
+      st.possible = st.tricks[0];
+      st.solving = false;
+      return true;
+    }
+    st.solving = true;
+    let values;
+    try {
+      values = await cardValues(pos);
+    } catch (e) {
+      if (st !== me) return false;
+      st.solving = false;
+      st.error = e.code === 'isolation'
+        ? L(`This puzzle has more than ${SMALL_ENDING} cards in each hand, so it needs the double-dummy solver, which only runs on the website. Open the site from its usual address.`,
+          `בחידה הזאת יש יותר מ־${SMALL_ENDING} קלפים בכל יד, ולכן היא צריכה את פותר הדאבל דאמי, שפועל רק באתר עצמו. פתחו את האתר מהכתובת הרגילה שלו.`)
+        : L(`The solver failed: ${e.message}`, `הפותר נכשל: ${e.message}`);
+      render();
+      return false;
+    }
+    if (st !== me) return false;
+    const all = [...values.values()];
+    st.values = values;
+    st.possible = st.tricks[0] + (isHuman(pos.turn) ? Math.max(...all) : Math.min(...all));
+    st.solving = false;
+    return true;
+  }
+
   // Best cards for `seat` right now: max for North-South, min for the defenders.
   function bestCards(seat) {
     const legal = legalOf(st.hands[seat], st.trick);
-    const values = legal.map(c => st.solver.after(st.hands, st.trick, seat, c));
+    const values = legal.map(c => st.values.get(c));
     const target = isHuman(seat) ? Math.max(...values) : Math.min(...values);
     return legal.filter((c, i) => values[i] === target);
   }
 
-  // Most tricks North-South can still end up with if both sides play perfectly from here.
-  function updatePossible() {
-    const trick = st.trick.length === 4 ? [] : st.trick;
-    const finished = st.hands.every(h => !h.length);
-    st.possible = st.tricks[0] + (finished ? 0 : st.solver.search(st.hands, trick, st.turn));
-  }
-
-  function playCard(seat, card) {
-    if (st.done || st.busy || seat !== st.turn) return;
+  async function playCard(seat, card) {
+    if (st.done || st.busy || st.solving || st.error || seat !== st.turn) return;
+    const me = st;
     st.hands[seat] = st.hands[seat].filter(c => c !== card);
     st.trick.push({ seat, card });
     Sound.cardPlayed();
     st.hint = null;
     if (st.trick.length < 4) {
       st.turn = (seat + 1) % 4;
-      updatePossible();
+      render();
+      if (!(await refresh()) || st !== me) return;
       render();
       schedule();
       return;
@@ -174,7 +233,8 @@ function makePuzzleSection(prefix, topics, groups) {
     st.tricks[w % 2]++;
     st.turn = w;
     st.busy = true;
-    updatePossible();
+    render();
+    if (!(await refresh()) || st !== me) return;
     render();
     timer = setTimeout(() => {
       st.trick = [];
@@ -189,7 +249,7 @@ function makePuzzleSection(prefix, topics, groups) {
   }
 
   function schedule() {
-    if (st.done || st.busy || isHuman(st.turn)) return;
+    if (st.done || st.busy || st.solving || st.error || isHuman(st.turn)) return;
     timer = setTimeout(() => {
       const options = bestCards(st.turn);
       playCard(st.turn, defenderChoice(options, st.trick, st.turn, puzzle().trump));
@@ -209,10 +269,11 @@ function makePuzzleSection(prefix, topics, groups) {
     const hand = sortForTrump(st.done ? parseHand(puzzle().hands[seat]) : st.hands[seat], puzzle().trump);
     if (!hand.length) return;
 
-    const myTurn = isHuman(seat) && !st.done && !st.busy && st.turn === seat;
+    const myTurn = isHuman(seat) && !st.done && !st.busy && !st.solving && !st.error && st.turn === seat;
     const legal = myTurn ? legalOf(hand, st.trick) : [];
-    // On a phone, West and East show one row per suit so they fit beside the trick.
-    const draw = seat % 2 && matchMedia('(max-width: 560px)').matches ? renderSuitRows : renderFan;
+    // West and East show one row per suit so they fit beside the trick: on a phone, and always
+    // when the hands are longer than an ending.
+    const draw = seat % 2 && (longHands() || matchMedia('(max-width: 560px)').matches) ? renderSuitRows : renderFan;
     draw(el, hand, (cardEl, card) => {
       if (!myTurn) return;
       if (!legal.includes(card)) { cardEl.classList.add('dim'); return; }
@@ -252,6 +313,10 @@ function makePuzzleSection(prefix, topics, groups) {
         ? L('Solved!', 'פתרתם!')
         : L(`You took ${st.tricks[0]} of the ${st.target} tricks you needed.`, `לקחתם ${st.tricks[0]} מתוך ${st.target} הלקיחות שהייתם צריכים.`);
     }
+    if (st.error) return `<span class="warn">${st.error}</span>`;
+    if (st.solving && !st.values) return st.dds
+      ? L('Loading the double-dummy solver…', 'טוען את פותר הדאבל דאמי…')
+      : L('Preparing the puzzle…', 'מכין את החידה…');
     if (st.busy) return L(`${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} wins the trick.`, `${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} זוכה בלקיחה.`);
     let warn = '';
     if (st.possible < st.target) {
@@ -273,8 +338,8 @@ function makePuzzleSection(prefix, topics, groups) {
     const n = cardsLeftAtStart();
     const contract = p.contract ? L(`Contract: ${bidHtml(p.contract)}. `, `החוזה: ${bidHtml(p.contract)}. `) : '';
     $('setup').innerHTML = L(
-      `<strong>${contract}${strain[0].toUpperCase() + strain.slice(1)}. ${SEAT_NAMES[p.leader]} to lead. You need ${st.target} of the last ${n} tricks.</strong> The defenders can see every card and will play perfectly. `,
-      `<strong>${contract}${strain}. ${SEAT_NAMES[p.leader]} מוביל. אתם צריכים ${st.target} מתוך ${n} הלקיחות האחרונות.</strong> המגינים רואים את כל הקלפים ומשחקים בצורה מושלמת. `) +
+      `<strong>${contract}${strain[0].toUpperCase() + strain.slice(1)}. ${SEAT_NAMES[p.leader]} to lead. You need ${st.target} of the ${n === 13 ? '' : 'last '}${n} tricks.</strong> The defenders can see every card and will play perfectly. `,
+      `<strong>${contract}${strain}. ${SEAT_NAMES[p.leader]} מוביל. אתם צריכים ${st.target} מתוך ${n} הלקיחות${n === 13 ? '' : ' האחרונות'}.</strong> המגינים רואים את כל הקלפים ומשחקים בצורה מושלמת. `) +
       colorSuits(p.idea);
     // The contract in the table's top-left corner.
     const box = $('contract');
@@ -286,7 +351,7 @@ function makePuzzleSection(prefix, topics, groups) {
     }
     $('prev').disabled = index === 0;
     $('next').disabled = index === t.puzzles.length - 1;
-    $('hint').disabled = st.done || st.busy || !isHuman(st.turn);
+    $('hint').disabled = st.done || st.busy || st.solving || !!st.error || !isHuman(st.turn);
     $('status').innerHTML = statusText();
 
     $('slots').innerHTML = trickSlotsHtml(st.tricks[0], st.possible, st.bestAtStart, n);
@@ -309,6 +374,7 @@ function makePuzzleSection(prefix, topics, groups) {
       fb.innerHTML = '';
     }
 
+    $('seat-0').parentElement.classList.toggle('long-hands', longHands());
     [0, 1, 2, 3].forEach(renderSeat);
     renderCenter();
   }
@@ -316,6 +382,7 @@ function makePuzzleSection(prefix, topics, groups) {
   function cardsLeftAtStart() {
     return parseHand(puzzle().hands[0]).length;
   }
+  const longHands = () => cardsLeftAtStart() > SMALL_ENDING;
 
   // Show a topic's explanation; its practice hands open with the "Practice hands" button.
   function showTopic(key) {
@@ -360,7 +427,7 @@ function makePuzzleSection(prefix, topics, groups) {
     $('reset').addEventListener('click', start);
     $('solution').addEventListener('click', () => { st.showSolution = true; render(); });
     $('hint').addEventListener('click', () => {
-      if (st.done || st.busy || !isHuman(st.turn)) return;
+      if (st.done || st.busy || st.solving || st.error || !isHuman(st.turn)) return;
       st.hint = bestCards(st.turn)[0];
       render();
     });

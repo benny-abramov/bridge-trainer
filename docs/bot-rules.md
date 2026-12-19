@@ -542,10 +542,12 @@ its own cards and the cards already played; it does **not** look ahead.
 
 ---
 
-## 12. Declarer play practice hands (`makeSolver`, advanced.js)
+## 12. Declarer play practice hands (`makeSolver`, advanced.js; DDS for longer hands)
 
 The practice hands in Declarer play don't use rules. The defenders **see all the cards** and
-search every possible way the hand can be played. They always pick a card that holds you to the
+search every possible way the hand can be played. Endings of up to 6 cards per hand use the
+app's own small solver (`makeSolver`); hands with 7 to 13 cards use DDS (`js/dds.js`), which
+gives the same perfect answers but only runs on the website. They always pick a card that holds you to the
 fewest tricks. Among equally good cards, a defender:
 - plays its **lowest** card when leading or when partner is already winning;
 - otherwise plays the **cheapest card that wins** the trick so far, or its lowest card.

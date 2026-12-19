@@ -27,8 +27,9 @@
 #   North:        North's cards, e.g.  S AQ  H 32  D -  C K10       (10 or T for ten; leave out a
 #   East:         suit or write - when the hand has none of it)
 #   South:        x for a small card: the importer picks one that no other hand holds.
-#   West:         Every hand must have the same number of cards, at most 6. These are endings:
-#                 just the cards that matter, so the computer can defend perfectly.
+#   West:         Every hand must have the same number of cards, from 1 to 13. Up to 6 cards
+#                 (an ending: just the cards that matter) works everywhere, even offline; 7 to
+#                 13 cards uses the double-dummy solver (DDS), which runs only on the website.
 #   Note:         shown before you play, in English                 (optional)
 #   הערה:          the same, in Hebrew                               (optional)
 #   Explanation:  shown when the hand is over (or on "Show solution"), in English

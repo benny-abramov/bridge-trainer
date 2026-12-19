@@ -414,7 +414,7 @@ DECLARER_SECTIONS = {
     'squeeze': 'squeeze', 'squeezes': 'squeeze',
     'endplay': 'endplay', 'endplays': 'endplay', 'elimination': 'endplay', 'eliminationandendplays': 'endplay',
 }
-MAX_ENDING = 6  # cards per hand; more is too slow for the perfect-defense solver
+MAX_ENDING = 13  # cards per hand; above 6 the puzzle is solved by DDS (js/dds.js), which runs only on the website
 
 
 def convert_ending(block):
@@ -450,7 +450,7 @@ def convert_ending(block):
     if len(set(sizes)) != 1:
         raise Problem('every hand must have the same number of cards (' + ', '.join(f'{seat.title()} {n}' for seat, n in zip(SEATS, sizes)) + ')')
     if not 1 <= sizes[0] <= MAX_ENDING:
-        raise Problem(f'each hand can have at most {MAX_ENDING} cards (these are endings), not {sizes[0]}')
+        raise Problem(f'each hand can have at most {MAX_ENDING} cards, not {sizes[0]}')
     fill_small_cards(hands, ' '.join(block[seat] for seat in SEATS))
     out = {'section': DECLARER_SECTIONS[key], 'contract': contract, 'leader': 'NESW'.index(leader),
            'hands': [hand_spec(h) for h in hands]}
