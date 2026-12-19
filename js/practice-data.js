@@ -1515,8 +1515,8 @@ const PRACTICE = {
    ],
    "need": 10,
    "why": {
-    "en": "<p>Finesse twice in the trump suit</p>",
-    "he": "<p>עקפו פעמיים בסדרת השליט</p>"
+    "en": "<p>West takes three hearts and switches to a club. Win with dummy's <strong>♣A</strong>, keeping your ♣K.</p> <p>Lead a spade <strong>from dummy</strong> and finesse the ♠Q. Get back to dummy with the ♦A, overtaking your ♦K, and lead another spade: finesse the ♠J. The ♠A then drops East's king.</p> <p>Leading spades from your own hand, or cashing the ♠A, loses a trick to East's ♠K.</p>",
+    "he": "<p>מערב לוקח שלוש לקיחות בהארט ועובר לקלאב. זכו עם ה-<strong>♣A</strong> של הדומם, ושמרו את ה-♣K שלכם.</p> <p>הובילו ספייד <strong>מהדומם</strong> ועקפו עם ה-♠Q. חזרו לדומם עם ה-♦A, כשאתם עולים על ה-♦K שלכם, והובילו ספייד נוסף: עקפו עם ה-♠J. אז ה-♠A מפיל את המלך של מזרח.</p> <p>אם תובילו ספייד מהיד שלכם, או תממשו את ה-♠A, תפסידו לקיחה ל-♠K של מזרח.</p>"
    },
    "note": {
     "en": "Finesse twice in the trump suit",
