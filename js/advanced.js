@@ -146,6 +146,7 @@ function makePuzzleSection(prefix, topics, groups) {
       error: null,
       verdict: null, // your last card: { good: true } or { good: false, cost: tricks lost }
       lost: 0, // tricks your mistakes have cost so far: the light stays red once this is above 0
+      greenPoint: null, // the position before your last card while the light was still green
     };
     // Shown while the first position is solved (with DDS, that includes loading it).
     st.possible = st.bestAtStart = st.target = p.target ?? size;
@@ -222,6 +223,14 @@ function makePuzzleSection(prefix, topics, groups) {
     if (st.done || st.busy || st.solving || st.error || seat !== st.turn) return;
     const me = st;
     if (isHuman(seat)) {
+      // While no mistake has been made, remember this position: if this card turns out to be the
+      // mistake, "Back to before the mistake" returns here.
+      if (!st.lost) {
+        st.greenPoint = {
+          hands: [...st.hands], trick: [...st.trick], turn: st.turn, tricks: [...st.tricks],
+          verdict: st.verdict, values: st.values, possible: st.possible,
+        };
+      }
       const best = Math.max(...st.values.values());
       const cost = best - st.values.get(card);
       st.verdict = { good: cost === 0, cost };
@@ -386,6 +395,8 @@ function makePuzzleSection(prefix, topics, groups) {
     $('prev').disabled = index === 0;
     $('next').disabled = index === t.puzzles.length - 1;
     $('hint').disabled = st.done || st.busy || st.solving || !!st.error || !isHuman(st.turn);
+    $('undo').hidden = !(st.lost && st.greenPoint);
+    $('undo').disabled = st.solving;
     $('status').innerHTML = statusText();
 
     $('slots').innerHTML = trickSlotsHtml(st.tricks[0], st.possible, st.bestAtStart, n);
@@ -464,6 +475,17 @@ function makePuzzleSection(prefix, topics, groups) {
     $('prev').addEventListener('click', () => { index--; start(); });
     $('next').addEventListener('click', () => { index++; start(); });
     $('reset').addEventListener('click', start);
+    // Back to the last position where the light was green: just before your first mistake.
+    $('undo').addEventListener('click', () => {
+      const g = st.greenPoint;
+      if (!g || !st.lost || st.solving) return; // wait for the solver, or its answer would land on the old position
+      clearTimeout(timer);
+      Object.assign(st, {
+        hands: [...g.hands], trick: [...g.trick], turn: g.turn, tricks: [...g.tricks], verdict: g.verdict,
+        values: g.values, possible: g.possible, lost: 0, busy: false, done: false, solving: false, hint: null,
+      });
+      render();
+    });
     $('solution').addEventListener('click', () => { st.showSolution = true; render(); });
     $('hide').addEventListener('click', () => {
       hideDefenders = !hideDefenders;
