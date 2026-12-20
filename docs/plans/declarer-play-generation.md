@@ -48,6 +48,18 @@ The outline has three groups. "Section" is the key for the `Section:` line in
 | משחק לחץ | Squeezes | `squeeze` |
 | טכניקות נוספות | Other techniques | `other` (new) |
 
+### Added: techniques not in the outline
+
+Two new topics, and two kinds of hand added to existing topics. The Hebrew names are suggestions
+(they aren't in `docs/hebrew-glossary.txt` yet): check them before they go into the app.
+
+| Hebrew | English | Section |
+|---|---|---|
+| תכנון המשחק | Making a plan: counting winners and losers at trick one | `plan` (new; General group) |
+| ספירת הידיים של המגינים | Counting the defenders' hands | `counting` (new; Advanced group) |
+| (in מעברים) | Winning the opening lead in the right hand | `entries` |
+| (in חיתוכים) | Setting up dummy's long suit by ruffing | `ruff` |
+
 The outline's other practice modes are: תרגול לקיחות (counting tricks), תרגול לפי רמות
 (practice by level), תרגול לפי נושאים (practice by topic, the view in the outline) and
 צירופי קלפים (suit combinations). "By topic" is what the app has now; "by level" comes with the
@@ -108,6 +120,16 @@ section or split it.
 
 Each line is one hand to generate. Existing hands are not repeated.
 
+### Making a plan (`plan`), added
+- No-trump: count your sure winners, and see which suit gives the extra tricks before playing to
+  trick one: **beginner**
+- Suit contract: count your losers, and see how to get rid of the extra one (ruff it or discard
+  it) before drawing trumps: **beginner**
+- Don't take a finesse you don't need: you have enough sure tricks, and a losing finesse lets the
+  defenders cash their suit: **beginner**
+- Two possible lines; the count of winners and losers shows which one makes the contract:
+  **advanced**
+
 ### Developing a suit (`develop`)
 - Give up a trick to set up dummy's long suit (A-K-x-x-x opposite x-x, the suit splits 3-2): **beginner**
 - Which suit first: develop the suit that needs one lead before the one that needs two: **advanced**
@@ -120,6 +142,12 @@ Each line is one hand to generate. Existing hands are not repeated.
 
 ### Finesses (`finesse`), beyond the existing nine
 - Finesse into the safe hand when you can finesse either way: **tournament**
+
+### Ruffing to set up a long suit (`ruff`), added
+- Ruff dummy's side suit until its last cards are winners, using dummy's trumps as entries
+  (a 5-card suit splitting 4-3 or 3-3 between the defenders): **advanced**
+- The same, when you must keep a trump entry and draw trumps only after the suit is set up:
+  **tournament**
 
 ### Discarding losers (`discard`)
 - Discard a loser on dummy's extra winner before drawing trumps: **beginner**
@@ -154,6 +182,16 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Stop drawing trumps once only the master trump is out: **advanced**
 - Delay drawing trumps to keep a trump entry to a long side suit: **tournament**
 
+### Counting the defenders' hands (`counting`), added
+- Play the other suits first to learn who is long where, then decide the finesse in the last
+  suit from the count (a "complete count"): **tournament**
+- Inferences from the auction: the defender who opened (or overcalled) must hold the missing
+  king, so play the other defender for the queen (uses the `Auction:` field): **tournament**
+- Rule of 11 from the opening lead (fourth highest) tells you where the missing cards are:
+  **tournament**
+- Vacant spaces: the defender with more unknown cards is more likely to hold the missing queen:
+  **expert**
+
 ### Odds and probabilities (`odds`)
 - With nine cards missing the queen, play for the drop ("eight ever, nine never"): **advanced**
 - Combining chances: try for the split before committing to a finesse: **tournament**
@@ -167,6 +205,8 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Unblock: play the high card from the short hand first: **beginner**
 - Overtake an honor to get to dummy's long suit: **tournament**
 - Take a finesse for an entry rather than for a trick: **tournament**
+- Win the opening lead in the right hand: choose which card wins trick one so you keep the entry
+  you need later (added): **beginner** (an obvious version) and **advanced**
 
 ### Safety plays (`safety`)
 - A-K-10-x-x opposite x-x-x: cash one top honor first to guard against J-x-x-x: **tournament**
@@ -197,7 +237,12 @@ Each line is one hand to generate. Existing hands are not repeated.
    the existing ones, and the topic buttons regrouped. Decide whether to use the outline's three
    groups (General / Trump / Advanced) or keep today's four (Basic suit play / Trump contracts /
    Advanced play / Expert play) and add the new sections to them.
-5. Update `docs/bot-rules.md` section 12 if the defenders' play rules change (not expected).
+5. **`Auction:` field** (optional) in `practice/declarer-play.txt`, e.g.
+   `Auction: W 1H N P E P S 1S W P N 2S E P S 4S W P N P E P` (dealer first, then the calls in
+   order). The importer checks that it's a legal auction and that it ends in the hand's
+   `Contract:`. The hand shows it as a small bidding table above the cards, so card-reading hands
+   (section 3, `counting`) can say "West opened 1♥". Hands without it look as they do today.
+6. Update `docs/bot-rules.md` section 12 if the defenders' play rules change (not expected).
 
 ---
 
@@ -220,6 +265,7 @@ Level:      beginner
 Contract:   3NT
 Fixed:      South S Axx; North S xx; West S KQJxx   (the cards that make the technique)
 Leader:     W                   (lead from openingLead, or fixed: Lead: SK)
+Auction:    W 1H N P E P S 1S W P N 2S E P S 4S W P N P E P   (optional; for card reading)
 Wrong:      SA at trick 1       (the natural mistake; must cost at least one trick)
 Right:      a low spade         (the intended play; must keep the maximum)
 ```
@@ -240,7 +286,7 @@ that:
 5. **The rest plays itself** (beginner and advanced): apart from the technique, the other suits
    hold no traps, so a 13-card hand stays about one idea.
 
-### 5.3 Hands where the defenders' cards matter (odds, safety plays, danger hand)
+### 5.3 Hands where the defenders' cards matter (odds, safety plays, danger hand, counting)
 
 DDS sees all the cards, so in a single layout it can find a line that works only because it knows
 where the cards are. For `odds`, `safety` and some `danger` hands, the check also runs DDS on
@@ -248,6 +294,12 @@ where the cards are. For `odds`, `safety` and some `danger` hands, the check als
 candidate only if the intended line is the best over all layouts (or the most likely to succeed),
 and the "Wrong" line fails in the layout dealt. These hands are best played with **Hide the
 defenders' cards** on; the hand's `Note:` can say so.
+
+For `counting` hands the layouts checked are only those that fit what declarer can know: the
+auction (a defender who opened 1♥ has 5+ hearts and 12+ HCP; one who passed has fewer than 12),
+the opening lead (our `openingLead` rules), and the cards the defenders have already followed
+with. The intended line must be best over those layouts. The `Auction:` is made by our bidding
+bot (`bidAuction` in `js/auction.js`) for the dealt hands, or written by hand.
 
 ### 5.4 Output
 
@@ -262,11 +314,12 @@ from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the 
 ## 6. Steps
 
 1. App changes 1–3 (`Level:` field, badge, practice by level) and levels for the 28 existing hands.
-2. New sections with their lesson texts (change 4).
-3. The generator for the single-layout techniques (sections with no "odds" problem): `develop`,
+2. New sections with their lesson texts (change 4), and the `Auction:` field (change 5).
+3. The generator for the single-layout techniques (sections with no "odds" problem): `plan`, `develop`,
    `split` (with a fixed split), `discard`, `holdup`, `ruff`, `crossruff`, `draw`, `trumps`,
    `reversal`, `timing`, `entries`. A few hands per section, reviewed, then imported.
-4. The all-layouts check (5.3), then `odds`, `safety` and `danger` hands.
+4. The all-layouts check (5.3), then `odds`, `safety` and `danger` hands, then `counting` hands
+   (layouts limited by the auction and the lead).
 5. More `endplay`, `squeeze` and `other` hands: these are easier to build by hand from a book
    pattern (as a full deal) and check with DDS than to generate at random.
 6. Optional: turn the existing endings (up to 6 cards) into full 13-card deals with the same
