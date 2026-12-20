@@ -5,7 +5,8 @@ Status: **plan only, not started** (written 2026-12-20).
 Goal: cover every declarer play technique in the list below (taken from a Hebrew course outline),
 give every practice hand a level, and produce new hands in the format of
 `practice/declarer-play.txt` with a tool. **Every new hand is a full 13-card deal** (played with
-the double-dummy solver, so on the website only, not offline). With the tool, writing a new hand
+the double-dummy solver, which runs in the browser but needs the page served with the COOP/COEP
+headers: it works on the website, not from a file opened from disk; see section 7 for offline). With the tool, writing a new hand
 means reviewing a checked candidate instead of building it by hand.
 
 ---
@@ -278,6 +279,10 @@ from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the 
 - **Suit combinations** (צירופי קלפים): one suit only, e.g. A-Q-9-x opposite x-x-x-x: choose the
   play that gives the most tricks (or the best chance of N tricks) over all layouts. The
   all-layouts check of 5.3 is exactly what this needs.
+
+- **Offline use**: a service worker could cache the app and add the COOP/COEP headers itself,
+  so the whole app, solver included, works offline after the first visit (and can be installed
+  on a phone's home screen). Not decided.
 
 ## Notes
 
