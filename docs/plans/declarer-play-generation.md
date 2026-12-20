@@ -1,0 +1,287 @@
+# Plan: more declarer play practice hands, by technique and level
+
+Status: **plan only, not started** (written 2026-12-20).
+
+Goal: cover every declarer play technique in the list below (taken from a Hebrew course outline),
+give every practice hand a level, and produce new hands in the format of
+`practice/declarer-play.txt` with a tool. **Every new hand is a full 13-card deal** (played with
+the double-dummy solver, so on the website only, not offline). With the tool, writing a new hand
+means reviewing a checked candidate instead of building it by hand.
+
+---
+
+## 1. The techniques, translated
+
+The outline has three groups. "Section" is the key for the `Section:` line in
+`practice/declarer-play.txt`: existing keys are kept, and **new** marks a key to add.
+
+### General play techniques (טכניקות משחק כלליות)
+
+| Hebrew | English | Section |
+|---|---|---|
+| פיתוח סדרה | Developing a suit | `develop` |
+| חלוקה ידידותית | Playing for a favorable split | `split` (new) |
+| עקיפות | Finesses | `finesse` |
+| השלכת מפסידים | Discarding losers | `discard` (new) |
+| היד המסוכנת | The danger hand (avoidance) | `danger` (new) |
+| עיכוב | The hold up | `holdup` |
+
+### Trump techniques (טכניקות משחק בשליט)
+
+| Hebrew | English | Section |
+|---|---|---|
+| חיתוכים | Ruffing (including the cross ruff) | `ruff`, `crossruff` |
+| משחק נכון בשליט | Handling the trump suit | `trumps` (new) |
+| היפוך הדומם | Dummy reversal | `reversal` (new) |
+| תזמון הוצאת שליטים | When to draw trumps | `draw` |
+
+### Advanced techniques (טכניקות משחק מתקדמות)
+
+| Hebrew | English | Section |
+|---|---|---|
+| תורת הסיכויים | Odds and probabilities | `odds` (new) |
+| תזמון משחק | Timing | `timing` (new) |
+| מעברים | Entries | `entries` (new) |
+| משחק בטוח | Safety plays | `safety` |
+| משחק סופי | Endplays | `endplay` |
+| משחק לחץ | Squeezes | `squeeze` |
+| טכניקות נוספות | Other techniques | `other` (new) |
+
+The outline's other practice modes are: תרגול לקיחות (counting tricks), תרגול לפי רמות
+(practice by level), תרגול לפי נושאים (practice by topic, the view in the outline) and
+צירופי קלפים (suit combinations). "By topic" is what the app has now; "by level" comes with the
+`Level:` field (section 3); counting tricks and suit combinations are possible later drills
+(section 7).
+
+---
+
+## 2. Levels
+
+| Level | Hebrew | What a hand at this level is like |
+|---|---|---|
+| `beginner` | מתחילים | One technique, shown plainly: the rest of the hand plays itself. The wrong play is the "natural" one a beginner makes. |
+| `advanced` | מתקדמים | One technique with one complication: an entry problem, the order of plays, a second suit to watch. |
+| `tournament` | שחקני תחרויות | Two techniques together, timing, counting the hand, or choosing between lines by the odds. |
+| `expert` | מומחים | Squeezes beyond the simple one, endplays that need careful preparation, trump coups, restricted choice: plays most club players never find. |
+
+### Suggested levels for the existing 28 hands
+
+| Section | Hand | Level |
+|---|---|---|
+| develop | Knock out the ace first | beginner |
+| develop | Knock out two missing honors | beginner |
+| finesse | The simple finesse | beginner |
+| finesse | Lead toward the king | beginner |
+| finesse | Finessing against the queen | beginner |
+| finesse | The double finesse | advanced |
+| finesse | The two way finesse | advanced |
+| finesse | Two missing honors | advanced |
+| finesse | The ruffing finesse | advanced |
+| finesse | Finesse in a trump suit | advanced (could move to `trumps`) |
+| finesse | The Backward finesse | tournament |
+| draw | Draw trumps first | beginner |
+| ruff | Draw trumps and then ruff 2 losers in dummy | beginner |
+| ruff | Before drawing trumps use dummy's trumps to ruff losers | beginner |
+| crossruff | Ruff back and forth | advanced |
+| holdup | Hold up the ace | beginner |
+| duck | Duck to keep a link | advanced (could move to `entries`) |
+| safety | Cash the ace first | advanced |
+| endplay | The basic throw-in | tournament |
+| endplay | Strip first | tournament |
+| endplay | Throw-in with a trump | tournament |
+| endplay | Throw-in at no-trump | expert |
+| squeeze | The simple squeeze | tournament |
+| squeeze | The automatic squeeze | tournament |
+| squeeze | Cash everything first | tournament |
+| squeeze | Rectifying the count | expert |
+| squeeze | Double squeeze | expert |
+| squeeze | Triple squeeze | expert |
+
+Today there is no `duck` heading in the outline: "Duck to keep a link" fits **Entries**, and
+ducking to develop a suit fits **Developing a suit**. Decide whether to keep `duck` as its own
+section or split it.
+
+---
+
+## 3. Example hands to make, with levels
+
+Each line is one hand to generate. Existing hands are not repeated.
+
+### Developing a suit (`develop`)
+- Give up a trick to set up dummy's long suit (A-K-x-x-x opposite x-x, the suit splits 3-2): **beginner**
+- Which suit first: develop the suit that needs one lead before the one that needs two: **advanced**
+- Duck the first round to keep a link with dummy's long suit (no side entry): **advanced**
+
+### Playing for a favorable split (`split`)
+- Cash the top cards and hope the suit splits 3-3 for the 13th card: **beginner**
+- Ruff out a 4-2 split to set up dummy's long card, with trumps as entries: **advanced**
+- Test the split first, and take the finesse only if it fails (combining chances): **tournament**
+
+### Finesses (`finesse`), beyond the existing nine
+- Finesse into the safe hand when you can finesse either way: **tournament**
+
+### Discarding losers (`discard`)
+- Discard a loser on dummy's extra winner before drawing trumps: **beginner**
+- Set up a side suit for a discard before the opponents can cash their tricks (a race): **advanced**
+- Loser on loser: discard a loser instead of ruffing, to keep the danger hand off lead: **tournament**
+
+### The danger hand (`danger`)
+- 3NT: take the finesse so that, if it loses, it loses to the hand with no long suit to cash: **advanced**
+- Lead toward K-x so the danger hand can't lead through it: **tournament**
+- Avoidance: duck a trick into the safe hand while the danger hand has the long suit: **tournament**
+
+### The hold up (`holdup`)
+- Hold up with A-x-x and Rule of 7 counting (one more than the existing hand): **beginner**
+- Hold up with two stoppers (A-J-x after the king lead): **advanced**
+- Don't hold up: the switch to another suit is more dangerous: **tournament**
+
+### Ruffing (`ruff`, `crossruff`)
+- Ruff high when a defender might overruff: **advanced**
+- Cross ruff: cash the side-suit winners first, then ruff back and forth: **advanced**
+
+### Handling the trump suit (`trumps`)
+- Play the high honor from the short side first, to pick up a 4-0 split: **advanced**
+- Leave the top trump out and get on with the side suit: **advanced**
+- Keep trump control: don't let the defenders force you to ruff in the long hand: **tournament**
+- Trump coup (reduce your trumps to finesse without a trump): **expert**
+
+### Dummy reversal (`reversal`)
+- Ruff three times in the long hand and draw trumps with dummy's: **tournament**
+- A simple dummy reversal with obvious entries: **advanced**
+
+### When to draw trumps (`draw`)
+- Stop drawing trumps once only the master trump is out: **advanced**
+- Delay drawing trumps to keep a trump entry to a long side suit: **tournament**
+
+### Odds and probabilities (`odds`)
+- With nine cards missing the queen, play for the drop ("eight ever, nine never"): **advanced**
+- Combining chances: try for the split before committing to a finesse: **tournament**
+- Restricted choice: after an honor falls, finesse on the second round: **expert**
+
+### Timing (`timing`)
+- Knock out the entry to the opponents' long suit before developing your own: **advanced**
+- Count your tricks and theirs: which suit to set up first in a race: **tournament**
+
+### Entries (`entries`)
+- Unblock: play the high card from the short hand first: **beginner**
+- Overtake an honor to get to dummy's long suit: **tournament**
+- Take a finesse for an entry rather than for a trick: **tournament**
+
+### Safety plays (`safety`)
+- A-K-10-x-x opposite x-x-x: cash one top honor first to guard against J-x-x-x: **tournament**
+- Give up an overtrick to make sure of the contract (duck the first round): **tournament**
+
+### Endplays (`endplay`), beyond the existing four
+- A throw-in that makes a defender lead from K-x into your A-Q: **tournament**
+- Morton's fork (throw a defender in with a choice of two losing plays): **expert**
+
+### Squeezes (`squeeze`): the existing six cover the outline well. Possibly later:
+- The criss-cross squeeze: **expert**
+
+### Other techniques (`other`)
+- The scissors coup (cut the defenders' communications): **expert**
+- Deception: win with the higher card to hide a holding: **tournament** (only when DDS can show it
+  matters, which it usually can't: see section 5)
+
+---
+
+## 4. Changes to the app (before generating)
+
+1. **`Level:` field** in `practice/declarer-play.txt` (`beginner`, `advanced`, `tournament`,
+   `expert`), checked by `tools/import_practice.py`. Add it to the 28 existing hands (table above).
+2. **Show the level** in each hand's header (a small badge in English and Hebrew).
+3. **Practice by level**: a second way into the hands, like the outline's תרגול לפי רמות: pick a
+   level and play all hands at that level, across topics.
+4. **New sections** (table in section 1), each with a short lesson text in English and Hebrew like
+   the existing ones, and the topic buttons regrouped. Decide whether to use the outline's three
+   groups (General / Trump / Advanced) or keep today's four (Basic suit play / Trump contracts /
+   Advanced play / Expert play) and add the new sections to them.
+5. Update `docs/bot-rules.md` section 12 if the defenders' play rules change (not expected).
+
+---
+
+## 5. The generator (`tools/puzzlegen/`)
+
+The generator makes candidate hands; a person reviews them before they go into the file. It reuses
+what the project already has: the double-dummy solver (`js/dds.js`, `DDS.plays` gives the value
+of every card in a position), the Hand Dealer's restricted random dealing (`js/dealer.js`), and
+our opening-lead rules (`openingLead` in `js/defense.js`) so the opening lead looks natural. It
+runs as a page in headless Chrome, like `tools/sayc/`, served with the COOP/COEP headers DDS needs
+(a small Python server in the tool folder).
+
+### 5.1 A spec for each hand to make
+
+A spec file, one block per example line in section 3:
+
+```
+Technique:  holdup
+Level:      beginner
+Contract:   3NT
+Fixed:      South S Axx; North S xx; West S KQJxx   (the cards that make the technique)
+Leader:     W                   (lead from openingLead, or fixed: Lead: SK)
+Wrong:      SA at trick 1       (the natural mistake; must cost at least one trick)
+Right:      a low spade         (the intended play; must keep the maximum)
+```
+
+### 5.2 Checks on every candidate
+
+The rest of the cards are dealt at random within the spec. A candidate is kept only if DDS shows
+that:
+1. **`Need:` is reachable**: the maximum with best play is at least the contract (or the target).
+2. **The intended play is needed**: the "Right" card keeps the maximum, and the "Wrong" card
+   costs at least one trick.
+3. **There is no easier way**: no other line makes the target without the technique. In practice:
+   at the key position only the intended card (or cards equivalent to it, such as touching
+   honors) keeps the maximum.
+4. **It's not too busy**: the number of positions where only some cards keep the maximum (the
+   "critical decisions") is small for beginner hands and larger for expert hands. This number is
+   also how the tool **suggests a level**. A person confirms it.
+5. **The rest plays itself** (beginner and advanced): apart from the technique, the other suits
+   hold no traps, so a 13-card hand stays about one idea.
+
+### 5.3 Hands where the defenders' cards matter (odds, safety plays, danger hand)
+
+DDS sees all the cards, so in a single layout it can find a line that works only because it knows
+where the cards are. For `odds`, `safety` and some `danger` hands, the check also runs DDS on
+**every layout of the key suit** between East and West (with the other cards fixed), and keeps the
+candidate only if the intended line is the best over all layouts (or the most likely to succeed),
+and the "Wrong" line fails in the layout dealt. These hands are best played with **Hide the
+defenders' cards** on; the hand's `Note:` can say so.
+
+### 5.4 Output
+
+The tool writes `practice/generated-candidates.txt` in exactly the format of
+`practice/declarer-play.txt`, with a `Level:` line and a `# CHECK:` line for anything a person
+should look at. Claude drafts the `Title`, `Note` and `Explanation` in English and Hebrew (Hebrew
+from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the good ones into
+`practice/declarer-play.txt`, then runs `python tools/import_practice.py`.
+
+---
+
+## 6. Steps
+
+1. App changes 1–3 (`Level:` field, badge, practice by level) and levels for the 28 existing hands.
+2. New sections with their lesson texts (change 4).
+3. The generator for the single-layout techniques (sections with no "odds" problem): `develop`,
+   `split` (with a fixed split), `discard`, `holdup`, `ruff`, `crossruff`, `draw`, `trumps`,
+   `reversal`, `timing`, `entries`. A few hands per section, reviewed, then imported.
+4. The all-layouts check (5.3), then `odds`, `safety` and `danger` hands.
+5. More `endplay`, `squeeze` and `other` hands: these are easier to build by hand from a book
+   pattern (as a full deal) and check with DDS than to generate at random.
+6. Optional: turn the existing endings (up to 6 cards) into full 13-card deals with the same
+   idea, so every hand is a whole deal. The endings could also stay, as short warm-ups.
+
+## 7. Later, separate drills
+
+- **Counting tricks** (תרגול לקיחות): show a contract and the two hands, ask how many sure
+  winners (or losers) there are, before any play.
+- **Suit combinations** (צירופי קלפים): one suit only, e.g. A-Q-9-x opposite x-x-x-x: choose the
+  play that gives the most tricks (or the best chance of N tricks) over all layouts. The
+  all-layouts check of 5.3 is exactly what this needs.
+
+## Notes
+
+- The hands are generated, not copied: no hands are taken from the course or software the
+  outline comes from.
+- The defenders already play double-dummy (perfectly, with second hand low among equal cards), so
+  the light (green/red) in each hand works for generated hands with no extra work.
