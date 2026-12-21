@@ -119,8 +119,7 @@ draw trumps = להוציא שליטים
 entry = כניסה
 overtake = לעלות על                # play higher than partner's winning card, e.g. to get to the other hand
 sure tricks = לקיחות בטוחות
-# Cards that will win tricks once the defenders' higher card is forced out (e.g. ♦K-Q-J missing the ace).
-potential tricks = לקיחות פוטנציאליות
+potential tricks = לקיחות פוטנציאליות   # win once the defenders' higher card is forced out, e.g. ♦K-Q-J missing the ace
 promotion = קידום
 length tricks = לקיחות אורך
 duck = ויתור (דאק)
