@@ -968,7 +968,7 @@ const LESSONS_EN = [
       <p>When the defenders lead their long suit against no-trump, <strong>hold up</strong> your stopper: refuse to win the trick until the second or third round.</p>
       <ul>
         <li>The aim is to <strong>exhaust one defender</strong> of the suit. If that defender gets the lead later, they have no card of the suit left to lead to partner's winners.</li>
-        <li>Count: if the defenders have eight cards in the suit and the leader has five, holding up twice leaves partner with none.</li>
+        <li>Count: if the defenders have eight cards in the suit and the leader has five, holding up twice leaves the other defender with none.</li>
         <li>Hold up when the defender who can get the lead is the one you're exhausting, and when you can afford to give up those tricks.</li>
       </ul>
       <p class="part-practice" data-topic="holdup"></p>
@@ -1870,7 +1870,7 @@ const LESSONS_HE = [
       <p>כשהמגינים מובילים את הסדרה הארוכה שלהם נגד ללא שליט, <strong>השהו</strong> את העוצר שלכם (הולד-אפ): סרבו לזכות בלקיחה עד הסיבוב השני או השלישי.</p>
       <ul>
         <li>המטרה היא <strong>לרוקן מגן אחד</strong> מהסדרה. אם המגן הזה יקבל אחר כך את ההובלה, לא יישאר לו קלף בסדרה כדי להוביל לזוכים של השותף.</li>
-        <li>ספרו: אם למגינים יש שמונה קלפים בסדרה ולמוביל יש חמישה, השהיה פעמיים משאירה את השותף בלי קלפים בסדרה.</li>
+        <li>ספרו: אם למגינים יש שמונה קלפים בסדרה ולמוביל יש חמישה, השהיה פעמיים משאירה את המגן השני בלי קלפים בסדרה.</li>
         <li>השהו כשהמגן שיכול לקבל את ההובלה הוא זה שאתם מרוקנים, וכשאתם יכולים להרשות לעצמכם למסור את הלקיחות האלה.</li>
       </ul>
       <p class="part-practice" data-topic="holdup"></p>
