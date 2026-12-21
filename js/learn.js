@@ -3993,40 +3993,39 @@ const DEAL_EXAMPLES = {
     };
   },
 
-  // Elimination and endplay: 4♠ with ♠A-K-8-7-6 opposite ♠J-5-4-3 and East's ♠Q-10-9. After the
-  // ♠A-K, strip the clubs and hearts and throw East in with the ♠Q: East must lead a diamond into
-  // dummy's ♦A-Q, or a club, a ruff-sluff (the "what if").
+  // Elimination and endplay: 4♠ with ♠A-K-8-7-6 opposite ♠J-5-4-3 and East's ♠Q-10-9. West
+  // cashes the ♣A-K; after the ♠A-K and the ♥A-K-Q your hands have only trumps and diamonds, and a
+  // trump throws East in: a diamond into dummy's ♦A-Q, or the last heart, a ruff-sluff (the "what if").
   'endplay': () => {
     const s = colorSuits;
     const T = (cards, en, he) => ({ cards, note: L(en, he) });
     const start = [
       T(['WCA', 'NC2', 'EC7', 'SC3'], `West leads the ${s('♣A')}...`, `מערב מוביל את ה-${s('♣A')}...`),
-      T(['WCK', 'NC5', 'EC8', 'SC4'], `...and cashes the ${s('♣K')}. You can lose only one more trick.`, `...ומממש את ה-${s('♣K')}. מותר לכם להפסיד רק עוד לקיחה אחת.`),
-      T(['WHJ', 'NH2', 'EH7', 'SHA'], `West switches to the ${s('♥J')}; you win the ${s('♥A')}.`, `מערב עובר ל-${s('♥J')}; אתם זוכים ב-${s('♥A')}.`),
+      T(['WCK', 'NC4', 'EC9', 'SC5'], `...and cashes the ${s('♣K')}. You can lose only one more trick.`, `...ומממש את ה-${s('♣K')}. מותר לכם להפסיד רק עוד לקיחה אחת.`),
+      T(['WCJ', 'NC6', 'ECT', 'SCQ'], `West's ${s('♣J')}: your ${s('♣Q')} wins, and now <strong>both your hands are out of clubs</strong>.`,
+        `ה-${s('♣J')} של מערב: ה-${s('♣Q')} שלכם זוכה, ועכשיו <strong>בשתי הידיים שלכם נגמרו הקלאבים</strong>.`),
       T(['SSA', 'WS2', 'NS3', 'ES9'], `The ${s('♠A')}...`, `ה-${s('♠A')}...`),
-      T(['SSK', 'WD2', 'NS4', 'EST'], `...and the ${s('♠K')}: West shows out. <strong>East still has the ${s('♠Q')}</strong>, and it will win a trick. Leave it there for now.`,
-        `...וה-${s('♠K')}: למערב אין ספייד. <strong>למזרח עדיין יש את ה-${s('♠Q')}</strong>, והיא תזכה בלקיחה. השאירו אותה שם בינתיים.`),
-      T(['SCQ', 'WCJ', 'NC6', 'EC9'], `<strong>Strip</strong> the side suits: the ${s('♣Q')} is high now, and both your hands are out of clubs.`,
-        `<strong>נקו</strong> את הסדרות הצדדיות: ה-${s('♣Q')} גבוהה עכשיו, ובשתי הידיים שלכם נגמרו הקלאבים.`),
-      T(['SHK', 'WHT', 'NH5', 'EH8'], `The ${s('♥K')}...`, `ה-${s('♥K')}...`),
-      T(['SH3', 'WH9', 'NHQ', 'ED5'], `...the ${s('♥Q')}...`, `...ה-${s('♥Q')}...`),
-      T(['NH6', 'ED6', 'SH4', 'WD3'], `...and dummy's ${s('♥6')}, now a winner. Your hands have only trumps and diamonds left.`,
-        `...וה-${s('♥6')} של הדומם, שזוכה עכשיו. בידיים שלכם נשארו רק שליטים ודיאמונדים.`),
-      T(['NS5', 'ESQ', 'SS6', 'WD4'], `<strong>Throw East in</strong> with a trump: East wins the ${s('♠Q')}, and now must lead. East has only the ${s('♦K-9')} and a club.`,
-        `<strong>הכניסו את מזרח</strong> בשליט: מזרח זוכה ב-${s('♠Q')}, ועכשיו הוא חייב להוביל. נשארו לו רק ${s('♦K-9')} וקלאב.`),
+      T(['SSK', 'WD2', 'NS4', 'EST'], `...and the ${s('♠K')}: West shows out. Trumps are 3-1, and <strong>East still has the ${s('♠Q')}</strong>. Leave it there for now.`,
+        `...וה-${s('♠K')}: למערב אין ספייד. השליטים מתחלקים 3-1, ו<strong>למזרח עדיין יש את ה-${s('♠Q')}</strong>. השאירו אותה שם בינתיים.`),
+      T(['SHA', 'WH3', 'NH5', 'EH2'], `<strong>Strip</strong> the hearts: the ${s('♥A')}...`, `<strong>נקו</strong> את ההארט: ה-${s('♥A')}...`),
+      T(['SHK', 'WH7', 'NH6', 'EH8'], `...the ${s('♥K')}...`, `...ה-${s('♥K')}...`),
+      T(['SH4', 'WHT', 'NHQ', 'EH9'], `...and dummy's ${s('♥Q')}. East still has a heart, but your hands have <strong>only trumps and diamonds</strong> left.`,
+        `...וה-${s('♥Q')} של הדומם. למזרח עוד נשאר הארט, אבל בידיים שלכם נשארו <strong>רק שליטים ודיאמונדים</strong>.`),
+      T(['NS5', 'ESQ', 'SS6', 'WD3'], `<strong>Throw East in</strong> with a trump: East wins the ${s('♠Q')}, and now must lead a diamond or the last heart.`,
+        `<strong>הכניסו את מזרח</strong> בשליט: מזרח זוכה ב-${s('♠Q')}, ועכשיו הוא חייב להוביל דיאמונד או את ההארט האחרון.`),
     ];
     return {
       hands: {
-        N: { S: 'J543', H: 'Q652', D: 'AQ', C: '652' },
-        W: { S: '2', H: 'JT9', D: 'JT8432', C: 'AKJ' },
-        E: { S: 'QT9', H: '87', D: 'K965', C: 'T987' },
-        S: { S: 'AK876', H: 'AK43', D: '7', C: 'Q43' },
+        N: { S: 'J543', H: 'Q65', D: 'AQ', C: '8642' },
+        W: { S: '2', H: 'T73', D: 'JT5432', C: 'AKJ' },
+        E: { S: 'QT9', H: 'J982', D: 'K98', C: 'T97' },
+        S: { S: 'AK876', H: 'AK4', D: '76', C: 'Q53' },
       },
       names: SEAT_LABELS(),
-      dealer: 2, auction: ['1S', 'P', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      dealer: 2, auction: ['1N', 'P', '2C', 'P', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
       count: { suit: 'S', label: L("Defenders' trumps left", 'שליטים שנשארו למגינים') },
-      intro: L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. West takes the first two with the ${s('♣A-K')}, and East's ${s('♠Q-10-9')} make a trump trick, so you can't also lose the ${s('♦K')}. The finesse of dummy's ${s('♦Q')} would lose: East has the ${s('♦K')}. Instead, <strong>strip</strong> the clubs and hearts so that you have only trumps and diamonds left, then <strong>throw East in</strong> with the ${s('♠Q')}. East must then lead a diamond into dummy's ${s('♦A-Q')}, or a club or a heart, giving you a ruff-sluff.`,
-        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. מערב לוקח את שתי הראשונות עם ${s('♣A-K')}, וה-${s('♠Q-10-9')} של מזרח עושים לקיחת שליט, ולכן אסור לכם להפסיד גם את ה-${s('♦K')}. עקיפה עם ה-${s('♦Q')} של הדומם תיכשל: ה-${s('♦K')} אצל מזרח. במקום זה, <strong>נקו</strong> את הקלאבים וההארט כך שיישארו לכם רק שליטים ודיאמונדים, ואז <strong>הכניסו את מזרח</strong> עם ה-${s('♠Q')}. מזרח יהיה חייב להוביל דיאמונד לתוך ${s('♦A-Q')} של הדומם, או קלאב או הארט, ולתת לכם חיתוך והשלכה.`),
+      intro: L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. West takes the first two with the ${s('♣A-K')}, and East's ${s('♠Q-10-9')} make a trump trick, so you can't also lose the ${s('♦K')}. The finesse of dummy's ${s('♦Q')} would lose: East has the ${s('♦K')}. Instead, <strong>strip</strong> the clubs and hearts so that you have only trumps and diamonds left, then <strong>throw East in</strong> with the ${s('♠Q')}. East must then lead a diamond into dummy's ${s('♦A-Q')}, or a heart, giving you a ruff-sluff.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. מערב לוקח את שתי הראשונות עם ${s('♣A-K')}, וה-${s('♠Q-10-9')} של מזרח עושים לקיחת שליט, ולכן אסור לכם להפסיד גם את ה-${s('♦K')}. עקיפה עם ה-${s('♦Q')} של הדומם תיכשל: ה-${s('♦K')} אצל מזרח. במקום זה, <strong>נקו</strong> את הקלאבים וההארט כך שיישארו לכם רק שליטים ודיאמונדים, ואז <strong>הכניסו את מזרח</strong> עם ה-${s('♠Q')}. מזרח יהיה חייב להוביל דיאמונד לתוך ${s('♦A-Q')} של הדומם, או הארט, ולתת לכם חיתוך והשלכה.`),
       legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'Q', L('wins if East has to lead a diamond', 'זוכה אם מזרח חייב להוביל דיאמונד')], ['danger', 'K', L("East's ♠Q and ♦K", 'ה-♠Q וה-♦K של מזרח')]],
       mark: (seat, suit, r, ctx) => {
         if (seat === 'S' && ((suit === 'S' && 'AK'.includes(r)) || (suit === 'H' && 'AK'.includes(r)) || (suit === 'C' && r === 'Q' && ctx.played.has('WCK')))) return 'sure';
@@ -4034,25 +4033,27 @@ const DEAL_EXAMPLES = {
         if (seat === 'N' && suit === 'D' && r === 'Q') return 'potential';
         if (seat === 'E' && ((suit === 'S' && r === 'Q') || (suit === 'D' && r === 'K'))) return 'danger';
       },
-      startNote: L(`Press <strong>Next card</strong> to play the hand. The second button shows what happens if East leads a club after being thrown in.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד. הכפתור השני מראה מה קורה אם מזרח מוביל קלאב אחרי שהוכנס.`),
+      startNote: L(`Press <strong>Next card</strong> to play the hand. The second button shows what happens if East leads the last heart after being thrown in.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד. הכפתור השני מראה מה קורה אם מזרח מוביל את ההארט האחרון אחרי שהוכנס.`),
       tricks: [
         ...start,
-        T(['ED9', 'SD7', 'WDT', 'NDQ'], `East leads a diamond, <strong>into dummy's ${s('♦A-Q')}</strong>: the ${s('♦Q')} wins...`, `מזרח מוביל דיאמונד, <strong>לתוך ${s('♦A-Q')} של הדומם</strong>: ה-${s('♦Q')} זוכה...`),
-        T(['NDA', 'EDK', 'SS7', 'WD8'], `...and the ${s('♦A')} drops East's ${s('♦K')}.`, `...וה-${s('♦A')} מפיל את ה-${s('♦K')} של מזרח.`),
-        T(['SS8', 'WDJ', 'NSJ', 'ECT'], `<strong>10 tricks</strong>: ${bidHtml('4S')} made. You never had to guess the ${s('♦K')}: East had to lead the suit for you.`,
-          `<strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע. לא הייתם צריכים לנחש איפה ה-${s('♦K')}: מזרח נאלץ להוביל את הסדרה בשבילכם.`),
+        T(['ED8', 'SD6', 'WDT', 'NDQ'], `East leads a diamond, <strong>into dummy's ${s('♦A-Q')}</strong>: the ${s('♦Q')} wins...`, `מזרח מוביל דיאמונד, <strong>לתוך ${s('♦A-Q')} של הדומם</strong>: ה-${s('♦Q')} זוכה...`),
+        T(['NDA', 'ED9', 'SD7', 'WDJ'], `...and so does the ${s('♦A')}.`, `...וגם ה-${s('♦A')}.`),
+        T(['NC8', 'EDK', 'SS7', 'WD5'], `Dummy's last club: you ruff it.`, `הקלאב האחרון של הדומם: אתם חותכים אותו.`),
+        T(['SS8', 'WD4', 'NSJ', 'EHJ'], `<strong>10 tricks</strong>: ${bidHtml('4S')} made. The ${s('♦K')} never won a trick: East had to lead diamonds for you.`,
+          `<strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע. ה-${s('♦K')} לא זכה בלקיחה: מזרח נאלץ להוביל את הדיאמונדים בשבילכם.`),
       ],
       alt: {
         good: true,
-        button: L('What if East leads a club instead?', 'ומה אם מזרח מוביל קלאב?'),
-        startNote: L(`The same play to trick 10; then East tries a club instead of a diamond. Press <strong>Next card</strong>.`, `אותו משחק עד לקיחה 10; ואז מזרח מנסה קלאב במקום דיאמונד. לחצו על <strong>הקלף הבא</strong>.`),
+        button: L('What if East leads the last heart?', 'ומה אם מזרח מוביל את ההארט האחרון?'),
+        startNote: L(`The same play to trick 9; then East leads the ${s('♥J')} instead of a diamond. Press <strong>Next card</strong>.`, `אותו משחק עד לקיחה 9; ואז מזרח מוביל את ה-${s('♥J')} במקום דיאמונד. לחצו על <strong>הקלף הבא</strong>.`),
         tricks: [
           ...start,
-          T(['ECT', 'SS7', 'WD8', 'NDQ'], `East leads a club, and both your hands are out of clubs: a <strong>ruff-sluff</strong>. You ruff in your hand and throw dummy's ${s('♦Q')}...`,
-            `מזרח מוביל קלאב, ובשתי הידיים שלכם אין קלאבים: <strong>חיתוך והשלכה</strong>. אתם חותכים ביד שלכם ומשליכים את ה-${s('♦Q')} של הדומם...`),
-          T(['SD7', 'WDJ', 'NDA', 'ED9'], `...then lead your ${s('♦7')} to dummy's ${s('♦A')}...`, `...ואז מובילים את ה-${s('♦7')} שלכם ל-${s('♦A')} של הדומם...`),
-          T(['NSJ', 'EDK', 'SS8', 'WDT'], `...and the last trick is yours too: <strong>10 tricks</strong>. Whatever East leads, you make the contract.`,
-            `...וגם הלקיחה האחרונה שלכם: <strong>10 לקיחות</strong>. מה שמזרח לא יוביל, החוזה מבוצע.`),
+          T(['EHJ', 'SD6', 'WD4', 'NSJ'], `East leads the ${s('♥J')}, and both your hands are out of hearts: a <strong>ruff-sluff</strong>. Dummy ruffs with the ${s('♠J')}, and you throw a diamond.`,
+            `מזרח מוביל את ה-${s('♥J')}, ובשתי הידיים שלכם אין הארט: <strong>חיתוך והשלכה</strong>. הדומם חותך עם ה-${s('♠J')}, ואתם משליכים דיאמונד.`),
+          T(['NDA', 'ED8', 'SD7', 'WD5'], `The ${s('♦A')}: now you have no diamonds left...`, `ה-${s('♦A')}: עכשיו לא נשארו לכם דיאמונדים...`),
+          T(['NDQ', 'EDK', 'SS7', 'WDT'], `...so when dummy leads the ${s('♦Q')} and East covers with the ${s('♦K')}, <strong>you ruff it</strong>.`,
+            `...ולכן כשהדומם מוביל את ה-${s('♦Q')} ומזרח מכסה עם ה-${s('♦K')}, <strong>אתם חותכים אותו</strong>.`),
+          T(['SS8', 'WDJ', 'NC8', 'ED9'], `<strong>10 tricks</strong>. Whatever East leads, you make the contract.`, `<strong>10 לקיחות</strong>. מה שמזרח לא יוביל, החוזה מבוצע.`),
         ],
       },
     };
