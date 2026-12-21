@@ -954,6 +954,7 @@ const LESSONS_EN = [
         <li><strong>Cash your side-suit winners first</strong>, before the defenders can discard that suit and ruff it later.</li>
         <li><strong>Ruff high</strong> when a defender might overruff.</li>
       </ul>
+      <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
       <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Hold up, ducking, safety plays, squeezes and endplays are in the next lesson.</p>`,
     tryIt: 'declarer',
@@ -1855,6 +1856,7 @@ const LESSONS_HE = [
         <li><strong>ממשו קודם את הזוכים בסדרות הצדדיות</strong>, לפני שהמגינים יוכלו להשליך את הסדרה הזאת ולחתוך אותה אחר כך.</li>
         <li><strong>חתכו גבוה</strong> כשמגן עלול לחתוך מעליכם.</li>
       </ul>
+      <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
       <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". השהיה, ויתור, משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור הבא.</p>`,
     tryIt: 'declarer',
@@ -3738,6 +3740,72 @@ const DEAL_EXAMPLES = {
         T(['SC9', 'WHJ', 'NC8', 'ECQ'], `East wins the last club. <strong>10 tricks</strong>: ${bidHtml('4S')} made, thanks to the heart ruff in dummy.`,
           `מזרח זוכה בקלאב האחרון. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע, בזכות חיתוך ההארט בדומם.`),
       ],
+    };
+  },
+
+  // Cross ruff: 6♠ with ♠K-J-8-7 opposite ♠A-Q-10-9, dummy void in hearts and South void in
+  // diamonds. Cash the ♣A-K, then ruff hearts in dummy and diamonds in hand: eight trumps, eight
+  // tricks. The "what if" starts ruffing first; the defenders throw their clubs and ruff the ♣A-K.
+  'crossruff': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: 'AQT9', H: '', D: 'A8765', C: '7654' },
+        W: { S: '65', H: 'KQJT', D: 'KQJT', C: 'QJ8' },
+        E: { S: '432', H: '9872', D: '9432', C: 'T9' },
+        S: { S: 'KJ87', H: 'A6543', D: '', C: 'AK32' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1H', 'P', '1S', 'P', '3S', 'P', '6S', 'P', 'P', 'P'], contract: '6S',
+      count: { seats: ['N', 'S'], suit: 'S', label: L('Your trumps left', 'השליטים שנשארו לכם') },
+      intro: L(`You are South, declarer in ${bidHtml('6S')}: you need <strong>12 tricks</strong>. Your side winners are the ${s('♥A')}, ${s('♦A')} and ${s('♣A-K')}: only <strong>4</strong>. Drawing trumps would make your eight trumps win just four tricks. But dummy has no hearts and you have no diamonds: ruff hearts in dummy and diamonds in your hand, and <strong>each of your eight trumps wins a trick on its own</strong>: 4 + 8 = 12. And before you start, <strong>cash the ${s('♣A-K')}</strong>.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('6S')}: אתם צריכים <strong>12 לקיחות</strong>. הזוכים שלכם בסדרות הצד הם ${s('♥A')}, ${s('♦A')} ו-${s('♣A-K')}: רק <strong>4</strong>. אם תוציאו שליטים, שמונת השליטים שלכם יזכו רק בארבע לקיחות. אבל לדומם אין הארט ולכם אין דיאמונד: חתכו הארט בדומם ודיאמונד ביד שלכם, ו<strong>כל אחד משמונת השליטים שלכם זוכה בלקיחה משלו</strong>: ${ltr('4 + 8 = 12')}. ולפני שמתחילים, <strong>ממשו את ${s('♣A-K')}</strong>.`),
+      legend: [['sure', 'A', L('side winner', 'זוכה בסדרת צד')], ['potential', '5', L('a loser to ruff in the other hand', 'מפסיד לחיתוך ביד השנייה')], ['danger', '6', L("defenders' trump", 'שליט של המגינים')]],
+      mark: (seat, suit, r) => {
+        if ((seat === 'S' && suit === 'H') || (seat === 'N' && suit === 'D')) return r === 'A' ? 'sure' : 'potential';
+        if (seat === 'S' && suit === 'C' && 'AK'.includes(r)) return 'sure';
+        if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you start ruffing before cashing the clubs.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מתחילים לחתוך לפני שמממשים את הקלאבים.`),
+      tricks: [
+        T(['WDK', 'NDA', 'ED2', 'SC2'], `West leads the ${s('♦K')}. Dummy wins the ${s('♦A')}, and you throw a small club.`, `מערב מוביל את ה-${s('♦K')}. הדומם זוכה ב-${s('♦A')}, ואתם משליכים קלאב קטן.`),
+        T(['NC4', 'EC9', 'SCA', 'WC8'], `<strong>Cash your side winners first.</strong> A club to the ${s('♣A')}...`, `<strong>ממשו קודם את הזוכים בסדרות הצד.</strong> קלאב ל-${s('♣A')}...`),
+        T(['SCK', 'WCJ', 'NC5', 'ECT'], `...and the ${s('♣K')}, while both defenders still have clubs.`, `...וה-${s('♣K')}, כל עוד לשני המגינים יש קלאבים.`),
+        T(['SHA', 'WHT', 'NC6', 'EH2'], `The ${s('♥A')}: the fourth side winner. Dummy has no hearts and throws a club.`, `ה-${s('♥A')}: הזוכה הרביעי בסדרות הצד. לדומם אין הארט והוא משליך קלאב.`),
+        T(['SH3', 'WHJ', 'NS9', 'EH7'], `Now the cross ruff: a heart, <strong>ruffed in dummy</strong>.`, `עכשיו החיתוך הצולב: הארט, <strong>נחתך בדומם</strong>.`),
+        T(['ND5', 'ED3', 'SS7', 'WDT'], `A diamond, <strong>ruffed in your hand</strong>.`, `דיאמונד, <strong>נחתך ביד שלכם</strong>.`),
+        T(['SH4', 'WHQ', 'NST', 'EH8'], `A heart, ruffed in dummy.`, `הארט, נחתך בדומם.`),
+        T(['ND6', 'ED4', 'SS8', 'WDJ'], `A diamond, ruffed in your hand.`, `דיאמונד, נחתך ביד שלכם.`),
+        T(['SH5', 'WHK', 'NSQ', 'EH9'], `A heart, ruffed in dummy.`, `הארט, נחתך בדומם.`),
+        T(['ND7', 'ED9', 'SSJ', 'WDQ'], `A diamond, ruffed in your hand. The defenders have no hearts or diamonds left.`, `דיאמונד, נחתך ביד שלכם. למגינים לא נשארו הארט ודיאמונד.`),
+        T(['SH6', 'WS5', 'NSA', 'ES2'], `Your last heart. West ruffs with the ${s('♠5')}, but dummy <strong>ruffs higher</strong>: all your trumps are higher than theirs.`,
+          `ההארט האחרון שלכם. מערב חותך עם ה-${s('♠5')}, אבל הדומם <strong>חותך גבוה יותר</strong>: כל השליטים שלכם גבוהים משלהם.`),
+        T(['ND8', 'ES3', 'SSK', 'WS6'], `Dummy's last diamond: East ruffs, and you ruff higher with the ${s('♠K')}. That's <strong>12 tricks</strong>: four side winners and eight trumps, each winning on its own.`,
+          `הדיאמונד האחרון של הדומם: מזרח חותך, ואתם חותכים גבוה יותר עם ה-${s('♠K')}. אלה <strong>12 לקיחות</strong>: ארבעה זוכים בסדרות הצד ושמונה שליטים, כל אחד זוכה בנפרד.`),
+        T(['SC3', 'WCQ', 'NC7', 'ES4'], `The last trick goes to the defenders. ${bidHtml('6S')} made.`, `הלקיחה האחרונה הולכת למגינים. ${bidHtml('6S')} בוצע.`),
+      ],
+      alt: {
+        button: L('What if you start ruffing first?', 'ומה אם מתחילים לחתוך קודם?'),
+        startNote: L(`This time you start the cross ruff at once, and leave the ${s('♣A-K')} for the end. Press <strong>Next card</strong>.`, `הפעם אתם מתחילים מיד בחיתוך הצולב, ומשאירים את ${s('♣A-K')} לסוף. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WDK', 'NDA', 'ED2', 'SC2'], `Dummy wins the ${s('♦A')}.`, `הדומם זוכה ב-${s('♦A')}.`),
+          T(['ND5', 'ED3', 'SS7', 'WDT'], `A diamond ruffed in your hand.`, `דיאמונד נחתך ביד שלכם.`),
+          T(['SHA', 'WHT', 'NC4', 'EH2'], `The ${s('♥A')}.`, `ה-${s('♥A')}.`),
+          T(['SH3', 'WHJ', 'NS9', 'EH7'], `A heart ruffed in dummy.`, `הארט נחתך בדומם.`),
+          T(['ND6', 'ED4', 'SS8', 'WDJ'], `A diamond ruffed in your hand.`, `דיאמונד נחתך ביד שלכם.`),
+          T(['SH4', 'WHQ', 'NST', 'EH8'], `A heart ruffed in dummy.`, `הארט נחתך בדומם.`),
+          T(['ND7', 'ED9', 'SSJ', 'WDQ'], `A diamond ruffed in your hand. East has no diamonds left.`, `דיאמונד נחתך ביד שלכם. למזרח לא נשארו דיאמונדים.`),
+          T(['SH5', 'WHK', 'NSQ', 'EH9'], `A heart ruffed in dummy. East has no hearts left either.`, `הארט נחתך בדומם. גם הארט לא נשארו למזרח.`),
+          T(['ND8', 'EC9', 'SSK', 'WC8'], `On the next diamond <strong>East throws a club</strong>, and so does West.`, `על הדיאמונד הבא <strong>מזרח משליך קלאב</strong>, וגם מערב.`),
+          T(['SH6', 'WCJ', 'NSA', 'ECT'], `On your last heart, East throws the last club. Now <strong>East has no clubs, and still has trumps</strong>.`,
+            `על ההארט האחרון שלכם, מזרח משליך את הקלאב האחרון. עכשיו <strong>למזרח אין קלאבים, ועדיין יש לו שליטים</strong>.`),
+          T(['NC5', 'ES2', 'SC3', 'WCQ'], `Too late for the clubs: <strong>East ruffs</strong>.`, `מאוחר מדי לקלאבים: <strong>מזרח חותך</strong>.`),
+          T(['ES3', 'SCA', 'WS5', 'NC6'], `East leads a trump, and you have no trumps left: you have to throw the ${s('♣A')}...`, `מזרח מוביל שליט, ולכם לא נשארו שליטים: אתם חייבים להשליך את ה-${s('♣A')}...`),
+          T(['WS6', 'NC7', 'ES4', 'SCK'], `...and the ${s('♣K')} under West's last trump. Only 10 tricks: <strong>down two</strong>. Cash your side winners before the cross ruff, while the defenders still have to follow.`,
+            `...וגם את ה-${s('♣K')} מתחת לשליט האחרון של מערב. רק 10 לקיחות: <strong>נפילה של שתי לקיחות</strong>. ממשו את הזוכים בסדרות הצד לפני החיתוך הצולב, כל עוד המגינים חייבים לשרת.`),
+        ],
+      },
     };
   },
 
