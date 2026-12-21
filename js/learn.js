@@ -875,6 +875,8 @@ const LESSONS_EN = [
         <tr><td><button class="finesse-link" type="button" data-finesse="ruffing">Ruffing finesse</button></td><td>A-Q-J / void</td><td>Lead the queen; ruff if covered, otherwise throw a loser</td><td>The king is with the player after dummy</td></tr>
       </table>
       <p>A finesse is a roughly 50% chance in real play. In the practice hands you can see every card, so the job is to take the finesse the right way, and to keep the entries you need to repeat it.</p>
+      <p><strong>Repeating a finesse.</strong> When the finesse has to be taken more than once, lead from the opposite hand <em>every</em> time, so you need an entry back for each one.</p>
+      <div class="deal-example" data-deal="finesse"></div>
       <p class="part-practice" data-topic="finesse"></p>
       <h3 data-key="entries">Managing entries</h3>
       <p><strong>Entries</strong> to the right hand are what let you carry out your plan, so plan them from the first trick.</p>
@@ -1781,6 +1783,8 @@ const LESSONS_HE = [
         <tr><td><button class="finesse-link" type="button" data-finesse="ruffing">עקיפת חיתוך</button></td><td>A-Q-J / חוסר</td><td>הובילו את המלכה; חתכו אם מכסים אותה, אחרת השליכו מפסיד</td><td>המלך אצל השחקן שאחרי הדומם</td></tr>
       </table>
       <p>במשחק אמיתי לעקיפה יש סיכוי של בערך 50%. בידיים לתרגול רואים את כל הקלפים, כך שהמשימה היא לבצע את העקיפה בדרך הנכונה, ולשמור את הכניסות שצריך כדי לחזור עליה.</p>
+      <p><strong>חזרה על עקיפה.</strong> כשצריך לעקוף יותר מפעם אחת, הובילו מהיד שממול <em>בכל</em> פעם, ולכן צריך כניסה חזרה לכל עקיפה.</p>
+      <div class="deal-example" data-deal="finesse"></div>
       <p class="part-practice" data-topic="finesse"></p>
       <h3 data-key="entries">ניהול כניסות</h3>
       <p><strong>כניסות</strong> ליד הנכונה הן מה שמאפשר לכם לבצע את התוכנית, ולכן תכננו אותן כבר מהלקיחה הראשונה.</p>
@@ -4061,6 +4065,78 @@ const DEAL_EXAMPLES = {
           T(['SS7', 'WD7', 'ND5', 'EDT'], `...and your last two trumps take the rest...`, `...ושני השליטים האחרונים שלכם לוקחים את השאר...`),
           T(['SS8', 'WDK', 'ND8', 'EDJ'], `...so the ${s('♦K')} never wins. <strong>10 tricks</strong>: whatever West leads, you make the contract.`,
             `...ולכן ה-${s('♦K')} לא זוכה. <strong>10 לקיחות</strong>: מה שמערב לא יוביל, החוזה מבוצע.`),
+        ],
+      },
+    };
+  },
+
+  // A repeated finesse: 3NT with dummy's ♦A-Q-J-4 opposite your ♦8-6-5-3 and West's ♦K-9-7.
+  // Each diamond is led from your hand (the ♣A, then the ♥A, get you there); the ♦A then drops the ♦K.
+  // The "what if" cashes the ♦A after one finesse: West's ♦K wins the third round, down one.
+  'finesse': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    const t1 = T(['WCQ', 'NC5', 'EC2', 'SCA'], `West leads the ${s('♣Q')}, and you win with the ${s('♣A')} <strong>in your hand</strong>: the right place to lead a diamond from.`,
+      `מערב מוביל את ה-${s('♣Q')}, ואתם זוכים עם ה-${s('♣A')} <strong>ביד שלכם</strong>: המקום הנכון להוביל ממנו דיאמונד.`);
+    const t2 = T(['SD3', 'WD7', 'NDJ', 'ED2'], `<strong>First finesse:</strong> lead a low diamond toward dummy. West plays low, and dummy's ${s('♦J')} wins.`,
+      `<strong>עקיפה ראשונה:</strong> הובילו דיאמונד נמוך לעבר הדומם. מערב משחק נמוך, וה-${s('♦J')} של הדומם זוכה.`);
+    return {
+      hands: {
+        N: { S: 'K63', H: '842', D: 'AQJ4', C: '975' },
+        W: { S: 'Q95', H: 'T7', D: 'K97', C: 'QJT84' },
+        E: { S: 'JT82', H: 'KJ963', D: 'T2', C: '32' },
+        S: { S: 'A74', H: 'AQ5', D: '8653', C: 'AK6' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
+      count: { suit: 'D', label: L("Defenders' diamonds left", 'דיאמונדים שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. Sure tricks: the ${s('♠A-K')}, ${s('♥A')}, ${s('♣A-K')} and ${s('♦A')}: <strong>6</strong>. Dummy's ${s('♦A-Q-J-4')} opposite your ${s('♦8-6-5-3')} must give all <strong>four</strong> tricks. West has the ${s('♦K-9-7')}, so the finesse works, but <strong>once is not enough</strong>: you must lead toward dummy twice, each time from your hand, and only then play the ${s('♦A')}, which drops the ${s('♦K')}. So you need <strong>two entries</strong> to your hand.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. לקיחות בטוחות: ${s('♠A-K')}, ${s('♥A')}, ${s('♣A-K')} וה-${s('♦A')}: <strong>6</strong>. ה-${s('♦A-Q-J-4')} של הדומם מול ה-${s('♦8-6-5-3')} שלכם חייבים לתת את כל <strong>ארבע</strong> הלקיחות. למערב יש ${s('♦K-9-7')}, כך שהעקיפה מצליחה, אבל <strong>פעם אחת לא מספיקה</strong>: צריך להוביל לעבר הדומם פעמיים, בכל פעם מהיד שלכם, ורק אז לשחק את ה-${s('♦A')}, שמפיל את ה-${s('♦K')}. לכן אתם צריכים <strong>שתי כניסות</strong> ליד שלכם.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['entry', 'A', L('an entry to your hand', 'כניסה ליד שלכם')], ['potential', 'Q', L('wins if the finesse works', 'זוכה אם העקיפה מצליחה')], ['danger', 'K', L("West's ♦K", 'ה-♦K של מערב')]],
+      mark: (seat, suit, r) => {
+        if (seat === 'S' && ((suit === 'C' && r === 'A') || (suit === 'H' && r === 'A'))) return 'entry';
+        if (seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'C' && r === 'K'))) return 'sure';
+        if (seat === 'N' && ((suit === 'S' && r === 'K') || (suit === 'D' && r === 'A'))) return 'sure';
+        if (seat === 'N' && suit === 'D' && 'QJ'.includes(r)) return 'potential';
+        if (seat === 'W' && suit === 'D' && r === 'K') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand with two finesses, or see what happens if you cash the ${s('♦A')} after the first one.`,
+        `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד עם שתי עקיפות, או ראו מה קורה אם מממשים את ה-${s('♦A')} אחרי הראשונה.`),
+      tricks: [
+        t1, t2,
+        T(['NH2', 'EH3', 'SHA', 'WH7'], `You are in dummy, and the next diamond must come from your hand: <strong>go back</strong> with the ${s('♥A')}.`,
+          `אתם בדומם, והדיאמונד הבא חייב לבוא מהיד שלכם: <strong>חזרו</strong> עם ה-${s('♥A')}.`),
+        T(['SD5', 'WD9', 'NDQ', 'EDT'], `<strong>Second finesse:</strong> another low diamond toward dummy. West plays low again, and the ${s('♦Q')} wins.`,
+          `<strong>עקיפה שנייה:</strong> עוד דיאמונד נמוך לעבר הדומם. מערב שוב משחק נמוך, וה-${s('♦Q')} זוכה.`),
+        T(['NDA', 'EH6', 'SD6', 'WDK'], `Now the ${s('♦A')}: West's ${s('♦K')} is alone, and it falls.`, `עכשיו ה-${s('♦A')}: ה-${s('♦K')} של מערב בודד, והוא נופל.`),
+        T(['ND4', 'EH9', 'SD8', 'WC4'], `The defenders have no diamonds left, so your ${s('♦8')} wins the fourth diamond trick.`, `למגינים לא נשארו דיאמונדים, ולכן ה-${s('♦8')} שלכם זוכה בלקיחת הדיאמונד הרביעית.`),
+        T(['SS4', 'WS5', 'NSK', 'ES2'], `Cash the rest: the ${s('♠K')}...`, `ממשו את השאר: ה-${s('♠K')}...`),
+        T(['NS3', 'ES8', 'SSA', 'WS9'], `...the ${s('♠A')}...`, `...ה-${s('♠A')}...`),
+        T(['SCK', 'WC8', 'NC7', 'EC3'], `...and the ${s('♣K')}: <strong>9 tricks</strong>.`, `...וה-${s('♣K')}: <strong>9 לקיחות</strong>.`),
+        T(['SH5', 'WHT', 'NH8', 'EHJ'], `The defenders take the rest.`, `המגינים לוקחים את השאר.`),
+        T(['EHK', 'SHQ', 'WCT', 'NH4'], `East's ${s('♥K')}...`, `ה-${s('♥K')} של מזרח...`),
+        T(['EST', 'SS7', 'WSQ', 'NS6'], `...West's ${s('♠Q')}...`, `...ה-${s('♠Q')} של מערב...`),
+        T(['WCJ', 'NC9', 'ESJ', 'SC6'], `...and the ${s('♣J')}. <strong>9 tricks</strong>: ${bidHtml('3N')} made, thanks to leading toward dummy <strong>twice</strong>.`,
+          `...וה-${s('♣J')}. <strong>9 לקיחות</strong>: ${bidHtml('3N')} בוצע, כי הובלתם לעבר הדומם <strong>פעמיים</strong>.`),
+      ],
+      alt: {
+        button: L('What if you cash the ♦A after one finesse?', 'ומה אם מממשים את ה-♦A אחרי עקיפה אחת?'),
+        startNote: L(`This time you finesse once, then cash the ${s('♦A')}. Press <strong>Next card</strong>.`, `הפעם אתם עוקפים פעם אחת, ואז מממשים את ה-${s('♦A')}. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          t1, t2,
+          T(['NDA', 'EDT', 'SD5', 'WD9'], `You are in dummy, so you cash the ${s('♦A')}. West plays low and keeps the ${s('♦K')}.`,
+            `אתם בדומם, אז אתם מממשים את ה-${s('♦A')}. מערב משחק נמוך ושומר את ה-${s('♦K')}.`),
+          T(['NDQ', 'EH3', 'SD6', 'WDK'], `The ${s('♦Q')}: West plays <strong>after</strong> dummy, and wins with the ${s('♦K')}.`, `ה-${s('♦Q')}: מערב משחק <strong>אחרי</strong> הדומם, וזוכה עם ה-${s('♦K')}.`),
+          T(['WCJ', 'NC7', 'EC3', 'SCK'], `West leads the ${s('♣J')}, and you win the ${s('♣K')}.`, `מערב מוביל את ה-${s('♣J')}, ואתם זוכים עם ה-${s('♣K')}.`),
+          T(['SD8', 'WH7', 'ND4', 'EH6'], `Your ${s('♦8')} is good now...`, `ה-${s('♦8')} שלכם זוכה עכשיו...`),
+          T(['SS4', 'WS5', 'NSK', 'ES2'], `...the ${s('♠K')}...`, `...ה-${s('♠K')}...`),
+          T(['NS3', 'ES8', 'SSA', 'WS9'], `...the ${s('♠A')}...`, `...ה-${s('♠A')}...`),
+          T(['SHA', 'WHT', 'NH2', 'EH9'], `...and the ${s('♥A')}: that's only <strong>8 tricks</strong>.`, `...וה-${s('♥A')}: זה רק <strong>8 לקיחות</strong>.`),
+          T(['SH5', 'WC4', 'NH8', 'EHJ'], `The defenders take the rest...`, `המגינים לוקחים את השאר...`),
+          T(['EHK', 'SHQ', 'WC8', 'NH4'], `...East's ${s('♥K')}...`, `...ה-${s('♥K')} של מזרח...`),
+          T(['EST', 'SS7', 'WSQ', 'NS6'], `...West's ${s('♠Q')}...`, `...ה-${s('♠Q')} של מערב...`),
+          T(['WCT', 'NC9', 'ESJ', 'SC6'], `...and the ${s('♣10')}. <strong>Down one</strong>: the ${s('♦K')} sat over dummy's ${s('♦Q')}. Each finesse has to be led from your hand.`,
+            `...וה-${s('♣10')}. <strong>נפילה של לקיחה אחת</strong>: ה-${s('♦K')} ישב מעל ה-${s('♦Q')} של הדומם. כל עקיפה צריך להוביל מהיד שלכם.`),
         ],
       },
     };
