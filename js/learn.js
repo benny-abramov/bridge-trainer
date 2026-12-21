@@ -4071,8 +4071,8 @@ const DEAL_EXAMPLES = {
   },
 
   // A repeated finesse: 3NT with dummy's ♦A-Q-J-4 opposite your ♦8-6-5-3 and West's ♦K-9-7.
-  // Each diamond is led from your hand (the ♣A, then the ♥A, get you there); the ♦A then drops the ♦K.
-  // The "what if" cashes the ♦A after one finesse: West's ♦K wins the third round, down one.
+  // Each diamond is led from your hand (the ♣A, then a heart finesse to the ♥Q, get you there); the ♦A then
+  // drops the ♦K: 10 tricks. The "what if" cashes the ♦A after one finesse; only the heart finesse saves 9.
   'finesse': () => {
     const s = colorSuits;
     const T = (cards, en, he) => ({ cards, note: L(en, he) });
@@ -4090,34 +4090,34 @@ const DEAL_EXAMPLES = {
       names: SEAT_LABELS(),
       dealer: 2, auction: ['1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
       count: { suit: 'D', label: L("Defenders' diamonds left", 'דיאמונדים שנשארו למגינים') },
-      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. Sure tricks: the ${s('♠A-K')}, ${s('♥A')}, ${s('♣A-K')} and ${s('♦A')}: <strong>6</strong>. Dummy's ${s('♦A-Q-J-4')} opposite your ${s('♦8-6-5-3')} must give all <strong>four</strong> tricks. West has the ${s('♦K-9-7')}, so the finesse works, but <strong>once is not enough</strong>: you must lead toward dummy twice, each time from your hand, and only then play the ${s('♦A')}, which drops the ${s('♦K')}. So you need <strong>two entries</strong> to your hand.`,
-        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. לקיחות בטוחות: ${s('♠A-K')}, ${s('♥A')}, ${s('♣A-K')} וה-${s('♦A')}: <strong>6</strong>. ה-${s('♦A-Q-J-4')} של הדומם מול ה-${s('♦8-6-5-3')} שלכם חייבים לתת את כל <strong>ארבע</strong> הלקיחות. למערב יש ${s('♦K-9-7')}, כך שהעקיפה מצליחה, אבל <strong>פעם אחת לא מספיקה</strong>: צריך להוביל לעבר הדומם פעמיים, בכל פעם מהיד שלכם, ורק אז לשחק את ה-${s('♦A')}, שמפיל את ה-${s('♦K')}. לכן אתם צריכים <strong>שתי כניסות</strong> ליד שלכם.`),
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. Sure tricks: the ${s('♠A-K')}, ${s('♥A')}, ${s('♣A-K')} and ${s('♦A')}: <strong>6</strong>. Dummy's ${s('♦A-Q-J-4')} opposite your ${s('♦8-6-5-3')} must give all <strong>four</strong> tricks. West has the ${s('♦K-9-7')}, so the finesse works, but <strong>once is not enough</strong>: you must lead toward dummy twice, each time from your hand, and only then play the ${s('♦A')}, which drops the ${s('♦K')}. So you need <strong>two entries</strong> to your hand. One of them can be a second finesse: a heart from dummy toward your ${s('♥A-Q')} wins an <strong>overtrick</strong> when East has the ${s('♥K')}.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. לקיחות בטוחות: ${s('♠A-K')}, ${s('♥A')}, ${s('♣A-K')} וה-${s('♦A')}: <strong>6</strong>. ה-${s('♦A-Q-J-4')} של הדומם מול ה-${s('♦8-6-5-3')} שלכם חייבים לתת את כל <strong>ארבע</strong> הלקיחות. למערב יש ${s('♦K-9-7')}, כך שהעקיפה מצליחה, אבל <strong>פעם אחת לא מספיקה</strong>: צריך להוביל לעבר הדומם פעמיים, בכל פעם מהיד שלכם, ורק אז לשחק את ה-${s('♦A')}, שמפיל את ה-${s('♦K')}. לכן אתם צריכים <strong>שתי כניסות</strong> ליד שלכם. אחת מהן יכולה להיות עקיפה נוספת: הארט מהדומם לעבר ה-${s('♥A-Q')} שלכם זוכה ב<strong>לקיחה עודפת</strong> כשה-${s('♥K')} אצל מזרח.`),
       legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['entry', 'A', L('an entry to your hand', 'כניסה ליד שלכם')], ['potential', 'Q', L('wins if the finesse works', 'זוכה אם העקיפה מצליחה')], ['danger', 'K', L("West's ♦K", 'ה-♦K של מערב')]],
       mark: (seat, suit, r) => {
         if (seat === 'S' && ((suit === 'C' && r === 'A') || (suit === 'H' && r === 'A'))) return 'entry';
         if (seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'C' && r === 'K'))) return 'sure';
         if (seat === 'N' && ((suit === 'S' && r === 'K') || (suit === 'D' && r === 'A'))) return 'sure';
-        if (seat === 'N' && suit === 'D' && 'QJ'.includes(r)) return 'potential';
+        if ((seat === 'N' && suit === 'D' && 'QJ'.includes(r)) || (seat === 'S' && suit === 'H' && r === 'Q')) return 'potential';
         if (seat === 'W' && suit === 'D' && r === 'K') return 'danger';
       },
-      startNote: L(`Press <strong>Next card</strong> to play the hand with two finesses, or see what happens if you cash the ${s('♦A')} after the first one.`,
-        `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד עם שתי עקיפות, או ראו מה קורה אם מממשים את ה-${s('♦A')} אחרי הראשונה.`),
+      startNote: L(`Press <strong>Next card</strong> to play the hand with two diamond finesses, or see what happens if you cash the ${s('♦A')} after the first one.`,
+        `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד עם שתי עקיפות בדיאמונד, או ראו מה קורה אם מממשים את ה-${s('♦A')} אחרי הראשונה.`),
       tricks: [
         t1, t2,
-        T(['NH2', 'EH3', 'SHA', 'WH7'], `You are in dummy, and the next diamond must come from your hand: <strong>go back</strong> with the ${s('♥A')}.`,
-          `אתם בדומם, והדיאמונד הבא חייב לבוא מהיד שלכם: <strong>חזרו</strong> עם ה-${s('♥A')}.`),
-        T(['SD5', 'WD9', 'NDQ', 'EDT'], `<strong>Second finesse:</strong> another low diamond toward dummy. West plays low again, and the ${s('♦Q')} wins.`,
-          `<strong>עקיפה שנייה:</strong> עוד דיאמונד נמוך לעבר הדומם. מערב שוב משחק נמוך, וה-${s('♦Q')} זוכה.`),
+        T(['NH2', 'EH3', 'SHQ', 'WH7'], `You are in dummy, and the next diamond must come from your hand. Get there with <strong>another finesse</strong>: a heart toward your ${s('♥A-Q')}. East plays low, and your ${s('♥Q')} wins. It costs nothing: if West had the ${s('♥K')}, you would still get back to your hand later with the ${s('♣K')}, ${s('♠A')} or ${s('♥A')}.`,
+          `אתם בדומם, והדיאמונד הבא חייב לבוא מהיד שלכם. הגיעו אליה עם <strong>עקיפה נוספת</strong>: הארט לעבר ה-${s('♥A-Q')} שלכם. מזרח משחק נמוך, וה-${s('♥Q')} שלכם זוכה. זה לא עולה כלום: אם ה-${s('♥K')} היה אצל מערב, עדיין הייתם חוזרים ליד שלכם בהמשך עם ה-${s('♣K')}, ה-${s('♠A')} או ה-${s('♥A')}.`),
+        T(['SD5', 'WD9', 'NDQ', 'EDT'], `<strong>Second diamond finesse:</strong> another low diamond toward dummy. West plays low again, and the ${s('♦Q')} wins.`,
+          `<strong>עקיפה שנייה בדיאמונד:</strong> עוד דיאמונד נמוך לעבר הדומם. מערב שוב משחק נמוך, וה-${s('♦Q')} זוכה.`),
         T(['NDA', 'EH6', 'SD6', 'WDK'], `Now the ${s('♦A')}: West's ${s('♦K')} is alone, and it falls.`, `עכשיו ה-${s('♦A')}: ה-${s('♦K')} של מערב בודד, והוא נופל.`),
         T(['ND4', 'EH9', 'SD8', 'WC4'], `The defenders have no diamonds left, so your ${s('♦8')} wins the fourth diamond trick.`, `למגינים לא נשארו דיאמונדים, ולכן ה-${s('♦8')} שלכם זוכה בלקיחת הדיאמונד הרביעית.`),
         T(['SS4', 'WS5', 'NSK', 'ES2'], `Cash the rest: the ${s('♠K')}...`, `ממשו את השאר: ה-${s('♠K')}...`),
         T(['NS3', 'ES8', 'SSA', 'WS9'], `...the ${s('♠A')}...`, `...ה-${s('♠A')}...`),
-        T(['SCK', 'WC8', 'NC7', 'EC3'], `...and the ${s('♣K')}: <strong>9 tricks</strong>.`, `...וה-${s('♣K')}: <strong>9 לקיחות</strong>.`),
-        T(['SH5', 'WHT', 'NH8', 'EHJ'], `The defenders take the rest.`, `המגינים לוקחים את השאר.`),
-        T(['EHK', 'SHQ', 'WCT', 'NH4'], `East's ${s('♥K')}...`, `ה-${s('♥K')} של מזרח...`),
+        T(['SCK', 'WC8', 'NC7', 'EC3'], `...the ${s('♣K')}...`, `...ה-${s('♣K')}...`),
+        T(['SHA', 'WHT', 'NH8', 'EHJ'], `...and the ${s('♥A')}: <strong>10 tricks</strong>.`, `...וה-${s('♥A')}: <strong>10 לקיחות</strong>.`),
+        T(['SH5', 'WCT', 'NH4', 'EHK'], `The defenders take the rest: East's ${s('♥K')}...`, `המגינים לוקחים את השאר: ה-${s('♥K')} של מזרח...`),
         T(['EST', 'SS7', 'WSQ', 'NS6'], `...West's ${s('♠Q')}...`, `...ה-${s('♠Q')} של מערב...`),
-        T(['WCJ', 'NC9', 'ESJ', 'SC6'], `...and the ${s('♣J')}. <strong>9 tricks</strong>: ${bidHtml('3N')} made, thanks to leading toward dummy <strong>twice</strong>.`,
-          `...וה-${s('♣J')}. <strong>9 לקיחות</strong>: ${bidHtml('3N')} בוצע, כי הובלתם לעבר הדומם <strong>פעמיים</strong>.`),
+        T(['WCJ', 'NC9', 'ESJ', 'SC6'], `...and the ${s('♣J')}. <strong>10 tricks</strong>: ${bidHtml('3N')} with an overtrick. Leading toward dummy <strong>twice</strong> made the contract; the heart finesse added the extra trick.`,
+          `...וה-${s('♣J')}. <strong>10 לקיחות</strong>: ${bidHtml('3N')} עם לקיחה עודפת. ההובלה לעבר הדומם <strong>פעמיים</strong> ביצעה את החוזה; העקיפה בהארט הוסיפה את הלקיחה העודפת.`),
       ],
       alt: {
         button: L('What if you cash the ♦A after one finesse?', 'ומה אם מממשים את ה-♦A אחרי עקיפה אחת?'),
@@ -4126,17 +4126,19 @@ const DEAL_EXAMPLES = {
           t1, t2,
           T(['NDA', 'EDT', 'SD5', 'WD9'], `You are in dummy, so you cash the ${s('♦A')}. West plays low and keeps the ${s('♦K')}.`,
             `אתם בדומם, אז אתם מממשים את ה-${s('♦A')}. מערב משחק נמוך ושומר את ה-${s('♦K')}.`),
-          T(['NDQ', 'EH3', 'SD6', 'WDK'], `The ${s('♦Q')}: West plays <strong>after</strong> dummy, and wins with the ${s('♦K')}.`, `ה-${s('♦Q')}: מערב משחק <strong>אחרי</strong> הדומם, וזוכה עם ה-${s('♦K')}.`),
+          T(['NDQ', 'EH3', 'SD6', 'WDK'], `The ${s('♦Q')}: West plays <strong>after</strong> dummy, and wins with the ${s('♦K')}. Now you have only 8 sure tricks.`,
+            `ה-${s('♦Q')}: מערב משחק <strong>אחרי</strong> הדומם, וזוכה עם ה-${s('♦K')}. עכשיו יש לכם רק 8 לקיחות בטוחות.`),
           T(['WCJ', 'NC7', 'EC3', 'SCK'], `West leads the ${s('♣J')}, and you win the ${s('♣K')}.`, `מערב מוביל את ה-${s('♣J')}, ואתם זוכים עם ה-${s('♣K')}.`),
           T(['SD8', 'WH7', 'ND4', 'EH6'], `Your ${s('♦8')} is good now...`, `ה-${s('♦8')} שלכם זוכה עכשיו...`),
-          T(['SS4', 'WS5', 'NSK', 'ES2'], `...the ${s('♠K')}...`, `...ה-${s('♠K')}...`),
-          T(['NS3', 'ES8', 'SSA', 'WS9'], `...the ${s('♠A')}...`, `...ה-${s('♠A')}...`),
-          T(['SHA', 'WHT', 'NH2', 'EH9'], `...and the ${s('♥A')}: that's only <strong>8 tricks</strong>.`, `...וה-${s('♥A')}: זה רק <strong>8 לקיחות</strong>.`),
-          T(['SH5', 'WC4', 'NH8', 'EHJ'], `The defenders take the rest...`, `המגינים לוקחים את השאר...`),
-          T(['EHK', 'SHQ', 'WC8', 'NH4'], `...East's ${s('♥K')}...`, `...ה-${s('♥K')} של מזרח...`),
+          T(['SS4', 'WS5', 'NSK', 'ES2'], `...and the ${s('♠K')} puts you in dummy...`, `...וה-${s('♠K')} מעביר אתכם לדומם...`),
+          T(['NH2', 'EH9', 'SHQ', 'WHT'], `...for the heart finesse, your last hope. East has the ${s('♥K')}, so the ${s('♥Q')} wins.`,
+            `...בשביל העקיפה בהארט, התקווה האחרונה שלכם. ה-${s('♥K')} אצל מזרח, ולכן ה-${s('♥Q')} זוכה.`),
+          T(['SHA', 'WC4', 'NH4', 'EHJ'], `The ${s('♥A')}...`, `ה-${s('♥A')}...`),
+          T(['SSA', 'WS9', 'NS3', 'ES8'], `...and the ${s('♠A')}: <strong>9 tricks</strong>.`, `...וה-${s('♠A')}: <strong>9 לקיחות</strong>.`),
+          T(['SH5', 'WC8', 'NH8', 'EHK'], `The defenders take the rest: East's ${s('♥K')}...`, `המגינים לוקחים את השאר: ה-${s('♥K')} של מזרח...`),
           T(['EST', 'SS7', 'WSQ', 'NS6'], `...West's ${s('♠Q')}...`, `...ה-${s('♠Q')} של מערב...`),
-          T(['WCT', 'NC9', 'ESJ', 'SC6'], `...and the ${s('♣10')}. <strong>Down one</strong>: the ${s('♦K')} sat over dummy's ${s('♦Q')}. Each finesse has to be led from your hand.`,
-            `...וה-${s('♣10')}. <strong>נפילה של לקיחה אחת</strong>: ה-${s('♦K')} ישב מעל ה-${s('♦Q')} של הדומם. כל עקיפה צריך להוביל מהיד שלכם.`),
+          T(['WCT', 'NC9', 'ESJ', 'SC6'], `...and the ${s('♣10')}. <strong>9 tricks</strong>, one fewer, and only because the heart finesse worked: with the ${s('♥K')} in West's hand you would be <strong>down one</strong>. Leading toward dummy twice makes ${bidHtml('3N')} wherever the ${s('♥K')} is.`,
+            `...וה-${s('♣10')}. <strong>9 לקיחות</strong>, אחת פחות, ורק כי העקיפה בהארט הצליחה: אם ה-${s('♥K')} היה אצל מערב, הייתם <strong>נופלים בלקיחה אחת</strong>. הובלה לעבר הדומם פעמיים מבצעת את ${bidHtml('3N')} בכל מקום שה-${s('♥K')} נמצא.`),
         ],
       },
     };
