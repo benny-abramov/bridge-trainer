@@ -980,6 +980,7 @@ const LESSONS_EN = [
         <li><strong>Cut the defenders' link.</strong> Ducking can leave one defender with no cards in a suit, so they can't reach their partner's winners (as in the hold-up).</li>
         <li><strong>Lose the trick you have to lose early</strong>, while you still control the other suits.</li>
       </ul>
+      <div class="deal-example" data-deal="duck"></div>
       <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="safety">Safety plays</h3>
       <p>A <strong>safety play</strong> gives up the chance of an extra trick to protect the contract against a bad split.</p>
@@ -1883,6 +1884,7 @@ const LESSONS_HE = [
         <li><strong>ניתוק הקשר של המגינים.</strong> ויתור יכול להשאיר מגן אחד בלי קלפים בסדרה, כך שהוא לא יוכל להגיע לזוכים של השותף (כמו בהשהיה).</li>
         <li><strong>מסרו מוקדם את הלקיחה שאתם חייבים למסור</strong>, כל עוד אתם שולטים בסדרות האחרות.</li>
       </ul>
+      <div class="deal-example" data-deal="duck"></div>
       <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="safety">משחקי ביטחון</h3>
       <p><strong>משחק ביטחון</strong> מוותר על סיכוי ללקיחה נוספת כדי להגן על החוזה מפני חלוקה רעה.</p>
@@ -3864,6 +3866,64 @@ const DEAL_EXAMPLES = {
           T(['WST', 'ND2', 'EH4', 'SH2'], `...one after another...`, `...אחד אחרי השני...`),
           T(['WS9', 'ND4', 'ED9', 'SD3'], `Four spades and the ${s('♣A')}: five tricks for the defenders, <strong>down one</strong>. Hold up the ${s('♠A')} until East has no spades left.`,
             `ארבעה ספיידים וה-${s('♣A')}: חמש לקיחות למגינים, <strong>נפילה של לקיחה אחת</strong>. השהו את ה-${s('♠A')} עד שלמזרח לא נשארים ספיידים.`),
+        ],
+      },
+    };
+  },
+
+  // Ducking: 3NT with dummy's ♣A-K-6-4-2 opposite ♣7-5-3 and no other entry to dummy. Duck the
+  // first club from both hands; then the ♣A-K and the 6-4 all win. The "what if" cashes the ♣A-K
+  // first and strands the last two clubs.
+  'duck': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: 'J94', H: '86', D: 'J96', C: 'AK642' },
+        W: { S: 'K76', H: 'JT97', D: 'T85', C: 'QJ9' },
+        E: { S: 'QT52', H: '532', D: 'KQ43', C: 'T8' },
+        S: { S: 'A83', H: 'AKQ4', D: 'A72', C: '753' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
+      count: { suit: 'C', label: L("Defenders' clubs left", 'קלאבים שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. Sure tricks: the ${s('♠A')}, ${s('♥A-K-Q')}, ${s('♦A')} and dummy's ${s('♣A-K')}: <strong>7</strong>. Dummy's clubs can give two more: the defenders hold five, and if they split 3-2, after three rounds dummy's ${s('♣6-4')} are winners. But you must lose one club, and dummy has <strong>no other entry</strong>: lose it while you still have a club to lead to dummy.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. לקיחות בטוחות: ה-${s('♠A')}, ${s('♥A-K-Q')}, ה-${s('♦A')} ו-${s('♣A-K')} של הדומם: <strong>7</strong>. הקלאבים של הדומם יכולים לתת עוד שתיים: למגינים יש חמישה, ואם הם מתחלקים 3-2, אחרי שלושה סיבובים ה-${s('♣6-4')} של הדומם זוכים. אבל אתם חייבים להפסיד קלאב אחד, ולדומם <strong>אין כניסה אחרת</strong>: הפסידו אותו כל עוד יש לכם קלאב להוביל לדומם.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '6', L("a winner once the defenders' clubs are gone", 'זוכה אחרי שהקלאבים של המגינים נגמרים')], ['danger', 'Q', L("defenders' club", 'קלאב של המגינים')]],
+      mark: (seat, suit, r, ctx) => {
+        if (seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'H' && r !== '4') || (suit === 'D' && r === 'A'))) return 'sure';
+        if (seat === 'N' && suit === 'C') return 'AK'.includes(r) || ctx.left === 0 ? 'sure' : 'potential';
+        if ((seat === 'W' || seat === 'E') && suit === 'C') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you cash the ${s('♣A-K')} first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מממשים קודם את ${s('♣A-K')}.`),
+      tricks: [
+        T(['WHJ', 'NH6', 'EH2', 'SHA'], `West leads the ${s('♥J')}, and you win the ${s('♥A')}.`, `מערב מוביל את ה-${s('♥J')}, ואתם זוכים ב-${s('♥A')}.`),
+        T(['SC3', 'WC9', 'NC2', 'EC8'], `<strong>Duck a club</strong>: lead a small club, and play small from dummy too. West wins the ${s('♣9')}.`,
+          `<strong>ותרו על קלאב</strong>: הובילו קלאב קטן, ושחקו קטן גם מהדומם. מערב זוכה ב-${s('♣9')}.`),
+        T(['WHT', 'NH8', 'EH3', 'SHK'], `West leads another heart, and you win the ${s('♥K')}. You still have two clubs to lead to dummy.`,
+          `מערב מוביל עוד הארט, ואתם זוכים ב-${s('♥K')}. עדיין יש לכם שני קלאבים להוביל לדומם.`),
+        T(['SC5', 'WCJ', 'NCA', 'ECT'], `A club to the ${s('♣A')}...`, `קלאב ל-${s('♣A')}...`),
+        T(['NCK', 'ES2', 'SC7', 'WCQ'], `...and the ${s('♣K')}: the defenders' last club falls. They split 3-2.`, `...וה-${s('♣K')}: הקלאב האחרון של המגינים נופל. הם התחלקו 3-2.`),
+        T(['NC6', 'ES5', 'SD2', 'WD5'], `Dummy's ${s('♣6')} is a winner...`, `ה-${s('♣6')} של הדומם זוכה...`),
+        T(['NC4', 'ED3', 'SD7', 'WD8'], `...and so is the ${s('♣4')}: four club tricks.`, `...וגם ה-${s('♣4')}: ארבע לקיחות קלאב.`),
+        T(['NS4', 'EST', 'SSA', 'WS6'], `Back to your hand with the ${s('♠A')}.`, `חזרה ליד שלכם עם ה-${s('♠A')}.`),
+        T(['SHQ', 'WH9', 'NS9', 'EH5'], `The ${s('♥Q')}...`, `ה-${s('♥Q')}...`),
+        T(['SDA', 'WDT', 'ND6', 'ED4'], `...and the ${s('♦A')}: <strong>9 tricks</strong>.`, `...וה-${s('♦A')}: <strong>9 לקיחות</strong>.`),
+        T(['SH4', 'WH7', 'ND9', 'EDQ'], `The rest go to the defenders.`, `את השאר לוקחים המגינים.`),
+        T(['WSK', 'NSJ', 'ESQ', 'SS8'], `West's ${s('♠K')}.`, `ה-${s('♠K')} של מערב.`),
+        T(['WS7', 'NDJ', 'EDK', 'SS3'], `${bidHtml('3N')} made: ducking the first club kept a club in your hand to reach dummy's winners.`,
+          `${bidHtml('3N')} בוצע: הוויתור על הקלאב הראשון השאיר לכם קלאב ביד כדי להגיע לזוכים של הדומם.`),
+      ],
+      alt: {
+        button: L('What if you cash the ♣A-K first?', 'ומה אם מממשים קודם את ♣A-K?'),
+        startNote: L(`This time you cash dummy's ${s('♣A-K')} first. Press <strong>Next card</strong>.`, `הפעם אתם מממשים קודם את ${s('♣A-K')} של הדומם. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WHJ', 'NH6', 'EH2', 'SHA'], `You win the ${s('♥A')}.`, `אתם זוכים ב-${s('♥A')}.`),
+          T(['SC3', 'WC9', 'NCA', 'EC8'], `A club to the ${s('♣A')}...`, `קלאב ל-${s('♣A')}...`),
+          T(['NCK', 'ECT', 'SC5', 'WCJ'], `...and the ${s('♣K')}.`, `...וה-${s('♣K')}.`),
+          T(['NC2', 'ES2', 'SC7', 'WCQ'], `A third club: West wins the ${s('♣Q')}. Dummy's ${s('♣6-4')} are winners now...`, `קלאב שלישי: מערב זוכה ב-${s('♣Q')}. ה-${s('♣6-4')} של הדומם זוכים עכשיו...`),
+          T(['WHT', 'NH8', 'EH3', 'SHK'], `...but you have no clubs left, and dummy has <strong>no other entry</strong>. You make only the ${s('♣A-K')}, ${s('♥A-K-Q')}, ${s('♠A')} and ${s('♦A')}: 7 tricks, <strong>down two</strong>. Duck the first club, while you still have clubs to lead to dummy.`,
+            `...אבל לא נשארו לכם קלאבים, ולדומם <strong>אין כניסה אחרת</strong>. אתם עושים רק את ${s('♣A-K')}, ${s('♥A-K-Q')}, ה-${s('♠A')} וה-${s('♦A')}: 7 לקיחות, <strong>נפילה של שתי לקיחות</strong>. ותרו על הקלאב הראשון, כל עוד יש לכם קלאבים להוביל לדומם.`),
         ],
       },
     };
