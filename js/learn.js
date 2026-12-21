@@ -3196,6 +3196,9 @@ const PlanExample = (() => {
   }
 
   function render(box, after) {
+    // A hand as in a bridge diagram: the seat, then one line per suit with its symbol.
+    const hand = (side, name) => `<div class="pe-hand"><div class="pe-seat">${name}</div>${ROWS.map(r =>
+      `<div class="pe-line${r.potential ? ' pe-key' : ''}">${suitHtml(r.suit)} ${cards(r, side, after)}</div>`).join('')}</div>`;
     const sureOf = row => (row.sure?.north || '').length + (row.sure?.south || '').length + (after && row.potential ? 2 : 0);
     const potOf = row => (!after && row.potential ? 2 : 0); // K-Q-J: the ace takes one, two are left
     const sure = ROWS.reduce((n, r) => n + sureOf(r), 0), pot = ROWS.reduce((n, r) => n + potOf(r), 0);
@@ -3203,11 +3206,17 @@ const PlanExample = (() => {
     box.innerHTML = `
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>.`, `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>.`)}</p>
       <p class="pe-legend"><span class="pe-card sure">A</span> ${L('sure trick', 'לקיחה בטוחה')} <span class="pe-card potential">K</span> ${L('potential trick', 'לקיחה פוטנציאלית')}${after ? ` <span class="pe-card lost">K</span> ${L('lost to the ace', 'הפסיד לאס')}` : ''}</p>
-      <table class="tbl pe-table">
-        <tr><th></th><th>${L('North (dummy)', 'צפון (דומם)')}</th><th>${L('South (you)', 'דרום (אתם)')}</th><th>${L('Sure', 'בטוחות')}</th><th>${L('Potential', 'פוטנציאל')}</th></tr>
-        ${ROWS.map(r => `<tr${r.potential ? ' class="pe-key"' : ''}><td>${suitHtml(r.suit)}</td><td>${cards(r, 'north', after)}</td><td>${cards(r, 'south', after)}</td><td class="pe-num">${sureOf(r)}</td><td class="pe-num">${potOf(r) || '–'}</td></tr>`).join('')}
-        <tr class="total"><td colspan="3">${L('Total', 'סה"כ')}</td><td class="pe-num">${sure}</td><td class="pe-num">${pot || '–'}</td></tr>
-      </table>
+      <div class="pe-layout">
+        <div class="pe-diagram">
+          ${hand('north', L('North (dummy)', 'צפון (דומם)'))}
+          ${hand('south', L('South (you)', 'דרום (אתם)'))}
+        </div>
+        <table class="tbl pe-table">
+          <tr><th></th><th>${L('Sure', 'בטוחות')}</th><th>${L('Potential', 'פוטנציאל')}</th></tr>
+          ${ROWS.map(r => `<tr${r.potential ? ' class="pe-key"' : ''}><td>${suitHtml(r.suit)}</td><td class="pe-num">${sureOf(r)}</td><td class="pe-num">${potOf(r) || '–'}</td></tr>`).join('')}
+          <tr class="total"><td>${L('Total', 'סה"כ')}</td><td class="pe-num">${sure}</td><td class="pe-num">${pot || '–'}</td></tr>
+        </table>
+      </div>
       <ol class="pe-steps">
         <li><strong>${L('Count your sure tricks', 'ספרו את הלקיחות הבטוחות')}:</strong> ${L(
           `${colorSuits('♠A-K')}, ${colorSuits('♥A-K')} and ${colorSuits('♣A-K-Q')}: ${ltr('2 + 2 + 3 = <strong>7</strong>')}.`,

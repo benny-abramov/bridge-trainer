@@ -218,13 +218,18 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .plan-example { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
 .pe-title { margin-top: 0; }
 .pe-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; font-size: .9rem; color: var(--muted); }
-.pe-table { max-width: 460px; }
-.pe-table td, .pe-table th { text-align: center; }
-.pe-table td:nth-child(2), .pe-table td:nth-child(3) { font-family: ui-monospace, Consolas, monospace; letter-spacing: .06em; font-size: 1.05rem; white-space: nowrap; }
+.pe-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: .5rem 0; }
+.pe-diagram { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+.pe-hand { width: 11rem; padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.pe-seat { font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
+.pe-line { direction: ltr; display: flex; align-items: center; gap: .45rem; padding: .1rem .3rem; margin: 0 -.3rem; border-radius: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; letter-spacing: .06em; white-space: nowrap; }
+.pe-line .suit { font-family: initial; width: 1em; text-align: center; }
+.tbl.pe-table { width: auto; max-width: none; margin: 0; }
+.pe-table td, .pe-table th { text-align: center; padding: .35rem .7rem; }
 .pe-table .total td { font-weight: 700; }
 .pe-table .total td:first-child { text-align: start; }
 .pe-num { font-weight: 700; }
-.pe-key td { background: color-mix(in srgb, var(--hint) 12%, transparent); }
+.pe-key td, .pe-line.pe-key { background: color-mix(in srgb, var(--hint) 12%, transparent); }
 .pe-small { color: var(--muted); padding: 0 .1rem; }
 .pe-card { display: inline-block; min-width: 1.35em; margin: 0 .08rem; padding: 0 .15rem; border-radius: 5px; font-weight: 800; text-align: center; font-family: ui-monospace, Consolas, monospace; }
 .pe-card.sure { background: var(--good-soft); color: var(--good); border: 1.5px solid var(--good); }
@@ -234,8 +239,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .pe-result { padding: .6rem .8rem; border-radius: 10px; background: var(--good-soft); }
 @media (max-width: 560px) {
   .plan-example { padding: .7rem .6rem; }
-  .pe-table th, .pe-table td { padding: .35rem .3rem; font-size: .85rem; }
-  .pe-table td:nth-child(2), .pe-table td:nth-child(3) { font-size: .9rem; letter-spacing: 0; }
+  .pe-layout { gap: .8rem; }
+  .pe-table th, .pe-table td { padding: .3rem .55rem; font-size: .9rem; }
   .pe-card { margin: 0; padding: 0 .1rem; min-width: 1.2em; }
   .pe-table th { font-size: .78rem; }
 }
