@@ -891,6 +891,7 @@ const LESSONS_EN = [
       </table>
       <h3>Managing entries</h3>
       <p><strong>Entries</strong> to the right hand are what let you carry out your plan, so plan them from the first trick.</p>
+      <div class="deal-example" data-deal="entries"></div>
       <details class="why-more">
         <summary class="btn secondary">💡 Why entries matter, and how to manage them</summary>
         <div class="why-body">
@@ -1690,6 +1691,7 @@ const LESSONS_HE = [
       </table>
       <h3>ניהול כניסות</h3>
       <p><strong>כניסות</strong> ליד הנכונה הן מה שמאפשר לכם לבצע את התוכנית, ולכן תכננו אותן כבר מהלקיחה הראשונה.</p>
+      <div class="deal-example" data-deal="entries"></div>
       <details class="why-more">
         <summary class="btn secondary">💡 למה כניסות חשובות, ואיך לנהל אותן</summary>
         <div class="why-body">
@@ -3534,6 +3536,73 @@ const DEAL_EXAMPLES = {
         T(['SC9', 'WHJ', 'NC8', 'ECQ'], `East wins the last club. <strong>10 tricks</strong>: ${bidHtml('4S')} made, thanks to the heart ruff in dummy.`,
           `מזרח זוכה בקלאב האחרון. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע, בזכות חיתוך ההארט בדומם.`),
       ],
+    };
+  },
+
+  // Managing entries: 3NT with ♠K-x-x opposite dummy's ♠A-x-x and ♣K-Q-J-10-9 opposite ♣x-x. Win
+  // the spade lead in hand, so the ♠A stays as dummy's entry once East takes the ♣A on round two.
+  'entries': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: 'A83', H: '962', D: '75', C: 'KQJT9' },
+        W: { S: 'QJT94', H: '87', D: 'K4', C: '8543' },
+        E: { S: '65', H: 'QJT3', D: 'QT982', C: 'A6' },
+        S: { S: 'K72', H: 'AK54', D: 'AJ63', C: '72' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
+      count: { suit: 'C', label: L("Defenders' clubs left", 'קלאבים שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. Sure tricks: the ${s('♠A-K')}, ${s('♥A-K')} and ${s('♦A')}: <strong>5</strong>. Dummy's clubs give four more once the ${s('♣A')} is gone, but you have only two clubs. When the defenders take the ${s('♣A')}, you'll need a way back to dummy: an <strong>entry</strong>. West leads the ${s('♠Q')}.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. לקיחות בטוחות: ${s('♠A-K')}, ${s('♥A-K')} וה-${s('♦A')}: <strong>5</strong>. הקלאבים של הדומם נותנים עוד ארבע אחרי שה-${s('♣A')} יוצא, אבל לכם יש רק שני קלאבים. כשהמגינים לוקחים את ה-${s('♣A')}, תצטרכו דרך לחזור לדומם: <strong>כניסה</strong>. מערב מוביל את ה-${s('♠Q')}.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['entry', 'A', L("dummy's entry", 'הכניסה לדומם')], ['potential', 'K', L('a winner once the ♣A is gone', 'זוכה אחרי שה-♣A יוצא')], ['danger', 'A', L("defenders' ♣A", 'ה-♣A של המגינים')]],
+      mark: (seat, suit, r, ctx) => {
+        if (seat === 'N' && suit === 'S' && r === 'A') return 'entry';
+        if (seat === 'N' && suit === 'C') return ctx.played.has('ECA') ? 'sure' : 'potential';
+        if (seat === 'S' && ((suit === 'S' && r === 'K') || (suit === 'H' && 'AK'.includes(r)) || (suit === 'D' && r === 'A'))) return 'sure';
+        if (seat === 'E' && suit === 'C' && r === 'A') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you win the first trick in dummy.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם זוכים בלקיחה הראשונה בדומם.`),
+      tricks: [
+        T(['WSQ', 'NS3', 'ES5', 'SSK'], `<strong>Win in your hand</strong> with the ${s('♠K')}, and keep dummy's ${s('♠A')}: it's your entry to the clubs later.`,
+          `<strong>זכו ביד שלכם</strong> עם ה-${s('♠K')}, ושמרו את ה-${s('♠A')} של הדומם: זו הכניסה שלכם לקלאבים בהמשך.`),
+        T(['SC7', 'WC3', 'NCT', 'EC6'], `Lead a club. East <strong>holds up</strong> the ${s('♣A')}, hoping to cut you off from dummy.`,
+          `הובילו קלאב. מזרח <strong>משהה</strong> את ה-${s('♣A')}, בתקווה לנתק אתכם מהדומם.`),
+        T(['NCJ', 'ECA', 'SC2', 'WC4'], `Another club: East wins the ${s('♣A')} on the second round. You have no clubs left, but dummy's ${s('♣K-Q-9')} are now winners.`,
+          `עוד קלאב: מזרח זוכה ב-${s('♣A')} בסיבוב השני. לכם לא נשארו קלאבים, אבל ה-${s('♣K-Q-9')} של הדומם זוכים עכשיו.`),
+        T(['ES6', 'SS2', 'WS4', 'NSA'], `East returns a spade, and the ${s('♠A')} wins <strong>in dummy</strong>: you're back where the clubs are.`,
+          `מזרח מחזיר ספייד, וה-${s('♠A')} זוכה <strong>בדומם</strong>: חזרתם לאן שהקלאבים נמצאים.`),
+        T(['NCK', 'ED2', 'SD3', 'WC5'], `The ${s('♣K')}.`, `ה-${s('♣K')}.`),
+        T(['NCQ', 'ED8', 'SD6', 'WC8'], `The ${s('♣Q')}.`, `ה-${s('♣Q')}.`),
+        T(['NC9', 'EH3', 'SH4', 'WD4'], `And the ${s('♣9')}: four club tricks.`, `וה-${s('♣9')}: ארבע לקיחות קלאב.`),
+        T(['NH2', 'EHT', 'SHA', 'WH7'], `The ${s('♥A')}.`, `ה-${s('♥A')}.`),
+        T(['SHK', 'WH8', 'NH6', 'EHJ'], `The ${s('♥K')}.`, `ה-${s('♥K')}.`),
+        T(['SDA', 'WDK', 'ND5', 'ED9'], `The ${s('♦A')}: that's your <strong>ninth trick</strong>.`, `ה-${s('♦A')}: זו <strong>הלקיחה התשיעית</strong> שלכם.`),
+        T(['SDJ', 'WS9', 'ND7', 'EDQ'], `The rest go to the defenders.`, `את השאר לוקחים המגינים.`),
+        T(['EHQ', 'SH5', 'WST', 'NH9'], `East's ${s('♥Q')}.`, `ה-${s('♥Q')} של מזרח.`),
+        T(['EDT', 'SS7', 'WSJ', 'NS8'], `<strong>9 tricks</strong>: ${bidHtml('3N')} made, because dummy's ${s('♠A')} was still there after the ${s('♣A')} was gone.`,
+          `<strong>9 לקיחות</strong>: ${bidHtml('3N')} בוצע, כי ה-${s('♠A')} של הדומם עוד היה שם אחרי שה-${s('♣A')} יצא.`),
+      ],
+      alt: {
+        button: L('What if you win the first trick in dummy?', 'ומה אם זוכים בלקיחה הראשונה בדומם?'),
+        startNote: L(`This time you win the first trick with dummy's ${s('♠A')}. Press <strong>Next card</strong>.`, `הפעם אתם זוכים בלקיחה הראשונה עם ה-${s('♠A')} של הדומם. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WSQ', 'NSA', 'ES5', 'SS2'], `You win with dummy's ${s('♠A')}: dummy's only entry is gone.`, `אתם זוכים עם ה-${s('♠A')} של הדומם: הכניסה היחידה לדומם הלכה.`),
+          T(['NCK', 'EC6', 'SC2', 'WC3'], `Dummy leads the ${s('♣K')}. East holds up.`, `הדומם מוביל את ה-${s('♣K')}. מזרח משהה.`),
+          T(['NCQ', 'ECA', 'SC7', 'WC4'], `East takes the ${s('♣A')} on the second round.`, `מזרח לוקח את ה-${s('♣A')} בסיבוב השני.`),
+          T(['ES6', 'SSK', 'WS4', 'NS3'], `East returns a spade and you win the ${s('♠K')}, <strong>in your hand</strong>. Dummy's ${s('♣J-10-9')} are winners, but you have no clubs to lead to them and no way to reach dummy.`,
+            `מזרח מחזיר ספייד ואתם זוכים ב-${s('♠K')}, <strong>ביד שלכם</strong>. ה-${s('♣J-10-9')} של הדומם זוכים, אבל אין לכם קלאב להוביל אליהם ואין דרך להגיע לדומם.`),
+          T(['SHA', 'WH7', 'NH2', 'EH3'], `The ${s('♥A')}.`, `ה-${s('♥A')}.`),
+          T(['SHK', 'WH8', 'NH6', 'EHT'], `The ${s('♥K')}.`, `ה-${s('♥K')}.`),
+          T(['SDA', 'WD4', 'ND5', 'ED2'], `The ${s('♦A')}. That's only six tricks.`, `ה-${s('♦A')}. זה רק שש לקיחות.`),
+          T(['SD3', 'WDK', 'ND7', 'ED8'], `You have to give up the lead: West wins the ${s('♦K')}.`, `אתם חייבים למסור את ההובלה: מערב זוכה ב-${s('♦K')}.`),
+          T(['WSJ', 'NS8', 'EHJ', 'SS7'], `West cashes the spades.`, `מערב מממש את הספיידים.`),
+          T(['WST', 'NH9', 'ED9', 'SH4'], `The ${s('♠10')}.`, `ה-${s('♠10')}.`),
+          T(['WS9', 'NC9', 'EDT', 'SH5'], `The ${s('♠9')}: five tricks for the defenders, <strong>down one</strong>. Dummy's clubs win the last two tricks, too late.`,
+            `ה-${s('♠9')}: חמש לקיחות למגינים, <strong>נפילה של לקיחה אחת</strong>. הקלאבים של הדומם זוכים בשתי הלקיחות האחרונות, מאוחר מדי.`),
+        ],
+      },
     };
   },
 

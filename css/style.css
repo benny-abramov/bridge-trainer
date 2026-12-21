@@ -1066,3 +1066,4 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .dl-deal .an-row { gap: .25rem; }
   .dl-deal .an-suit { width: 1.4rem; height: 1.4rem; font-size: .9rem; }
 }
+.pe-card.entry { background: var(--accent); color: var(--accent-text); border: 1.5px solid var(--accent); }
