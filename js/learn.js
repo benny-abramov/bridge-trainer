@@ -3563,15 +3563,15 @@ function dealExample(cfg) {
           <span>${counter}</span>
         </div>
         ${hand('E')}${hand('S')}
+        <p class="te-tally">${bidHtml(cfg.contract)} <span>${tally}</span> <span>${counter}</span></p>
+        <div class="pe-action">
+          ${n < order.length ? `<button class="btn te-card" type="button">${L('Next card', 'הקלף הבא')} ${L('▶', '◀')}</button>` : ''}
+          ${n < order.length && n % 4 !== 0 ? `<button class="btn secondary te-trick" type="button">${L('Finish the trick', 'סיום הלקיחה')}</button>` : ''}
+          ${!alt && n === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
+          ${n > 0 || alt ? `<button class="btn secondary te-reset" type="button">${L('↺ Start again', '↺ מההתחלה')}</button>` : ''}
+        </div>
       </div>
-      <p class="te-tally">${bidHtml(cfg.contract)} <span>${tally}</span> <span>${counter}</span></p>
-      <p class="pe-result${bad ? ' bad' : ''}">${note}</p>
-      <p class="pe-action">
-        ${n < order.length ? `<button class="btn te-card" type="button">${L('Next card', 'הקלף הבא')} ${L('▶', '◀')}</button>` : ''}
-        ${n < order.length && n % 4 !== 0 ? `<button class="btn secondary te-trick" type="button">${L('Finish the trick', 'סיום הלקיחה')}</button>` : ''}
-        ${!alt && n === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
-        ${n > 0 || alt ? `<button class="btn secondary te-reset" type="button">${L('↺ Start again', '↺ מההתחלה')}</button>` : ''}
-      </p>`;
+      <p class="pe-result${bad ? ' bad' : ''}">${note}</p>`;
     box.querySelector('.te-card')?.addEventListener('click', () => renderCards(box, n + 1, alt));
     box.querySelector('.te-trick')?.addEventListener('click', () => renderCards(box, Math.ceil(n / 4) * 4, alt));
     box.querySelector('.te-alt')?.addEventListener('click', () => renderCards(box, 0, cfg.alt));
@@ -3605,14 +3605,14 @@ function dealExample(cfg) {
         ${hand('N')}${hand('W')}
         <div class="te-center">${bidHtml(cfg.contract)}<span>${cfg.count.label}: <strong>${left}</strong></span></div>
         ${hand('E')}${hand('S')}
+        <p class="te-tally">${bidHtml(cfg.contract)} <span>${cfg.count.label}: <strong>${left}</strong></span></p>
+        <div class="pe-action">
+          ${!alt && next ? `<button class="btn te-next" type="button">${next.button}</button>` : ''}
+          ${!alt && step === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
+          ${alt || step > 0 ? `<button class="btn secondary te-reset" type="button">${L('↺ Back to the start', '↺ חזרה להתחלה')}</button>` : ''}
+        </div>
       </div>
-      <p class="te-tally">${bidHtml(cfg.contract)} <span>${cfg.count.label}: <strong>${left}</strong></span></p>
-      <p class="pe-result${alt ? ' bad' : ''}">${alt ? alt.note : cfg.steps[step].note}</p>
-      <p class="pe-action">
-        ${!alt && next ? `<button class="btn te-next" type="button">${next.button}</button>` : ''}
-        ${!alt && step === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
-        ${alt || step > 0 ? `<button class="btn secondary te-reset" type="button">${L('↺ Back to the start', '↺ חזרה להתחלה')}</button>` : ''}
-      </p>`;
+      <p class="pe-result${alt ? ' bad' : ''}">${alt ? alt.note : cfg.steps[step].note}</p>`;
     box.querySelector('.te-next')?.addEventListener('click', () => render(box, step + 1, null));
     box.querySelector('.te-alt')?.addEventListener('click', () => render(box, 0, cfg.alt));
     box.querySelector('.te-reset')?.addEventListener('click', () => render(box, 0, null));
