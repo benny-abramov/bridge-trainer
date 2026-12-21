@@ -846,6 +846,7 @@ const LESSONS_EN = [
         <li><strong>Count the defenders' trumps.</strong> With eight trumps between your hand and dummy, they hold five. Watch them follow, and stop once they're all gone: don't waste trumps you may need later.</li>
         <li><strong>Draw trumps early</strong>, before cashing winners in the side suits, unless you need dummy's trumps for ruffing (see below) or must first get rid of a fast loser.</li>
       </ul>
+      <div class="trump-example"></div>
       <h3>Developing suits</h3>
       <ul>
         <li><strong>Promotion:</strong> with K-Q-J, give up one trick to the ace and the other two cards become winners.</li>
@@ -1627,6 +1628,7 @@ const LESSONS_HE = [
         <li><strong>ספרו את השליטים של המגינים.</strong> עם שמונה שליטים ביד שלכם ובדומם, למגינים יש חמישה. עקבו אחריהם כשהם משרתים, ועצרו כשכולם יצאו: אל תבזבזו שליטים שאולי תצטרכו בהמשך.</li>
         <li><strong>הוציאו שליטים מוקדם</strong>, לפני שאתם לוקחים זוכים בסדרות הצד, אלא אם אתם צריכים את השליטים של הדומם לחיתוך (ראו בהמשך) או שקודם צריך להיפטר ממפסיד מהיר.</li>
       </ul>
+      <div class="trump-example"></div>
       <h3>פיתוח סדרות</h3>
       <ul>
         <li><strong>קידום:</strong> עם K-Q-J, מוסרים לקיחה אחת לאס, ושני הקלפים האחרים הופכים לזוכים.</li>
@@ -3236,6 +3238,79 @@ const PlanExample = (() => {
   return { mount: box => render(box, false) };
 })();
 
+// Lesson 15's drawing-trumps example: 4♠ by South with a 5-3 fit, the defenders' trumps 3-2.
+// "Draw trumps" plays the three rounds that take all their trumps; "Play hearts first" shows West
+// ruffing dummy's third heart.
+const TrumpExample = (() => {
+  const HANDS = {
+    N: { S: '873', H: 'AKQJ4', D: '952', C: '86' },
+    W: { S: '96', H: '62', D: 'AKQ73', C: 'KQJT' },
+    E: { S: 'T42', H: 'T985', D: 'JT', C: '5432' },
+    S: { S: 'AKQJ5', H: '73', D: '864', C: 'A97' },
+  };
+  // The cards played in each round of trumps, and in the hearts-first line (seat + suit + rank).
+  const ROUNDS = [['SSA', 'WS6', 'NS3', 'ES2'], ['SSK', 'WS9', 'NS7', 'ES4'], ['SSQ', 'WCT', 'NS8', 'EST']];
+  const HEARTS_FIRST = ['NHA', 'EH5', 'SH7', 'WH2', 'NHK', 'EH8', 'SH3', 'WH6', 'EH9', 'SC7'];
+  const rank = r => (r === 'T' ? '10' : r);
+
+  function render(box, step, ruff) {
+    const played = new Set(ruff ? HEARTS_FIRST : ROUNDS.slice(0, step).flat());
+    const cls = (seat, suit, r) => {
+      const k = seat + suit + r;
+      if (ruff && k === 'WS6') return 'ruff';
+      if (ruff && k === 'NHQ') return 'lost';
+      if (played.has(k)) return 'played';
+      if (seat === 'S' && suit === 'S') return 'sure'; // your five trump tricks (dummy's trumps just follow)
+      if (seat === 'N' && suit === 'H') return step === 3 ? 'sure' : 'potential';
+      if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+      return '';
+    };
+    const hand = (seat, name) => `<div class="pe-hand te-${seat}"><div class="pe-seat">${name}</div>${SUITS.map(z =>
+      `<div class="pe-line">${suitHtml(z)} <bdi dir="ltr">${[...HANDS[seat][z]].map(r => {
+        const c = cls(seat, z, r);
+        return c ? `<span class="pe-card ${c}">${rank(r)}</span>` : `<span class="pe-small">${rank(r)}</span>`;
+      }).join('') || '–'}</bdi></div>`).join('')}</div>`;
+    const left = ruff ? 4 : [5, 3, 1, 0][step];
+    const s = c => colorSuits(c);
+    const notes = [
+      L(`The defenders hold <strong>5 trumps</strong> (you and dummy have 8 of the 13). Each round of trumps takes one from each defender who still has one.`,
+        `למגינים יש <strong>5 שליטים</strong> (לכם ולדומם יש 8 מתוך 13). כל סיבוב שליטים לוקח שליט אחד מכל מגן שעוד יש לו.`),
+      L(`<strong>Round 1:</strong> ${s('♠A')}. West plays the ${s('♠6')} and East the ${s('♠2')}: the defenders have <strong>3 trumps</strong> left.`,
+        `<strong>סיבוב 1:</strong> ${s('♠A')}. מערב משחק את ה-${s('♠6')} ומזרח את ה-${s('♠2')}: למגינים נשארו <strong>3 שליטים</strong>.`),
+      L(`<strong>Round 2:</strong> ${s('♠K')}. West's ${s('♠9')} and East's ${s('♠4')} fall: <strong>1 trump</strong> left, East's ${s('♠10')}.`,
+        `<strong>סיבוב 2:</strong> ${s('♠K')}. ה-${s('♠9')} של מערב וה-${s('♠4')} של מזרח נופלים: נשאר <strong>שליט אחד</strong>, ה-${s('♠10')} של מזרח.`),
+      L(`<strong>Round 3:</strong> ${s('♠Q')}. West has no trumps left and discards a club; East's ${s('♠10')} falls. <strong>All 5 of the defenders' trumps are gone.</strong> Now run dummy's hearts: the ${s('♥A-K-Q-J-4')} are all winners, and nobody can ruff them. 5 trumps + 5 hearts = <strong>10 tricks</strong>.`,
+        `<strong>סיבוב 3:</strong> ${s('♠Q')}. למערב לא נשארו שליטים והוא משליך קלאב; ה-${s('♠10')} של מזרח נופל. <strong>כל 5 השליטים של המגינים יצאו.</strong> עכשיו ממשו את ההארט של הדומם: ${s('♥A-K-Q-J-4')} כולם זוכים, ואף אחד לא יכול לחתוך אותם. ${ltr('5 + 5 = 10')}: 5 שליטים ו-5 הארט, <strong>10 לקיחות</strong>.`),
+    ];
+    const ruffNote = L(
+      `<strong>Hearts first, without drawing trumps:</strong> the ${s('♥A')} and ${s('♥K')} win, but West had only two hearts. On the ${s('♥Q')} West <strong>ruffs</strong> with the ${s('♠6')}, and your winner is lost. With their three diamonds that's four tricks for the defenders: <strong>down one</strong>. Draw trumps first, so the defenders have none left to ruff with.`,
+      `<strong>הארט קודם, בלי להוציא שליטים:</strong> ה-${s('♥A')} וה-${s('♥K')} זוכים, אבל למערב היו רק שני הארט. על ה-${s('♥Q')} מערב <strong>חותך</strong> עם ה-${s('♠6')}, והזוכה שלכם אבד. עם שלושת הדיאמונדים שלהם, למגינים יש ארבע לקיחות: <strong>נפילה של לקיחה אחת</strong>. הוציאו שליטים קודם, כדי שלמגינים לא יישארו שליטים לחתוך בהם.`);
+    box.innerHTML = `
+      <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${L(
+        `You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You have five trumps and dummy has five hearts; the defenders can take only their three top diamonds.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. יש לכם חמישה שליטים ולדומם חמישה הארט; המגינים יכולים לקחת רק את שלושת הדיאמונדים הגבוהים שלהם.`)}</p>
+      <p class="pe-legend"><span class="pe-card sure">A</span> ${L('sure trick', 'לקיחה בטוחה')} <span class="pe-card potential">K</span> ${L('a winner once trumps are drawn', 'זוכה אחרי הוצאת השליטים')} <span class="pe-card danger">9</span> ${L("defenders' trump", 'שליט של המגינים')}</p>
+      <div class="te-table">
+        ${hand('N', L('North (dummy)', 'צפון (דומם)'))}
+        ${hand('W', L('West', 'מערב'))}
+        <div class="te-center">${bidHtml('4S')}<span>${L('Defenders\' trumps left', 'שליטים שנשארו למגינים')}: <strong>${left}</strong></span></div>
+        ${hand('E', L('East', 'מזרח'))}
+        ${hand('S', L('South (you)', 'דרום (אתם)'))}
+      </div>
+      <p class="pe-result${ruff ? ' bad' : ''}">${ruff ? ruffNote : notes[step]}</p>
+      <p class="pe-action">
+        ${!ruff && step < 3 ? `<button class="btn te-draw" type="button">${L(`Draw trumps: round ${step + 1} of 3`, `הוצאת שליטים: סיבוב ${step + 1} מתוך 3`)}</button>` : ''}
+        ${!ruff && step === 0 ? `<button class="btn secondary te-ruff" type="button">${L('What if you play hearts first?', 'ומה אם משחקים הארט קודם?')}</button>` : ''}
+        ${ruff || step > 0 ? `<button class="btn secondary te-reset" type="button">${L('↺ Back to the start', '↺ חזרה להתחלה')}</button>` : ''}
+      </p>`;
+    box.querySelector('.te-draw')?.addEventListener('click', () => render(box, step + 1, false));
+    box.querySelector('.te-ruff')?.addEventListener('click', () => render(box, 0, true));
+    box.querySelector('.te-reset')?.addEventListener('click', () => render(box, 0, false));
+  }
+
+  return { mount: box => render(box, 0, false) };
+})();
+
 const Learn = (() => {
   let index = Math.min(Math.max(Number(Saved.get('lesson')) || 0, 0), LESSONS.length - 1);
 
@@ -3307,6 +3382,7 @@ const Learn = (() => {
     document.querySelectorAll('#lesson-body .auction-picture').forEach(AuctionPicture.mount);
     document.querySelectorAll('#lesson-body .trick-picture').forEach(TrickPicture.mount);
     document.querySelectorAll('#lesson-body .plan-example').forEach(PlanExample.mount);
+    document.querySelectorAll('#lesson-body .trump-example').forEach(TrumpExample.mount);
     document.querySelectorAll('#lesson-body [data-opening]').forEach(b => b.addEventListener('click', () => OpeningExamples.show(b.dataset.opening, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-overcall]').forEach(b => b.addEventListener('click', () => OvercallExamples.show(b.dataset.overcall, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-response]').forEach(b => b.addEventListener('click', () => ResponseExamples.show(b.dataset.response, b.innerHTML)));
