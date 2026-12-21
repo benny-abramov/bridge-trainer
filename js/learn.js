@@ -3732,16 +3732,17 @@ const DEAL_EXAMPLES = {
       count: { seats: ['N'], suit: 'S', label: L("Dummy's trumps left", 'שליטים שנשארו לדומם') },
       intro: L(`<strong>A 4-4 fit.</strong> You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. Sure tricks: four trumps, the ${s('♥A-K')}, the ${s('♦A')} and the ${s('♣A-K')}: <strong>9</strong>. The tenth: your ${s('♥3')} is a loser, but dummy has only two hearts. Ruff it in dummy.`,
         `<strong>התאמה 4-4.</strong> אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. לקיחות בטוחות: ארבעה שליטים, ${s('♥A-K')}, ה-${s('♦A')} ו-${s('♣A-K')}: <strong>9</strong>. העשירית: ה-${s('♥3')} שלכם מפסיד, אבל לדומם יש רק שני הארט. חתכו אותו בדומם.`),
-      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '3', L('a loser to ruff in dummy', 'מפסיד לחיתוך בדומם')], ['danger', '9', L("defenders' trump", 'שליט של המגינים')]],
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '3', L('a loser to ruff in dummy', 'מפסיד לחיתוך בדומם')], ['danger', '9', L("defenders' trump", 'שליט של המגינים')], ['loser', '6', L("a loser you can't avoid", 'מפסיד שאי אפשר להימנע ממנו')]],
       mark: (seat, suit, r) => {
         if (seat === 'S' && suit === 'S') return 'sure';
         if (seat === 'S' && suit === 'H') return r === '3' ? 'potential' : 'sure';
         if (seat === 'N' && ((suit === 'D' && r === 'A') || (suit === 'C' && 'AK'.includes(r)))) return 'sure';
         if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+        if (seat === 'S' && ((suit === 'D' && '64'.includes(r)) || (suit === 'C' && r === '5'))) return 'loser';
       },
       startNote: L(`Press <strong>Next card</strong> to play the hand one card at a time. Watch dummy's trumps in the middle.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד קלף אחרי קלף. שימו לב לשליטים של הדומם באמצע.`),
       tricks: [
-        T(['WDK', 'NDA', 'ED5', 'SD4'], `West leads the ${s('♦K')} and dummy wins the ${s('♦A')}.`, `מערב מוביל את ה-${s('♦K')} והדומם זוכה ב-${s('♦A')}.`),
+        T(['WDK', 'NDA', 'ED5', 'SD8'], `West leads the ${s('♦K')} and dummy wins the ${s('♦A')}.`, `מערב מוביל את ה-${s('♦K')} והדומם זוכה ב-${s('♦A')}.`),
         T(['NS3', 'ES8', 'SSA', 'WS6'], `Draw trumps: round 1.`, `הוצאת שליטים: סיבוב 1.`),
         T(['SSK', 'WS7', 'NS4', 'ES9'], `Round 2: East's trumps are gone.`, `סיבוב 2: למזרח נגמרו השליטים.`),
         T(['SSQ', 'WST', 'NS5', 'EH2'], `Round 3 takes West's last trump. With a 4-4 fit, dummy still has <strong>one trump</strong>, the ${s('♠J')}: enough for the ruff.`,
@@ -3750,12 +3751,12 @@ const DEAL_EXAMPLES = {
         T(['SHK', 'WH9', 'NH7', 'EH5'], `The ${s('♥K')}. Dummy has no hearts left.`, `ה-${s('♥K')}. לדומם לא נשארו הארט.`),
         T(['SH3', 'WHT', 'NSJ', 'EHQ'], `Lead the ${s('♥3')} and <strong>ruff it in dummy</strong> with the ${s('♠J')}. Your loser became a winner: that's the tenth trick.`,
           `הובילו את ה-${s('♥3')} ו<strong>חתכו אותו בדומם</strong> עם ה-${s('♠J')}. המפסיד שלכם הפך לזוכה: זו הלקיחה העשירית.`),
-        T(['NCA', 'EC2', 'SC5', 'WC3'], `The ${s('♣A')}.`, `ה-${s('♣A')}.`),
+        T(['NCA', 'EC2', 'SC9', 'WC3'], `The ${s('♣A')}.`, `ה-${s('♣A')}.`),
         T(['NCK', 'ECT', 'SC7', 'WC6'], `The ${s('♣K')}.`, `ה-${s('♣K')}.`),
         T(['ND3', 'ED7', 'SD6', 'WDQ'], `Now you give up the tricks you must lose: West wins the ${s('♦Q')}.`, `עכשיו אתם מוסרים את הלקיחות שאתם חייבים להפסיד: מערב זוכה ב-${s('♦Q')}.`),
-        T(['WDJ', 'ND2', 'ED9', 'SD8'], `And the ${s('♦J')}.`, `וב-${s('♦J')}.`),
+        T(['WDJ', 'ND2', 'ED9', 'SD4'], `And the ${s('♦J')}.`, `וב-${s('♦J')}.`),
         T(['WDT', 'NC4', 'ECJ', 'SS2'], `You ruff the ${s('♦10')} with your last trump.`, `אתם חותכים את ה-${s('♦10')} עם השליט האחרון שלכם.`),
-        T(['SC9', 'WHJ', 'NC8', 'ECQ'], `East wins the last club. <strong>10 tricks</strong>: ${bidHtml('4S')} made, thanks to the heart ruff in dummy.`,
+        T(['SC5', 'WHJ', 'NC8', 'ECQ'], `East wins the last club. <strong>10 tricks</strong>: ${bidHtml('4S')} made, thanks to the heart ruff in dummy.`,
           `מזרח זוכה בקלאב האחרון. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע, בזכות חיתוך ההארט בדומם.`),
       ],
     };
@@ -4226,21 +4227,22 @@ const DEAL_EXAMPLES = {
       count: { seats: ['N'], suit: 'S', label: L("Dummy's trumps left", 'שליטים שנשארו לדומם') },
       intro: L(`<strong>A 5-3 fit.</strong> You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You must lose the ${s('♠A')} and two diamonds, so you can't also lose the ${s('♥3')}: ruff it in dummy. But dummy has only <strong>three trumps</strong>, and the defenders have five: if you draw three rounds first, dummy has none left. <strong>Ruff first, then draw trumps.</strong>`,
         `<strong>התאמה 5-3.</strong> אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. אתם חייבים להפסיד את ה-${s('♠A')} ושני דיאמונדים, ולכן אסור להפסיד גם את ה-${s('♥3')}: חתכו אותו בדומם. אבל לדומם יש רק <strong>שלושה שליטים</strong>, ולמגינים חמישה: אם תוציאו קודם שלושה סיבובים, לדומם לא יישאר שליט. <strong>קודם חותכים, אחר כך מוציאים שליטים.</strong>`),
-      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '3', L('a loser to ruff in dummy', 'מפסיד לחיתוך בדומם')], ['danger', 'A', L("defenders' trump", 'שליט של המגינים')]],
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '3', L('a loser to ruff in dummy', 'מפסיד לחיתוך בדומם')], ['danger', 'A', L("defenders' trump", 'שליט של המגינים')], ['loser', '6', L("a loser you can't avoid", 'מפסיד שאי אפשר להימנע ממנו')]],
       mark: (seat, suit, r) => {
         if (seat === 'S' && suit === 'H') return r === '3' ? 'potential' : 'sure';
         if (seat === 'N' && ((suit === 'D' && r === 'A') || (suit === 'C' && 'AK'.includes(r)))) return 'sure';
         if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+        if (seat === 'S' && suit === 'D' && '64'.includes(r)) return 'loser';
       },
       startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you draw trumps first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מוציאים שליטים קודם.`),
       tricks: [
-        T(['WDK', 'NDA', 'ED5', 'SD4'], `West leads the ${s('♦K')} and dummy wins the ${s('♦A')}.`, `מערב מוביל את ה-${s('♦K')} והדומם זוכה ב-${s('♦A')}.`),
+        T(['WDK', 'NDA', 'ED5', 'SD8'], `West leads the ${s('♦K')} and dummy wins the ${s('♦A')}.`, `מערב מוביל את ה-${s('♦K')} והדומם זוכה ב-${s('♦A')}.`),
         T(['NH6', 'EH2', 'SHA', 'WH8'], `<strong>Don't touch trumps yet.</strong> A heart to the ${s('♥A')}.`, `<strong>אל תיגעו עדיין בשליטים.</strong> הארט ל-${s('♥A')}.`),
         T(['SHK', 'WH9', 'NH7', 'EH4'], `The ${s('♥K')}. Dummy has no hearts left.`, `ה-${s('♥K')}. לדומם לא נשארו הארט.`),
         T(['SH3', 'WHT', 'NS4', 'EH5'], `Lead the ${s('♥3')} and <strong>ruff it in dummy</strong>. The loser is gone.`, `הובילו את ה-${s('♥3')} ו<strong>חתכו אותו בדומם</strong>. המפסיד נעלם.`),
         T(['NS5', 'ES6', 'SSK', 'WSA'], `<strong>Now</strong> draw trumps. West wins the ${s('♠A')}.`, `<strong>עכשיו</strong> מוציאים שליטים. מערב זוכה ב-${s('♠A')}.`),
         T(['WDQ', 'ND2', 'ED7', 'SD6'], `West cashes the ${s('♦Q')}.`, `מערב מממש את ה-${s('♦Q')}.`),
-        T(['WDJ', 'ND3', 'ED9', 'SD8'], `And the ${s('♦J')}: that's three tricks for the defenders, and the last one.`, `וגם את ה-${s('♦J')}: שלוש לקיחות למגינים, וזו האחרונה.`),
+        T(['WDJ', 'ND3', 'ED9', 'SD4'], `And the ${s('♦J')}: that's three tricks for the defenders, and the last one.`, `וגם את ה-${s('♦J')}: שלוש לקיחות למגינים, וזו האחרונה.`),
         T(['WC3', 'NCA', 'EC5', 'SC7'], `West switches to a club; dummy wins the ${s('♣A')}.`, `מערב עובר לקלאב; הדומם זוכה ב-${s('♣A')}.`),
         T(['NS7', 'EST', 'SSQ', 'WS9'], `Back to drawing trumps: East's last trump falls.`, `חזרה להוצאת שליטים: השליט האחרון של מזרח נופל.`),
         T(['SC9', 'WC6', 'NCK', 'ECT'], `The ${s('♣K')}.`, `ה-${s('♣K')}.`),
@@ -4253,7 +4255,7 @@ const DEAL_EXAMPLES = {
         button: L('What if you draw trumps first?', 'ומה אם מוציאים שליטים קודם?'),
         startNote: L(`This time you draw trumps first. Press <strong>Next card</strong>.`, `הפעם אתם מוציאים שליטים קודם. לחצו על <strong>הקלף הבא</strong>.`),
         tricks: [
-          T(['WDK', 'NDA', 'ED5', 'SD4'], `Dummy wins the ${s('♦A')}.`, `הדומם זוכה ב-${s('♦A')}.`),
+          T(['WDK', 'NDA', 'ED5', 'SD8'], `Dummy wins the ${s('♦A')}.`, `הדומם זוכה ב-${s('♦A')}.`),
           T(['NS4', 'ES6', 'SSK', 'WSA'], `You start drawing trumps. West wins the ${s('♠A')} and returns a trump.`, `אתם מתחילים להוציא שליטים. מערב זוכה ב-${s('♠A')} ומחזיר שליט.`),
           T(['WS9', 'NS5', 'EST', 'SSQ'], `Round 2: dummy has one trump left.`, `סיבוב 2: לדומם נשאר שליט אחד.`),
           T(['SSJ', 'WS8', 'NS7', 'EC5'], `Round 3 takes the defenders' last trump, but <strong>also dummy's last trump</strong>.`, `סיבוב 3 לוקח את השליט האחרון של המגינים, אבל <strong>גם את השליט האחרון של הדומם</strong>.`),
@@ -4261,7 +4263,7 @@ const DEAL_EXAMPLES = {
           T(['SHK', 'WH9', 'NH7', 'EH4'], `The ${s('♥K')}.`, `ה-${s('♥K')}.`),
           T(['SH3', 'WHT', 'NC2', 'EHQ'], `The ${s('♥3')}: dummy has no trump to ruff it with, and East wins the ${s('♥Q')}.`, `ה-${s('♥3')}: לדומם אין שליט לחתוך בו, ומזרח זוכה ב-${s('♥Q')}.`),
           T(['ED7', 'SD6', 'WDQ', 'ND2'], `East leads a diamond: West wins the ${s('♦Q')}.`, `מזרח מוביל דיאמונד: מערב זוכה ב-${s('♦Q')}.`),
-          T(['WDJ', 'ND3', 'ED9', 'SD8'], `And the ${s('♦J')}: <strong>four tricks</strong> for the defenders, <strong>down one</strong>. With a 5-3 fit, ruff before you draw three rounds of trumps.`,
+          T(['WDJ', 'ND3', 'ED9', 'SD4'], `And the ${s('♦J')}: <strong>four tricks</strong> for the defenders, <strong>down one</strong>. With a 5-3 fit, ruff before you draw three rounds of trumps.`,
             `וגם ב-${s('♦J')}: <strong>ארבע לקיחות</strong> למגינים, <strong>נפילה של לקיחה אחת</strong>. בהתאמה 5-3, חתכו לפני שמוציאים שלושה סיבובי שליטים.`),
         ],
       },

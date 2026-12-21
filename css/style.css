@@ -299,6 +299,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .tr-N { grid-area: n; } .tr-W { grid-area: w; } .tr-E { grid-area: e; } .tr-S { grid-area: s; }
 .pe-card.danger { background: var(--bad-soft); color: var(--bad); border: 1.5px solid var(--bad); }
 .pe-card.played { background: none; color: var(--muted); border: 1.5px solid transparent; opacity: .45; text-decoration: line-through; }
+.pe-card.loser { background: color-mix(in srgb, var(--muted) 14%, var(--surface)); color: var(--muted); border: 1.5px dashed var(--muted); }
 .pe-card.ruff { background: var(--bad); color: var(--surface); border: 1.5px solid var(--bad); }
 .pe-result.bad { background: var(--bad-soft); }
 .pe-action { display: flex; flex-wrap: wrap; gap: .5rem; }
