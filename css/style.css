@@ -214,6 +214,32 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .update-close { background: none; border: none; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: .2rem .4rem; }
 .lesson-return { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1rem; padding: .6rem .9rem; border-radius: 12px; background: var(--accent-soft); }
 .lesson-return-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* Lesson 15's planning example (PlanExample in learn.js). */
+.plan-example { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.pe-title { margin-top: 0; }
+.pe-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; font-size: .9rem; color: var(--muted); }
+.pe-table { max-width: 460px; }
+.pe-table td, .pe-table th { text-align: center; }
+.pe-table td:nth-child(2), .pe-table td:nth-child(3) { font-family: ui-monospace, Consolas, monospace; letter-spacing: .06em; font-size: 1.05rem; white-space: nowrap; }
+.pe-table .total td { font-weight: 700; }
+.pe-table .total td:first-child { text-align: start; }
+.pe-num { font-weight: 700; }
+.pe-key td { background: color-mix(in srgb, var(--hint) 12%, transparent); }
+.pe-small { color: var(--muted); padding: 0 .1rem; }
+.pe-card { display: inline-block; min-width: 1.35em; margin: 0 .08rem; padding: 0 .15rem; border-radius: 5px; font-weight: 800; text-align: center; font-family: ui-monospace, Consolas, monospace; }
+.pe-card.sure { background: var(--good-soft); color: var(--good); border: 1.5px solid var(--good); }
+.pe-card.potential { background: color-mix(in srgb, var(--hint) 22%, var(--surface)); color: var(--text); border: 1.5px dashed var(--hint); }
+.pe-card.lost { background: none; color: var(--muted); border: 1.5px solid var(--border); text-decoration: line-through; }
+.pe-steps li { margin: .45rem 0; }
+.pe-result { padding: .6rem .8rem; border-radius: 10px; background: var(--good-soft); }
+@media (max-width: 560px) {
+  .plan-example { padding: .7rem .6rem; }
+  .pe-table th, .pe-table td { padding: .35rem .3rem; font-size: .85rem; }
+  .pe-table td:nth-child(2), .pe-table td:nth-child(3) { font-size: .9rem; letter-spacing: 0; }
+  .pe-card { margin: 0; padding: 0 .1rem; min-width: 1.2em; }
+  .pe-table th { font-size: .78rem; }
+}
+
 /* A lesson in parts (Learn.splitParts): the pill bar sticks under the top bar. */
 .part-bar {
   position: sticky; top: var(--topbar-h, 0); z-index: 5;

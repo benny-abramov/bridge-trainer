@@ -839,6 +839,7 @@ const LESSONS_EN = [
         <li><strong>Compare with the target</strong>: how many more tricks do you need?</li>
         <li><strong>Choose how to find them</strong>, using the techniques below.</li>
       </ol>
+      <div class="plan-example"></div>
       <h3>Drawing trumps</h3>
       <ul>
         <li>In a trump contract the defenders' trumps are a danger: they can <strong>ruff your winners</strong>. <em>Drawing trumps</em> means leading trumps until the defenders have none left, so your winners in the other suits are safe.</li>
@@ -1619,6 +1620,7 @@ const LESSONS_HE = [
         <li><strong>השוו ליעד</strong>: כמה לקיחות עוד חסרות?</li>
         <li><strong>בחרו איך להשיג אותן</strong>, בעזרת הטכניקות שלמטה.</li>
       </ol>
+      <div class="plan-example"></div>
       <h3>הוצאת שליטים</h3>
       <ul>
         <li>בחוזה שליט, השליטים של המגינים מסוכנים: הם יכולים <strong>לחתוך את הזוכים שלכם</strong>. <em>הוצאת שליטים</em> פירושה להוביל שליטים עד שלמגינים לא נשאר אף שליט, וכך הזוכים שלכם בסדרות האחרות בטוחים.</li>
@@ -3174,6 +3176,57 @@ const AuctionDemo = (() => {
   return { mount };
 })();
 
+// Lesson 15's planning example (3NT): the sure tricks and the potential tricks in ♦K-Q-J, and a
+// button that leads the ♦K so the defenders' ♦A takes it and the ♦Q-J become sure tricks.
+const PlanExample = (() => {
+  // Per suit: North's and South's cards, and which of them are sure (s) or potential (p) tricks.
+  const ROWS = [
+    { suit: 'S', north: '6532', south: 'AK4', sure: { south: 'AK' } },
+    { suit: 'H', north: 'A64', south: 'K752', sure: { north: 'A', south: 'K' } },
+    { suit: 'D', north: 'KQJ', south: '873', potential: { north: 'KQJ' } },
+    { suit: 'C', north: 'Q62', south: 'AK5', sure: { north: 'Q', south: 'AK' } },
+  ];
+
+  function cards(row, side, after) {
+    return `<bdi dir="ltr">${[...row[side]].map(r => {
+      let cls = (row.sure?.[side] || '').includes(r) ? 'sure' : (row.potential?.[side] || '').includes(r) ? 'potential' : '';
+      if (after && cls === 'potential') cls = r === 'K' ? 'lost' : 'sure'; // the ♦K is lost to the ♦A
+      return cls ? `<span class="pe-card ${cls}">${r}</span>` : `<span class="pe-small">${r}</span>`;
+    }).join('')}</bdi>`;
+  }
+
+  function render(box, after) {
+    const sureOf = row => (row.sure?.north || '').length + (row.sure?.south || '').length + (after && row.potential ? 2 : 0);
+    const potOf = row => (!after && row.potential ? 2 : 0); // K-Q-J: the ace takes one, two are left
+    const sure = ROWS.reduce((n, r) => n + sureOf(r), 0), pot = ROWS.reduce((n, r) => n + potOf(r), 0);
+    const dK = colorSuits('♦K'), dA = colorSuits('♦A'), dQJ = colorSuits('♦Q-J'), dKQJ = colorSuits('♦K-Q-J');
+    box.innerHTML = `
+      <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>.`, `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>.`)}</p>
+      <p class="pe-legend"><span class="pe-card sure">A</span> ${L('sure trick', 'לקיחה בטוחה')} <span class="pe-card potential">K</span> ${L('potential trick', 'לקיחה פוטנציאלית')}${after ? ` <span class="pe-card lost">K</span> ${L('lost to the ace', 'הפסיד לאס')}` : ''}</p>
+      <table class="tbl pe-table">
+        <tr><th></th><th>${L('North (dummy)', 'צפון (דומם)')}</th><th>${L('South (you)', 'דרום (אתם)')}</th><th>${L('Sure', 'בטוחות')}</th><th>${L('Potential', 'פוטנציאל')}</th></tr>
+        ${ROWS.map(r => `<tr${r.potential ? ' class="pe-key"' : ''}><td>${suitHtml(r.suit)}</td><td>${cards(r, 'north', after)}</td><td>${cards(r, 'south', after)}</td><td class="pe-num">${sureOf(r)}</td><td class="pe-num">${potOf(r) || '–'}</td></tr>`).join('')}
+        <tr class="total"><td colspan="3">${L('Total', 'סה"כ')}</td><td class="pe-num">${sure}</td><td class="pe-num">${pot || '–'}</td></tr>
+      </table>
+      <ol class="pe-steps">
+        <li><strong>${L('Count your sure tricks', 'ספרו את הלקיחות הבטוחות')}:</strong> ${L(
+          `${colorSuits('♠A-K')}, ${colorSuits('♥A-K')} and ${colorSuits('♣A-K-Q')}: ${ltr('2 + 2 + 3 = <strong>7</strong>')}.`,
+          `${colorSuits('♠A-K')}, ${colorSuits('♥A-K')} ו-${colorSuits('♣A-K-Q')}: ${ltr('2 + 2 + 3 = <strong>7</strong>')}.`)}</li>
+        <li><strong>${L('Compare with the target', 'השוו ליעד')}:</strong> ${L('you need 9, so you need <strong>2 more</strong>.', 'אתם צריכים 9, ולכן חסרות <strong>עוד 2</strong>.')}</li>
+        <li><strong>${L('Choose how to find them', 'בחרו איך להשיג אותן')}:</strong> ${L(
+          `the ${dKQJ} are <strong>potential tricks</strong>: not winners yet, because the defenders have the ${dA}. Lead the ${dK} to <strong>force out the ace</strong>. The ${dA} takes one trick, and then the ${dQJ} are the highest diamonds left: two <strong>sure tricks</strong>.`,
+          `ה-${dKQJ} הן <strong>לקיחות פוטנציאליות</strong>: עדיין לא זוכות, כי ה-${dA} אצל המגינים. הובילו את ה-${dK} כדי <strong>להוציא את האס</strong>. ה-${dA} לוקח לקיחה אחת, ואז ה-${dQJ} הם הדיאמונדים הגבוהים שנשארו: שתי <strong>לקיחות בטוחות</strong>.`)}</li>
+      </ol>
+      <p class="pe-action"><button class="btn${after ? ' secondary' : ''} pe-play" type="button">${after ? L('↺ Back to the start', '↺ חזרה להתחלה') : L(`Lead the ${dK}`, `הובילו את ה-${dK}`)}</button></p>
+      ${after ? `<p class="pe-result">${L(
+        `The defenders won the ${dA}. Now the ${dQJ} are winners: <strong>${ltr('7 + 2 = 9')} sure tricks</strong>, enough for ${bidHtml('3N')}. Do this early, as soon as you win the first trick, while your aces and kings still stop the defenders' suits.`,
+        `המגינים זכו ב-${dA}. עכשיו ה-${dQJ} זוכים: <strong>${ltr('7 + 2 = 9')} לקיחות בטוחות</strong>, מספיק ל-${bidHtml('3N')}. עשו את זה מוקדם, מיד כשאתם זוכים בלקיחה הראשונה, כל עוד האסים והמלכים שלכם עוצרים את הסדרות של המגינים.`)}</p>` : ''}`;
+    box.querySelector('.pe-play').addEventListener('click', () => render(box, !after));
+  }
+
+  return { mount: box => render(box, false) };
+})();
+
 const Learn = (() => {
   let index = Math.min(Math.max(Number(Saved.get('lesson')) || 0, 0), LESSONS.length - 1);
 
@@ -3244,6 +3297,7 @@ const Learn = (() => {
     document.querySelectorAll('#lesson-body .roles-demo').forEach(RolesDemo.mount);
     document.querySelectorAll('#lesson-body .auction-picture').forEach(AuctionPicture.mount);
     document.querySelectorAll('#lesson-body .trick-picture').forEach(TrickPicture.mount);
+    document.querySelectorAll('#lesson-body .plan-example').forEach(PlanExample.mount);
     document.querySelectorAll('#lesson-body [data-opening]').forEach(b => b.addEventListener('click', () => OpeningExamples.show(b.dataset.opening, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-overcall]').forEach(b => b.addEventListener('click', () => OvercallExamples.show(b.dataset.overcall, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-response]').forEach(b => b.addEventListener('click', () => ResponseExamples.show(b.dataset.response, b.innerHTML)));
