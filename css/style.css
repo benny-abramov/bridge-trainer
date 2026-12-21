@@ -297,9 +297,20 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .pe-card.ruff { background: var(--bad); color: var(--surface); border: 1.5px solid var(--bad); }
 .pe-result.bad { background: var(--bad-soft); }
 .pe-action { display: flex; flex-wrap: wrap; gap: .5rem; }
+.te-tally { display: none; } /* a phone's one-line stand-in for the middle box */
 @media (max-width: 620px) {
-  .deal-example { padding: .7rem .5rem; }
-  .te-table { grid-template-columns: repeat(2, auto); grid-template-areas: "a a" "n n" "c c" "w e" "s s"; justify-items: center; }
+  /* No middle box: the trick's cards are highlighted in the hands, the score is one line, and the
+     buttons come right under the hands, above the explanation. */
+  .deal-example { display: flex; flex-direction: column; padding: .7rem .5rem; }
+  .deal-example > .pe-result { order: 1; }
+  .deal-example .te-center { display: none; }
+  .te-tally { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .2rem .8rem; margin: 0 0 .5rem; font-size: .85rem; color: var(--muted); }
+  .te-tally > bdi:first-child { font-size: 1rem; font-weight: 700; color: var(--text); }
+  .te-tally strong { color: var(--text); }
+  .deal-example .pe-action { margin-top: 0; }
+  .pe-card.on-table { opacity: 1; text-decoration: none; color: var(--text); background: var(--accent-soft); border: 1.5px solid var(--accent); }
+  .pe-card.trick-win { box-shadow: 0 0 0 2px var(--hint); }
+  .te-table { grid-template-columns: repeat(2, auto); grid-template-areas: "a a" "n n" "w e" "s s"; justify-items: center; }
   .te-table .ex-auction { justify-self: center; }
   .te-center { flex-direction: row; font-size: 1.05rem; padding: .35rem .8rem; }
   .deal-example .pe-hand { min-width: 9rem; padding: .4rem .5rem; }

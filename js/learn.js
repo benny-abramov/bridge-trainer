@@ -3528,7 +3528,11 @@ function dealExample(cfg) {
     const win = onTable.length === 4 ? winner(onTable) : null;
     const left = (cfg.count.seats || ['W', 'E']).reduce((c, seat) => c + [...cfg.hands[seat][cfg.count.suit]].filter(r => !played.has(seat + cfg.count.suit + r)).length, 0);
     const ctx = { left, played, n };
-    const cls = (seat, suit, r) => (played.has(seat + suit + r) ? 'played' : cfg.mark(seat, suit, r, ctx) || '');
+    const cls = (seat, suit, r) => {
+      const k = seat + suit + r;
+      if (onTable.includes(k)) return 'played on-table' + (k === win ? ' trick-win' : ''); // highlighted in the hand on a phone
+      return played.has(k) ? 'played' : cfg.mark(seat, suit, r, ctx) || '';
+    };
     const hand = seat => `<div class="pe-hand te-${seat}"><div class="pe-seat">${cfg.names[seat]}</div>${SUITS.map(z =>
       `<div class="pe-line">${suitHtml(z)} <bdi dir="ltr">${[...cfg.hands[seat][z]].map(r => {
         const c = cls(seat, z, r);
@@ -3540,6 +3544,8 @@ function dealExample(cfg) {
     };
     const note = t >= 0 ? `<strong>${L(`Trick ${t + 1}`, `לקיחה ${t + 1}`)}:</strong> ${tricks[t].note}` : (alt || cfg).startNote;
     const bad = alt && n === order.length && !alt.good; // a wrong line ends in red
+    const tally = `${L('Tricks', 'לקיחות')}: ${L('N-S', 'צפון-דרום')} <strong>${won.ns}</strong> · ${L('E-W', 'מזרח-מערב')} <strong>${won.ew}</strong>`;
+    const counter = `${cfg.count.label}: <strong>${left}</strong>`;
     box.innerHTML = `
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${cfg.intro}</p>
       <p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-card ${c}">${r}</span> ${text}`).join(' ')}</p>
@@ -3549,11 +3555,12 @@ function dealExample(cfg) {
         <div class="te-center tr-center">
           <span class="tr-contract">${bidHtml(cfg.contract)}</span>
           <div class="tr-trick">${['N', 'W', 'E', 'S'].map(slot).join('')}</div>
-          <span>${L('Tricks', 'לקיחות')}: ${L('N-S', 'צפון-דרום')} <strong>${won.ns}</strong> · ${L('E-W', 'מזרח-מערב')} <strong>${won.ew}</strong></span>
-          <span>${cfg.count.label}: <strong>${left}</strong></span>
+          <span>${tally}</span>
+          <span>${counter}</span>
         </div>
         ${hand('E')}${hand('S')}
       </div>
+      <p class="te-tally">${bidHtml(cfg.contract)} <span>${tally}</span> <span>${counter}</span></p>
       <p class="pe-result${bad ? ' bad' : ''}">${note}</p>
       <p class="pe-action">
         ${n < order.length ? `<button class="btn te-card" type="button">${L('Next card', 'הקלף הבא')} ${L('▶', '◀')}</button>` : ''}
@@ -3595,6 +3602,7 @@ function dealExample(cfg) {
         <div class="te-center">${bidHtml(cfg.contract)}<span>${cfg.count.label}: <strong>${left}</strong></span></div>
         ${hand('E')}${hand('S')}
       </div>
+      <p class="te-tally">${bidHtml(cfg.contract)} <span>${cfg.count.label}: <strong>${left}</strong></span></p>
       <p class="pe-result${alt ? ' bad' : ''}">${alt ? alt.note : cfg.steps[step].note}</p>
       <p class="pe-action">
         ${!alt && next ? `<button class="btn te-next" type="button">${next.button}</button>` : ''}
