@@ -971,6 +971,7 @@ const LESSONS_EN = [
         <li>Count: if the defenders have eight cards in the suit and the leader has five, holding up twice leaves the other defender with none.</li>
         <li>Hold up when the defender who can get the lead is the one you're exhausting, and when you can afford to give up those tricks.</li>
       </ul>
+      <div class="deal-example" data-deal="holdup"></div>
       <p class="part-practice" data-topic="holdup"></p>
       <h3 data-key="duck">Ducking</h3>
       <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
@@ -1873,6 +1874,7 @@ const LESSONS_HE = [
         <li>ספרו: אם למגינים יש שמונה קלפים בסדרה ולמוביל יש חמישה, השהיה פעמיים משאירה את המגן השני בלי קלפים בסדרה.</li>
         <li>השהו כשהמגן שיכול לקבל את ההובלה הוא זה שאתם מרוקנים, וכשאתם יכולים להרשות לעצמכם למסור את הלקיחות האלה.</li>
       </ul>
+      <div class="deal-example" data-deal="holdup"></div>
       <p class="part-practice" data-topic="holdup"></p>
       <h3 data-key="duck">ויתור (דאק)</h3>
       <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
@@ -3804,6 +3806,64 @@ const DEAL_EXAMPLES = {
           T(['ES3', 'SCA', 'WS5', 'NC6'], `East leads a trump, and you have no trumps left: you have to throw the ${s('♣A')}...`, `מזרח מוביל שליט, ולכם לא נשארו שליטים: אתם חייבים להשליך את ה-${s('♣A')}...`),
           T(['WS6', 'NC7', 'ES4', 'SCK'], `...and the ${s('♣K')} under West's last trump. Only 10 tricks: <strong>down two</strong>. Cash your side winners before the cross ruff, while the defenders still have to follow.`,
             `...וגם את ה-${s('♣K')} מתחת לשליט האחרון של מערב. רק 10 לקיחות: <strong>נפילה של שתי לקיחות</strong>. ממשו את הזוכים בסדרות הצד לפני החיתוך הצולב, כל עוד המגינים חייבים לשרת.`),
+        ],
+      },
+    };
+  },
+
+  // Hold up: 3NT, West leads from ♠K-Q-J-10-9 and you hold ♠A-4-3 opposite ♠8-6-2. Win the third
+  // spade; East, who takes the ♣A, has no spade left. The "what if" wins the first spade.
+  'holdup': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '862', H: 'AQ7', D: 'K542', C: '952' },
+        W: { S: 'KQJT9', H: 'T86', D: 'J87', C: '43' },
+        E: { S: '75', H: 'J943', D: 'QT9', C: 'A876' },
+        S: { S: 'A43', H: 'K52', D: 'A63', C: 'KQJT' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
+      count: { seats: ['E'], suit: 'S', label: L("East's spades left", 'ספיידים שנשארו למזרח') },
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. Sure tricks: the ${s('♠A')}, ${s('♥A-K-Q')} and ${s('♦A-K')}: <strong>6</strong>. Your clubs give three more once the ${s('♣A')} is gone, but you must lose the lead to it. West leads the ${s('♠K')} from a long suit: if East still has a spade to lead after winning the ${s('♣A')}, West's spades beat you.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. לקיחות בטוחות: ה-${s('♠A')}, ${s('♥A-K-Q')} ו-${s('♦A-K')}: <strong>6</strong>. הקלאבים שלכם נותנים עוד שלוש אחרי שה-${s('♣A')} יוצא, אבל תצטרכו למסור לו את ההובלה. מערב מוביל את ה-${s('♠K')} מסדרה ארוכה: אם מזרח יוכל להוביל ספייד כשהוא זוכה ב-${s('♣A')}, הספיידים של מערב יפילו אתכם.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'K', L('a winner once the ♣A is gone', 'זוכה אחרי שה-♣A יוצא')], ['danger', 'Q', L("West's long spades", 'הספיידים הארוכים של מערב')]],
+      mark: (seat, suit, r) => {
+        if ((seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'H' && r === 'K') || (suit === 'D' && r === 'A')))
+          || (seat === 'N' && ((suit === 'H' && 'AQ'.includes(r)) || (suit === 'D' && r === 'K')))) return 'sure';
+        if (seat === 'S' && suit === 'C') return 'potential';
+        if (seat === 'W' && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you win the first spade.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם זוכים בספייד הראשון.`),
+      tricks: [
+        T(['WSK', 'NS2', 'ES7', 'SS3'], `West leads the ${s('♠K')}. <strong>Hold up</strong>: play low and let it win.`, `מערב מוביל את ה-${s('♠K')}. <strong>השהו</strong>: שחקו נמוך ותנו לו לזכות.`),
+        T(['WSQ', 'NS6', 'ES5', 'SS4'], `West continues with the ${s('♠Q')}. Hold up again: East's last spade falls.`, `מערב ממשיך עם ה-${s('♠Q')}. השהו שוב: הספייד האחרון של מזרח נופל.`),
+        T(['WSJ', 'NS8', 'EH3', 'SSA'], `Win the third spade with the ${s('♠A')}. East has no spades left and throws a heart.`, `זכו בספייד השלישי עם ה-${s('♠A')}. למזרח לא נשארו ספיידים והוא משליך הארט.`),
+        T(['SCK', 'WC3', 'NC2', 'ECA'], `Now develop the clubs: East wins the ${s('♣A')}...`, `עכשיו פתחו את הקלאבים: מזרח זוכה ב-${s('♣A')}...`),
+        T(['EH4', 'SH2', 'WH6', 'NHQ'], `...but has <strong>no spade to lead</strong> to West's winners. East switches to a heart, and dummy wins the ${s('♥Q')}.`,
+          `...אבל <strong>אין לו ספייד להוביל</strong> לזוכים של מערב. מזרח עובר להארט, והדומם זוכה ב-${s('♥Q')}.`),
+        T(['NHA', 'EH9', 'SH5', 'WH8'], `The ${s('♥A')}.`, `ה-${s('♥A')}.`),
+        T(['NC5', 'EC6', 'SCQ', 'WC4'], `Back to your hand with a club: the ${s('♣Q')}...`, `חזרה ליד שלכם בקלאב: ה-${s('♣Q')}...`),
+        T(['SCJ', 'WD7', 'NC9', 'EC7'], `...the ${s('♣J')}...`, `...ה-${s('♣J')}...`),
+        T(['SCT', 'WD8', 'ND2', 'EC8'], `...and the ${s('♣10')}.`, `...וה-${s('♣10')}.`),
+        T(['SHK', 'WHT', 'NH7', 'EHJ'], `The ${s('♥K')}.`, `ה-${s('♥K')}.`),
+        T(['SDA', 'WDJ', 'ND4', 'ED9'], `The ${s('♦A')}...`, `ה-${s('♦A')}...`),
+        T(['SD3', 'WS9', 'NDK', 'EDT'], `...and the ${s('♦K')}: <strong>9 tricks</strong>.`, `...וה-${s('♦K')}: <strong>9 לקיחות</strong>.`),
+        T(['ND5', 'EDQ', 'SD6', 'WST'], `${bidHtml('3N')} made. West's last spade never won a trick: <strong>West never got the lead</strong>.`,
+          `${bidHtml('3N')} בוצע. הספייד האחרון של מערב לא זכה בלקיחה: <strong>מערב לא קיבל את ההובלה</strong>.`),
+      ],
+      alt: {
+        button: L('What if you win the first spade?', 'ומה אם זוכים בספייד הראשון?'),
+        startNote: L(`This time you win the first spade with the ${s('♠A')}. Press <strong>Next card</strong>.`, `הפעם אתם זוכים בספייד הראשון עם ה-${s('♠A')}. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WSK', 'NS2', 'ES7', 'SSA'], `You win the ${s('♠A')} at once.`, `אתם זוכים מיד ב-${s('♠A')}.`),
+          T(['SCK', 'WC3', 'NC2', 'ECA'], `East wins the ${s('♣A')}...`, `מזרח זוכה ב-${s('♣A')}...`),
+          T(['ES5', 'SS3', 'WSQ', 'NS6'], `...and <strong>still has a spade</strong> to lead to West.`, `...ו<strong>עדיין יש לו ספייד</strong> להוביל למערב.`),
+          T(['WSJ', 'NS8', 'EH3', 'SS4'], `West's spades are winners now...`, `הספיידים של מערב זוכים עכשיו...`),
+          T(['WST', 'ND2', 'EH4', 'SH2'], `...one after another...`, `...אחד אחרי השני...`),
+          T(['WS9', 'NH7', 'ED9', 'SD3'], `Four spades and the ${s('♣A')}: five tricks for the defenders, <strong>down one</strong>. Hold up the ${s('♠A')} until East has no spades left.`,
+            `ארבעה ספיידים וה-${s('♣A')}: חמש לקיחות למגינים, <strong>נפילה של לקיחה אחת</strong>. השהו את ה-${s('♠A')} עד שלמזרח לא נשארים ספיידים.`),
         ],
       },
     };
