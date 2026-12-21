@@ -245,9 +245,16 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .pe-table th { font-size: .78rem; }
 }
 
+/* An example hand's auction (exampleAuction in learn.js), on the felt like Play a Hand's. */
+.ex-auction { align-self: start; padding: .35rem; border-radius: 10px; background: var(--felt); width: max-content; }
+.ex-auction .bid-box td.final { background: var(--hint); color: #1a1a1a; font-weight: 700; --red-suit: #c62828; --diamond-suit: #d35400; --club-suit: #0f6a2c; }
+.ex-auction .bid-box th { min-width: 2.6rem; }
+.pe-layout .ex-auction { order: 2; }
+.te-table .ex-auction { grid-area: a; justify-self: start; }
+
 /* Lesson 15's drawing-trumps example (TrumpExample in learn.js): the same look, with four hands. */
 .trump-example { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
-.te-table { display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: ". n ." "w c e" ". s ."; justify-content: center; align-items: center; gap: .6rem; margin: .6rem 0; }
+.te-table { display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: "a n ." "w c e" ". s ."; justify-content: center; align-items: center; gap: .6rem; margin: .6rem 0; }
 /* West is always on the left, in Hebrew too; the seat names stay right-to-left. */
 .te-table { direction: ltr; }
 [dir="rtl"] .te-table .pe-seat, [dir="rtl"] .te-center span { direction: rtl; }
@@ -264,7 +271,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .pe-action { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 620px) {
   .trump-example { padding: .7rem .5rem; }
-  .te-table { grid-template-columns: repeat(2, auto); grid-template-areas: "n n" "c c" "w e" "s s"; justify-items: center; }
+  .te-table { grid-template-columns: repeat(2, auto); grid-template-areas: "a a" "n n" "c c" "w e" "s s"; justify-items: center; }
+  .te-table .ex-auction { justify-self: center; }
   .te-center { flex-direction: row; font-size: 1.05rem; padding: .35rem .8rem; }
   .trump-example .pe-hand { width: 9rem; padding: .4rem .5rem; }
   .trump-example .pe-line { font-size: .92rem; letter-spacing: 0; }

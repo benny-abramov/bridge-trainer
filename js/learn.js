@@ -3178,6 +3178,20 @@ const AuctionDemo = (() => {
   return { mount };
 })();
 
+// An example hand's auction, drawn like Play a Hand's (West, North, East, South columns), with the
+// final bid highlighted. `dealer` is a seat (0 North, 1 East, 2 South, 3 West); calls like '1S', 'P'.
+function exampleAuction(dealer, calls) {
+  const cols = [3, 0, 1, 2];
+  const final = calls.reduce((j, c, i) => (/^\d/.test(c) ? i : j), -1);
+  const cells = Array(cols.indexOf(dealer)).fill('<td></td>');
+  calls.forEach((c, i) => cells.push(`<td${i === final ? ' class="final"' : ''}>${bidHtml(c)}</td>`));
+  while (cells.length % 4) cells.push('<td></td>');
+  const rows = [];
+  for (let i = 0; i < cells.length; i += 4) rows.push(`<tr>${cells.slice(i, i + 4).join('')}</tr>`);
+  return `<div class="ex-auction"><table class="bid-box" aria-label="${L('The auction', 'המכרז')}">
+    <tr>${cols.map(seat => `<th${seat === dealer ? ' class="dealer"' : ''}>${SEAT_NAMES[seat]}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
+}
+
 // Lesson 15's planning example (3NT): the sure tricks and the potential tricks in ♦K-Q-J, and a
 // button that leads the ♦K so the defenders' ♦A takes it and the ♦Q-J become sure tricks.
 const PlanExample = (() => {
@@ -3209,6 +3223,7 @@ const PlanExample = (() => {
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>.`, `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>.`)}</p>
       <p class="pe-legend"><span class="pe-card sure">A</span> ${L('sure trick', 'לקיחה בטוחה')} <span class="pe-card potential">K</span> ${L('potential trick', 'לקיחה פוטנציאלית')}${after ? ` <span class="pe-card lost">K</span> ${L('lost to the ace', 'הפסיד לאס')}` : ''}</p>
       <div class="pe-layout">
+        ${exampleAuction(2, ['1N', 'P', '3N', 'P', 'P', 'P'])}
         <div class="pe-diagram">
           ${hand('north', L('North (dummy)', 'צפון (דומם)'))}
           ${hand('south', L('South (you)', 'דרום (אתם)'))}
@@ -3291,6 +3306,7 @@ const TrumpExample = (() => {
         `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. יש לכם חמישה שליטים ולדומם חמישה הארט; המגינים יכולים לקחת רק את שלושת הדיאמונדים הגבוהים שלהם.`)}</p>
       <p class="pe-legend"><span class="pe-card sure">A</span> ${L('sure trick', 'לקיחה בטוחה')} <span class="pe-card potential">K</span> ${L('a winner once trumps are drawn', 'זוכה אחרי הוצאת השליטים')} <span class="pe-card danger">9</span> ${L("defenders' trump", 'שליט של המגינים')}</p>
       <div class="te-table">
+        ${exampleAuction(2, ['1S', 'P', '2H', 'P', '2S', 'P', '4S', 'P', 'P', 'P'])}
         ${hand('N', L('North (dummy)', 'צפון (דומם)'))}
         ${hand('W', L('West', 'מערב'))}
         <div class="te-center">${bidHtml('4S')}<span>${L('Defenders\' trumps left', 'שליטים שנשארו למגינים')}: <strong>${left}</strong></span></div>
