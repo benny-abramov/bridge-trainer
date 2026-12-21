@@ -3939,20 +3939,20 @@ const DEAL_EXAMPLES = {
     const T = (cards, en, he) => ({ cards, note: L(en, he) });
     return {
       hands: {
-        N: { S: '5432', H: 'Q52', D: 'AQ4', C: '864' },
+        N: { S: '5432', H: 'KQ5', D: 'AQ4', C: '864' },
         W: { S: 'K', H: 'T98', D: 'T987', C: 'KQJ52' },
-        E: { S: 'JT9', H: 'J763', D: 'J63', C: 'AT9' },
-        S: { S: 'AQ876', H: 'AK4', D: 'K52', C: '73' },
+        E: { S: 'JT9', H: '7632', D: 'J63', C: 'AT9' },
+        S: { S: 'AQ876', H: 'AJ4', D: 'K52', C: '73' },
       },
       names: SEAT_LABELS(),
-      dealer: 2, auction: ['1S', 'P', '2S', 'P', '3S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      dealer: 2, auction: ['1S', 'P', '3S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
       count: { suit: 'S', label: L("Defenders' trumps left", 'שליטים שנשארו למגינים') },
       intro: L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You have two club losers, so you can afford only <strong>one trump loser</strong>: you need just <strong>four</strong> tricks from ${s('♠A-Q-8-7-6')} opposite ${s('♠5-4-3-2')}. The finesse (lead toward the ${s('♠Q')}) could make five, but if West has the ${s('♠K')} alone, it loses to the ${s('♠K')}, and East's ${s('♠J-10-9')} take another trick. The <strong>safety play</strong>: cash the ${s('♠A')} first, then lead toward the ${s('♠Q')}. You lose only one trump trick however the four missing trumps split, unless they are 4-0 (and then no play saves you).`,
         `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. יש לכם שני מפסידים בקלאב, ולכן אתם יכולים להרשות לעצמכם רק <strong>מפסיד אחד בשליט</strong>: אתם צריכים רק <strong>ארבע</strong> לקיחות מ-${s('♠A-Q-8-7-6')} מול ${s('♠5-4-3-2')}. העקיפה (הובלה לעבר ה-${s('♠Q')}) יכולה לתת חמש, אבל אם ה-${s('♠K')} בודד אצל מערב, ה-${s('♠Q')} מפסידה לו, וה-${s('♠J-10-9')} של מזרח לוקחים עוד לקיחה. <strong>משחק הביטחון</strong>: ממשו קודם את ה-${s('♠A')}, ואחר כך הובילו לעבר ה-${s('♠Q')}. כך אתם מפסידים רק לקיחת שליט אחת בכל חלוקה של ארבעת השליטים החסרים, חוץ מ-4-0 (ואז שום משחק לא מציל אתכם).`),
       legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['danger', 'K', L("defenders' trump", 'שליט של המגינים')]],
       mark: (seat, suit, r) => {
-        if (seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'H' && r !== '4') || (suit === 'D' && r === 'K'))) return 'sure';
-        if (seat === 'N' && ((suit === 'H' && r === 'Q') || (suit === 'D' && r !== '4'))) return 'sure';
+        if (seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'H' && r === 'A') || (suit === 'D' && r === 'K'))) return 'sure';
+        if (seat === 'N' && ((suit === 'H' && 'KQ'.includes(r)) || (suit === 'D' && r !== '4'))) return 'sure';
         if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
       },
       startNote: L(`Press <strong>Next card</strong> to play the hand with the safety play, or see what happens if you take the finesse.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד עם משחק הביטחון, או ראו מה קורה אם עוקפים.`),
@@ -3967,11 +3967,11 @@ const DEAL_EXAMPLES = {
         T(['NS3', 'EST', 'SSQ', 'WC2'], `...and lead <strong>toward the ${s('♠Q')}</strong>. It wins.`, `...והובילו <strong>לעבר ה-${s('♠Q')}</strong>. היא זוכה.`),
         T(['SS8', 'WC5', 'NS4', 'ESJ'], `East's ${s('♠J')} is the only trump trick you lose.`, `ה-${s('♠J')} של מזרח היא לקיחת השליט היחידה שאתם מפסידים.`),
         T(['EH6', 'SHA', 'WH9', 'NH5'], `The rest are yours: the ${s('♥A')}...`, `השאר שלכם: ה-${s('♥A')}...`),
-        T(['SHK', 'WHT', 'NH2', 'EH7'], `...the ${s('♥K')}...`, `...ה-${s('♥K')}...`),
-        T(['SDK', 'WD7', 'ND4', 'ED3'], `...the ${s('♦K')}...`, `...ה-${s('♦K')}...`),
-        T(['SD2', 'WD8', 'NDQ', 'ED6'], `...the ${s('♦Q')}...`, `...ה-${s('♦Q')}...`),
-        T(['NDA', 'EDJ', 'SD5', 'WD9'], `...the ${s('♦A')}...`, `...ה-${s('♦A')}...`),
-        T(['NS5', 'EHJ', 'SS7', 'WDT'], `...and a trump. <strong>10 tricks</strong>: ${bidHtml('4S')} made.`, `...ושליט. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע.`),
+        T(['SHJ', 'WHT', 'NHK', 'EH7'], `...dummy's ${s('♥K')}...`, `...ה-${s('♥K')} של הדומם...`),
+        T(['NDA', 'ED3', 'SD2', 'WD7'], `...the ${s('♦A')}...`, `...ה-${s('♦A')}...`),
+        T(['NDQ', 'ED6', 'SD5', 'WD8'], `...the ${s('♦Q')}...`, `...ה-${s('♦Q')}...`),
+        T(['ND4', 'EDJ', 'SDK', 'WD9'], `...the ${s('♦K')}...`, `...ה-${s('♦K')}...`),
+        T(['SS7', 'WDT', 'NS5', 'EH2'], `...and a trump. <strong>10 tricks</strong>: ${bidHtml('4S')} made.`, `...ושליט. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע.`),
       ],
       alt: {
         button: L('What if you take the finesse?', 'ומה אם עוקפים?'),
