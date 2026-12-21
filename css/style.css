@@ -255,7 +255,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .te-center { grid-area: c; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem; border-radius: 10px; background: var(--felt); color: var(--felt-text); font-weight: 700; font-size: 1.3rem; text-align: center; }
 .te-center span { font-size: .75rem; font-weight: 600; }
 .te-center strong { font-size: 1.1rem; }
-.te-center .suit { color: inherit; }
+.te-center .suit { color: inherit; font-size: 1.35em; line-height: 1; vertical-align: -.08em; } /* the ♠ glyph is drawn small: make it as tall as the 4 */
 .trump-example .pe-hand { width: 9.5rem; }
 .pe-card.danger { background: var(--bad-soft); color: var(--bad); border: 1.5px solid var(--bad); }
 .pe-card.played { background: none; color: var(--muted); border: 1.5px solid transparent; opacity: .45; text-decoration: line-through; }
