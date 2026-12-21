@@ -270,7 +270,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .deal-example { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
 .te-table { display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: "a n ." "w c e" ". s b"; justify-content: center; align-items: center; gap: .6rem; margin: .6rem 0; }
 /* The buttons sit in the empty corner beside South's hand, so they stay in the picture. */
-.te-table > .pe-action { grid-area: b; flex-direction: column; align-items: flex-start; align-self: end; max-width: 15rem; margin: 0; }
+.te-table > .pe-action { grid-area: b; flex-direction: column; align-self: start; width: 12.5rem; margin: 0; }
+.te-table > .pe-action .btn { width: 100%; } /* a fixed column, top-anchored: Next card never moves */
 [dir="rtl"] .te-table > .pe-action { direction: rtl; }
 .te-table > .te-tally { grid-area: t; }
 /* West is always on the left, in Hebrew too; the seat names stay right-to-left. */
@@ -314,7 +315,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .pe-card.on-table { opacity: 1; text-decoration: none; color: var(--text); background: var(--accent-soft); border: 1.5px solid var(--accent); }
   .pe-card.trick-win { box-shadow: 0 0 0 2px var(--hint); }
   .te-table { grid-template-columns: repeat(2, auto); grid-template-areas: "a a" "n n" "w e" "s s" "t t" "b b"; justify-items: center; }
-  .te-table > .pe-action { flex-direction: row; justify-content: center; align-self: auto; max-width: none; }
+  .te-table > .pe-action { flex-direction: row; justify-content: center; align-self: auto; width: auto; }
+  .te-table > .pe-action .btn { width: auto; }
   .te-table > .te-tally { margin: 0; }
   .te-table .ex-auction { justify-self: center; }
   .te-center { flex-direction: row; font-size: 1.05rem; padding: .35rem .8rem; }

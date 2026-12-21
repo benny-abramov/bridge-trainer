@@ -3566,14 +3566,12 @@ function dealExample(cfg) {
         <p class="te-tally">${bidHtml(cfg.contract)} <span>${tally}</span> <span>${counter}</span></p>
         <div class="pe-action">
           ${n < order.length ? `<button class="btn te-card" type="button">${L('Next card', 'הקלף הבא')} ${L('▶', '◀')}</button>` : ''}
-          ${n < order.length && n % 4 !== 0 ? `<button class="btn secondary te-trick" type="button">${L('Finish the trick', 'סיום הלקיחה')}</button>` : ''}
           ${!alt && n === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
           ${n > 0 || alt ? `<button class="btn secondary te-reset" type="button">${L('↺ Start again', '↺ מההתחלה')}</button>` : ''}
         </div>
       </div>
       <p class="pe-result${bad ? ' bad' : ''}">${note}</p>`;
     box.querySelector('.te-card')?.addEventListener('click', () => renderCards(box, n + 1, alt));
-    box.querySelector('.te-trick')?.addEventListener('click', () => renderCards(box, Math.ceil(n / 4) * 4, alt));
     box.querySelector('.te-alt')?.addEventListener('click', () => renderCards(box, 0, cfg.alt));
     box.querySelector('.te-reset')?.addEventListener('click', () => renderCards(box, 0, null));
   }
