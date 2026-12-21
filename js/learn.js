@@ -3818,9 +3818,9 @@ const DEAL_EXAMPLES = {
     const T = (cards, en, he) => ({ cards, note: L(en, he) });
     return {
       hands: {
-        N: { S: '862', H: 'AQ7', D: 'K542', C: '952' },
+        N: { S: '862', H: 'AQJ', D: 'K542', C: '952' },
         W: { S: 'KQJT9', H: 'T86', D: 'J87', C: '43' },
-        E: { S: '75', H: 'J943', D: 'QT9', C: 'A876' },
+        E: { S: '75', H: '9743', D: 'QT9', C: 'A876' },
         S: { S: 'A43', H: 'K52', D: 'A63', C: 'KQJT' },
       },
       names: SEAT_LABELS(),
@@ -3847,7 +3847,7 @@ const DEAL_EXAMPLES = {
         T(['NC5', 'EC6', 'SCQ', 'WC4'], `Back to your hand with a club: the ${s('♣Q')}...`, `חזרה ליד שלכם בקלאב: ה-${s('♣Q')}...`),
         T(['SCJ', 'WD7', 'NC9', 'EC7'], `...the ${s('♣J')}...`, `...ה-${s('♣J')}...`),
         T(['SCT', 'WD8', 'ND2', 'EC8'], `...and the ${s('♣10')}.`, `...וה-${s('♣10')}.`),
-        T(['SHK', 'WHT', 'NH7', 'EHJ'], `The ${s('♥K')}.`, `ה-${s('♥K')}.`),
+        T(['SHK', 'WHT', 'NHJ', 'EH7'], `The ${s('♥K')}.`, `ה-${s('♥K')}.`),
         T(['SDA', 'WDJ', 'ND4', 'ED9'], `The ${s('♦A')}...`, `ה-${s('♦A')}...`),
         T(['SD3', 'WS9', 'NDK', 'EDT'], `...and the ${s('♦K')}: <strong>9 tricks</strong>.`, `...וה-${s('♦K')}: <strong>9 לקיחות</strong>.`),
         T(['ND5', 'EDQ', 'SD6', 'WST'], `${bidHtml('3N')} made. West's last spade never won a trick: <strong>West never got the lead</strong>.`,
@@ -3862,7 +3862,7 @@ const DEAL_EXAMPLES = {
           T(['ES5', 'SS3', 'WSQ', 'NS6'], `...and <strong>still has a spade</strong> to lead to West.`, `...ו<strong>עדיין יש לו ספייד</strong> להוביל למערב.`),
           T(['WSJ', 'NS8', 'EH3', 'SS4'], `West's spades are winners now...`, `הספיידים של מערב זוכים עכשיו...`),
           T(['WST', 'ND2', 'EH4', 'SH2'], `...one after another...`, `...אחד אחרי השני...`),
-          T(['WS9', 'NH7', 'ED9', 'SD3'], `Four spades and the ${s('♣A')}: five tricks for the defenders, <strong>down one</strong>. Hold up the ${s('♠A')} until East has no spades left.`,
+          T(['WS9', 'ND4', 'ED9', 'SD3'], `Four spades and the ${s('♣A')}: five tricks for the defenders, <strong>down one</strong>. Hold up the ${s('♠A')} until East has no spades left.`,
             `ארבעה ספיידים וה-${s('♣A')}: חמש לקיחות למגינים, <strong>נפילה של לקיחה אחת</strong>. השהו את ה-${s('♠A')} עד שלמזרח לא נשארים ספיידים.`),
         ],
       },
