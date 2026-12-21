@@ -214,6 +214,47 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .update-close { background: none; border: none; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: .2rem .4rem; }
 .lesson-return { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1rem; padding: .6rem .9rem; border-radius: 12px; background: var(--accent-soft); }
 .lesson-return-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* A lesson in parts (Learn.splitParts): the pill bar sticks under the top bar. */
+.part-bar {
+  position: sticky; top: var(--topbar-h, 0); z-index: 5;
+  display: flex; align-items: center; gap: .35rem;
+  margin: .6rem -.5rem 0; padding: .5rem; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.part-pills { flex: 1; min-width: 0; display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.part-pills::-webkit-scrollbar { display: none; }
+.part-pill {
+  flex: none; font: inherit; font-weight: 600; font-size: .95rem; white-space: nowrap; cursor: pointer;
+  padding: .4rem .75rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text);
+}
+.part-pill:hover { border-color: var(--accent); }
+.part-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+/* More pills to the side: a faded edge and an arrow on that side. */
+.part-bar.more-end .part-pills { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+.part-bar.more-start .part-pills { -webkit-mask-image: linear-gradient(to left, #000 80%, transparent); mask-image: linear-gradient(to left, #000 80%, transparent); }
+.part-bar.more-start.more-end .part-pills { -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
+[dir="rtl"] .part-bar.more-end:not(.more-start) .part-pills { -webkit-mask-image: linear-gradient(to left, #000 80%, transparent); mask-image: linear-gradient(to left, #000 80%, transparent); }
+[dir="rtl"] .part-bar.more-start:not(.more-end) .part-pills { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+.part-arrow {
+  flex: none; display: none; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  font: inherit; font-size: 1.4rem; line-height: 1; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--accent); border-radius: 50%; background: var(--accent); color: var(--accent-text);
+}
+.part-bar.more-start .part-arrow.start, .part-bar.more-end .part-arrow.end { display: grid; }
+.part-bar.more-end .part-arrow.end { animation: part-nudge 1.2s ease-in-out 3; }
+@keyframes part-nudge { 50% { transform: translateX(4px); } }
+[dir="rtl"] .part-bar.more-end .part-arrow.end { animation-name: part-nudge-rtl; }
+@keyframes part-nudge-rtl { 50% { transform: translateX(-4px); } }
+/* "2/6": shown only when some pills are out of sight. */
+.part-count { display: none; flex: none; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.part-bar.more-start .part-count, .part-bar.more-end .part-count { display: inline; }
+/* Wide screens: the pills wrap to a second line if needed, so none is ever out of sight. */
+@media (min-width: 700px) { .part-pills { flex-wrap: wrap; overflow: visible; } }
+@media (max-width: 560px) { .part-pill { font-size: .88rem; padding: .35rem .7rem; } .part-bar { margin-inline: -.25rem; padding-inline: .25rem; } }
+.lesson-part > h3:first-child { margin-top: 1.1rem; }
+.part-list ol { margin-top: .2rem; }
+.part-link { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; cursor: pointer; }
+.part-next { margin-top: 1.25rem; }
+.lesson-outro { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px dashed var(--border); }
 .lesson-nav { display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 
 .tbl { border-collapse: collapse; margin: .75rem 0; width: 100%; max-width: 560px; }

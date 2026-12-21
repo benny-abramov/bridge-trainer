@@ -33,6 +33,10 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 
+// The top bar's height, for things that stick just under it (the lesson's part bar).
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--topbar-h', e.target.offsetHeight + 'px'))
+  .observe(document.querySelector('.topbar'));
+
 Sound.init();
 Learn.init();
 HcpTrainer.init();

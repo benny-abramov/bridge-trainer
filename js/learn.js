@@ -831,6 +831,7 @@ const LESSONS_EN = [
   },
   {
     title: 'Declarer play',
+    parts: true, // shown one part at a time (see splitParts)
     body: `
       <p>As declarer you play both your own hand and dummy. Before you play to the first trick, make a plan:</p>
       <ol>
@@ -889,18 +890,19 @@ const LESSONS_EN = [
           </table>
         </div>
       </details>
-      <p>The Declarer Play tab covers these and more (drawing trumps, cross ruff, hold up, ducking, safety plays), each with practice hands.</p>`,
+      <p class="lesson-outro">The Declarer Play tab covers these and more (drawing trumps, cross ruff, hold up, ducking, safety plays), each with practice hands.</p>`,
     tryIt: 'declarer',
   },
   {
     title: 'Advanced techniques',
+    parts: true,
     body: `
       <p>Once the basics feel comfortable, two techniques win tricks that look impossible.</p>
       <h3>Squeezes</h3>
       <p>Cash your winners until a defender who is guarding two suits has to discard one of the guards. A squeeze needs two threats, one defender guarding both, the right count (you can win all the remaining tricks but one) and entries.</p>
       <h3>Endplays</h3>
       <p>Strip the side suits, then throw a defender in with a trick they're forced to win. They then have to lead into your tenace (such as A-Q) or give you a ruff-sluff.</p>
-      <p>The Declarer Play tab explains both in more detail (under <em>Expert play</em>), with practice hands against perfect defense.</p>`,
+      <p class="lesson-outro">The Declarer Play tab explains both in more detail (under <em>Expert play</em>), with practice hands against perfect defense.</p>`,
     tryIt: 'declarer',
   },
   {
@@ -1609,6 +1611,7 @@ const LESSONS_HE = [
   },
   {
     title: 'משחק הכרוז',
+    parts: true,
     body: `
       <p>ככרוז אתם משחקים גם את היד שלכם וגם את הדומם. לפני שאתם משחקים ללקיחה הראשונה, תכננו:</p>
       <ol>
@@ -1667,18 +1670,19 @@ const LESSONS_HE = [
           </table>
         </div>
       </details>
-      <p>בלשונית "משחק הכרוז" יש את אלה ועוד (הוצאת שליטים, חיתוך צולב, השהיה, ויתור, משחקי ביטחון), עם ידיים לתרגול לכל אחד.</p>`,
+      <p class="lesson-outro">בלשונית "משחק הכרוז" יש את אלה ועוד (הוצאת שליטים, חיתוך צולב, השהיה, ויתור, משחקי ביטחון), עם ידיים לתרגול לכל אחד.</p>`,
     tryIt: 'declarer',
   },
   {
     title: 'טכניקות מתקדמות',
+    parts: true,
     body: `
       <p>כשהיסודות כבר נוחים, שתי טכניקות זוכות בלקיחות שנראות בלתי אפשריות.</p>
       <h3>משחקי לחץ</h3>
       <p>ממשו זוכים עד שמגן ששומר על שתי סדרות נאלץ להשליך את אחת השמירות. לחץ צריך שני איומים, מגן אחד ששומר על שניהם, ספירה נכונה (אפשר לזכות בכל הלקיחות שנשארו פרט לאחת) וכניסות.</p>
       <h3>משחקי סיום</h3>
       <p>נקו את הסדרות הצדדיות, ואז הכניסו מגן ללקיחה שהוא חייב לזכות בה. אז הוא חייב להוביל לתוך המזלג שלכם (כמו A-Q), או לתת לכם חיתוך והשלכה.</p>
-      <p>בלשונית "משחק הכרוז" יש הסבר מפורט על שתיהן (תחת <em>משחק מומחים</em>), עם ידיים לתרגול מול הגנה מושלמת.</p>`,
+      <p class="lesson-outro">בלשונית "משחק הכרוז" יש הסבר מפורט על שתיהן (תחת <em>משחק מומחים</em>), עם ידיים לתרגול מול הגנה מושלמת.</p>`,
     tryIt: 'declarer',
   },
   {
@@ -3200,6 +3204,7 @@ const Learn = (() => {
         <button class="btn secondary" id="lesson-prev" ${index === 0 ? 'disabled' : ''}>${L('← Previous', '→ הקודם')}</button>
         <button class="btn" id="lesson-next" ${index === LESSONS.length - 1 ? 'disabled' : ''}>${L('Next →', 'הבא ←')}</button>
       </div>`;
+    if (lesson.parts) splitParts();
     // Mark the glossary words before the pictures are added, so only the lesson's text is marked.
     Glossary.hide();
     if (lesson.glossary) document.querySelectorAll('#lesson-body .glossary-page').forEach(Glossary.mount);
@@ -3253,6 +3258,100 @@ const Learn = (() => {
     if (demo) DealDemo.mount(demo);
     document.getElementById('lesson-prev').addEventListener('click', () => go(index - 1));
     document.getElementById('lesson-next').addEventListener('click', () => go(index + 1));
+  }
+
+  // A lesson with `parts: true` is shown one part at a time: the text before the first <h3> is the
+  // Overview, and each <h3> starts a part. A bar of buttons (pills) under the top bar picks the
+  // part; it stays in view while you scroll. A paragraph with class "lesson-outro" is shown under
+  // every part.
+  function splitParts() {
+    const body = document.getElementById('lesson-body');
+    const h2 = body.querySelector('h2');
+    const nodes = [];
+    for (let n = h2.nextElementSibling; n && !n.matches('[data-goto], .lesson-nav, p:has(> [data-goto])'); n = n.nextElementSibling) nodes.push(n);
+    const outro = nodes.filter(n => n.classList.contains('lesson-outro'));
+    const parts = [{ name: L('Overview', 'סקירה'), nodes: [] }];
+    nodes.filter(n => !outro.includes(n)).forEach(n => {
+      if (n.tagName === 'H3') parts.push({ name: n.textContent, nodes: [] });
+      parts[parts.length - 1].nodes.push(n);
+    });
+    const key = 'lesson-part-' + index;
+    let current = Math.min(Number(Saved.get(key)) || 0, parts.length - 1);
+
+    const bar = document.createElement('nav');
+    bar.className = 'part-bar';
+    bar.setAttribute('aria-label', L('Parts of this lesson', 'חלקי השיעור'));
+    // A chevron pointing left or right on the screen (an SVG, so right-to-left text can't mirror it).
+    const chevron = right => `<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="${right ? 'M6 3l5 5-5 5' : 'M10 3L5 8l5 5'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const rtl = document.documentElement.dir === 'rtl';
+    bar.innerHTML = `
+      <button class="part-arrow start" type="button" tabindex="-1" aria-hidden="true">${chevron(rtl)}</button>
+      <div class="part-pills">${parts.map((p, i) => `<button class="part-pill" type="button" data-part="${i}">${p.name}</button>`).join('')}</div>
+      <button class="part-arrow end" type="button" tabindex="-1" aria-hidden="true">${chevron(!rtl)}</button>
+      <span class="part-count" aria-hidden="true"></span>`;
+    h2.after(bar);
+
+    let at = bar;
+    const sections = parts.map((p, i) => {
+      const sec = document.createElement('section');
+      sec.className = 'lesson-part';
+      sec.append(...p.nodes);
+      if (i === 0) { // the Overview ends with the list of the other parts
+        const list = document.createElement('div');
+        list.className = 'part-list';
+        list.innerHTML = `<p><strong>${L('In this lesson:', 'בשיעור הזה:')}</strong></p>
+          <ol>${parts.slice(1).map((q, j) => `<li><button class="part-link" type="button" data-part-go="${j + 1}">${q.name}</button></li>`).join('')}</ol>`;
+        sec.append(list);
+      }
+      if (i < parts.length - 1) {
+        const next = document.createElement('p');
+        next.className = 'part-next';
+        next.innerHTML = `<button class="btn secondary" type="button" data-part-go="${i + 1}">${L(`Next: ${parts[i + 1].name} →`, `הבא: ${parts[i + 1].name} ←`)}</button>`;
+        sec.append(next);
+      }
+      at.after(sec);
+      at = sec;
+      return sec;
+    });
+    at.after(...outro);
+
+    const pills = bar.querySelector('.part-pills');
+    // Arrows and faded edges show that more pills are hidden to the side (on a phone).
+    const update = () => {
+      const max = pills.scrollWidth - pills.clientWidth, pos = Math.abs(pills.scrollLeft);
+      bar.classList.toggle('more-start', pos > 2);
+      bar.classList.toggle('more-end', pos < max - 2);
+    };
+    const show = (i, scroll) => {
+      current = i;
+      Saved.set(key, i);
+      sections.forEach((sec, j) => (sec.hidden = j !== i));
+      bar.querySelectorAll('.part-pill').forEach((b, j) => {
+        b.classList.toggle('active', j === i);
+        if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      bar.querySelector('.part-count').textContent = `${i + 1}/${parts.length}`;
+      const pill = bar.querySelectorAll('.part-pill')[i];
+      const pr = pill.getBoundingClientRect(), br = pills.getBoundingClientRect();
+      if (pr.left < br.left || pr.right > br.right) pills.scrollBy({ left: pr.left + pr.width / 2 - (br.left + br.width / 2) });
+      // Back to the top of the part if you had scrolled past it.
+      const gap = sections[i].getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+      if (scroll && gap < 0) {
+        window.scrollTo({ top: window.scrollY + sections[i].getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 8, behavior: 'smooth' });
+      }
+    };
+    body.addEventListener('click', e => {
+      const b = e.target.closest('[data-part], [data-part-go]');
+      if (b) show(Number(b.dataset.part ?? b.dataset.partGo), true);
+    });
+    bar.querySelectorAll('.part-arrow').forEach(arrow => arrow.addEventListener('click', () => {
+      const dir = (arrow.classList.contains('end') ? 1 : -1) * (rtl ? -1 : 1);
+      pills.scrollBy({ left: dir * pills.clientWidth * 0.7, behavior: 'smooth' });
+    }));
+    pills.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(pills);
+    show(current, false);
+    update();
   }
 
   function go(i) {
