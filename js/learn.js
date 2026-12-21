@@ -871,6 +871,10 @@ const LESSONS_EN = [
         <li>In a trump contract, <strong>ruff losers in the hand with fewer trumps</strong> (usually dummy). Each ruff there is an extra trick; ruffing in the long trump hand gains nothing.</li>
         <li>Ruff <strong>before</strong> drawing trumps, or dummy's trumps disappear. Draw trumps once the ruffs are done.</li>
       </ul>
+      <p>With a <strong>4-4 fit</strong>, dummy still has a trump after three rounds, so you can draw trumps first and then ruff:</p>
+      <div class="deal-example" data-deal="ruff-44"></div>
+      <p>With a <strong>5-3 fit</strong>, three rounds of trumps take all of dummy's trumps. Ruff first:</p>
+      <div class="deal-example" data-deal="ruff-53"></div>
       <h3>Finesses</h3>
       <p>A finesse wins a trick with a card that isn't the highest. The rule is: <strong>lead from the opposite hand toward the card you hope will win</strong>.</p>
       <p><strong>Start from the right hand.</strong> If you are already on lead in the hand opposite your honor, lead toward the honor and take the finesse.
@@ -1666,6 +1670,10 @@ const LESSONS_HE = [
         <li>בחוזה בשליט, <strong>חתכו מפסידים ביד עם פחות שליטים</strong> (בדרך כלל הדומם). כל חיתוך שם הוא לקיחה נוספת; חיתוך ביד עם השליטים הארוכים לא מרוויח כלום.</li>
         <li>חתכו <strong>לפני</strong> שאתם מוציאים שליטים, אחרת השליטים של הדומם ייעלמו. הוציאו שליטים אחרי שסיימתם לחתוך.</li>
       </ul>
+      <p>ב<strong>התאמה 4-4</strong>, לדומם עוד נשאר שליט אחרי שלושה סיבובים, ולכן אפשר להוציא שליטים קודם ואז לחתוך:</p>
+      <div class="deal-example" data-deal="ruff-44"></div>
+      <p>ב<strong>התאמה 5-3</strong>, שלושה סיבובי שליטים לוקחים את כל השליטים של הדומם. חתכו קודם:</p>
+      <div class="deal-example" data-deal="ruff-53"></div>
       <h3>עקיפות</h3>
       <p>עקיפה זוכה בלקיחה עם קלף שאינו הגבוה ביותר. הכלל: <strong>הובילו מהיד שממול לעבר הקלף שאתם מקווים שיזכה</strong>.</p>
       <p><strong>התחילו מהיד הנכונה.</strong> אם אתם כבר בהובלה ביד שממול ההונור שלכם, הובילו לעבר ההונור ובצעו את העקיפה.
@@ -3284,11 +3292,13 @@ const PlanExample = (() => {
 // wrong line. Cards are marked by `mark(seat, suit, rank, step)` and crossed out once played.
 function dealExample(cfg) {
   const rank = r => (r === 'T' ? '10' : r);
-  if (cfg.tricks) return box => renderCards(box, 0);
+  if (cfg.tricks) return box => renderCards(box, 0, null);
 
-  // Card by card: `cfg.tricks` lists each trick's four cards in play order, with a note.
-  function renderCards(box, n) {
-    const order = cfg.tricks.flatMap(t => t.cards);
+  // Card by card: `cfg.tricks` lists each trick's four cards in play order, with a note. An
+  // optional `cfg.alt` ({button, tricks}) plays a wrong line instead, from the start.
+  function renderCards(box, n, alt) {
+    const tricks = alt ? alt.tricks : cfg.tricks;
+    const order = tricks.flatMap(t => t.cards);
     const played = new Set(order.slice(0, n));
     const trump = cfg.contract[1] === 'N' ? null : cfg.contract[1];
     const value = k => RANKS.indexOf(k[2]);
@@ -3298,11 +3308,11 @@ function dealExample(cfg) {
     });
     const done = Math.floor(n / 4);
     const won = { ns: 0, ew: 0 };
-    cfg.tricks.slice(0, done).forEach(t => { won['NS'.includes(winner(t.cards)[0]) ? 'ns' : 'ew']++; });
+    tricks.slice(0, done).forEach(t => { won['NS'.includes(winner(t.cards)[0]) ? 'ns' : 'ew']++; });
     const t = n ? Math.floor((n - 1) / 4) : -1; // the trick on the table
-    const onTable = t >= 0 ? cfg.tricks[t].cards.slice(0, n - t * 4) : [];
+    const onTable = t >= 0 ? tricks[t].cards.slice(0, n - t * 4) : [];
     const win = onTable.length === 4 ? winner(onTable) : null;
-    const left = ['W', 'E'].reduce((c, seat) => c + [...cfg.hands[seat][cfg.count.suit]].filter(r => !played.has(seat + cfg.count.suit + r)).length, 0);
+    const left = (cfg.count.seats || ['W', 'E']).reduce((c, seat) => c + [...cfg.hands[seat][cfg.count.suit]].filter(r => !played.has(seat + cfg.count.suit + r)).length, 0);
     const ctx = { left, played, n };
     const cls = (seat, suit, r) => (played.has(seat + suit + r) ? 'played' : cfg.mark(seat, suit, r, ctx) || '');
     const hand = seat => `<div class="pe-hand te-${seat}"><div class="pe-seat">${cfg.names[seat]}</div>${SUITS.map(z =>
@@ -3314,7 +3324,8 @@ function dealExample(cfg) {
       const k = onTable.find(x => x[0] === seat);
       return `<span class="tr-slot tr-${seat}${k && k === win ? ' win' : ''}">${k ? ltr(rank(k[2]) + suitHtml(k[1])) : ''}</span>`;
     };
-    const note = t >= 0 ? `<strong>${L(`Trick ${t + 1}`, `לקיחה ${t + 1}`)}:</strong> ${cfg.tricks[t].note}` : cfg.startNote;
+    const note = t >= 0 ? `<strong>${L(`Trick ${t + 1}`, `לקיחה ${t + 1}`)}:</strong> ${tricks[t].note}` : (alt || cfg).startNote;
+    const bad = alt && n === order.length;
     box.innerHTML = `
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${cfg.intro}</p>
       <p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-card ${c}">${r}</span> ${text}`).join(' ')}</p>
@@ -3329,15 +3340,17 @@ function dealExample(cfg) {
         </div>
         ${hand('E')}${hand('S')}
       </div>
-      <p class="pe-result">${note}</p>
+      <p class="pe-result${bad ? ' bad' : ''}">${note}</p>
       <p class="pe-action">
         ${n < order.length ? `<button class="btn te-card" type="button">${L('Next card', 'הקלף הבא')} ${L('▶', '◀')}</button>` : ''}
         ${n < order.length && n % 4 !== 0 ? `<button class="btn secondary te-trick" type="button">${L('Finish the trick', 'סיום הלקיחה')}</button>` : ''}
-        ${n > 0 ? `<button class="btn secondary te-reset" type="button">${L('↺ Start again', '↺ מההתחלה')}</button>` : ''}
+        ${!alt && n === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
+        ${n > 0 || alt ? `<button class="btn secondary te-reset" type="button">${L('↺ Start again', '↺ מההתחלה')}</button>` : ''}
       </p>`;
-    box.querySelector('.te-card')?.addEventListener('click', () => renderCards(box, n + 1));
-    box.querySelector('.te-trick')?.addEventListener('click', () => renderCards(box, Math.ceil(n / 4) * 4));
-    box.querySelector('.te-reset')?.addEventListener('click', () => renderCards(box, 0));
+    box.querySelector('.te-card')?.addEventListener('click', () => renderCards(box, n + 1, alt));
+    box.querySelector('.te-trick')?.addEventListener('click', () => renderCards(box, Math.ceil(n / 4) * 4, alt));
+    box.querySelector('.te-alt')?.addEventListener('click', () => renderCards(box, 0, cfg.alt));
+    box.querySelector('.te-reset')?.addEventListener('click', () => renderCards(box, 0, null));
   }
 
   function render(box, step, alt) {
@@ -3475,6 +3488,111 @@ const DEAL_EXAMPLES = {
         T(['NCK', 'ECA', 'SH2', 'WCQ'], `<strong>10 tricks</strong>: ${bidHtml('4H')} made. Two of them came from small diamonds, set up by playing the ${s('♦A-K')} and ruffing the third round.`,
           `<strong>10 לקיחות</strong>: ${bidHtml('4H')} בוצע. שתיים מהן באו מדיאמונדים קטנים, שפותחו כשמשחקים את ${s('♦A-K')} וחותכים את הסיבוב השלישי.`),
       ],
+    };
+  },
+
+  // Ruffing a loser in dummy, 4-4 fit: draw three rounds of trumps, dummy still has the ♠J to ruff
+  // South's third heart.
+  'ruff-44': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: 'J543', H: '76', D: 'A32', C: 'AK84' },
+        W: { S: 'T76', H: 'JT98', D: 'KQJT', C: '63' },
+        E: { S: '98', H: 'Q542', D: '975', C: 'QJT2' },
+        S: { S: 'AKQ2', H: 'AK3', D: '864', C: '975' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1N', 'P', '2C', 'P', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      count: { seats: ['N'], suit: 'S', label: L("Dummy's trumps left", 'שליטים שנשארו לדומם') },
+      intro: L(`<strong>A 4-4 fit.</strong> You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. Sure tricks: four trumps, the ${s('♥A-K')}, the ${s('♦A')} and the ${s('♣A-K')}: <strong>9</strong>. The tenth: your ${s('♥3')} is a loser, but dummy has only two hearts. Ruff it in dummy.`,
+        `<strong>התאמה 4-4.</strong> אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. לקיחות בטוחות: ארבעה שליטים, ${s('♥A-K')}, ה-${s('♦A')} ו-${s('♣A-K')}: <strong>9</strong>. העשירית: ה-${s('♥3')} שלכם מפסיד, אבל לדומם יש רק שני הארט. חתכו אותו בדומם.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '3', L('a loser to ruff in dummy', 'מפסיד לחיתוך בדומם')], ['danger', '9', L("defenders' trump", 'שליט של המגינים')]],
+      mark: (seat, suit, r) => {
+        if (seat === 'S' && suit === 'S') return 'sure';
+        if (seat === 'S' && suit === 'H') return r === '3' ? 'potential' : 'sure';
+        if (seat === 'N' && ((suit === 'D' && r === 'A') || (suit === 'C' && 'AK'.includes(r)))) return 'sure';
+        if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand one card at a time. Watch dummy's trumps in the middle.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד קלף אחרי קלף. שימו לב לשליטים של הדומם באמצע.`),
+      tricks: [
+        T(['WDK', 'NDA', 'ED5', 'SD4'], `West leads the ${s('♦K')} and dummy wins the ${s('♦A')}.`, `מערב מוביל את ה-${s('♦K')} והדומם זוכה ב-${s('♦A')}.`),
+        T(['NS3', 'ES8', 'SSA', 'WS6'], `Draw trumps: round 1.`, `הוצאת שליטים: סיבוב 1.`),
+        T(['SSK', 'WS7', 'NS4', 'ES9'], `Round 2: East's trumps are gone.`, `סיבוב 2: למזרח נגמרו השליטים.`),
+        T(['SSQ', 'WST', 'NS5', 'EH2'], `Round 3 takes West's last trump. With a 4-4 fit, dummy still has <strong>one trump</strong>, the ${s('♠J')}: enough for the ruff.`,
+          `סיבוב 3 לוקח את השליט האחרון של מערב. בהתאמה 4-4, לדומם עוד נשאר <strong>שליט אחד</strong>, ה-${s('♠J')}: מספיק לחיתוך.`),
+        T(['SHA', 'WH8', 'NH6', 'EH4'], `The ${s('♥A')}.`, `ה-${s('♥A')}.`),
+        T(['SHK', 'WH9', 'NH7', 'EH5'], `The ${s('♥K')}. Dummy has no hearts left.`, `ה-${s('♥K')}. לדומם לא נשארו הארט.`),
+        T(['SH3', 'WHT', 'NSJ', 'EHQ'], `Lead the ${s('♥3')} and <strong>ruff it in dummy</strong> with the ${s('♠J')}. Your loser became a winner: that's the tenth trick.`,
+          `הובילו את ה-${s('♥3')} ו<strong>חתכו אותו בדומם</strong> עם ה-${s('♠J')}. המפסיד שלכם הפך לזוכה: זו הלקיחה העשירית.`),
+        T(['NCA', 'EC2', 'SC5', 'WC3'], `The ${s('♣A')}.`, `ה-${s('♣A')}.`),
+        T(['NCK', 'ECT', 'SC7', 'WC6'], `The ${s('♣K')}.`, `ה-${s('♣K')}.`),
+        T(['ND3', 'ED7', 'SD6', 'WDQ'], `Now you give up the tricks you must lose: West wins the ${s('♦Q')}.`, `עכשיו אתם מוסרים את הלקיחות שאתם חייבים להפסיד: מערב זוכה ב-${s('♦Q')}.`),
+        T(['WDJ', 'ND2', 'ED9', 'SD8'], `And the ${s('♦J')}.`, `וב-${s('♦J')}.`),
+        T(['WDT', 'NC4', 'ECJ', 'SS2'], `You ruff the ${s('♦10')} with your last trump.`, `אתם חותכים את ה-${s('♦10')} עם השליט האחרון שלכם.`),
+        T(['SC9', 'WHJ', 'NC8', 'ECQ'], `East wins the last club. <strong>10 tricks</strong>: ${bidHtml('4S')} made, thanks to the heart ruff in dummy.`,
+          `מזרח זוכה בקלאב האחרון. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע, בזכות חיתוך ההארט בדומם.`),
+      ],
+    };
+  },
+
+  // Ruffing a loser in dummy, 5-3 fit: dummy has only three trumps, so the heart must be ruffed
+  // before trumps are drawn. The "what if" draws trumps first and goes down one.
+  'ruff-53': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '754', H: '76', D: 'A32', C: 'AK842' },
+        W: { S: 'A98', H: 'JT98', D: 'KQJT', C: '63' },
+        E: { S: 'T6', H: 'Q542', D: '975', C: 'QJT5' },
+        S: { S: 'KQJ32', H: 'AK3', D: '864', C: '97' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', 'P', '2C', 'P', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      count: { seats: ['N'], suit: 'S', label: L("Dummy's trumps left", 'שליטים שנשארו לדומם') },
+      intro: L(`<strong>A 5-3 fit.</strong> You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You must lose the ${s('♠A')} and two diamonds, so you can't also lose the ${s('♥3')}: ruff it in dummy. But dummy has only <strong>three trumps</strong>, and the defenders have five: if you draw three rounds first, dummy has none left. <strong>Ruff first, then draw trumps.</strong>`,
+        `<strong>התאמה 5-3.</strong> אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. אתם חייבים להפסיד את ה-${s('♠A')} ושני דיאמונדים, ולכן אסור להפסיד גם את ה-${s('♥3')}: חתכו אותו בדומם. אבל לדומם יש רק <strong>שלושה שליטים</strong>, ולמגינים חמישה: אם תוציאו קודם שלושה סיבובים, לדומם לא יישאר שליט. <strong>קודם חותכים, אחר כך מוציאים שליטים.</strong>`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '3', L('a loser to ruff in dummy', 'מפסיד לחיתוך בדומם')], ['danger', 'A', L("defenders' trump", 'שליט של המגינים')]],
+      mark: (seat, suit, r) => {
+        if (seat === 'S' && suit === 'H') return r === '3' ? 'potential' : 'sure';
+        if (seat === 'N' && ((suit === 'D' && r === 'A') || (suit === 'C' && 'AK'.includes(r)))) return 'sure';
+        if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you draw trumps first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מוציאים שליטים קודם.`),
+      tricks: [
+        T(['WDK', 'NDA', 'ED5', 'SD4'], `West leads the ${s('♦K')} and dummy wins the ${s('♦A')}.`, `מערב מוביל את ה-${s('♦K')} והדומם זוכה ב-${s('♦A')}.`),
+        T(['NH6', 'EH2', 'SHA', 'WH8'], `<strong>Don't touch trumps yet.</strong> A heart to the ${s('♥A')}.`, `<strong>אל תיגעו עדיין בשליטים.</strong> הארט ל-${s('♥A')}.`),
+        T(['SHK', 'WH9', 'NH7', 'EH4'], `The ${s('♥K')}. Dummy has no hearts left.`, `ה-${s('♥K')}. לדומם לא נשארו הארט.`),
+        T(['SH3', 'WHT', 'NS4', 'EH5'], `Lead the ${s('♥3')} and <strong>ruff it in dummy</strong>. The loser is gone.`, `הובילו את ה-${s('♥3')} ו<strong>חתכו אותו בדומם</strong>. המפסיד נעלם.`),
+        T(['NS5', 'ES6', 'SSK', 'WSA'], `<strong>Now</strong> draw trumps. West wins the ${s('♠A')}.`, `<strong>עכשיו</strong> מוציאים שליטים. מערב זוכה ב-${s('♠A')}.`),
+        T(['WDQ', 'ND2', 'ED7', 'SD6'], `West cashes the ${s('♦Q')}.`, `מערב מממש את ה-${s('♦Q')}.`),
+        T(['WDJ', 'ND3', 'ED9', 'SD8'], `And the ${s('♦J')}: that's three tricks for the defenders, and the last one.`, `וגם את ה-${s('♦J')}: שלוש לקיחות למגינים, וזו האחרונה.`),
+        T(['WC3', 'NCA', 'EC5', 'SC7'], `West switches to a club; dummy wins the ${s('♣A')}.`, `מערב עובר לקלאב; הדומם זוכה ב-${s('♣A')}.`),
+        T(['NS7', 'EST', 'SSQ', 'WS9'], `Back to drawing trumps: East's last trump falls.`, `חזרה להוצאת שליטים: השליט האחרון של מזרח נופל.`),
+        T(['SC9', 'WC6', 'NCK', 'ECT'], `The ${s('♣K')}.`, `ה-${s('♣K')}.`),
+        T(['NC8', 'ECJ', 'SS2', 'WHJ'], `You ruff a club.`, `אתם חותכים קלאב.`),
+        T(['SSJ', 'WS8', 'NC2', 'EHQ'], `The ${s('♠J')} takes West's last trump.`, `ה-${s('♠J')} לוקח את השליט האחרון של מערב.`),
+        T(['SS3', 'WDT', 'NC4', 'ECQ'], `<strong>10 tricks</strong>: ${bidHtml('4S')} made. The heart was ruffed while dummy still had trumps.`,
+          `<strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע. ההארט נחתך כשלדומם עוד היו שליטים.`),
+      ],
+      alt: {
+        button: L('What if you draw trumps first?', 'ומה אם מוציאים שליטים קודם?'),
+        startNote: L(`This time you draw trumps first. Press <strong>Next card</strong>.`, `הפעם אתם מוציאים שליטים קודם. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WDK', 'NDA', 'ED5', 'SD4'], `Dummy wins the ${s('♦A')}.`, `הדומם זוכה ב-${s('♦A')}.`),
+          T(['NS4', 'ES6', 'SSK', 'WSA'], `You start drawing trumps. West wins the ${s('♠A')} and returns a trump.`, `אתם מתחילים להוציא שליטים. מערב זוכה ב-${s('♠A')} ומחזיר שליט.`),
+          T(['WS9', 'NS5', 'EST', 'SSQ'], `Round 2: dummy has one trump left.`, `סיבוב 2: לדומם נשאר שליט אחד.`),
+          T(['SSJ', 'WS8', 'NS7', 'EC5'], `Round 3 takes the defenders' last trump, but <strong>also dummy's last trump</strong>.`, `סיבוב 3 לוקח את השליט האחרון של המגינים, אבל <strong>גם את השליט האחרון של הדומם</strong>.`),
+          T(['SHA', 'WH8', 'NH6', 'EH2'], `The ${s('♥A')}.`, `ה-${s('♥A')}.`),
+          T(['SHK', 'WH9', 'NH7', 'EH4'], `The ${s('♥K')}.`, `ה-${s('♥K')}.`),
+          T(['SH3', 'WHT', 'NC2', 'EHQ'], `The ${s('♥3')}: dummy has no trump to ruff it with, and East wins the ${s('♥Q')}.`, `ה-${s('♥3')}: לדומם אין שליט לחתוך בו, ומזרח זוכה ב-${s('♥Q')}.`),
+          T(['ED7', 'SD6', 'WDQ', 'ND2'], `East leads a diamond: West wins the ${s('♦Q')}.`, `מזרח מוביל דיאמונד: מערב זוכה ב-${s('♦Q')}.`),
+          T(['WDJ', 'ND3', 'ED9', 'SD8'], `And the ${s('♦J')}: <strong>four tricks</strong> for the defenders, <strong>down one</strong>. With a 5-3 fit, ruff before you draw three rounds of trumps.`,
+            `וגם ב-${s('♦J')}: <strong>ארבע לקיחות</strong> למגינים, <strong>נפילה של לקיחה אחת</strong>. בהתאמה 5-3, חתכו לפני שמוציאים שלושה סיבובי שליטים.`),
+        ],
+      },
     };
   },
 };
