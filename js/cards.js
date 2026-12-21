@@ -108,7 +108,7 @@ function trumpText(strain) {
 function colorSuits(html) {
   const map = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' };
   return html.replace(/([♠♥♦♣])((?:10|[2-9AKQJx])(?:-(?:10|[2-9AKQJx]))*)?/g,
-    (m, sym, ranks) => (ranks ? ltr(suitHtml(map[sym]) + ranks) : suitHtml(map[sym])));
+    (m, sym, ranks) => (ranks ? `<bdi dir="ltr" class="holding">${suitHtml(map[sym]) + ranks}</bdi>` : suitHtml(map[sym]))); // one unbroken holding
 }
 
 function createCardEl(card, { faceDown = false, gap = false } = {}) {
