@@ -278,6 +278,18 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .te-center strong { font-size: 1.1rem; }
 .te-center .suit { color: inherit; font-size: 1.35em; line-height: 1; vertical-align: -.08em; } /* the ♠ glyph is drawn small: make it as tall as the 4 */
 .deal-example .pe-hand { width: 9.5rem; }
+/* Card-by-card examples: the trick on the table, in the middle of the four hands. */
+.tr-center { gap: .35rem; }
+.tr-contract { font-size: 1.3rem; }
+.tr-trick { display: grid; grid-template-columns: repeat(3, 2.6rem); grid-template-rows: repeat(3, 1.7rem); grid-template-areas: ". n ." "w . e" ". s ."; gap: .15rem; direction: ltr; }
+.tr-slot { display: grid; place-items: center; border-radius: 5px; font-size: .95rem; font-weight: 700; }
+.tr-slot:not(:empty) { background: var(--surface); color: var(--text); --red-suit: #c62828; --diamond-suit: #d35400; --club-suit: #0f6a2c; }
+.tr-slot.win { box-shadow: 0 0 0 2px var(--hint); }
+.tr-slot .suit { font-size: 1.1em; vertical-align: 0; color: var(--text); }
+.tr-slot .suit.red { color: var(--red-suit); }
+.tr-slot .suit.s-D { color: var(--diamond-suit); }
+.tr-slot .suit.s-C { color: var(--club-suit); }
+.tr-N { grid-area: n; } .tr-W { grid-area: w; } .tr-E { grid-area: e; } .tr-S { grid-area: s; }
 .pe-card.danger { background: var(--bad-soft); color: var(--bad); border: 1.5px solid var(--bad); }
 .pe-card.played { background: none; color: var(--muted); border: 1.5px solid transparent; opacity: .45; text-decoration: line-through; }
 .pe-card.ruff { background: var(--bad); color: var(--surface); border: 1.5px solid var(--bad); }
@@ -290,6 +302,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .te-center { flex-direction: row; font-size: 1.05rem; padding: .35rem .8rem; }
   .deal-example .pe-hand { width: 9rem; padding: .4rem .5rem; }
   .deal-example .pe-line { font-size: .92rem; letter-spacing: 0; }
+  .te-center.tr-center { flex-direction: column; font-size: 1rem; }
 }
 
 /* A lesson in parts (Learn.splitParts): the pill bar sticks under the top bar. */
