@@ -846,13 +846,26 @@ const LESSONS_EN = [
         <li><strong>Count the defenders' trumps.</strong> With eight trumps between your hand and dummy, they hold five. Watch them follow, and stop once they're all gone: don't waste trumps you may need later.</li>
         <li><strong>Draw trumps early</strong>, before cashing winners in the side suits, unless you need dummy's trumps for ruffing (see below) or must first get rid of a fast loser.</li>
       </ul>
-      <div class="trump-example"></div>
+      <div class="deal-example" data-deal="draw-trumps"></div>
       <h3>Developing suits</h3>
       <ul>
         <li><strong>Promotion:</strong> with K-Q-J, give up one trick to the ace and the other two cards become winners.</li>
         <li><strong>Length:</strong> once the defenders run out of a suit, your small cards in it win too.</li>
         <li>Develop your suit early, while you still have stoppers in the defenders' suits, and keep an entry to the long hand (sometimes by ducking a round).</li>
       </ul>
+      <p>Some examples (x is any small card; the defenders hold the missing high cards):</p>
+      <table class="tbl suit-examples">
+        <tr><th>One hand</th><th>Other hand</th><th>Tricks</th><th>How</th></tr>
+        <tr class="group"><td colspan="4">Short suits: promotion</td></tr>
+        <tr><td class="holding">K-Q-J</td><td class="holding">x-x-x</td><td>2</td><td>Play the K to drive out the A: the Q and J become sure tricks.</td></tr>
+        <tr><td class="holding">Q-J-10</td><td class="holding">x-x-x</td><td>1</td><td>Play the Q, then the J, to drive out the A and the K: the 10 becomes a sure trick.</td></tr>
+        <tr><td class="holding">J-10-9-8</td><td class="holding">x-x-x-x</td><td>1</td><td>Play the J, 10 and 9 to drive out the A, K and Q: the 8 becomes a sure trick.</td></tr>
+        <tr class="group"><td colspan="4">Long suits: promotion and length</td></tr>
+        <tr><td class="holding">Q-J-10-3-2</td><td class="holding">K-5-4</td><td>4</td><td>Play the honors to drive out the A. Once the defenders' five cards are gone (they split 3-2), every card left is a winner, even the 3 and the 2.</td></tr>
+        <tr><td class="holding">Q-J-4-3-2</td><td class="holding">10-7-6-5</td><td>3</td><td>Play the Q and the J to drive out the A and the K. If the defenders' four cards split 2-2 or 3-1, all your remaining cards are winners, even the small ones.</td></tr>
+      </table>
+      <p>You can also develop a long suit by <strong>ruffing</strong>: in a trump contract, ruff the suit until the defenders have none left, and the small cards that remain are winners.</p>
+      <div class="deal-example" data-deal="ruff-develop"></div>
       <h3>Ruffing losers</h3>
       <ul>
         <li>In a trump contract, <strong>ruff losers in the hand with fewer trumps</strong> (usually dummy). Each ruff there is an extra trick; ruffing in the long trump hand gains nothing.</li>
@@ -1628,13 +1641,26 @@ const LESSONS_HE = [
         <li><strong>ספרו את השליטים של המגינים.</strong> עם שמונה שליטים ביד שלכם ובדומם, למגינים יש חמישה. עקבו אחריהם כשהם משרתים, ועצרו כשכולם יצאו: אל תבזבזו שליטים שאולי תצטרכו בהמשך.</li>
         <li><strong>הוציאו שליטים מוקדם</strong>, לפני שאתם לוקחים זוכים בסדרות הצד, אלא אם אתם צריכים את השליטים של הדומם לחיתוך (ראו בהמשך) או שקודם צריך להיפטר ממפסיד מהיר.</li>
       </ul>
-      <div class="trump-example"></div>
+      <div class="deal-example" data-deal="draw-trumps"></div>
       <h3>פיתוח סדרות</h3>
       <ul>
         <li><strong>קידום:</strong> עם K-Q-J, מוסרים לקיחה אחת לאס, ושני הקלפים האחרים הופכים לזוכים.</li>
         <li><strong>אורך:</strong> אחרי שלמגינים נגמרים הקלפים בסדרה, גם הקלפים הקטנים שלכם בה זוכים.</li>
         <li>פתחו את הסדרה מוקדם, כל עוד יש לכם עוצרים בסדרות של המגינים, ושמרו כניסה ליד הארוכה (לפעמים בוויתור על סיבוב).</li>
       </ul>
+      <p>כמה דוגמאות (x הוא קלף קטן כלשהו; הקלפים הגבוהים החסרים אצל המגינים):</p>
+      <table class="tbl suit-examples">
+        <tr><th>יד אחת</th><th>היד השנייה</th><th>לקיחות</th><th>איך</th></tr>
+        <tr class="group"><td colspan="4">סדרות קצרות: קידום</td></tr>
+        <tr><td class="holding">K-Q-J</td><td class="holding">x-x-x</td><td>2</td><td>שחקו את ה-K כדי להוציא את ה-A: ה-Q וה-J הופכים ללקיחות בטוחות.</td></tr>
+        <tr><td class="holding">Q-J-10</td><td class="holding">x-x-x</td><td>1</td><td>שחקו את ה-Q ואחריו את ה-J כדי להוציא את ה-A וה-K: ה-10 הופך ללקיחה בטוחה.</td></tr>
+        <tr><td class="holding">J-10-9-8</td><td class="holding">x-x-x-x</td><td>1</td><td>שחקו את ה-J, ה-10 וה-9 כדי להוציא את ה-A, ה-K וה-Q: ה-8 הופך ללקיחה בטוחה.</td></tr>
+        <tr class="group"><td colspan="4">סדרות ארוכות: קידום ואורך</td></tr>
+        <tr><td class="holding">Q-J-10-3-2</td><td class="holding">K-5-4</td><td>4</td><td>שחקו את ההונורים כדי להוציא את ה-A. אחרי שחמשת הקלפים של המגינים יוצאים (הם מתחלקים 3-2), כל קלף שנשאר זוכה, גם ה-3 וה-2.</td></tr>
+        <tr><td class="holding">Q-J-4-3-2</td><td class="holding">10-7-6-5</td><td>3</td><td>שחקו את ה-Q וה-J כדי להוציא את ה-A וה-K. אם ארבעת הקלפים של המגינים מתחלקים 2-2 או 3-1, כל הקלפים שנשארו לכם זוכים, גם הקטנים.</td></tr>
+      </table>
+      <p>אפשר לפתח סדרה ארוכה גם ב<strong>חיתוך</strong>: בחוזה שליט, חתכו את הסדרה עד שלמגינים לא יישאר בה אף קלף, והקלפים הקטנים שנשארים זוכים.</p>
+      <div class="deal-example" data-deal="ruff-develop"></div>
       <h3>חיתוך מפסידים</h3>
       <ul>
         <li>בחוזה בשליט, <strong>חתכו מפסידים ביד עם פחות שליטים</strong> (בדרך כלל הדומם). כל חיתוך שם הוא לקיחה נוספת; חיתוך ביד עם השליטים הארוכים לא מרוויח כלום.</li>
@@ -3253,79 +3279,147 @@ const PlanExample = (() => {
   return { mount: box => render(box, false) };
 })();
 
-// Lesson 15's drawing-trumps example: 4♠ by South with a 5-3 fit, the defenders' trumps 3-2.
-// "Draw trumps" plays the three rounds that take all their trumps; "Play hearts first" shows West
-// ruffing dummy's third heart.
-const TrumpExample = (() => {
-  const HANDS = {
-    N: { S: '873', H: 'AKQJ4', D: '952', C: '86' },
-    W: { S: '96', H: '62', D: 'AKQ73', C: 'KQJT' },
-    E: { S: 'T42', H: 'T985', D: 'JT', C: '5432' },
-    S: { S: 'AKQJ5', H: '73', D: '864', C: 'A97' },
-  };
-  // The cards played in each round of trumps, and in the hearts-first line (seat + suit + rank).
-  const ROUNDS = [['SSA', 'WS6', 'NS3', 'ES2'], ['SSK', 'WS9', 'NS7', 'ES4'], ['SSQ', 'WCT', 'NS8', 'EST']];
-  const HEARTS_FIRST = ['NHA', 'EH5', 'SH7', 'WH2', 'NHK', 'EH8', 'SH3', 'WH6', 'EH9', 'SC7'];
+// A four-hand example deal in a lesson, played step by step (see DEAL_EXAMPLES). Each step plays
+// some cards (keys like 'WS6': West's ♠6) and explains them; an optional "what if" shows a
+// wrong line. Cards are marked by `mark(seat, suit, rank, step)` and crossed out once played.
+function dealExample(cfg) {
   const rank = r => (r === 'T' ? '10' : r);
-
-  function render(box, step, ruff) {
-    const played = new Set(ruff ? HEARTS_FIRST : ROUNDS.slice(0, step).flat());
+  function render(box, step, alt) {
+    const played = new Set(alt ? alt.play : cfg.steps.slice(0, step + 1).flatMap(x => x.play || []));
     const cls = (seat, suit, r) => {
       const k = seat + suit + r;
-      if (ruff && k === 'WS6') return 'ruff';
-      if (ruff && k === 'NHQ') return 'lost';
+      if (alt?.special?.[k]) return alt.special[k];
       if (played.has(k)) return 'played';
-      if (seat === 'S' && suit === 'S') return 'sure'; // your five trump tricks (dummy's trumps just follow)
-      if (seat === 'N' && suit === 'H') return step === 3 ? 'sure' : 'potential';
-      if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
-      return '';
+      return cfg.mark(seat, suit, r, step) || '';
     };
-    const hand = (seat, name) => `<div class="pe-hand te-${seat}"><div class="pe-seat">${name}</div>${SUITS.map(z =>
-      `<div class="pe-line">${suitHtml(z)} <bdi dir="ltr">${[...HANDS[seat][z]].map(r => {
+    const hand = seat => `<div class="pe-hand te-${seat}"><div class="pe-seat">${cfg.names[seat]}</div>${SUITS.map(z =>
+      `<div class="pe-line">${suitHtml(z)} <bdi dir="ltr">${[...cfg.hands[seat][z]].map(r => {
         const c = cls(seat, z, r);
         return c ? `<span class="pe-card ${c}">${rank(r)}</span>` : `<span class="pe-small">${rank(r)}</span>`;
       }).join('') || '–'}</bdi></div>`).join('')}</div>`;
-    const left = ruff ? 4 : [5, 3, 1, 0][step];
-    const s = c => colorSuits(c);
-    const notes = [
-      L(`The defenders hold <strong>5 trumps</strong> (you and dummy have 8 of the 13). Each round of trumps takes one from each defender who still has one.`,
-        `למגינים יש <strong>5 שליטים</strong> (לכם ולדומם יש 8 מתוך 13). כל סיבוב שליטים לוקח שליט אחד מכל מגן שעוד יש לו.`),
-      L(`<strong>Round 1:</strong> ${s('♠A')}. West plays the ${s('♠6')} and East the ${s('♠2')}: the defenders have <strong>3 trumps</strong> left.`,
-        `<strong>סיבוב 1:</strong> ${s('♠A')}. מערב משחק את ה-${s('♠6')} ומזרח את ה-${s('♠2')}: למגינים נשארו <strong>3 שליטים</strong>.`),
-      L(`<strong>Round 2:</strong> ${s('♠K')}. West's ${s('♠9')} and East's ${s('♠4')} fall: <strong>1 trump</strong> left, East's ${s('♠10')}.`,
-        `<strong>סיבוב 2:</strong> ${s('♠K')}. ה-${s('♠9')} של מערב וה-${s('♠4')} של מזרח נופלים: נשאר <strong>שליט אחד</strong>, ה-${s('♠10')} של מזרח.`),
-      L(`<strong>Round 3:</strong> ${s('♠Q')}. West has no trumps left and discards a club; East's ${s('♠10')} falls. <strong>All 5 of the defenders' trumps are gone.</strong> Now run dummy's hearts: the ${s('♥A-K-Q-J-4')} are all winners, and nobody can ruff them. 5 trumps + 5 hearts = <strong>10 tricks</strong>.`,
-        `<strong>סיבוב 3:</strong> ${s('♠Q')}. למערב לא נשארו שליטים והוא משליך קלאב; ה-${s('♠10')} של מזרח נופל. <strong>כל 5 השליטים של המגינים יצאו.</strong> עכשיו ממשו את ההארט של הדומם: ${s('♥A-K-Q-J-4')} כולם זוכים, ואף אחד לא יכול לחתוך אותם. ${ltr('5 + 5 = 10')}: 5 שליטים ו-5 הארט, <strong>10 לקיחות</strong>.`),
-    ];
-    const ruffNote = L(
-      `<strong>Hearts first, without drawing trumps:</strong> the ${s('♥A')} and ${s('♥K')} win, but West had only two hearts. On the ${s('♥Q')} West <strong>ruffs</strong> with the ${s('♠6')}, and your winner is lost. With their three diamonds that's four tricks for the defenders: <strong>down one</strong>. Draw trumps first, so the defenders have none left to ruff with.`,
-      `<strong>הארט קודם, בלי להוציא שליטים:</strong> ה-${s('♥A')} וה-${s('♥K')} זוכים, אבל למערב היו רק שני הארט. על ה-${s('♥Q')} מערב <strong>חותך</strong> עם ה-${s('♠6')}, והזוכה שלכם אבד. עם שלושת הדיאמונדים שלהם, למגינים יש ארבע לקיחות: <strong>נפילה של לקיחה אחת</strong>. הוציאו שליטים קודם, כדי שלמגינים לא יישארו שליטים לחתוך בהם.`);
+    // The counter in the middle: the defenders' cards left in one suit.
+    const left = ['W', 'E'].reduce((n, seat) => n + [...cfg.hands[seat][cfg.count.suit]].filter(r => {
+      const k = seat + cfg.count.suit + r;
+      return !played.has(k) && !alt?.special?.[k];
+    }).length, 0);
+    const next = cfg.steps[step + 1];
     box.innerHTML = `
-      <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${L(
-        `You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You have five trumps and dummy has five hearts; the defenders can take only their three top diamonds.`,
-        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. יש לכם חמישה שליטים ולדומם חמישה הארט; המגינים יכולים לקחת רק את שלושת הדיאמונדים הגבוהים שלהם.`)}</p>
-      <p class="pe-legend"><span class="pe-card sure">A</span> ${L('sure trick', 'לקיחה בטוחה')} <span class="pe-card potential">K</span> ${L('a winner once trumps are drawn', 'זוכה אחרי הוצאת השליטים')} <span class="pe-card danger">9</span> ${L("defenders' trump", 'שליט של המגינים')}</p>
+      <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${cfg.intro}</p>
+      <p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-card ${c}">${r}</span> ${text}`).join(' ')}</p>
       <div class="te-table">
-        ${exampleAuction(2, ['1S', 'P', '2H', 'P', '2S', 'P', '4S', 'P', 'P', 'P'])}
-        ${hand('N', L('North (dummy)', 'צפון (דומם)'))}
-        ${hand('W', L('West', 'מערב'))}
-        <div class="te-center">${bidHtml('4S')}<span>${L('Defenders\' trumps left', 'שליטים שנשארו למגינים')}: <strong>${left}</strong></span></div>
-        ${hand('E', L('East', 'מזרח'))}
-        ${hand('S', L('South (you)', 'דרום (אתם)'))}
+        ${exampleAuction(cfg.dealer, cfg.auction)}
+        ${hand('N')}${hand('W')}
+        <div class="te-center">${bidHtml(cfg.contract)}<span>${cfg.count.label}: <strong>${left}</strong></span></div>
+        ${hand('E')}${hand('S')}
       </div>
-      <p class="pe-result${ruff ? ' bad' : ''}">${ruff ? ruffNote : notes[step]}</p>
+      <p class="pe-result${alt ? ' bad' : ''}">${alt ? alt.note : cfg.steps[step].note}</p>
       <p class="pe-action">
-        ${!ruff && step < 3 ? `<button class="btn te-draw" type="button">${L(`Draw trumps: round ${step + 1} of 3`, `הוצאת שליטים: סיבוב ${step + 1} מתוך 3`)}</button>` : ''}
-        ${!ruff && step === 0 ? `<button class="btn secondary te-ruff" type="button">${L('What if you play hearts first?', 'ומה אם משחקים הארט קודם?')}</button>` : ''}
-        ${ruff || step > 0 ? `<button class="btn secondary te-reset" type="button">${L('↺ Back to the start', '↺ חזרה להתחלה')}</button>` : ''}
+        ${!alt && next ? `<button class="btn te-next" type="button">${next.button}</button>` : ''}
+        ${!alt && step === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
+        ${alt || step > 0 ? `<button class="btn secondary te-reset" type="button">${L('↺ Back to the start', '↺ חזרה להתחלה')}</button>` : ''}
       </p>`;
-    box.querySelector('.te-draw')?.addEventListener('click', () => render(box, step + 1, false));
-    box.querySelector('.te-ruff')?.addEventListener('click', () => render(box, 0, true));
-    box.querySelector('.te-reset')?.addEventListener('click', () => render(box, 0, false));
+    box.querySelector('.te-next')?.addEventListener('click', () => render(box, step + 1, null));
+    box.querySelector('.te-alt')?.addEventListener('click', () => render(box, 0, cfg.alt));
+    box.querySelector('.te-reset')?.addEventListener('click', () => render(box, 0, null));
   }
+  return box => render(box, 0, null);
+}
 
-  return { mount: box => render(box, 0, false) };
-})();
+const SEAT_LABELS = () => ({ N: L('North (dummy)', 'צפון (דומם)'), W: L('West', 'מערב'), E: L('East', 'מזרח'), S: L('South (you)', 'דרום (אתם)') });
+
+// The example deals, by the class of their placeholder in a lesson (<div class="deal-example ..."></div>).
+const DEAL_EXAMPLES = {
+  // Drawing trumps: 4♠ with a 5-3 fit and the defenders' trumps 3-2. Three rounds take all their
+  // trumps; playing hearts first lets West ruff the third heart.
+  'draw-trumps': () => {
+    const s = colorSuits;
+    return {
+      hands: {
+        N: { S: '873', H: 'AKQJ4', D: '952', C: '86' },
+        W: { S: '96', H: '62', D: 'AKQ73', C: 'KQJT' },
+        E: { S: 'T42', H: 'T985', D: 'JT', C: '5432' },
+        S: { S: 'AKQJ5', H: '73', D: '864', C: 'A97' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', 'P', '2H', 'P', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      count: { suit: 'S', label: L("Defenders' trumps left", 'שליטים שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You have five trumps and dummy has five hearts; the defenders can take only their three top diamonds.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. יש לכם חמישה שליטים ולדומם חמישה הארט; המגינים יכולים לקחת רק את שלושת הדיאמונדים הגבוהים שלהם.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'K', L('a winner once trumps are drawn', 'זוכה אחרי הוצאת השליטים')], ['danger', '9', L("defenders' trump", 'שליט של המגינים')]],
+      mark: (seat, suit, r, step) => {
+        if (seat === 'S' && suit === 'S') return 'sure'; // your five trump tricks (dummy's trumps just follow)
+        if (seat === 'N' && suit === 'H') return step === 3 ? 'sure' : 'potential';
+        if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+      },
+      steps: [
+        { note: L(`The defenders hold <strong>5 trumps</strong> (you and dummy have 8 of the 13). Each round of trumps takes one from each defender who still has one.`,
+          `למגינים יש <strong>5 שליטים</strong> (לכם ולדומם יש 8 מתוך 13). כל סיבוב שליטים לוקח שליט אחד מכל מגן שעוד יש לו.`) },
+        { play: ['SSA', 'WS6', 'NS3', 'ES2'], button: L('Draw trumps: round 1 of 3', 'הוצאת שליטים: סיבוב 1 מתוך 3'),
+          note: L(`<strong>Round 1:</strong> ${s('♠A')}. West plays the ${s('♠6')} and East the ${s('♠2')}: the defenders have <strong>3 trumps</strong> left.`,
+            `<strong>סיבוב 1:</strong> ${s('♠A')}. מערב משחק את ה-${s('♠6')} ומזרח את ה-${s('♠2')}: למגינים נשארו <strong>3 שליטים</strong>.`) },
+        { play: ['SSK', 'WS9', 'NS7', 'ES4'], button: L('Draw trumps: round 2 of 3', 'הוצאת שליטים: סיבוב 2 מתוך 3'),
+          note: L(`<strong>Round 2:</strong> ${s('♠K')}. West's ${s('♠9')} and East's ${s('♠4')} fall: <strong>1 trump</strong> left, East's ${s('♠10')}.`,
+            `<strong>סיבוב 2:</strong> ${s('♠K')}. ה-${s('♠9')} של מערב וה-${s('♠4')} של מזרח נופלים: נשאר <strong>שליט אחד</strong>, ה-${s('♠10')} של מזרח.`) },
+        { play: ['SSQ', 'WCT', 'NS8', 'EST'], button: L('Draw trumps: round 3 of 3', 'הוצאת שליטים: סיבוב 3 מתוך 3'),
+          note: L(`<strong>Round 3:</strong> ${s('♠Q')}. West has no trumps left and discards a club; East's ${s('♠10')} falls. <strong>All 5 of the defenders' trumps are gone.</strong> Now run dummy's hearts: the ${s('♥A-K-Q-J-4')} are all winners, and nobody can ruff them. 5 trumps + 5 hearts = <strong>10 tricks</strong>.`,
+            `<strong>סיבוב 3:</strong> ${s('♠Q')}. למערב לא נשארו שליטים והוא משליך קלאב; ה-${s('♠10')} של מזרח נופל. <strong>כל 5 השליטים של המגינים יצאו.</strong> עכשיו ממשו את ההארט של הדומם: ${s('♥A-K-Q-J-4')} כולם זוכים, ואף אחד לא יכול לחתוך אותם. ${ltr('5 + 5 = 10')}: 5 שליטים ו-5 הארט, <strong>10 לקיחות</strong>.`) },
+      ],
+      alt: {
+        button: L('What if you play hearts first?', 'ומה אם משחקים הארט קודם?'),
+        play: ['NHA', 'EH5', 'SH7', 'WH2', 'NHK', 'EH8', 'SH3', 'WH6', 'EH9', 'SC7'],
+        special: { WS6: 'ruff', NHQ: 'lost' },
+        note: L(`<strong>Hearts first, without drawing trumps:</strong> the ${s('♥A')} and ${s('♥K')} win, but West had only two hearts. On the ${s('♥Q')} West <strong>ruffs</strong> with the ${s('♠6')}, and your winner is lost. With their three diamonds that's four tricks for the defenders: <strong>down one</strong>. Draw trumps first, so the defenders have none left to ruff with.`,
+          `<strong>הארט קודם, בלי להוציא שליטים:</strong> ה-${s('♥A')} וה-${s('♥K')} זוכים, אבל למערב היו רק שני הארט. על ה-${s('♥Q')} מערב <strong>חותך</strong> עם ה-${s('♠6')}, והזוכה שלכם אבד. עם שלושת הדיאמונדים שלהם, למגינים יש ארבע לקיחות: <strong>נפילה של לקיחה אחת</strong>. הוציאו שליטים קודם, כדי שלמגינים לא יישארו שליטים לחתוך בהם.`),
+      },
+    };
+  },
+
+  // Developing a long suit by ruffing: dummy's ♣A-6-5-4-3-2 opposite a singleton. The ♣A and two
+  // ruffs remove the defenders' ♣K-Q-J (3-3), and dummy's last three clubs are winners.
+  'ruff-develop': () => {
+    const s = colorSuits;
+    return {
+      hands: {
+        N: { S: 'A7', H: 'A43', D: '82', C: 'A65432' },
+        W: { S: 'Q942', H: '87', D: 'KQJT', C: 'KJ9' },
+        E: { S: 'KJT', H: '652', D: '9543', C: 'QT8' },
+        S: { S: '8653', H: 'KQJT9', D: 'A76', C: '7' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 0, auction: ['1C', 'P', '1H', 'P', '2H', 'P', '4H', 'P', 'P', 'P'], contract: '4H',
+      count: { suit: 'C', label: L("Defenders' clubs left", 'קלאבים שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('4H')}: you need <strong>10 tricks</strong>. West leads the ${s('♦K')}. Your sure tricks: five trumps and three aces, ${s('♠A')}, ${s('♦A')} and ${s('♣A')}: <strong>8</strong>. The 2 more must come from dummy's long clubs. The defenders hold six clubs, with the ${s('♣K-Q-J')}: if they split 3-3, three rounds take them all.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4H')}: אתם צריכים <strong>10 לקיחות</strong>. מערב מוביל את ה-${s('♦K')}. הלקיחות הבטוחות שלכם: חמישה שליטים ושלושה אסים, ${s('♠A')}, ${s('♦A')} ו-${s('♣A')}: <strong>8</strong>. את 2 הנוספות צריך להשיג מהקלאבים הארוכים של הדומם. למגינים יש שישה קלאבים, עם ה-${s('♣K-Q-J')}: אם הם מתחלקים 3-3, שלושה סיבובים מוציאים את כולם.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '6', L("a winner once the defenders' clubs are gone", 'זוכה אחרי שהקלאבים של המגינים נגמרים')], ['danger', 'K', L("defenders' club", 'קלאב של המגינים')]],
+      mark: (seat, suit, r, step) => {
+        if (seat === 'S' && suit === 'H') return 'sure';
+        if (seat === 'N' && (suit === 'S' || suit === 'C') && r === 'A') return 'sure';
+        if (seat === 'S' && suit === 'D' && r === 'A') return 'sure';
+        if (seat === 'N' && suit === 'C') return step >= 4 ? 'sure' : 'potential';
+        if ((seat === 'W' || seat === 'E') && suit === 'C') return 'danger';
+      },
+      steps: [
+        { note: L(`Dummy's clubs: the ${s('♣A')} is a sure trick and the five small ones are potential tricks. Take the ${s('♣A')}, then ruff clubs in your hand until the defenders have none left. You need entries to dummy to lead clubs: the ${s('♥A')} and the ${s('♠A')}.`,
+          `הקלאבים של הדומם: ה-${s('♣A')} לקיחה בטוחה, וחמשת הקטנים הם לקיחות פוטנציאליות. קחו את ה-${s('♣A')}, ואז חתכו קלאבים ביד שלכם עד שלמגינים לא יישארו קלאבים. צריך כניסות לדומם כדי להוביל קלאב: ה-${s('♥A')} וה-${s('♠A')}.`) },
+        { play: ['WDK', 'ND2', 'ED3', 'SDA', 'SC7', 'WC9', 'NCA', 'EC8'], button: L(`Win the lead, then the ${s('♣A')}`, `זכו בהובלה, ואז ה-${s('♣A')}`),
+          note: L(`You win the ${s('♦K')} with the ${s('♦A')}. <strong>Club round 1:</strong> the ${s('♣7')} to dummy's ${s('♣A')}. West plays the ${s('♣9')} and East the ${s('♣8')}: <strong>4 clubs</strong> left.`,
+            `אתם זוכים ב-${s('♦K')} עם ה-${s('♦A')}. <strong>סיבוב קלאב 1:</strong> ה-${s('♣7')} אל ה-${s('♣A')} של הדומם. מערב משחק את ה-${s('♣9')} ומזרח את ה-${s('♣8')}: נשארו <strong>4 קלאבים</strong>.`) },
+        { play: ['NC2', 'ECT', 'SH9', 'WCJ'], button: L('Club round 2: ruff', 'סיבוב קלאב 2: חיתוך'),
+          note: L(`<strong>Club round 2:</strong> dummy leads the ${s('♣2')}, East plays the ${s('♣10')} and you <strong>ruff</strong> with the ${s('♥9')}. West's ${s('♣J')} falls: <strong>2 clubs</strong> left.`,
+            `<strong>סיבוב קלאב 2:</strong> הדומם מוביל את ה-${s('♣2')}, מזרח משחק את ה-${s('♣10')} ואתם <strong>חותכים</strong> עם ה-${s('♥9')}. ה-${s('♣J')} של מערב נופל: נשארו <strong>2 קלאבים</strong>.`) },
+        { play: ['SHT', 'WH7', 'NHA', 'EH2'], button: L('Back to dummy', 'חזרה לדומם'),
+          note: L(`Back to dummy: the ${s('♥10')} to the ${s('♥A')}. It is an <strong>entry</strong>, and it also takes a round of trumps.`,
+            `חזרה לדומם: ה-${s('♥10')} אל ה-${s('♥A')}. זו <strong>כניסה</strong>, והיא גם מוציאה סיבוב שליטים.`) },
+        { play: ['NC3', 'ECQ', 'SHJ', 'WCK'], button: L('Club round 3: ruff', 'סיבוב קלאב 3: חיתוך'),
+          note: L(`<strong>Club round 3:</strong> dummy's ${s('♣3')}, East's ${s('♣Q')}, you ruff with the ${s('♥J')}, and West's ${s('♣K')} falls. <strong>The defenders' clubs are all gone</strong>, so dummy's ${s('♣6-5-4')} are now winners.`,
+            `<strong>סיבוב קלאב 3:</strong> ה-${s('♣3')} של הדומם, ה-${s('♣Q')} של מזרח, אתם חותכים עם ה-${s('♥J')}, וה-${s('♣K')} של מערב נופל. <strong>כל הקלאבים של המגינים יצאו</strong>, ולכן ה-${s('♣6-5-4')} של הדומם זוכים עכשיו.`) },
+        { play: ['SHK', 'WH8', 'NH3', 'EH5', 'SHQ', 'WS2', 'NH4', 'EH6', 'SS3', 'WS4', 'NSA', 'EST'], button: L('Draw trumps and cash the clubs', 'הוצאת שליטים ומימוש הקלאבים'),
+          note: L(`Draw the last trumps with the ${s('♥K-Q')}, cross to dummy's ${s('♠A')} and cash the ${s('♣6-5-4')}, discarding your ${s('♦7-6')} and a spade. You take <strong>11 tricks</strong>: ${bidHtml('4H')} with an overtrick. Without the clubs you had only 8 sure tricks.`,
+            `הוציאו את השליטים האחרונים עם ${s('♥K-Q')}, עברו ל-${s('♠A')} של הדומם וממשו את ${s('♣6-5-4')}, והשליכו עליהם את ${s('♦7-6')} וספייד. אתם לוקחים <strong>11 לקיחות</strong>: ${bidHtml('4H')} ועוד לקיחה. בלי הקלאבים היו לכם רק 8 לקיחות בטוחות.`) },
+      ],
+    };
+  },
+};
 
 const Learn = (() => {
   let index = Math.min(Math.max(Number(Saved.get('lesson')) || 0, 0), LESSONS.length - 1);
@@ -3398,7 +3492,7 @@ const Learn = (() => {
     document.querySelectorAll('#lesson-body .auction-picture').forEach(AuctionPicture.mount);
     document.querySelectorAll('#lesson-body .trick-picture').forEach(TrickPicture.mount);
     document.querySelectorAll('#lesson-body .plan-example').forEach(PlanExample.mount);
-    document.querySelectorAll('#lesson-body .trump-example').forEach(TrumpExample.mount);
+    document.querySelectorAll('#lesson-body .deal-example').forEach(box => dealExample(DEAL_EXAMPLES[box.dataset.deal]())(box));
     document.querySelectorAll('#lesson-body [data-opening]').forEach(b => b.addEventListener('click', () => OpeningExamples.show(b.dataset.opening, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-overcall]').forEach(b => b.addEventListener('click', () => OvercallExamples.show(b.dataset.overcall, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-response]').forEach(b => b.addEventListener('click', () => ResponseExamples.show(b.dataset.response, b.innerHTML)));

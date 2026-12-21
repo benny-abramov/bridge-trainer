@@ -245,6 +245,20 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .pe-table th { font-size: .78rem; }
 }
 
+/* Lesson 15's table of suits to develop. */
+.suit-examples { max-width: 680px; }
+.suit-examples td:nth-child(3) { text-align: center; font-weight: 700; }
+.suit-examples tr.group td { background: var(--accent-soft); font-weight: 700; font-size: .9rem; }
+[dir="rtl"] .suit-examples .holding { direction: ltr; text-align: right; unicode-bidi: isolate; }
+/* Phones: the explanation gets its own full-width line under the holdings and the trick count. */
+@media (max-width: 560px) {
+  .suit-examples, .suit-examples tbody { display: block; }
+  .suit-examples tr { display: grid; grid-template-columns: 1fr 1fr 4.2rem; }
+  .suit-examples tr.group { grid-template-columns: 1fr; }
+  .suit-examples th:nth-child(4) { display: none; }
+  .suit-examples td:nth-child(4) { grid-column: 1 / -1; border-top: 0; font-size: .92rem; }
+}
+
 /* An example hand's auction (exampleAuction in learn.js), on the felt like Play a Hand's. */
 .ex-auction { align-self: start; padding: .35rem; border-radius: 10px; background: var(--felt); width: max-content; }
 .ex-auction .bid-box td.final { background: var(--hint); color: #1a1a1a; font-weight: 700; --red-suit: #c62828; --diamond-suit: #d35400; --club-suit: #0f6a2c; }
@@ -253,7 +267,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .te-table .ex-auction { grid-area: a; justify-self: start; }
 
 /* Lesson 15's drawing-trumps example (TrumpExample in learn.js): the same look, with four hands. */
-.trump-example { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.deal-example { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
 .te-table { display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: "a n ." "w c e" ". s ."; justify-content: center; align-items: center; gap: .6rem; margin: .6rem 0; }
 /* West is always on the left, in Hebrew too; the seat names stay right-to-left. */
 .te-table { direction: ltr; }
@@ -263,19 +277,19 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .te-center span { font-size: .75rem; font-weight: 600; }
 .te-center strong { font-size: 1.1rem; }
 .te-center .suit { color: inherit; font-size: 1.35em; line-height: 1; vertical-align: -.08em; } /* the ♠ glyph is drawn small: make it as tall as the 4 */
-.trump-example .pe-hand { width: 9.5rem; }
+.deal-example .pe-hand { width: 9.5rem; }
 .pe-card.danger { background: var(--bad-soft); color: var(--bad); border: 1.5px solid var(--bad); }
 .pe-card.played { background: none; color: var(--muted); border: 1.5px solid transparent; opacity: .45; text-decoration: line-through; }
 .pe-card.ruff { background: var(--bad); color: var(--surface); border: 1.5px solid var(--bad); }
 .pe-result.bad { background: var(--bad-soft); }
 .pe-action { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 620px) {
-  .trump-example { padding: .7rem .5rem; }
+  .deal-example { padding: .7rem .5rem; }
   .te-table { grid-template-columns: repeat(2, auto); grid-template-areas: "a a" "n n" "c c" "w e" "s s"; justify-items: center; }
   .te-table .ex-auction { justify-self: center; }
   .te-center { flex-direction: row; font-size: 1.05rem; padding: .35rem .8rem; }
-  .trump-example .pe-hand { width: 9rem; padding: .4rem .5rem; }
-  .trump-example .pe-line { font-size: .92rem; letter-spacing: 0; }
+  .deal-example .pe-hand { width: 9rem; padding: .4rem .5rem; }
+  .deal-example .pe-line { font-size: .92rem; letter-spacing: 0; }
 }
 
 /* A lesson in parts (Learn.splitParts): the pill bar sticks under the top bar. */
