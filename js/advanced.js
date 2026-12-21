@@ -539,6 +539,15 @@ function makePuzzleSection(prefix, topics, groups) {
     showTopic(saved in topics ? saved : topic);
   }
 
-  return { init };
+  // Open a topic with its practice hands showing (from a lesson part's "Practice hands" button).
+  function open(key) {
+    if (!(key in topics)) return;
+    showTopic(key);
+    if (!topics[key].puzzles.length) return;
+    $('puzzle').hidden = false;
+    start();
+  }
+
+  return { init, open };
 }
 

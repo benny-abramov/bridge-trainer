@@ -30,6 +30,12 @@ document.addEventListener('click', e => {
   if (!target) return;
   const tab = target.dataset.tab || target.dataset.goto;
   showTab(tab, target.dataset.lesson === undefined ? undefined : Number(target.dataset.lesson));
+  if (target.dataset.topic && tab === 'declarer') DeclarerPlay.open(target.dataset.topic); // a lesson part's practice hands
+});
+// The Declarer Play tab's "Read the lesson": the lesson part that explains the technique.
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-lesson-part]');
+  if (btn) Learn.openPart(btn.dataset.lessonPart);
 });
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 

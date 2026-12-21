@@ -840,18 +840,11 @@ const LESSONS_EN = [
         <li><strong>Choose how to find them</strong>, using the techniques below.</li>
       </ol>
       <div class="plan-example"></div>
-      <h3>Drawing trumps</h3>
-      <ul>
-        <li>In a trump contract the defenders' trumps are a danger: they can <strong>ruff your winners</strong>. <em>Drawing trumps</em> means leading trumps until the defenders have none left, so your winners in the other suits are safe.</li>
-        <li><strong>Count the defenders' trumps.</strong> With eight trumps between your hand and dummy, they hold five. Watch them follow, and stop once they're all gone: don't waste trumps you may need later.</li>
-        <li><strong>Draw trumps early</strong>, before cashing winners in the side suits, unless you need dummy's trumps for ruffing (see below) or must first get rid of a fast loser.</li>
-      </ul>
-      <div class="deal-example" data-deal="draw-trumps"></div>
-      <h3>Developing suits</h3>
+      <h3 data-key="develop">Developing suits</h3>
       <ul>
         <li><strong>Promotion:</strong> with K-Q-J, give up one trick to the ace and the other two cards become winners.</li>
         <li><strong>Length:</strong> once the defenders run out of a suit, your small cards in it win too.</li>
-        <li>Develop your suit early, while you still have stoppers in the defenders' suits, and keep an entry to the long hand (sometimes by ducking a round).</li>
+        <li><strong>Develop your suit first</strong>, while you still have stoppers in the defenders' suits: if you cash a stopper too early, the defenders can run their suit when they win the trick you have to give up. And keep an entry to the long hand (sometimes by ducking a round).</li>
       </ul>
       <p>Some examples (the defenders hold the missing high cards):</p>
       <table class="tbl suit-examples">
@@ -866,30 +859,24 @@ const LESSONS_EN = [
       </table>
       <p>You can also develop a long suit by <strong>ruffing</strong>: in a trump contract, ruff the suit until the defenders have none left, and the small cards that remain are winners.</p>
       <div class="deal-example" data-deal="ruff-develop"></div>
-      <h3>Ruffing losers</h3>
-      <ul>
-        <li>In a trump contract, <strong>ruff losers in the hand with fewer trumps</strong> (usually dummy). Each ruff there is an extra trick; ruffing in the long trump hand gains nothing.</li>
-        <li>Ruff <strong>before</strong> drawing trumps, or dummy's trumps disappear. Draw trumps once the ruffs are done.</li>
-      </ul>
-      <p>With a <strong>4-4 fit</strong>, dummy still has a trump after three rounds, so you can draw trumps first and then ruff:</p>
-      <div class="deal-example" data-deal="ruff-44"></div>
-      <p>With a <strong>5-3 fit</strong>, three rounds of trumps take all of dummy's trumps. Ruff first:</p>
-      <div class="deal-example" data-deal="ruff-53"></div>
-      <h3>Finesses</h3>
+      <p class="part-practice" data-topic="develop"></p>
+      <h3 data-key="finesse">Finesses</h3>
       <p>A finesse wins a trick with a card that isn't the highest. The rule is: <strong>lead from the opposite hand toward the card you hope will win</strong>.</p>
       <p><strong>Start from the right hand.</strong> If you are already on lead in the hand opposite your honor, lead toward the honor and take the finesse.
       If not, first cross to that hand with an <strong>entry</strong>, a winner in another suit, and then lead toward the honor.</p>
       <p>Tap a kind to see where the missing cards can be.</p>
       <table class="tbl">
-        <tr><th>Kind</th><th>Holding (dummy / you)</th><th>How</th></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="simple">Simple finesse</button></td><td>A-Q / x-x</td><td>Lead toward A-Q and play the queen</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="toward">Leading toward an honor</button></td><td>x-x / K-x</td><td>Lead from dummy toward the king</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="queen">Finesse against the queen</button></td><td>A-K-J / x-x-x</td><td>Lead toward dummy and play the jack</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="kj">Leading toward K-J</button></td><td>K-J-x / x-x-x</td><td>Lead low toward dummy and play the jack. If it loses to the queen, lead toward the king later: it wins when West has the ace</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="double">Double finesse</button></td><td>A-Q-10 / x-x-x</td><td>Finesse the 10 first, then the queen</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="ruffing">Ruffing finesse</button></td><td>A-Q-J / void</td><td>Lead the queen; ruff if covered, otherwise throw a loser</td></tr>
+        <tr><th>Kind</th><th>Holding (dummy / you)</th><th>How</th><th>Works when</th></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="simple">Simple finesse</button></td><td>A-Q / x-x</td><td>Lead toward A-Q and play the queen</td><td>The king is with the player on your left (before dummy)</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="toward">Leading toward an honor</button></td><td>x-x / K-x</td><td>Lead from dummy toward the king</td><td>The ace is with the player on your right</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="queen">Finesse against the queen</button></td><td>A-K-J / x-x-x</td><td>Lead toward dummy and play the jack</td><td>The queen is with the player before dummy</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="kj">Leading toward K-J</button></td><td>K-J-x / x-x-x</td><td>Lead low toward dummy and play the jack. If it loses to the queen, lead toward the king later: it wins when West has the ace</td><td>One trick if the player before dummy has the ace or the queen; two if they have both</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="double">Double finesse</button></td><td>A-Q-10 / x-x-x</td><td>Finesse the 10 first, then the queen</td><td>The king and jack are both with the player before dummy (or the jack alone is)</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="ruffing">Ruffing finesse</button></td><td>A-Q-J / void</td><td>Lead the queen; ruff if covered, otherwise throw a loser</td><td>The king is with the player after dummy</td></tr>
       </table>
-      <h3>Managing entries</h3>
+      <p>A finesse is a roughly 50% chance in real play. In the practice hands you can see every card, so the job is to take the finesse the right way, and to keep the entries you need to repeat it.</p>
+      <p class="part-practice" data-topic="finesse"></p>
+      <h3 data-key="entries">Managing entries</h3>
       <p><strong>Entries</strong> to the right hand are what let you carry out your plan, so plan them from the first trick.</p>
       <div class="deal-example" data-deal="entries"></div>
       <details class="why-more">
@@ -910,19 +897,133 @@ const LESSONS_EN = [
           </table>
         </div>
       </details>
-      <p class="lesson-outro">The Declarer Play tab covers these and more (drawing trumps, cross ruff, hold up, ducking, safety plays), each with practice hands.</p>`,
+      <h3 data-key="draw">Drawing trumps</h3>
+      <ul>
+        <li>In a trump contract the defenders' trumps are a danger: they can <strong>ruff your winners</strong>. <em>Drawing trumps</em> means leading trumps until the defenders have none left, so your winners in the other suits are safe.</li>
+        <li><strong>Count the defenders' trumps.</strong> With eight trumps between your hand and dummy, they hold five. Watch them follow, and stop once they're all gone: don't waste trumps you may need later.
+          How the missing cards split between the two defenders is a matter of chance, and the odds depend on how many cards are missing.
+          With five missing, a 3-2 split is the most likely (68%), but 4-1 happens 28% of the time. An odd number of missing cards usually splits as evenly as it can;
+          an even number usually doesn't: with four missing, 3-1 is likelier than 2-2, and with six missing, 4-2 is likelier than 3-3. With two missing, 1-1 and 2-0 are close to even.
+          <details class="why-more">
+            <summary class="btn secondary">💡 Show the distribution probabilities</summary>
+            <div class="why-body">
+              <table class="tbl odds-table">
+                <tr><th>You hold</th><th>Defenders hold</th><th>Split</th><th>Chance</th></tr>
+                <tr><td rowspan="4">7</td><td rowspan="4">6</td><td>3-3</td><td>35.5%</td></tr>
+                <tr><td><strong>4-2</strong></td><td><strong>48.4%</strong></td></tr>
+                <tr><td>5-1</td><td>14.5%</td></tr>
+                <tr><td>6-0</td><td>1.5%</td></tr>
+                <tr><td rowspan="3">8</td><td rowspan="3">5</td><td><strong>3-2</strong></td><td><strong>67.8%</strong></td></tr>
+                <tr><td>4-1</td><td>28.3%</td></tr>
+                <tr><td>5-0</td><td>3.9%</td></tr>
+                <tr><td rowspan="3">9</td><td rowspan="3">4</td><td>2-2</td><td>40.7%</td></tr>
+                <tr><td><strong>3-1</strong></td><td><strong>49.7%</strong></td></tr>
+                <tr><td>4-0</td><td>9.6%</td></tr>
+                <tr><td rowspan="2">10</td><td rowspan="2">3</td><td><strong>2-1</strong></td><td><strong>78.0%</strong></td></tr>
+                <tr><td>3-0</td><td>22.0%</td></tr>
+                <tr><td rowspan="2">11</td><td rowspan="2">2</td><td><strong>1-1</strong></td><td><strong>52.0%</strong></td></tr>
+                <tr><td>2-0</td><td>48.0%</td></tr>
+                <tr><td>12</td><td>1</td><td>1-0</td><td>100%</td></tr>
+              </table>
+              <p>The chances are before any card is played. Each uneven split counts both ways: 4-1 means either defender may hold the four.</p>
+            </div>
+          </details></li>
+        <li><strong>Draw trumps early</strong>, before cashing winners in the side suits, unless you need dummy's trumps for ruffing (see <em>Ruffing in dummy</em>) or must first get rid of a fast loser.</li>
+        <li>You don't have to draw a defender's top trump: leave it, and let them take it when they like.</li>
+      </ul>
+      <div class="deal-example" data-deal="draw-trumps"></div>
+      <p class="part-practice" data-topic="draw"></p>
+      <h3 data-key="ruff">Ruffing in dummy</h3>
+      <p>In a trump contract, count your <strong>losers</strong> from the hand with more trumps (usually yours). Then look for ways to get rid of them:</p>
+      <ul>
+        <li><strong>Ruff in the hand with fewer trumps</strong> (usually dummy). Each ruff there is an <em>extra</em> trick; ruffing in your own long trump hand gains nothing, because those trumps were winners anyway.</li>
+        <li><strong>Ruff before you draw trumps</strong>, or dummy's trumps disappear. Draw trumps once the ruffs are done, so the defenders can't ruff your winners.</li>
+        <li><strong>Ruff high</strong> when a defender might overruff, and plan your <strong>entries</strong> so you can come back to your hand for each ruff.</li>
+        <li>You can also <strong>discard</strong> losers on dummy's extra winners.</li>
+      </ul>
+      <p>With a <strong>4-4 fit</strong>, dummy still has a trump after three rounds, so you can draw trumps first and then ruff:</p>
+      <div class="deal-example" data-deal="ruff-44"></div>
+      <p>With a <strong>5-3 fit</strong>, three rounds of trumps take all of dummy's trumps. Ruff first:</p>
+      <div class="deal-example" data-deal="ruff-53"></div>
+      <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="crossruff">Cross ruff</h3>
+      <p>In a <strong>cross ruff</strong> you ruff back and forth: one suit in dummy, another in your hand. Each trump scores a trick on its own, so you can make many more trump tricks than by drawing trumps.</p>
+      <ul>
+        <li>It works when each hand is short in a different suit, and both hands have trumps.</li>
+        <li><strong>Don't draw trumps</strong>: you need every trump for ruffing.</li>
+        <li><strong>Cash your side-suit winners first</strong>, before the defenders can discard that suit and ruff it later.</li>
+        <li><strong>Ruff high</strong> when a defender might overruff.</li>
+      </ul>
+      <p class="part-practice" data-topic="crossruff"></p>
+      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Hold up, ducking, safety plays, squeezes and endplays are in the next lesson.</p>`,
     tryIt: 'declarer',
   },
   {
     title: 'Advanced techniques',
     parts: true,
     body: `
-      <p>Once the basics feel comfortable, two techniques win tricks that look impossible.</p>
-      <h3>Squeezes</h3>
-      <p>Cash your winners until a defender who is guarding two suits has to discard one of the guards. A squeeze needs two threats, one defender guarding both, the right count (you can win all the remaining tricks but one) and entries.</p>
-      <h3>Endplays</h3>
-      <p>Strip the side suits, then throw a defender in with a trick they're forced to win. They then have to lead into your tenace (such as A-Q) or give you a ruff-sluff.</p>
-      <p class="lesson-outro">The Declarer Play tab explains both in more detail (under <em>Expert play</em>), with practice hands against perfect defense.</p>`,
+      <p>Once the basics feel comfortable, these techniques win tricks in harder hands. The last two, squeezes and endplays, win tricks that look impossible.</p>
+      <h3 data-key="holdup">Hold up</h3>
+      <p>When the defenders lead their long suit against no-trump, <strong>hold up</strong> your stopper: refuse to win the trick until the second or third round.</p>
+      <ul>
+        <li>The aim is to <strong>exhaust one defender</strong> of the suit. If that defender gets the lead later, they have no card of the suit left to lead to partner's winners.</li>
+        <li>Count: if the defenders have eight cards in the suit and the leader has five, holding up twice leaves partner with none.</li>
+        <li>Hold up when the defender who can get the lead is the one you're exhausting, and when you can afford to give up those tricks.</li>
+      </ul>
+      <p class="part-practice" data-topic="holdup"></p>
+      <h3 data-key="duck">Ducking</h3>
+      <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
+      <ul>
+        <li><strong>Keep your communications.</strong> With a long suit in a hand with no other entry (A-K-x-x-x opposite x-x-x), duck the first round while the short hand still has a card to lead to the long one.</li>
+        <li><strong>Cut the defenders' link.</strong> Ducking can leave one defender with no cards in a suit, so they can't reach their partner's winners (as in the hold-up).</li>
+        <li><strong>Lose the trick you have to lose early</strong>, while you still control the other suits.</li>
+      </ul>
+      <p class="part-practice" data-topic="duck"></p>
+      <h3 data-key="safety">Safety plays</h3>
+      <p>A <strong>safety play</strong> gives up the chance of an extra trick to protect the contract against a bad split.</p>
+      <ul>
+        <li>First count how many tricks you <strong>need</strong> from the suit, not how many you could take.</li>
+        <li>Then ask what could go wrong: a singleton honor, or a 4-1 or 5-0 split. Choose the order of play that still gives you the tricks you need.</li>
+        <li>A typical example: with A-K-J-10-x opposite x-x-x, cash the ace before finessing. It costs nothing, and it wins when the queen is singleton.</li>
+      </ul>
+      <p>In the practice hands you can see every card, so the safe line is also the one that works.</p>
+      <p class="part-practice" data-topic="safety"></p>
+      <h3 data-key="squeeze">Squeeze</h3>
+      <p>A <strong>squeeze</strong> wins a trick from nothing. You cash a winner, and a defender who is guarding two suits has to discard. Whichever guard they throw away, one of your cards becomes a winner.</p>
+      <p>A squeeze needs four things:</p>
+      <ul>
+        <li><strong>Two threats.</strong> A <em>threat</em> is a card that would win if its suit's guard disappeared: your ♥J when the defender holds ♥K-Q, or your ♦Q when the defender holds the ♦K.</li>
+        <li><strong>One defender guarding both threats.</strong> That defender is the <em>victim</em>.</li>
+        <li><strong>The count.</strong> You must be able to win all the remaining tricks but one before the squeeze starts. If you have two losers, give one up first (<em>rectifying the count</em>), so the victim has no spare card to throw.</li>
+        <li><strong>Entries.</strong> After the victim discards, you must still be able to reach the threat that has become a winner. Usually one threat comes with its own winner, such as ♥A-J.</li>
+      </ul>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="simple">Example</button></p>
+      <p>The last winner you cash is the <strong>squeeze card</strong>. A <em>positional</em> squeeze only works against the defender who discards <em>before</em> the hand holding the threats. An <em>automatic</em> squeeze works against either defender, because the hand opposite the squeeze card has a spare card to throw.</p>
+      <p>The rule of thumb is: <strong>cash your winners in the other suits first and keep the threats</strong>. Then watch what the victim throws.</p>
+      <h4>Double squeeze</h4>
+      <p>In a <strong>double squeeze</strong>, one card squeezes both defenders. Each defender guards one threat alone (West a threat in North, East a threat in South), and <em>both</em> guard a third suit.
+      When you cash the squeeze card, each defender must keep their own guard, so both throw a card in the shared suit, and your last card in it wins.</p>
+      <p>It needs three threats: one against each defender, and a shared threat that comes with its own winner and entry, such as ♠A-9 opposite a small spade.
+      West, who plays before North, is squeezed first. North then throws the threat it no longer needs, and East, who plays after North, is squeezed next.</p>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="double">Example</button></p>
+      <h4>Triple squeeze</h4>
+      <p>In a <strong>triple squeeze</strong>, one defender guards <em>three</em> suits. The squeeze card forces them to give up one guard. Cash that suit, and its last winner squeezes them again in the two suits left.
+      So a triple squeeze can win <strong>two</strong> extra tricks.</p>
+      <p>It needs a threat in each of the three suits, and enough entries to cash whichever suit the defender gives up and still reach the last threat. Typical threats are A-J opposite a small card when the defender holds K-Q.</p>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="triple">Example</button></p>
+      <p class="part-practice" data-topic="squeeze"></p>
+      <h3 data-key="endplay">Elimination and endplays</h3>
+      <p>An <strong>endplay</strong> (or <em>throw-in</em>) puts a defender on lead when every card they can lead helps you. It's the answer when a finesse is likely to lose.</p>
+      <p>The usual pattern is <strong>strip and throw in</strong>:</p>
+      <ol>
+        <li><strong>Strip:</strong> cash or ruff out the side suits, so the defender has no safe card to lead.</li>
+        <li><strong>Throw in:</strong> give the defender a trick they're forced to win.</li>
+        <li><strong>Collect:</strong> now they must lead into your tenace (such as A-Q, which is worth two tricks if the suit is led <em>to</em> it), or give you a <em>ruff-sluff</em>.</li>
+      </ol>
+      <p>A <strong>ruff-sluff</strong> happens when a defender leads a suit that both of your hands are void in. You ruff in one hand and throw a loser from the other (the "sluff"). That's why, in a trump contract, you keep a trump in <em>both</em> hands for the endplay.</p>
+      <p>Do it in the right order. If you cash your last winner in a side suit too early, the defender may get rid of the card you planned to throw them in with (<em>unblocking</em>), or keep a safe card to lead.</p>
+      <p class="part-practice" data-topic="endplay"></p>
+      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab, played against perfect defense.</p>`,
     tryIt: 'declarer',
   },
   {
@@ -1640,18 +1741,11 @@ const LESSONS_HE = [
         <li><strong>בחרו איך להשיג אותן</strong>, בעזרת הטכניקות שלמטה.</li>
       </ol>
       <div class="plan-example"></div>
-      <h3>הוצאת שליטים</h3>
-      <ul>
-        <li>בחוזה שליט, השליטים של המגינים מסוכנים: הם יכולים <strong>לחתוך את הזוכים שלכם</strong>. <em>הוצאת שליטים</em> פירושה להוביל שליטים עד שלמגינים לא נשאר אף שליט, וכך הזוכים שלכם בסדרות האחרות בטוחים.</li>
-        <li><strong>ספרו את השליטים של המגינים.</strong> עם שמונה שליטים ביד שלכם ובדומם, למגינים יש חמישה. עקבו אחריהם כשהם משרתים, ועצרו כשכולם יצאו: אל תבזבזו שליטים שאולי תצטרכו בהמשך.</li>
-        <li><strong>הוציאו שליטים מוקדם</strong>, לפני שאתם לוקחים זוכים בסדרות הצד, אלא אם אתם צריכים את השליטים של הדומם לחיתוך (ראו בהמשך) או שקודם צריך להיפטר ממפסיד מהיר.</li>
-      </ul>
-      <div class="deal-example" data-deal="draw-trumps"></div>
-      <h3>פיתוח סדרות</h3>
+      <h3 data-key="develop">פיתוח סדרות</h3>
       <ul>
         <li><strong>קידום:</strong> עם K-Q-J, מוסרים לקיחה אחת לאס, ושני הקלפים האחרים הופכים לזוכים.</li>
         <li><strong>אורך:</strong> אחרי שלמגינים נגמרים הקלפים בסדרה, גם הקלפים הקטנים שלכם בה זוכים.</li>
-        <li>פתחו את הסדרה מוקדם, כל עוד יש לכם עוצרים בסדרות של המגינים, ושמרו כניסה ליד הארוכה (לפעמים בוויתור על סיבוב).</li>
+        <li><strong>פתחו קודם את הסדרה שלכם</strong>, כל עוד יש לכם עוצרים בסדרות של המגינים: אם תממשו עוצר מוקדם מדי, המגינים יוכלו להריץ את הסדרה שלהם כשהם יזכו בלקיחה שאתם חייבים למסור. ושמרו כניסה ליד הארוכה (לפעמים בוויתור על סיבוב).</li>
       </ul>
       <p>כמה דוגמאות (הקלפים הגבוהים החסרים אצל המגינים):</p>
       <table class="tbl suit-examples">
@@ -1666,30 +1760,24 @@ const LESSONS_HE = [
       </table>
       <p>אפשר לפתח סדרה ארוכה גם ב<strong>חיתוך</strong>: בחוזה שליט, חתכו את הסדרה עד שלמגינים לא יישאר בה אף קלף, והקלפים הקטנים שנשארים זוכים.</p>
       <div class="deal-example" data-deal="ruff-develop"></div>
-      <h3>חיתוך מפסידים</h3>
-      <ul>
-        <li>בחוזה בשליט, <strong>חתכו מפסידים ביד עם פחות שליטים</strong> (בדרך כלל הדומם). כל חיתוך שם הוא לקיחה נוספת; חיתוך ביד עם השליטים הארוכים לא מרוויח כלום.</li>
-        <li>חתכו <strong>לפני</strong> שאתם מוציאים שליטים, אחרת השליטים של הדומם ייעלמו. הוציאו שליטים אחרי שסיימתם לחתוך.</li>
-      </ul>
-      <p>ב<strong>התאמה 4-4</strong>, לדומם עוד נשאר שליט אחרי שלושה סיבובים, ולכן אפשר להוציא שליטים קודם ואז לחתוך:</p>
-      <div class="deal-example" data-deal="ruff-44"></div>
-      <p>ב<strong>התאמה 5-3</strong>, שלושה סיבובי שליטים לוקחים את כל השליטים של הדומם. חתכו קודם:</p>
-      <div class="deal-example" data-deal="ruff-53"></div>
-      <h3>עקיפות</h3>
+      <p class="part-practice" data-topic="develop"></p>
+      <h3 data-key="finesse">עקיפות</h3>
       <p>עקיפה זוכה בלקיחה עם קלף שאינו הגבוה ביותר. הכלל: <strong>הובילו מהיד שממול לעבר הקלף שאתם מקווים שיזכה</strong>.</p>
       <p><strong>התחילו מהיד הנכונה.</strong> אם אתם כבר בהובלה ביד שממול ההונור שלכם, הובילו לעבר ההונור ובצעו את העקיפה.
       אם לא, עברו קודם ליד הזו עם <strong>כניסה</strong>, קלף זוכה בסדרה אחרת, ורק אז הובילו לעבר ההונור.</p>
       <p>לחצו על סוג כדי לראות היכן יכולים להיות הקלפים החסרים.</p>
       <table class="tbl">
-        <tr><th>סוג</th><th>החזקה (דומם / אתם)</th><th>איך</th></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="simple">עקיפה פשוטה</button></td><td>A-Q / x-x</td><td>הובילו לעבר A-Q ושחקו את המלכה</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="toward">הובלה לעבר הונור</button></td><td>x-x / K-x</td><td>הובילו מהדומם לעבר המלך</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="queen">עקיפה נגד המלכה</button></td><td>A-K-J / x-x-x</td><td>הובילו לעבר הדומם ושחקו את הנסיך</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="kj">הובלה לעבר K-J</button></td><td>K-J-x / x-x-x</td><td>הובילו נמוך לעבר הדומם ושחקו את הנסיך. אם הוא מפסיד למלכה, הובילו מאוחר יותר לעבר המלך: הוא זוכה כשהאס אצל מערב</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="double">עקיפה כפולה</button></td><td>A-Q-10 / x-x-x</td><td>עקפו קודם עם ה-10, אחר כך עם המלכה</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-finesse="ruffing">עקיפת חיתוך</button></td><td>A-Q-J / חוסר</td><td>הובילו את המלכה; חתכו אם מכסים אותה, אחרת השליכו מפסיד</td></tr>
+        <tr><th>סוג</th><th>החזקה (דומם / אתם)</th><th>איך</th><th>עובדת כאשר</th></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="simple">עקיפה פשוטה</button></td><td>A-Q / x-x</td><td>הובילו לעבר A-Q ושחקו את המלכה</td><td>המלך אצל השחקן משמאלכם (לפני הדומם)</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="toward">הובלה לעבר הונור</button></td><td>x-x / K-x</td><td>הובילו מהדומם לעבר המלך</td><td>האס אצל השחקן מימינכם</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="queen">עקיפה נגד המלכה</button></td><td>A-K-J / x-x-x</td><td>הובילו לעבר הדומם ושחקו את הנסיך</td><td>המלכה אצל השחקן שלפני הדומם</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="kj">הובלה לעבר K-J</button></td><td>K-J-x / x-x-x</td><td>הובילו נמוך לעבר הדומם ושחקו את הנסיך. אם הוא מפסיד למלכה, הובילו מאוחר יותר לעבר המלך: הוא זוכה כשהאס אצל מערב</td><td>לקיחה אחת אם לשחקן שלפני הדומם יש את האס או את המלכה; שתיים אם יש לו את שניהם</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="double">עקיפה כפולה</button></td><td>A-Q-10 / x-x-x</td><td>עקפו קודם עם ה-10, אחר כך עם המלכה</td><td>המלך והנסיך שניהם אצל השחקן שלפני הדומם (או רק הנסיך)</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="ruffing">עקיפת חיתוך</button></td><td>A-Q-J / חוסר</td><td>הובילו את המלכה; חתכו אם מכסים אותה, אחרת השליכו מפסיד</td><td>המלך אצל השחקן שאחרי הדומם</td></tr>
       </table>
-      <h3>ניהול כניסות</h3>
+      <p>במשחק אמיתי לעקיפה יש סיכוי של בערך 50%. בידיים לתרגול רואים את כל הקלפים, כך שהמשימה היא לבצע את העקיפה בדרך הנכונה, ולשמור את הכניסות שצריך כדי לחזור עליה.</p>
+      <p class="part-practice" data-topic="finesse"></p>
+      <h3 data-key="entries">ניהול כניסות</h3>
       <p><strong>כניסות</strong> ליד הנכונה הן מה שמאפשר לכם לבצע את התוכנית, ולכן תכננו אותן כבר מהלקיחה הראשונה.</p>
       <div class="deal-example" data-deal="entries"></div>
       <details class="why-more">
@@ -1710,19 +1798,133 @@ const LESSONS_HE = [
           </table>
         </div>
       </details>
-      <p class="lesson-outro">בלשונית "משחק הכרוז" יש את אלה ועוד (הוצאת שליטים, חיתוך צולב, השהיה, ויתור, משחקי ביטחון), עם ידיים לתרגול לכל אחד.</p>`,
+      <h3 data-key="draw">הוצאת שליטים</h3>
+      <ul>
+        <li>בחוזה שליט, השליטים של המגינים מסוכנים: הם יכולים <strong>לחתוך את הזוכים שלכם</strong>. <em>הוצאת שליטים</em> פירושה להוביל שליטים עד שלמגינים לא נשאר אף שליט, וכך הזוכים שלכם בסדרות האחרות בטוחים.</li>
+        <li><strong>ספרו את השליטים של המגינים.</strong> עם שמונה שליטים ביד שלכם ובדומם, למגינים יש חמישה. עקבו אחריהם כשהם משרתים, ועצרו כשכולם יצאו: אל תבזבזו שליטים שאולי תצטרכו בהמשך.
+          איך הקלפים החסרים מתחלקים בין שני המגינים תלוי במזל, והסיכויים תלויים במספר הקלפים החסרים.
+          כשחסרים חמישה, חלוקה של 3-2 היא הסבירה ביותר (68%), אבל 4-1 קורית ב-28% מהמקרים. מספר אי-זוגי של קלפים חסרים מתחלק בדרך כלל באופן הכי שווה שאפשר;
+          מספר זוגי בדרך כלל לא: כשחסרים ארבעה, 3-1 סבירה יותר מ-2-2, וכשחסרים שישה, 4-2 סבירה יותר מ-3-3. כשחסרים שניים, 1-1 ו-2-0 קרובות לסיכוי שווה.
+          <details class="why-more">
+            <summary class="btn secondary">💡 הצגת הסתברויות החלוקה</summary>
+            <div class="why-body">
+              <table class="tbl odds-table">
+                <tr><th>יש לכם</th><th>למגינים יש</th><th>חלוקה</th><th>סיכוי</th></tr>
+                <tr><td rowspan="4">7</td><td rowspan="4">6</td><td>3-3</td><td>35.5%</td></tr>
+                <tr><td><strong>4-2</strong></td><td><strong>48.4%</strong></td></tr>
+                <tr><td>5-1</td><td>14.5%</td></tr>
+                <tr><td>6-0</td><td>1.5%</td></tr>
+                <tr><td rowspan="3">8</td><td rowspan="3">5</td><td><strong>3-2</strong></td><td><strong>67.8%</strong></td></tr>
+                <tr><td>4-1</td><td>28.3%</td></tr>
+                <tr><td>5-0</td><td>3.9%</td></tr>
+                <tr><td rowspan="3">9</td><td rowspan="3">4</td><td>2-2</td><td>40.7%</td></tr>
+                <tr><td><strong>3-1</strong></td><td><strong>49.7%</strong></td></tr>
+                <tr><td>4-0</td><td>9.6%</td></tr>
+                <tr><td rowspan="2">10</td><td rowspan="2">3</td><td><strong>2-1</strong></td><td><strong>78.0%</strong></td></tr>
+                <tr><td>3-0</td><td>22.0%</td></tr>
+                <tr><td rowspan="2">11</td><td rowspan="2">2</td><td><strong>1-1</strong></td><td><strong>52.0%</strong></td></tr>
+                <tr><td>2-0</td><td>48.0%</td></tr>
+                <tr><td>12</td><td>1</td><td>1-0</td><td>100%</td></tr>
+              </table>
+              <p>הסיכויים הם לפני שמשחקים קלף כלשהו. כל חלוקה לא שווה כוללת את שני הכיוונים: 4-1 פירושו שכל אחד מהמגינים יכול להחזיק את הארבעה.</p>
+            </div>
+          </details></li>
+        <li><strong>הוציאו שליטים מוקדם</strong>, לפני שאתם לוקחים זוכים בסדרות הצד, אלא אם אתם צריכים את השליטים של הדומם לחיתוך (ראו <em>חיתוך בדומם</em>) או שקודם צריך להיפטר ממפסיד מהיר.</li>
+        <li>לא חייבים להוציא את השליט הגבוה של מגן: השאירו אותו, ותנו לו לקחת אותו מתי שירצה.</li>
+      </ul>
+      <div class="deal-example" data-deal="draw-trumps"></div>
+      <p class="part-practice" data-topic="draw"></p>
+      <h3 data-key="ruff">חיתוך בדומם</h3>
+      <p>בחוזה בשליט, ספרו את <strong>המפסידים</strong> מנקודת המבט של היד עם יותר שליטים (בדרך כלל היד שלכם). אחר כך חפשו דרכים להיפטר מהם:</p>
+      <ul>
+        <li><strong>חתכו ביד עם פחות שליטים</strong> (בדרך כלל הדומם). כל חיתוך שם הוא לקיחה <em>נוספת</em>; חיתוך ביד הארוכה שלכם לא מרוויח כלום, כי השליטים האלה היו זוכים בכל מקרה.</li>
+        <li><strong>חתכו לפני שאתם מוציאים שליטים</strong>, אחרת השליטים של הדומם ייעלמו. הוציאו שליטים אחרי שסיימתם לחתוך, כדי שהמגינים לא יוכלו לחתוך את הזוכים שלכם.</li>
+        <li><strong>חתכו גבוה</strong> כשמגן עלול לחתוך מעליכם, ותכננו את <strong>הכניסות</strong> כדי שתוכלו לחזור ליד שלכם לכל חיתוך.</li>
+        <li>אפשר גם <strong>להשליך</strong> מפסידים על זוכים עודפים בדומם.</li>
+      </ul>
+      <p>ב<strong>התאמה 4-4</strong>, לדומם עוד נשאר שליט אחרי שלושה סיבובים, ולכן אפשר להוציא שליטים קודם ואז לחתוך:</p>
+      <div class="deal-example" data-deal="ruff-44"></div>
+      <p>ב<strong>התאמה 5-3</strong>, שלושה סיבובי שליטים לוקחים את כל השליטים של הדומם. חתכו קודם:</p>
+      <div class="deal-example" data-deal="ruff-53"></div>
+      <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="crossruff">חיתוך צולב</h3>
+      <p>ב<strong>חיתוך צולב</strong> חותכים הלוך ושוב: סדרה אחת בדומם וסדרה אחרת ביד שלכם. כל שליט זוכה בלקיחה בנפרד, כך שאפשר לעשות הרבה יותר לקיחות בשליט מאשר בהוצאת שליטים.</p>
+      <ul>
+        <li>זה עובד כשכל יד קצרה בסדרה אחרת, ולשתי הידיים יש שליטים.</li>
+        <li><strong>אל תוציאו שליטים</strong>: אתם צריכים כל שליט לחיתוך.</li>
+        <li><strong>ממשו קודם את הזוכים בסדרות הצדדיות</strong>, לפני שהמגינים יוכלו להשליך את הסדרה הזאת ולחתוך אותה אחר כך.</li>
+        <li><strong>חתכו גבוה</strong> כשמגן עלול לחתוך מעליכם.</li>
+      </ul>
+      <p class="part-practice" data-topic="crossruff"></p>
+      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". השהיה, ויתור, משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור הבא.</p>`,
     tryIt: 'declarer',
   },
   {
     title: 'טכניקות מתקדמות',
     parts: true,
     body: `
-      <p>כשהיסודות כבר נוחים, שתי טכניקות זוכות בלקיחות שנראות בלתי אפשריות.</p>
-      <h3>משחקי לחץ</h3>
-      <p>ממשו זוכים עד שמגן ששומר על שתי סדרות נאלץ להשליך את אחת השמירות. לחץ צריך שני איומים, מגן אחד ששומר על שניהם, ספירה נכונה (אפשר לזכות בכל הלקיחות שנשארו פרט לאחת) וכניסות.</p>
-      <h3>משחקי סיום</h3>
-      <p>נקו את הסדרות הצדדיות, ואז הכניסו מגן ללקיחה שהוא חייב לזכות בה. אז הוא חייב להוביל לתוך המזלג שלכם (כמו A-Q), או לתת לכם חיתוך והשלכה.</p>
-      <p class="lesson-outro">בלשונית "משחק הכרוז" יש הסבר מפורט על שתיהן (תחת <em>משחק מומחים</em>), עם ידיים לתרגול מול הגנה מושלמת.</p>`,
+      <p>כשהיסודות כבר נוחים, הטכניקות האלה זוכות בלקיחות בידיים קשות יותר. שתי האחרונות, לחץ ומשחקי סיום, זוכות בלקיחות שנראות בלתי אפשריות.</p>
+      <h3 data-key="holdup">השהיה (הולד-אפ)</h3>
+      <p>כשהמגינים מובילים את הסדרה הארוכה שלהם נגד ללא שליט, <strong>השהו</strong> את העוצר שלכם (הולד-אפ): סרבו לזכות בלקיחה עד הסיבוב השני או השלישי.</p>
+      <ul>
+        <li>המטרה היא <strong>לרוקן מגן אחד</strong> מהסדרה. אם המגן הזה יקבל אחר כך את ההובלה, לא יישאר לו קלף בסדרה כדי להוביל לזוכים של השותף.</li>
+        <li>ספרו: אם למגינים יש שמונה קלפים בסדרה ולמוביל יש חמישה, השהיה פעמיים משאירה את השותף בלי קלפים בסדרה.</li>
+        <li>השהו כשהמגן שיכול לקבל את ההובלה הוא זה שאתם מרוקנים, וכשאתם יכולים להרשות לעצמכם למסור את הלקיחות האלה.</li>
+      </ul>
+      <p class="part-practice" data-topic="holdup"></p>
+      <h3 data-key="duck">ויתור (דאק)</h3>
+      <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
+      <ul>
+        <li><strong>שמירה על הקשר.</strong> עם סדרה ארוכה ביד שאין לה כניסה אחרת (A-K-x-x-x מול x-x-x), ותרו על הסיבוב הראשון כל עוד ליד הקצרה יש קלף להוביל אל היד הארוכה.</li>
+        <li><strong>ניתוק הקשר של המגינים.</strong> ויתור יכול להשאיר מגן אחד בלי קלפים בסדרה, כך שהוא לא יוכל להגיע לזוכים של השותף (כמו בהשהיה).</li>
+        <li><strong>מסרו מוקדם את הלקיחה שאתם חייבים למסור</strong>, כל עוד אתם שולטים בסדרות האחרות.</li>
+      </ul>
+      <p class="part-practice" data-topic="duck"></p>
+      <h3 data-key="safety">משחקי ביטחון</h3>
+      <p><strong>משחק ביטחון</strong> מוותר על סיכוי ללקיחה נוספת כדי להגן על החוזה מפני חלוקה רעה.</p>
+      <ul>
+        <li>ספרו קודם כמה לקיחות אתם <strong>צריכים</strong> מהסדרה, ולא כמה אפשר לקחת.</li>
+        <li>אחר כך שאלו מה עלול להשתבש: הונור בודד, או חלוקה של 4-1 או 5-0. בחרו סדר משחק שעדיין נותן לכם את הלקיחות שאתם צריכים.</li>
+        <li>דוגמה טיפוסית: עם A-K-J-10-x מול x-x-x, ממשו את האס לפני העקיפה. זה לא עולה כלום, וזה זוכה כשהמלכה בודדת.</li>
+      </ul>
+      <p>בידיים לתרגול רואים את כל הקלפים, כך שהדרך הבטוחה היא גם הדרך שעובדת.</p>
+      <p class="part-practice" data-topic="safety"></p>
+      <h3 data-key="squeeze">לחץ</h3>
+      <p><strong>לחץ</strong> (סקוויז) מייצר לקיחה יש מאין. אתם מממשים זוכה, ומגן ששומר על שתי סדרות נאלץ להשליך. על איזו שמירה שלא יוותר, אחד הקלפים שלכם הופך לזוכה.</p>
+      <p>לחץ צריך ארבעה דברים:</p>
+      <ul>
+        <li><strong>שני איומים.</strong> <em>איום</em> הוא קלף שהיה זוכה אילו השמירה בסדרה שלו הייתה נעלמת: ה-♥J שלכם כשלמגן יש ♥K-Q, או ה-♦Q שלכם כשלמגן יש את ה-♦K.</li>
+        <li><strong>מגן אחד ששומר על שני האיומים.</strong> המגן הזה הוא <em>הקורבן</em>.</li>
+        <li><strong>הספירה.</strong> לפני שהלחץ מתחיל, אתם צריכים להיות מסוגלים לזכות בכל הלקיחות שנשארו פרט לאחת. אם יש לכם שני מפסידים, מסרו אחד קודם (<em>תיקון הספירה</em>), כדי שלקורבן לא יהיה קלף מיותר להשליך.</li>
+        <li><strong>כניסות.</strong> אחרי שהקורבן משליך, אתם עדיין צריכים להגיע לאיום שהפך לזוכה. בדרך כלל לאחד האיומים יש זוכה משלו, כמו ♥A-J.</li>
+      </ul>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="simple">דוגמה</button></p>
+      <p>הזוכה האחרון שאתם מממשים הוא <strong>קלף הלחץ</strong>. לחץ <em>מבוסס מיקום</em> עובד רק נגד המגן שמשליך <em>לפני</em> היד שמחזיקה את האיומים. לחץ <em>אוטומטי</em> עובד נגד כל אחד מהמגינים, כי ליד שמול קלף הלחץ יש קלף מיותר להשליך.</p>
+      <p>כלל האצבע: <strong>ממשו קודם את הזוכים בסדרות האחרות, ושמרו את האיומים</strong>. אחר כך הסתכלו מה הקורבן משליך.</p>
+      <h4>לחץ כפול</h4>
+      <p>ב<strong>לחץ כפול</strong> קלף אחד לוחץ את שני המגינים. כל מגן שומר לבדו על איום אחד (מערב על איום בצפון, מזרח על איום בדרום), ו<em>שניהם</em> שומרים על סדרה שלישית.
+      כשאתם מממשים את קלף הלחץ, כל מגן חייב לשמור את השמירה שלו, ולכן שניהם משליכים קלף בסדרה המשותפת, והקלף האחרון שלכם בה זוכה.</p>
+      <p>צריך שלושה איומים: אחד נגד כל מגן, ואיום משותף שיש לו זוכה וכניסה משלו, כמו ♠A-9 מול ספייד קטן.
+      מערב, שמשחק לפני צפון, נלחץ ראשון. צפון משליך אז את האיום שכבר לא צריך, ומזרח, שמשחק אחרי צפון, נלחץ אחריו.</p>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="double">דוגמה</button></p>
+      <h4>לחץ משולש</h4>
+      <p>ב<strong>לחץ משולש</strong> מגן אחד שומר על <em>שלוש</em> סדרות. קלף הלחץ מאלץ אותו לוותר על שמירה אחת. ממשו את הסדרה הזו, והזוכה האחרון בה לוחץ אותו שוב בשתי הסדרות שנשארו.
+      כך לחץ משולש יכול לזכות ב<strong>שתי</strong> לקיחות נוספות.</p>
+      <p>צריך איום בכל אחת משלוש הסדרות, ומספיק כניסות כדי לממש את הסדרה שהמגן ויתר עליה ועדיין להגיע לאיום האחרון. איומים טיפוסיים הם A-J מול קלף קטן כשלמגן יש K-Q.</p>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="triple">דוגמה</button></p>
+      <p class="part-practice" data-topic="squeeze"></p>
+      <h3 data-key="endplay">ניקוי ומשחקי סיום</h3>
+      <p><strong>משחק סיום</strong> (אנדפליי, או <em>הכנסה</em>) מכניס מגן להובלה כשכל קלף שהוא יכול להוביל עוזר לכם. זה הפתרון כשעקיפה צפויה להיכשל.</p>
+      <p>הדפוס הנפוץ הוא <strong>ניקוי והכנסה</strong>:</p>
+      <ol>
+        <li><strong>ניקוי:</strong> ממשו או חתכו את הסדרות הצדדיות, כך שלמגן לא יישאר קלף בטוח להוביל.</li>
+        <li><strong>הכנסה:</strong> תנו למגן לקיחה שהוא חייב לזכות בה.</li>
+        <li><strong>איסוף:</strong> עכשיו הוא חייב להוביל לתוך המזלג שלכם (כמו A-Q, ששווה שתי לקיחות כשמובילים <em>אליו</em>), או לתת לכם <em>חיתוך והשלכה</em>.</li>
+      </ol>
+      <p><strong>חיתוך והשלכה</strong> קורה כשמגן מוביל סדרה ששתי הידיים שלכם ריקות בה. חותכים ביד אחת ומשליכים מפסיד מהיד השנייה. לכן, בחוזה בשליט, שומרים שליט <em>בשתי</em> הידיים לקראת משחק הסיום.</p>
+      <p>הסדר חשוב. אם תממשו מוקדם מדי את הזוכה האחרון בסדרה צדדית, המגן עלול להיפטר מהקלף שתכננתם להכניס אותו איתו (<em>השלכת קלף גובה</em>), או לשמור קלף בטוח להוביל.</p>
+      <p class="part-practice" data-topic="endplay"></p>
+      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז", מול הגנה מושלמת.</p>`,
     tryIt: 'declarer',
   },
   {
@@ -3691,11 +3893,17 @@ const Learn = (() => {
       <div class="eyebrow">${lesson.glossary ? L('Reference', 'עזר') : L(`Lesson ${index + 1} of ${LESSONS.length - 1}`, `שיעור ${index + 1} מתוך ${LESSONS.length - 1}`)}</div>
       <h2>${lesson.title}</h2>
       ${lesson.body}
-      ${lesson.tryIt ? `<p><button class="btn" data-goto="${lesson.tryIt}" data-lesson="${index}">${tryLabels[lesson.tryIt]} ${L('→', '←')}</button></p>` : ''}
+      ${lesson.tryIt ? `<p class="lesson-try"><button class="btn" data-goto="${lesson.tryIt}" data-lesson="${index}">${tryLabels[lesson.tryIt]} ${L('→', '←')}</button></p>` : ''}
       <div class="lesson-nav">
         <button class="btn secondary" id="lesson-prev" ${index === 0 ? 'disabled' : ''}>${L('← Previous', '→ הקודם')}</button>
         <button class="btn" id="lesson-next" ${index === LESSONS.length - 1 ? 'disabled' : ''}>${L('Next →', 'הבא ←')}</button>
       </div>`;
+    // Each technique's part ends with a button to its practice hands in the Declarer Play tab.
+    document.querySelectorAll('#lesson-body .part-practice').forEach(p => {
+      const t = typeof DECLARER_TOPICS !== 'undefined' && DECLARER_TOPICS[p.dataset.topic];
+      if (!t || !t.puzzles.length) return p.remove();
+      p.innerHTML = `<button class="btn" type="button" data-goto="declarer" data-topic="${p.dataset.topic}" data-lesson="${index}">${L(`Practice hands: ${t.label} (${t.puzzles.length}) →`, `ידיים לתרגול: ${t.label} (${t.puzzles.length}) ←`)}</button>`;
+    });
     if (lesson.parts) splitParts();
     // Mark the glossary words before the pictures are added, so only the lesson's text is marked.
     Glossary.hide();
@@ -3762,7 +3970,7 @@ const Learn = (() => {
     const body = document.getElementById('lesson-body');
     const h2 = body.querySelector('h2');
     const nodes = [];
-    for (let n = h2.nextElementSibling; n && !n.matches('[data-goto], .lesson-nav, p:has(> [data-goto])'); n = n.nextElementSibling) nodes.push(n);
+    for (let n = h2.nextElementSibling; n && !n.matches('.lesson-try, .lesson-nav'); n = n.nextElementSibling) nodes.push(n);
     const outro = nodes.filter(n => n.classList.contains('lesson-outro'));
     const parts = [{ name: L('Overview', 'סקירה'), nodes: [] }];
     nodes.filter(n => !outro.includes(n)).forEach(n => {
@@ -3848,6 +4056,16 @@ const Learn = (() => {
     update();
   }
 
+  // Open the lesson part whose heading has data-key="key" (the Declarer Play tab's "Read the lesson").
+  function openPart(key) {
+    const i = LESSONS.findIndex(lesson => lesson.body.includes(`<h3 data-key="${key}">`));
+    if (i < 0) return;
+    const body = LESSONS[i].body;
+    Saved.set('lesson-part-' + i, body.slice(0, body.indexOf(`<h3 data-key="${key}">`)).split('<h3').length); // the Overview is part 0
+    showTab('learn');
+    go(i);
+  }
+
   function go(i) {
     index = Math.max(0, Math.min(LESSONS.length - 1, i));
     render();
@@ -3888,5 +4106,5 @@ const Learn = (() => {
     document.querySelectorAll('.lesson-return').forEach(bar => bar.remove());
   }
 
-  return { init: render, showReturnBar, showGlossary: () => go(LESSONS.length - 1) };
+  return { init: render, showReturnBar, openPart, showGlossary: () => go(LESSONS.length - 1) };
 })();
