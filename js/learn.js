@@ -853,13 +853,13 @@ const LESSONS_EN = [
         <li><strong>Length:</strong> once the defenders run out of a suit, your small cards in it win too.</li>
         <li>Develop your suit early, while you still have stoppers in the defenders' suits, and keep an entry to the long hand (sometimes by ducking a round).</li>
       </ul>
-      <p>Some examples (x is any small card; the defenders hold the missing high cards):</p>
+      <p>Some examples (the defenders hold the missing high cards):</p>
       <table class="tbl suit-examples">
         <tr><th>One hand</th><th>Other hand</th><th>Tricks</th><th>How</th></tr>
         <tr class="group"><td colspan="4">Short suits: promotion</td></tr>
-        <tr><td class="holding">K-Q-J</td><td class="holding">x-x-x</td><td>2</td><td>Play the K to drive out the A: the Q and J become sure tricks.</td></tr>
-        <tr><td class="holding">Q-J-10</td><td class="holding">x-x-x</td><td>1</td><td>Play the Q, then the J, to drive out the A and the K: the 10 becomes a sure trick.</td></tr>
-        <tr><td class="holding">J-10-9-8</td><td class="holding">x-x-x-x</td><td>1</td><td>Play the J, 10 and 9 to drive out the A, K and Q: the 8 becomes a sure trick.</td></tr>
+        <tr><td class="holding">K-Q-J</td><td class="holding">7-5-2</td><td>2</td><td>Play the K to drive out the A: the Q and J become sure tricks.</td></tr>
+        <tr><td class="holding">Q-J-10</td><td class="holding">7-5-2</td><td>1</td><td>Play the Q, then the J, to drive out the A and the K: the 10 becomes a sure trick.</td></tr>
+        <tr><td class="holding">J-10-9-8</td><td class="holding">6-4-3-2</td><td>1</td><td>Play the J, 10 and 9 to drive out the A, K and Q: the 8 becomes a sure trick.</td></tr>
         <tr class="group"><td colspan="4">Long suits: promotion and length</td></tr>
         <tr><td class="holding">Q-J-10-3-2</td><td class="holding">K-5-4</td><td>4</td><td>Play the honors to drive out the A. Once the defenders' five cards are gone (they split 3-2), every card left is a winner, even the 3 and the 2.</td></tr>
         <tr><td class="holding">Q-J-4-3-2</td><td class="holding">10-7-6-5</td><td>3</td><td>Play the Q and the J to drive out the A and the K. If the defenders' four cards split 2-2 or 3-1, all your remaining cards are winners, even the small ones.</td></tr>
@@ -1648,13 +1648,13 @@ const LESSONS_HE = [
         <li><strong>אורך:</strong> אחרי שלמגינים נגמרים הקלפים בסדרה, גם הקלפים הקטנים שלכם בה זוכים.</li>
         <li>פתחו את הסדרה מוקדם, כל עוד יש לכם עוצרים בסדרות של המגינים, ושמרו כניסה ליד הארוכה (לפעמים בוויתור על סיבוב).</li>
       </ul>
-      <p>כמה דוגמאות (x הוא קלף קטן כלשהו; הקלפים הגבוהים החסרים אצל המגינים):</p>
+      <p>כמה דוגמאות (הקלפים הגבוהים החסרים אצל המגינים):</p>
       <table class="tbl suit-examples">
         <tr><th>יד אחת</th><th>היד השנייה</th><th>לקיחות</th><th>איך</th></tr>
         <tr class="group"><td colspan="4">סדרות קצרות: קידום</td></tr>
-        <tr><td class="holding">K-Q-J</td><td class="holding">x-x-x</td><td>2</td><td>שחקו את ה-K כדי להוציא את ה-A: ה-Q וה-J הופכים ללקיחות בטוחות.</td></tr>
-        <tr><td class="holding">Q-J-10</td><td class="holding">x-x-x</td><td>1</td><td>שחקו את ה-Q ואחריו את ה-J כדי להוציא את ה-A וה-K: ה-10 הופך ללקיחה בטוחה.</td></tr>
-        <tr><td class="holding">J-10-9-8</td><td class="holding">x-x-x-x</td><td>1</td><td>שחקו את ה-J, ה-10 וה-9 כדי להוציא את ה-A, ה-K וה-Q: ה-8 הופך ללקיחה בטוחה.</td></tr>
+        <tr><td class="holding">K-Q-J</td><td class="holding">7-5-2</td><td>2</td><td>שחקו את ה-K כדי להוציא את ה-A: ה-Q וה-J הופכים ללקיחות בטוחות.</td></tr>
+        <tr><td class="holding">Q-J-10</td><td class="holding">7-5-2</td><td>1</td><td>שחקו את ה-Q ואחריו את ה-J כדי להוציא את ה-A וה-K: ה-10 הופך ללקיחה בטוחה.</td></tr>
+        <tr><td class="holding">J-10-9-8</td><td class="holding">6-4-3-2</td><td>1</td><td>שחקו את ה-J, ה-10 וה-9 כדי להוציא את ה-A, ה-K וה-Q: ה-8 הופך ללקיחה בטוחה.</td></tr>
         <tr class="group"><td colspan="4">סדרות ארוכות: קידום ואורך</td></tr>
         <tr><td class="holding">Q-J-10-3-2</td><td class="holding">K-5-4</td><td>4</td><td>שחקו את ההונורים כדי להוציא את ה-A. אחרי שחמשת הקלפים של המגינים יוצאים (הם מתחלקים 3-2), כל קלף שנשאר זוכה, גם ה-3 וה-2.</td></tr>
         <tr><td class="holding">Q-J-4-3-2</td><td class="holding">10-7-6-5</td><td>3</td><td>שחקו את ה-Q וה-J כדי להוציא את ה-A וה-K. אם ארבעת הקלפים של המגינים מתחלקים 2-2 או 3-1, כל הקלפים שנשארו לכם זוכים, גם הקטנים.</td></tr>
@@ -3438,16 +3438,16 @@ const DEAL_EXAMPLES = {
     const T = (cards, en, he) => ({ cards, note: L(en, he) });
     return {
       hands: {
-        N: { S: '74', H: 'AK53', D: '65', C: 'KQ863' },
-        W: { S: 'AK952', H: 'T4', D: 'T87', C: '742' },
-        E: { S: 'QJT8', H: '76', D: 'QJ9', C: 'AJT9' },
+        N: { S: 'Q4', H: 'AK53', D: '65', C: 'K8632' },
+        W: { S: 'AK952', H: 'T4', D: 'T87', C: 'Q74' },
+        E: { S: 'JT87', H: '76', D: 'QJ9', C: 'AJT9' },
         S: { S: '63', H: 'QJ982', D: 'AK432', C: '5' },
       },
       names: SEAT_LABELS(),
       dealer: 0, auction: ['1C', 'P', '1H', 'P', '2H', 'P', '4H', 'P', 'P', 'P'], contract: '4H',
       count: { suit: 'D', label: L("Defenders' diamonds left", 'דיאמונדים שנשארו למגינים') },
-      intro: L(`You are South, declarer in ${bidHtml('4H')}: you need <strong>10 tricks</strong>. Sure tricks: five trumps and the ${s('♦A-K')}: <strong>7</strong>. One more comes from ruffing a diamond in dummy, and two more from your long diamonds: the defenders hold six, and if they split 3-3, after three rounds your ${s('♦4-3')} are winners.`,
-        `אתם בדרום, הכרוז ב-${bidHtml('4H')}: אתם צריכים <strong>10 לקיחות</strong>. לקיחות בטוחות: חמישה שליטים ו-${s('♦A-K')}: <strong>7</strong>. עוד אחת מחיתוך דיאמונד בדומם, ועוד שתיים מהדיאמונדים הארוכים שלכם: למגינים יש שישה, ואם הם מתחלקים 3-3, אחרי שלושה סיבובים ה-${s('♦4-3')} שלכם זוכים.`),
+      intro: L(`You are South, declarer in ${bidHtml('4H')}: you need <strong>10 tricks</strong>. Sure tricks: five trumps and the ${s('♦A-K')}: <strong>7</strong>. One more comes from ruffing a diamond in dummy, and two more from your long diamonds: the defenders hold six, and if they split 3-3, after three rounds your ${s('♦4-3')} are winners. To get back to them you can ruff a club.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4H')}: אתם צריכים <strong>10 לקיחות</strong>. לקיחות בטוחות: חמישה שליטים ו-${s('♦A-K')}: <strong>7</strong>. עוד אחת מחיתוך דיאמונד בדומם, ועוד שתיים מהדיאמונדים הארוכים שלכם: למגינים יש שישה, ואם הם מתחלקים 3-3, אחרי שלושה סיבובים ה-${s('♦4-3')} שלכם זוכים. כדי לחזור אליהם אפשר לחתוך קלאב.`),
       legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '4', L("a winner once the defenders' diamonds are gone", 'זוכה אחרי שהדיאמונדים של המגינים נגמרים')], ['danger', 'Q', L("defenders' diamond", 'דיאמונד של המגינים')]],
       mark: (seat, suit, r, ctx) => {
         if (seat === 'S' && suit === 'H') return 'sure';
@@ -3456,22 +3456,23 @@ const DEAL_EXAMPLES = {
       },
       startNote: L(`Press <strong>Next card</strong> to play the hand one card at a time.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד קלף אחרי קלף.`),
       tricks: [
-        T(['WSA', 'NS4', 'ES8', 'SS3'], `West leads the ${s('♠A')} and wins.`, `מערב מוביל את ה-${s('♠A')} וזוכה.`),
-        T(['WSK', 'NS7', 'EST', 'SS6'], `West cashes the ${s('♠K')}.`, `מערב מממש את ה-${s('♠K')}.`),
-        T(['WC2', 'NC3', 'ECA', 'SC5'], `West switches to a club and East wins the ${s('♣A')}. That's three tricks for the defenders: you must win all the rest.`,
-          `מערב עובר לקלאב ומזרח זוכה ב-${s('♣A')}. זו הלקיחה השלישית של המגינים: אתם חייבים לזכות בכל השאר.`),
-        T(['EH6', 'SH8', 'WH4', 'NHA'], `East returns a trump and dummy wins the ${s('♥A')}: the first round of trumps.`, `מזרח מחזיר שליט והדומם זוכה ב-${s('♥A')}: סיבוב השליטים הראשון.`),
-        T(['NHK', 'EH7', 'SH2', 'WHT'], `The ${s('♥K')} draws the defenders' last trumps: they were 2-2.`, `ה-${s('♥K')} מוציא את השליטים האחרונים של המגינים: הם התחלקו 2-2.`),
-        T(['ND5', 'ED9', 'SDA', 'WD7'], `A diamond to your ${s('♦A')}: diamond round 1.`, `דיאמונד אל ה-${s('♦A')} שלכם: סיבוב דיאמונד 1.`),
+        T(['WSA', 'NS4', 'ES7', 'SS3'], `West leads the ${s('♠A')} and wins.`, `מערב מוביל את ה-${s('♠A')} וזוכה.`),
+        T(['WSK', 'NSQ', 'ES8', 'SS6'], `West cashes the ${s('♠K')}, and dummy's ${s('♠Q')} falls.`, `מערב מממש את ה-${s('♠K')}, וה-${s('♠Q')} של הדומם נופלת.`),
+        T(['WC4', 'NC2', 'ECJ', 'SC5'], `West switches to a club. East plays the ${s('♣J')}, which is enough: West has the ${s('♣Q')}, and you have only the ${s('♣5')}. That's three tricks for the defenders: you must win all the rest.`,
+          `מערב עובר לקלאב. מזרח משחק את ה-${s('♣J')}, וזה מספיק: ה-${s('♣Q')} אצל מערב, ולכם יש רק את ה-${s('♣5')}. זו הלקיחה השלישית של המגינים: אתם חייבים לזכות בכל השאר.`),
+        T(['EH6', 'SHQ', 'WH4', 'NH3'], `East returns a trump and you win the ${s('♥Q')}: you have the lead again, and this is the first round of trumps.`,
+          `מזרח מחזיר שליט ואתם זוכים ב-${s('♥Q')}: ההובלה חזרה אליכם, וזה סיבוב השליטים הראשון.`),
+        T(['SHJ', 'WHT', 'NH5', 'EH7'], `The ${s('♥J')} draws the defenders' last trumps: they were 2-2.`, `ה-${s('♥J')} מוציא את השליטים האחרונים של המגינים: הם התחלקו 2-2.`),
+        T(['SDA', 'WD7', 'ND5', 'ED9'], `The ${s('♦A')}: diamond round 1.`, `ה-${s('♦A')}: סיבוב דיאמונד 1.`),
         T(['SDK', 'WD8', 'ND6', 'EDJ'], `The ${s('♦K')}: round 2. Dummy has no diamonds left.`, `ה-${s('♦K')}: סיבוב 2. לדומם לא נשארו דיאמונדים.`),
-        T(['SD2', 'WDT', 'NH3', 'EDQ'], `Round 3: lead the ${s('♦2')} and <strong>ruff it in dummy</strong> with the ${s('♥3')}. The defenders' last diamonds fall: they were 3-3, so your ${s('♦4-3')} are now winners.`,
-          `סיבוב 3: הובילו את ה-${s('♦2')} ו<strong>חתכו אותו בדומם</strong> עם ה-${s('♥3')}. הדיאמונדים האחרונים של המגינים נופלים: הם התחלקו 3-3, ולכן ה-${s('♦4-3')} שלכם זוכים עכשיו.`),
-        T(['NH5', 'ESJ', 'SHQ', 'WS2'], `Back to your hand with a trump: dummy's ${s('♥5')} to your ${s('♥Q')}. This is your <strong>entry</strong> to the long diamonds.`,
-          `חזרה ליד שלכם עם שליט: ה-${s('♥5')} של הדומם אל ה-${s('♥Q')} שלכם. זו ה<strong>כניסה</strong> שלכם לדיאמונדים הארוכים.`),
-        T(['SD4', 'WS5', 'NC6', 'ESQ'], `The ${s('♦4')} wins: nobody has a diamond left.`, `ה-${s('♦4')} זוכה: לאף אחד לא נשאר דיאמונד.`),
-        T(['SD3', 'WS9', 'NC8', 'EC9'], `So does the ${s('♦3')}.`, `וגם ה-${s('♦3')}.`),
-        T(['SHJ', 'WC4', 'NCQ', 'ECT'], `Your last two trumps take the last two tricks.`, `שני השליטים האחרונים שלכם לוקחים את שתי הלקיחות האחרונות.`),
-        T(['SH9', 'WC7', 'NCK', 'ECJ'], `<strong>10 tricks</strong>: ${bidHtml('4H')} made. Two of them came from small diamonds, set up by playing the ${s('♦A-K')} and ruffing the third round.`,
+        T(['SD2', 'WDT', 'NHK', 'EDQ'], `Round 3: lead the ${s('♦2')} and <strong>ruff it in dummy</strong>. The defenders' last diamonds fall: they were 3-3, so your ${s('♦4-3')} are now winners.`,
+          `סיבוב 3: הובילו את ה-${s('♦2')} ו<strong>חתכו אותו בדומם</strong>. הדיאמונדים האחרונים של המגינים נופלים: הם התחלקו 3-3, ולכן ה-${s('♦4-3')} שלכם זוכים עכשיו.`),
+        T(['NC3', 'ECT', 'SH9', 'WC7'], `Back to your hand: dummy leads a club and you <strong>ruff</strong> it. This is your <strong>entry</strong> to the long diamonds.`,
+          `חזרה ליד שלכם: הדומם מוביל קלאב ואתם <strong>חותכים</strong>. זו ה<strong>כניסה</strong> שלכם לדיאמונדים הארוכים.`),
+        T(['SD4', 'WS2', 'NC6', 'EST'], `The ${s('♦4')} wins: nobody has a diamond left.`, `ה-${s('♦4')} זוכה: לאף אחד לא נשאר דיאמונד.`),
+        T(['SD3', 'WS5', 'NC8', 'ESJ'], `So does the ${s('♦3')}.`, `וגם ה-${s('♦3')}.`),
+        T(['SH8', 'WS9', 'NHA', 'EC9'], `A trump: dummy has to play its ${s('♥A')}.`, `שליט: הדומם חייב לשחק את ה-${s('♥A')}.`),
+        T(['NCK', 'ECA', 'SH2', 'WCQ'], `<strong>10 tricks</strong>: ${bidHtml('4H')} made. Two of them came from small diamonds, set up by playing the ${s('♦A-K')} and ruffing the third round.`,
           `<strong>10 לקיחות</strong>: ${bidHtml('4H')} בוצע. שתיים מהן באו מדיאמונדים קטנים, שפותחו כשמשחקים את ${s('♦A-K')} וחותכים את הסיבוב השלישי.`),
       ],
     };
