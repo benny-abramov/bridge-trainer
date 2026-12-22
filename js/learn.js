@@ -332,6 +332,13 @@ const LESSONS_EN = [
         <tr><td><button class="finesse-link" type="button" data-opening="pre3">5–10 HCP with a good 7-card suit</button></td><td>Preempt at the 3-level</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pre4">5–10 HCP with a good 8-card suit</button></td><td>Preempt at the 4-level</td></tr>
       </table>
+      <details class="why-more">
+        <summary class="btn secondary">💡 The strong 2${C} opening</summary>
+        <div class="why-body">
+          <p>2${C} shows 23+ HCP (or a hand with nine tricks) and is forcing. Responder bids <strong>2${D}</strong> (artificial, "waiting") with most hands.
+          With 8+ HCP and a good 5-card suit (two of the top three honors), make a positive response in it (2${H}, 2${S}, 3${C}, 3${D}). With 8+ balanced, bid 2NT.</p>
+        </div>
+      </details>
       <p>A <strong>good suit</strong> for a weak two or a preempt has two of the top four honors (A, K, Q, J). With a weaker suit, pass.</p>
       <details class="why-more">
         <summary class="btn secondary">💡 Why open with a preempt?</summary>
@@ -755,10 +762,6 @@ const LESSONS_EN = [
           With a 6+ card major you can also transfer at the 4-level (<strong>Texas transfers</strong>): <strong>4${D}</strong> asks partner to bid 4${H}, and <strong>4${H}</strong> asks for 4${S}.</li>
         <li><strong>3NT</strong>: to play, with 4–10 HCP and no major to show. <strong>4${C}</strong> is Gerber, asking for aces.</li>
       </ul>
-
-      <h3>Strong 2${C}</h3>
-      <p>2${C} shows 23+ HCP (or a hand with nine tricks) and is forcing. Responder bids <strong>2${D}</strong> (artificial, "waiting") with most hands.
-      With 8+ HCP and a good 5-card suit (two of the top three honors), make a positive response in it (2${H}, 2${S}, 3${C}, 3${D}). With 8+ balanced, bid 2NT.</p>
 
       <h3>Jacoby 2NT</h3>
       <p>Over partner's 1${H} or 1${S}, a 2NT response shows <strong>4+ card support and 13+ HCP</strong>, forcing to game. Opener then describes their hand:</p>
@@ -1250,6 +1253,13 @@ const LESSONS_HE = [
         <tr><td><button class="finesse-link" type="button" data-opening="pre3">5-10 נק' עם סדרה טובה של 7 קלפים</button></td><td>הכרזת חסימה ברמת 3</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pre4">5-10 נק' עם סדרה טובה של 8 קלפים</button></td><td>הכרזת חסימה ברמת 4</td></tr>
       </table>
+      <details class="why-more">
+        <summary class="btn secondary">💡 פתיחת ${B('2C')} חזקה</summary>
+        <div class="why-body">
+          <p>${B('2C')} מראה 23 נק' ומעלה (או יד עם תשע לקיחות) ומחייבת. המשיב מכריז <strong>${B('2D')}</strong> (מלאכותית, "המתנה") עם רוב הידיים.
+          עם 8 נק' ומעלה וסדרה טובה של 5 קלפים (שניים משלושת הקלפים הגבוהים), תנו תשובה חיובית בסדרה (${B('2H')}, ${B('2S')}, ${B('3C')}, ${B('3D')}). עם 8 ומעלה ויד מאוזנת, הכריזו 2NT.</p>
+        </div>
+      </details>
       <p><strong>סדרה טובה</strong> להכרזת שתיים חלשה או להכרזת חסימה כוללת שניים מארבעת ההונורים העליונים (A, K, Q, J). עם סדרה חלשה יותר, פאס.</p>
       <details class="why-more">
         <summary class="btn secondary">💡 למה לפתוח בהכרזת חסימה?</summary>
@@ -1674,10 +1684,6 @@ const LESSONS_HE = [
           עם מייגור של 6 קלפים ומעלה אפשר גם טרנספר ברמת 4 (<strong>טרנספר טקסס</strong>): <strong>${B('4D')}</strong> מבקש מהשותף להכריז ${B('4H')}, ו-<strong>${B('4H')}</strong> מבקש ${B('4S')}.</li>
         <li><strong>3NT</strong>: לשחק, עם 4-10 נק' ובלי מייגור להראות. <strong>${B('4C')}</strong> הוא גרבר, ששואל על אסים.</li>
       </ul>
-
-      <h3>${B('2C')} חזקה</h3>
-      <p>${B('2C')} מראה 23 נק' ומעלה (או יד עם תשע לקיחות) ומחייבת. המשיב מכריז <strong>${B('2D')}</strong> (מלאכותית, "המתנה") עם רוב הידיים.
-      עם 8 נק' ומעלה וסדרה טובה של 5 קלפים (שניים משלושת הקלפים הגבוהים), תנו תשובה חיובית בסדרה (${B('2H')}, ${B('2S')}, ${B('3C')}, ${B('3D')}). עם 8 ומעלה ויד מאוזנת, הכריזו 2NT.</p>
 
       <h3>ג'ייקובי 2NT</h3>
       <p>מעל ${B('1H')} או ${B('1S')} של השותף, תשובה של 2NT מראה <strong>תמיכה של 4 קלפים ומעלה ו-13 נק' ומעלה</strong>, ומחייבת עד משחק מלא. הפותח מתאר אז את היד שלו:</p>
