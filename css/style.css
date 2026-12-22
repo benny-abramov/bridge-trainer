@@ -429,6 +429,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .opening-info { margin: 0; font-size: 1rem; }
 .opening-info, .example-why { --red-suit: #ff8a80; --diamond-suit: #ffb877; --club-suit: #8ff0b0; }
 .example-why { margin: 0; align-self: stretch; padding-bottom: .5rem; border-bottom: 1px solid rgba(255, 255, 255, .25); line-height: 1.45; text-align: start; }
+/* In the example windows, the explanation keeps the height of four lines (a longer one scrolls), so the hand and the Next hand button stay put. */
+.opening-dialog .example-why { flex: none; height: calc(4 * 1.45em + .5rem + 1px); overflow-y: auto; }
 .opening-buttons { display: flex; justify-content: center; gap: .6rem; }
 /* The "All balanced ranges" window from the 1NT row of the opening table. */
 .balanced-btn { margin-inline-start: .5rem; padding: .15rem .55rem; font-size: .85rem; }
