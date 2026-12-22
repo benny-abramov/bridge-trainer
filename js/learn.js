@@ -3519,7 +3519,7 @@ function dealExample(cfg) {
     e.currentTarget.setAttribute('aria-expanded', on);
     e.currentTarget.textContent = `${L('Bidding', 'הכרזה')} ${on ? '▴' : '▾'}`;
   });
-  if (cfg.tricks) return box => renderCards(box, 0, null);
+  if (cfg.tricks) return box => { watchFit(box); renderCards(box, 0, null); };
 
   // Card by card: `cfg.tricks` lists each trick's four cards in play order, with a note. An
   // optional `cfg.alt` ({button, tricks}) plays a wrong line instead, from the start.
@@ -3583,11 +3583,13 @@ function dealExample(cfg) {
     wireBidToggle(box);
     box.querySelector('.te-card')?.addEventListener('click', () => {
       Sound.cardPlayed();
+      const top = box.querySelector('.pe-title').scrollTop;
       renderCards(box, n + 1, alt);
+      afterStep(box, top);
       if (n + 1 === order.length) setTimeout(() => (alt && !alt.good ? Sound.wrong() : Sound.correct()), 150); // after the card's own sound
     });
-    box.querySelector('.te-alt')?.addEventListener('click', () => renderCards(box, 0, cfg.alt));
-    box.querySelector('.te-reset')?.addEventListener('click', () => renderCards(box, 0, null));
+    box.querySelector('.te-alt')?.addEventListener('click', () => { renderCards(box, 0, cfg.alt); afterStep(box, 0); });
+    box.querySelector('.te-reset')?.addEventListener('click', () => { renderCards(box, 0, null); afterStep(box, 0); });
   }
 
   function render(box, step, alt) {
@@ -3626,11 +3628,47 @@ function dealExample(cfg) {
       </div>
       <p class="pe-result${alt ? ' bad' : ''}">${alt ? alt.note : cfg.steps[step].note}</p>`;
     wireBidToggle(box);
-    box.querySelector('.te-next')?.addEventListener('click', () => { Sound.cardPlayed(); render(box, step + 1, null); });
-    box.querySelector('.te-alt')?.addEventListener('click', () => render(box, 0, cfg.alt));
-    box.querySelector('.te-reset')?.addEventListener('click', () => render(box, 0, null));
+    box.querySelector('.te-next')?.addEventListener('click', () => { Sound.cardPlayed(); const top = box.querySelector('.pe-title').scrollTop; render(box, step + 1, null); afterStep(box, top); });
+    box.querySelector('.te-alt')?.addEventListener('click', () => { render(box, 0, cfg.alt); afterStep(box, 0); });
+    box.querySelector('.te-reset')?.addEventListener('click', () => { render(box, 0, null); afterStep(box, 0); });
   }
-  return box => render(box, 0, null);
+  return box => { watchFit(box); render(box, 0, null); };
+}
+
+// On a phone, the "Example:" text becomes a box that scrolls on its own, as tall as the screen allows
+// with the whole table and a trick note under it, so the text and the hands are seen together.
+const PHONE = window.matchMedia('(max-width: 620px)');
+const NOTE_LINES = 4; // the room kept for a trick's note (a longer one runs below)
+function fitIntro(box) {
+  const title = box.querySelector('.pe-title');
+  if (!title) return;
+  if (!PHONE.matches || !box.offsetParent) { box.style.removeProperty('--intro-max'); return; }
+  const key = `${innerWidth}x${innerHeight}`;
+  if (box.dataset.fit !== key) { // once per screen size, so the table doesn't move from card to card
+    const note = box.querySelector('.pe-result');
+    const bar = document.querySelector('.part-bar')?.offsetHeight || 0;
+    const line = parseFloat(getComputedStyle(note).lineHeight) || 24;
+    const noteRoom = line * NOTE_LINES + 24;
+    const rest = box.offsetHeight - title.offsetHeight - note.offsetHeight + noteRoom;
+    box.style.setProperty('--intro-max', Math.max(line * 3, innerHeight - bar - rest - 12) + 'px');
+    box.dataset.fit = key;
+  }
+  const fade = () => title.classList.toggle('more', title.scrollHeight - title.scrollTop - title.clientHeight > 2);
+  fade();
+  title.addEventListener('scroll', fade, { passive: true });
+}
+function watchFit(box) {
+  new ResizeObserver(() => { if (box.offsetParent && box.dataset.fit !== `${innerWidth}x${innerHeight}`) fitIntro(box); }).observe(box);
+}
+// After Next card: keep the text's scroll position, and line the example up under the part bar.
+function afterStep(box, introTop) {
+  const title = box.querySelector('.pe-title');
+  if (title) title.scrollTop = introTop;
+  fitIntro(box);
+  if (!PHONE.matches) return;
+  const bar = document.querySelector('.part-bar')?.offsetHeight || 0;
+  const off = box.getBoundingClientRect().top - bar - 6;
+  if (Math.abs(off) > 2) window.scrollBy(0, off);
 }
 
 const SEAT_LABELS = () => ({ N: L('North (dummy)', 'צפון (דומם)'), W: L('West', 'מערב'), E: L('East', 'מזרח'), S: L('South (you)', 'דרום (אתם)') });
