@@ -10,7 +10,7 @@ const DECLARER_GROUPS = [
 ];
 
 // Each technique's name and a short reminder of the idea; the full explanation, with example deals,
-// is in the lesson part with the same key (lessons 15 and 16), which the reminder links to.
+// is in the lesson part with the same key (lessons 14 and 16), which the reminder links to.
 const DECLARER_SECTIONS = {
   develop: {
     label: L('Developing suits', 'פיתוח סדרות'),

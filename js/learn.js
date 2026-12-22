@@ -3,7 +3,7 @@
 const S = suitHtml('S'), H = suitHtml('H'), D = suitHtml('D'), C = suitHtml('C');
 
 // How the defenders' cards in a suit split, by how many the two of you hold (a priori odds), for
-// lesson 15's overview. `head` is the four column headings.
+// lesson 14's overview. `head` is the four column headings.
 const SPLIT_ODDS = [[7, [['4-2', '48%'], ['3-3', '36%'], ['5-1', '15%'], ['6-0', '1.5%']]],
   [8, [['3-2', '68%'], ['4-1', '28%'], ['5-0', '4%']]], [9, [['3-1', '50%'], ['2-2', '41%'], ['4-0', '10%']]],
   [10, [['2-1', '78%'], ['3-0', '22%']]], [11, [['1-1', '52%'], ['2-0', '48%']]]];
@@ -798,46 +798,6 @@ const LESSONS_EN = [
     tryIt: 'conventions',
   },
   {
-    title: 'Defense',
-    body: `
-      <p>When the other side wins the auction, you and partner are the <strong>defenders</strong>.
-      To defeat a contract of, say, 4${S}, declarer needs 10 tricks, so you need <strong>4</strong>.</p>
-      <h3>The opening lead</h3>
-      <p>The player on declarer's left leads before dummy is shown, so it's the one card you choose without seeing dummy. Pick the suit first, then the card.</p>
-      <p><strong>Against no-trump</strong>, set up your long suit. A suit with a sequence comes first:</p>
-      <table class="tbl">
-        <tr><th>Holding</th><th>Lead</th></tr>
-        <tr><td>Three touching honors: <span class="holding"><strong>K</strong>-Q-J</span>, <span class="holding"><strong>Q</strong>-J-10</span>, <span class="holding"><strong>J</strong>-10-9</span></td><td>The top one</td></tr>
-        <tr><td>Broken sequence ("2½" honors): <span class="holding"><strong>K</strong>-Q-10</span>, <span class="holding"><strong>Q</strong>-J-9</span>, <span class="holding"><strong>J</strong>-10-8</span></td><td>The top one</td></tr>
-        <tr><td>Interior sequence: <span class="holding">A-<strong>J</strong>-10</span>, <span class="holding">K-<strong>J</strong>-10</span></td><td>The <strong>J</strong></td></tr>
-        <tr><td>Interior sequence: <span class="holding">K-<strong>10</strong>-9</span>, <span class="holding">Q-<strong>10</strong>-9</span></td><td>The <strong>10</strong></td></tr>
-        <tr><td>No sequence: your longest, strongest suit, <span class="holding">K-J-7-<strong>4</strong>-2</span></td><td>Fourth best: <strong>4</strong></td></tr>
-      </table>
-      <p><strong>Against a suit contract</strong>, take your tricks quickly and look for ruffs. In order of preference:</p>
-      <table class="tbl">
-        <tr><th>Holding</th><th>Lead</th></tr>
-        <tr><td><strong>A</strong>-K-x</td><td>The <strong>A</strong></td></tr>
-        <tr><td>Touching honors: <span class="holding"><strong>K</strong>-Q-x</span>, <span class="holding"><strong>Q</strong>-J-x</span>, <span class="holding"><strong>J</strong>-10-x</span></td><td>The top one</td></tr>
-        <tr><td>A small singleton (with trumps to ruff)</td><td>The singleton</td></tr>
-        <tr><td>A small doubleton: <span class="holding"><strong>7</strong>-3</span></td><td>The top: <strong>7</strong></td></tr>
-        <tr><td>An honor and 3+ cards: <span class="holding">K-9-6-<strong>3</strong></span></td><td>Fourth best: <strong>3</strong> (low from <span class="holding">K-9-<strong>3</strong></span>)</td></tr>
-        <tr><td>Three small cards: <span class="holding"><strong>8</strong>-6-2</span></td><td>The top, "top of nothing": <strong>8</strong></td></tr>
-        <tr><td>Four or more small cards: <span class="holding">9-<strong>7</strong>-5-2</span></td><td>Second highest: <strong>7</strong></td></tr>
-      </table>
-      <p><strong>Avoid</strong> leading low from a suit headed by the ace against a suit contract, because declarer may win a cheap king and then ruff your ace. Also avoid leading from a doubleton honor such as K-x.
-      When every lead looks dangerous, a small trump is often safe.</p>
-      <h3>During the play</h3>
-      <p>Tap a rule to see an example.</p>
-      <ul>
-        <li><button class="finesse-link" type="button" data-finesse="second">Second hand low</button>: when declarer leads toward an honor, play low and save your high cards for capturing theirs.</li>
-        <li><button class="finesse-link" type="button" data-finesse="third">Third hand high</button>: when partner leads, play your highest card (or the cheaper of touching cards) to win the trick or push out declarer's.</li>
-        <li><button class="finesse-link" type="button" data-finesse="cover">Cover an honor with an honor</button>: if declarer leads a queen, cover it with your king. They may have to spend their ace to win it, which can promote a lower card of yours or partner's.</li>
-        <li><button class="finesse-link" type="button" data-finesse="return">Return partner's suit</button> when you win a trick, unless you have something clearly better.</li>
-      </ul>
-      <p>Many partnerships also <em>signal</em>: playing a high spot card encourages partner to continue a suit, and a low one discourages.</p>`,
-    tryIt: 'defense',
-  },
-  {
     title: 'Declarer play',
     parts: true, // shown one part at a time (see splitParts)
     body: `
@@ -995,8 +955,48 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
-      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Safety plays, squeezes and endplays are in the next lesson.</p>`,
+      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Safety plays, squeezes and endplays are in the Advanced techniques lesson, after Defense.</p>`,
     tryIt: 'declarer',
+  },
+  {
+    title: 'Defense',
+    body: `
+      <p>When the other side wins the auction, you and partner are the <strong>defenders</strong>.
+      To defeat a contract of, say, 4${S}, declarer needs 10 tricks, so you need <strong>4</strong>.</p>
+      <h3>The opening lead</h3>
+      <p>The player on declarer's left leads before dummy is shown, so it's the one card you choose without seeing dummy. Pick the suit first, then the card.</p>
+      <p><strong>Against no-trump</strong>, set up your long suit. A suit with a sequence comes first:</p>
+      <table class="tbl">
+        <tr><th>Holding</th><th>Lead</th></tr>
+        <tr><td>Three touching honors: <span class="holding"><strong>K</strong>-Q-J</span>, <span class="holding"><strong>Q</strong>-J-10</span>, <span class="holding"><strong>J</strong>-10-9</span></td><td>The top one</td></tr>
+        <tr><td>Broken sequence ("2½" honors): <span class="holding"><strong>K</strong>-Q-10</span>, <span class="holding"><strong>Q</strong>-J-9</span>, <span class="holding"><strong>J</strong>-10-8</span></td><td>The top one</td></tr>
+        <tr><td>Interior sequence: <span class="holding">A-<strong>J</strong>-10</span>, <span class="holding">K-<strong>J</strong>-10</span></td><td>The <strong>J</strong></td></tr>
+        <tr><td>Interior sequence: <span class="holding">K-<strong>10</strong>-9</span>, <span class="holding">Q-<strong>10</strong>-9</span></td><td>The <strong>10</strong></td></tr>
+        <tr><td>No sequence: your longest, strongest suit, <span class="holding">K-J-7-<strong>4</strong>-2</span></td><td>Fourth best: <strong>4</strong></td></tr>
+      </table>
+      <p><strong>Against a suit contract</strong>, take your tricks quickly and look for ruffs. In order of preference:</p>
+      <table class="tbl">
+        <tr><th>Holding</th><th>Lead</th></tr>
+        <tr><td><strong>A</strong>-K-x</td><td>The <strong>A</strong></td></tr>
+        <tr><td>Touching honors: <span class="holding"><strong>K</strong>-Q-x</span>, <span class="holding"><strong>Q</strong>-J-x</span>, <span class="holding"><strong>J</strong>-10-x</span></td><td>The top one</td></tr>
+        <tr><td>A small singleton (with trumps to ruff)</td><td>The singleton</td></tr>
+        <tr><td>A small doubleton: <span class="holding"><strong>7</strong>-3</span></td><td>The top: <strong>7</strong></td></tr>
+        <tr><td>An honor and 3+ cards: <span class="holding">K-9-6-<strong>3</strong></span></td><td>Fourth best: <strong>3</strong> (low from <span class="holding">K-9-<strong>3</strong></span>)</td></tr>
+        <tr><td>Three small cards: <span class="holding"><strong>8</strong>-6-2</span></td><td>The top, "top of nothing": <strong>8</strong></td></tr>
+        <tr><td>Four or more small cards: <span class="holding">9-<strong>7</strong>-5-2</span></td><td>Second highest: <strong>7</strong></td></tr>
+      </table>
+      <p><strong>Avoid</strong> leading low from a suit headed by the ace against a suit contract, because declarer may win a cheap king and then ruff your ace. Also avoid leading from a doubleton honor such as K-x.
+      When every lead looks dangerous, a small trump is often safe.</p>
+      <h3>During the play</h3>
+      <p>Tap a rule to see an example.</p>
+      <ul>
+        <li><button class="finesse-link" type="button" data-finesse="second">Second hand low</button>: when declarer leads toward an honor, play low and save your high cards for capturing theirs.</li>
+        <li><button class="finesse-link" type="button" data-finesse="third">Third hand high</button>: when partner leads, play your highest card (or the cheaper of touching cards) to win the trick or push out declarer's.</li>
+        <li><button class="finesse-link" type="button" data-finesse="cover">Cover an honor with an honor</button>: if declarer leads a queen, cover it with your king. They may have to spend their ace to win it, which can promote a lower card of yours or partner's.</li>
+        <li><button class="finesse-link" type="button" data-finesse="return">Return partner's suit</button> when you win a trick, unless you have something clearly better.</li>
+      </ul>
+      <p>Many partnerships also <em>signal</em>: playing a high spot card encourages partner to continue a suit, and a low one discourages.</p>`,
+    tryIt: 'defense',
   },
   {
     title: 'Advanced techniques',
@@ -1717,46 +1717,6 @@ const LESSONS_HE = [
     tryIt: 'conventions',
   },
   {
-    title: 'הגנה',
-    body: `
-      <p>כשהצד השני זוכה במכרז, אתם והשותף הם <strong>המגינים</strong>.
-      כדי להפיל חוזה של, נניח, ${B('4S')}, הכרוז צריך 10 לקיחות, ולכן אתם צריכים <strong>4</strong>.</p>
-      <h3>הובלת הפתיחה</h3>
-      <p>השחקן משמאל לכרוז מוביל לפני שהדומם נחשף, כך שזה הקלף היחיד שבוחרים בלי לראות את הדומם. בחרו קודם את הסדרה, ואז את הקלף.</p>
-      <p><strong>נגד ללא שליט</strong>, פתחו את הסדרה הארוכה שלכם. סדרה עם רצף קודמת:</p>
-      <table class="tbl">
-        <tr><th>החזקה</th><th>הובלה</th></tr>
-        <tr><td>שלושה הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-J</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-10</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-9</bdi></td><td>העליון</td></tr>
-        <tr><td>רצף שבור ("<bdi dir="ltr">2½</bdi>" הונורים): <bdi dir="ltr" class="holding"><strong>K</strong>-Q-10</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-9</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-8</bdi></td><td>העליון</td></tr>
-        <tr><td>רצף פנימי: <bdi dir="ltr" class="holding">A-<strong>J</strong>-10</bdi>, <bdi dir="ltr" class="holding">K-<strong>J</strong>-10</bdi></td><td>ה-<strong>J</strong></td></tr>
-        <tr><td>רצף פנימי: <bdi dir="ltr" class="holding">K-<strong>10</strong>-9</bdi>, <bdi dir="ltr" class="holding">Q-<strong>10</strong>-9</bdi></td><td>ה-<strong>10</strong></td></tr>
-        <tr><td>בלי רצף: הסדרה הארוכה והחזקה ביותר, <bdi dir="ltr" class="holding">K-J-7-<strong>4</strong>-2</bdi></td><td>הרביעי מלמעלה: <strong>4</strong></td></tr>
-      </table>
-      <p><strong>נגד חוזה בשליט</strong>, קחו את הלקיחות שלכם מהר וחפשו חיתוכים. לפי סדר עדיפות:</p>
-      <table class="tbl">
-        <tr><th>החזקה</th><th>הובלה</th></tr>
-        <tr><td><bdi dir="ltr" class="holding"><strong>A</strong>-K-x</bdi></td><td>ה-<strong>A</strong></td></tr>
-        <tr><td>הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-x</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-x</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-x</bdi></td><td>העליון</td></tr>
-        <tr><td>סינגלטון קטן (עם שליטים לחיתוך)</td><td>הסינגלטון</td></tr>
-        <tr><td>דאבלטון קטן: <bdi dir="ltr" class="holding"><strong>7</strong>-3</bdi></td><td>העליון: <strong>7</strong></td></tr>
-        <tr><td>הונור ו-3 קלפים ומעלה: <bdi dir="ltr" class="holding">K-9-6-<strong>3</strong></bdi></td><td>הרביעי מלמעלה: <strong>3</strong> (הנמוך מתוך <bdi dir="ltr" class="holding">K-9-<strong>3</strong></bdi>)</td></tr>
-        <tr><td>שלושה קלפים קטנים: <bdi dir="ltr" class="holding"><strong>8</strong>-6-2</bdi></td><td>העליון, "עליון מכלום": <strong>8</strong></td></tr>
-        <tr><td>ארבעה קלפים קטנים ומעלה: <bdi dir="ltr" class="holding">9-<strong>7</strong>-5-2</bdi></td><td>השני מלמעלה: <strong>7</strong></td></tr>
-      </table>
-      <p><strong>הימנעו</strong> מהובלה נמוכה מסדרה שבראשה אס נגד חוזה בשליט: הכרוז עשוי לזכות במלך בזול ואחר כך לחתוך את האס שלכם. הימנעו גם מהובלה מדאבלטון עם הונור, כמו K-x.
-      כשכל הובלה נראית מסוכנת, שליט קטן הוא לעיתים קרובות הובלה בטוחה.</p>
-      <h3>במהלך המשחק</h3>
-      <p>לחצו על כלל כדי לראות דוגמה.</p>
-      <ul>
-        <li><button class="finesse-link" type="button" data-finesse="second">יד שנייה נמוך</button>: כשהכרוז מוביל לעבר הונור, שחקו נמוך ושמרו את הקלפים הגבוהים כדי לתפוס את שלו.</li>
-        <li><button class="finesse-link" type="button" data-finesse="third">יד שלישית גבוה</button>: כשהשותף מוביל, שחקו את הקלף הגבוה שלכם (או הזול מבין קלפים צמודים) כדי לזכות בלקיחה או להוציא את הקלף של הכרוז.</li>
-        <li><button class="finesse-link" type="button" data-finesse="cover">כסו הונור בהונור</button>: אם הכרוז מוביל מלכה, כסו אותה במלך. ייתכן שהוא יצטרך להוציא את האס כדי לזכות, וזה עשוי לקדם קלף נמוך יותר שלכם או של השותף.</li>
-        <li><button class="finesse-link" type="button" data-finesse="return">החזירו את הסדרה של השותף</button> כשאתם זוכים בלקיחה, אלא אם יש לכם משהו טוב יותר בבירור.</li>
-      </ul>
-      <p>זוגות רבים גם <em>מאותתים</em>: קלף גבוה מעודד את השותף להמשיך בסדרה, וקלף נמוך מבקש ממנו לא להמשיך.</p>`,
-    tryIt: 'defense',
-  },
-  {
     title: 'משחק הכרוז',
     parts: true,
     body: `
@@ -1914,8 +1874,48 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
-      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור הבא.</p>`,
+      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור "טכניקות מתקדמות", אחרי "הגנה".</p>`,
     tryIt: 'declarer',
+  },
+  {
+    title: 'הגנה',
+    body: `
+      <p>כשהצד השני זוכה במכרז, אתם והשותף הם <strong>המגינים</strong>.
+      כדי להפיל חוזה של, נניח, ${B('4S')}, הכרוז צריך 10 לקיחות, ולכן אתם צריכים <strong>4</strong>.</p>
+      <h3>הובלת הפתיחה</h3>
+      <p>השחקן משמאל לכרוז מוביל לפני שהדומם נחשף, כך שזה הקלף היחיד שבוחרים בלי לראות את הדומם. בחרו קודם את הסדרה, ואז את הקלף.</p>
+      <p><strong>נגד ללא שליט</strong>, פתחו את הסדרה הארוכה שלכם. סדרה עם רצף קודמת:</p>
+      <table class="tbl">
+        <tr><th>החזקה</th><th>הובלה</th></tr>
+        <tr><td>שלושה הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-J</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-10</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-9</bdi></td><td>העליון</td></tr>
+        <tr><td>רצף שבור ("<bdi dir="ltr">2½</bdi>" הונורים): <bdi dir="ltr" class="holding"><strong>K</strong>-Q-10</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-9</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-8</bdi></td><td>העליון</td></tr>
+        <tr><td>רצף פנימי: <bdi dir="ltr" class="holding">A-<strong>J</strong>-10</bdi>, <bdi dir="ltr" class="holding">K-<strong>J</strong>-10</bdi></td><td>ה-<strong>J</strong></td></tr>
+        <tr><td>רצף פנימי: <bdi dir="ltr" class="holding">K-<strong>10</strong>-9</bdi>, <bdi dir="ltr" class="holding">Q-<strong>10</strong>-9</bdi></td><td>ה-<strong>10</strong></td></tr>
+        <tr><td>בלי רצף: הסדרה הארוכה והחזקה ביותר, <bdi dir="ltr" class="holding">K-J-7-<strong>4</strong>-2</bdi></td><td>הרביעי מלמעלה: <strong>4</strong></td></tr>
+      </table>
+      <p><strong>נגד חוזה בשליט</strong>, קחו את הלקיחות שלכם מהר וחפשו חיתוכים. לפי סדר עדיפות:</p>
+      <table class="tbl">
+        <tr><th>החזקה</th><th>הובלה</th></tr>
+        <tr><td><bdi dir="ltr" class="holding"><strong>A</strong>-K-x</bdi></td><td>ה-<strong>A</strong></td></tr>
+        <tr><td>הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-x</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-x</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-x</bdi></td><td>העליון</td></tr>
+        <tr><td>סינגלטון קטן (עם שליטים לחיתוך)</td><td>הסינגלטון</td></tr>
+        <tr><td>דאבלטון קטן: <bdi dir="ltr" class="holding"><strong>7</strong>-3</bdi></td><td>העליון: <strong>7</strong></td></tr>
+        <tr><td>הונור ו-3 קלפים ומעלה: <bdi dir="ltr" class="holding">K-9-6-<strong>3</strong></bdi></td><td>הרביעי מלמעלה: <strong>3</strong> (הנמוך מתוך <bdi dir="ltr" class="holding">K-9-<strong>3</strong></bdi>)</td></tr>
+        <tr><td>שלושה קלפים קטנים: <bdi dir="ltr" class="holding"><strong>8</strong>-6-2</bdi></td><td>העליון, "עליון מכלום": <strong>8</strong></td></tr>
+        <tr><td>ארבעה קלפים קטנים ומעלה: <bdi dir="ltr" class="holding">9-<strong>7</strong>-5-2</bdi></td><td>השני מלמעלה: <strong>7</strong></td></tr>
+      </table>
+      <p><strong>הימנעו</strong> מהובלה נמוכה מסדרה שבראשה אס נגד חוזה בשליט: הכרוז עשוי לזכות במלך בזול ואחר כך לחתוך את האס שלכם. הימנעו גם מהובלה מדאבלטון עם הונור, כמו K-x.
+      כשכל הובלה נראית מסוכנת, שליט קטן הוא לעיתים קרובות הובלה בטוחה.</p>
+      <h3>במהלך המשחק</h3>
+      <p>לחצו על כלל כדי לראות דוגמה.</p>
+      <ul>
+        <li><button class="finesse-link" type="button" data-finesse="second">יד שנייה נמוך</button>: כשהכרוז מוביל לעבר הונור, שחקו נמוך ושמרו את הקלפים הגבוהים כדי לתפוס את שלו.</li>
+        <li><button class="finesse-link" type="button" data-finesse="third">יד שלישית גבוה</button>: כשהשותף מוביל, שחקו את הקלף הגבוה שלכם (או הזול מבין קלפים צמודים) כדי לזכות בלקיחה או להוציא את הקלף של הכרוז.</li>
+        <li><button class="finesse-link" type="button" data-finesse="cover">כסו הונור בהונור</button>: אם הכרוז מוביל מלכה, כסו אותה במלך. ייתכן שהוא יצטרך להוציא את האס כדי לזכות, וזה עשוי לקדם קלף נמוך יותר שלכם או של השותף.</li>
+        <li><button class="finesse-link" type="button" data-finesse="return">החזירו את הסדרה של השותף</button> כשאתם זוכים בלקיחה, אלא אם יש לכם משהו טוב יותר בבירור.</li>
+      </ul>
+      <p>זוגות רבים גם <em>מאותתים</em>: קלף גבוה מעודד את השותף להמשיך בסדרה, וקלף נמוך מבקש ממנו לא להמשיך.</p>`,
+    tryIt: 'defense',
   },
   {
     title: 'טכניקות מתקדמות',
@@ -3507,7 +3507,7 @@ function exampleAuction(dealer, calls) {
     <tr>${cols.map(seat => `<th${seat === dealer ? ' class="dealer"' : ''}>${SEAT_NAMES[seat]}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
 }
 
-// Lesson 15's planning example (3NT): the sure tricks and the potential tricks in ♦K-Q-J, and a
+// Lesson 14's planning example (3NT): the sure tricks and the potential tricks in ♦K-Q-J, and a
 // button that leads the ♦K so the defenders' ♦A takes it and the ♦Q-J become sure tricks.
 const PlanExample = (() => {
   // Per suit: North's and South's cards, and which of them are sure (s) or potential (p) tricks.
