@@ -1,6 +1,14 @@
 // Beginner lessons, in English and Hebrew. Each lesson is a title plus an HTML body; `tryIt` links to a practice tab.
 
 const S = suitHtml('S'), H = suitHtml('H'), D = suitHtml('D'), C = suitHtml('C');
+
+// How the defenders' cards in a suit split, by how many the two of you hold (a priori odds), for
+// lesson 15's overview. `head` is the four column headings.
+const SPLIT_ODDS = [[7, [['4-2', '48%'], ['3-3', '36%'], ['5-1', '15%'], ['6-0', '1.5%']]],
+  [8, [['3-2', '68%'], ['4-1', '28%'], ['5-0', '4%']]], [9, [['3-1', '50%'], ['2-2', '41%'], ['4-0', '10%']]],
+  [10, [['2-1', '78%'], ['3-0', '22%']]], [11, [['1-1', '52%'], ['2-0', '48%']]]];
+const splitTable = head => `<table class="tbl split-odds"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${SPLIT_ODDS.map(([ours, rows]) =>
+  rows.map(([split, pct], i) => `<tr${i ? '' : ' class="group"'}>${i ? '' : `<td rowspan="${rows.length}">${ours}</td><td rowspan="${rows.length}">${13 - ours}</td>`}<td><bdi dir="ltr">${split}</bdi></td><td>${pct}</td></tr>`).join('')).join('')}</table>`;
 const B = bidHtml;
 const cardText = (rank, suit) => ltr(rank + suit);
 
@@ -839,6 +847,15 @@ const LESSONS_EN = [
         <li><strong>Compare with the target</strong>: how many more tricks do you need?</li>
         <li><strong>Choose how to find them</strong>, using the techniques below.</li>
       </ol>
+      <p><strong>Keep track of the defenders' cards.</strong> In each suit that matters, know how many cards the defenders hold, and count them as they follow: once a defender shows out, you know exactly how the suit was split.
+      Until then, the odds guide your plan. An <strong>odd</strong> number of missing cards usually splits as evenly as it can (five: 3-2), but an <strong>even</strong> number usually doesn't (six: 4-2 is more likely than 3-3).</p>
+      <details class="why-more">
+        <summary class="btn secondary">📊 How the defenders' cards split</summary>
+        <div class="why-body">
+          ${splitTable(['You hold', 'They hold', 'Split', 'Chance'])}
+          <p>Either defender can have the longer part: 4-2 means four with West and two with East, or the other way round. The odds are before any card is played; every card you see changes them.</p>
+        </div>
+      </details>
       <div class="plan-example"></div>
       <h3 data-key="develop">Developing suits</h3>
       <ul>
@@ -1747,6 +1764,15 @@ const LESSONS_HE = [
         <li><strong>השוו ליעד</strong>: כמה לקיחות עוד חסרות?</li>
         <li><strong>בחרו איך להשיג אותן</strong>, בעזרת הטכניקות שלמטה.</li>
       </ol>
+      <p><strong>עקבו אחרי הקלפים של המגינים.</strong> בכל סדרה חשובה, דעו כמה קלפים יש למגינים, וספרו אותם כשהם משרתים: ברגע שאחד המגינים לא משרת, אתם יודעים בדיוק איך הסדרה חולקה.
+      עד אז, הסיכויים מנחים את התוכנית. מספר <strong>אי-זוגי</strong> של קלפים חסרים מתחלק בדרך כלל הכי שווה שאפשר (חמישה: <bdi dir="ltr">3-2</bdi>), אבל מספר <strong>זוגי</strong> בדרך כלל לא (שישה: <bdi dir="ltr">4-2</bdi> סביר יותר מ-<bdi dir="ltr">3-3</bdi>).</p>
+      <details class="why-more">
+        <summary class="btn secondary">📊 איך מתחלקים הקלפים של המגינים</summary>
+        <div class="why-body">
+          ${splitTable(['אצלכם', 'אצלם', 'חלוקה', 'סיכוי'])}
+          <p>כל אחד מהמגינים יכול להחזיק את החלק הארוך: <bdi dir="ltr">4-2</bdi> פירושו ארבעה אצל מערב ושניים אצל מזרח, או להפך. הסיכויים הם לפני שמשחקים קלף; כל קלף שאתם רואים משנה אותם.</p>
+        </div>
+      </details>
       <div class="plan-example"></div>
       <h3 data-key="develop">פיתוח סדרות</h3>
       <ul>
