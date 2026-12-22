@@ -3501,7 +3501,7 @@ const PlanExample = (() => {
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>.`, `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>.`)}</p>
       <p class="pe-legend"><span class="pe-card sure">A</span> ${L('sure trick', 'לקיחה בטוחה')} <span class="pe-card potential">K</span> ${L('potential trick', 'לקיחה פוטנציאלית')}${after ? ` <span class="pe-card lost">K</span> ${L('lost to the ace', 'הפסיד לאס')}` : ''}</p>
       <div class="pe-layout">
-        ${exampleAuction(2, ['1N', 'P', '3N', 'P', 'P', 'P'])}
+        ${exampleAuction(2, ['1N', 'P', '3N', 'P', 'P', 'P'])}${bidToggle(box)}
         <div class="pe-diagram">
           ${hand('north', L('North (dummy)', 'צפון (דומם)'))}
           ${hand('south', L('South (you)', 'דרום (אתם)'))}
@@ -3525,10 +3525,17 @@ const PlanExample = (() => {
       ${after ? `<p class="pe-result">${L(
         `The defenders won the ${dA}. Now the ${dQJ} are winners: <strong>${ltr('7 + 2 = 9')} sure tricks</strong>, enough for ${bidHtml('3N')}. Do this early, as soon as you win the first trick, while your aces and kings still stop the defenders' suits.`,
         `המגינים זכו ב-${dA}. עכשיו ה-${dQJ} זוכים: <strong>${ltr('7 + 2 = 9')} לקיחות בטוחות</strong>, מספיק ל-${bidHtml('3N')}. עשו את זה מוקדם, מיד כשאתם זוכים בלקיחה הראשונה, כל עוד האסים והמלכים שלכם עוצרים את הסדרות של המגינים.`)}</p>` : ''}`;
-    box.querySelector('.pe-play').addEventListener('click', () => render(box, !after));
+    wireBidToggle(box);
+    box.querySelector('.pe-play').addEventListener('click', () => {
+      const top = box.querySelector('.pe-steps').scrollTop;
+      render(box, !after);
+      afterStep(box, top, '.pe-steps', fitPlan);
+    });
   }
+  // On a phone the steps scroll on their own, with room kept for the result that the button shows.
+  const fitPlan = box => fitScroll(box, box.querySelector('.pe-steps'), '--steps-max', line => (box.querySelector('.pe-result') ? 0 : line * 6 + 24));
 
-  return { mount: box => render(box, false) };
+  return { mount: box => { watchFit(box, fitPlan); render(box, false); } };
 })();
 
 // A four-hand example deal in a lesson, played step by step (see DEAL_EXAMPLES). Each step plays
@@ -3538,13 +3545,6 @@ function dealExample(cfg) {
   const rank = r => (r === 'T' ? '10' : r);
   // A phone shows a seat's letter beside the hand instead of its name above it.
   const seatLabel = seat => `<div class="pe-seat"><span class="seat-name">${cfg.names[seat]}</span><span class="seat-letter">${{ N: L('N', 'צ'), E: L('E', 'מז'), S: L('S', 'ד'), W: L('W', 'מע') }[seat]}</span></div>`;
-  // A phone hides the auction until this button is pressed (the box keeps the choice between cards).
-  const bidToggle = box => `<button class="te-bid" type="button" aria-expanded="${box.classList.contains('show-bid')}">${L('Bidding', 'הכרזה')} ${box.classList.contains('show-bid') ? '▴' : '▾'}</button>`;
-  const wireBidToggle = box => box.querySelector('.te-bid').addEventListener('click', e => {
-    const on = box.classList.toggle('show-bid');
-    e.currentTarget.setAttribute('aria-expanded', on);
-    e.currentTarget.textContent = `${L('Bidding', 'הכרזה')} ${on ? '▴' : '▾'}`;
-  });
   if (cfg.tricks) return box => { watchFit(box); renderCards(box, 0, null); };
 
   // Card by card: `cfg.tricks` lists each trick's four cards in play order, with a note. An
@@ -3661,40 +3661,58 @@ function dealExample(cfg) {
   return box => { watchFit(box); render(box, 0, null); };
 }
 
-// On a phone, the "Example:" text becomes a box that scrolls on its own, as tall as the screen allows
-// with the whole table and a trick note under it, so the text and the hands are seen together.
+// On a phone, a long text in an example (the deal's "Example:" text, the plan's steps) becomes a box
+// that scrolls on its own, as tall as the screen allows with the rest of the example under or over
+// it, so the text and the hands are seen together. `extra()` is room kept for something that comes
+// later (a trick's note, the plan's result). Sized once per screen size, so nothing moves on a click.
 const PHONE = window.matchMedia('(max-width: 620px)');
-const NOTE_LINES = 4; // the room kept for a trick's note (a longer one runs below)
-function fitIntro(box) {
-  const title = box.querySelector('.pe-title');
-  if (!title) return;
-  if (!PHONE.matches || !box.offsetParent) { box.style.removeProperty('--intro-max'); return; }
+function fitScroll(box, el, prop, extra) {
+  if (!el) return;
+  if (!PHONE.matches || !box.offsetParent) { box.style.removeProperty(prop); return; }
   const key = `${innerWidth}x${innerHeight}`;
-  if (box.dataset.fit !== key) { // once per screen size, so the table doesn't move from card to card
-    const note = box.querySelector('.pe-result');
+  if (box.dataset.fit !== key) {
     const bar = document.querySelector('.part-bar')?.offsetHeight || 0;
-    const line = parseFloat(getComputedStyle(note).lineHeight) || 24;
-    const noteRoom = line * NOTE_LINES + 24;
-    const rest = box.offsetHeight - title.offsetHeight - note.offsetHeight + noteRoom;
-    box.style.setProperty('--intro-max', Math.max(line * 3, innerHeight - bar - rest - 12) + 'px');
+    const line = parseFloat(getComputedStyle(el).lineHeight) || 24;
+    const rest = box.offsetHeight - el.offsetHeight + extra(line);
+    box.style.setProperty(prop, Math.max(line * 3, innerHeight - bar - rest - 12) + 'px');
     box.dataset.fit = key;
   }
-  const fade = () => title.classList.toggle('more', title.scrollHeight - title.scrollTop - title.clientHeight > 2);
+  const fade = () => el.classList.toggle('more', el.scrollHeight - el.scrollTop - el.clientHeight > 2);
   fade();
-  title.addEventListener('scroll', fade, { passive: true });
+  el.addEventListener('scroll', fade, { passive: true });
 }
-function watchFit(box) {
-  new ResizeObserver(() => { if (box.offsetParent && box.dataset.fit !== `${innerWidth}x${innerHeight}`) fitIntro(box); }).observe(box);
+const NOTE_LINES = 4; // the room kept for a trick's note (a longer one runs below)
+function fitIntro(box) {
+  const note = box.querySelector('.pe-result');
+  fitScroll(box, box.querySelector('.pe-title'), '--intro-max', line => line * NOTE_LINES + 24 - (note?.offsetHeight || 0));
 }
-// After Next card: keep the text's scroll position, and line the example up under the part bar.
-function afterStep(box, introTop) {
-  const title = box.querySelector('.pe-title');
-  if (title) title.scrollTop = introTop;
-  fitIntro(box);
+function watchFit(box, fit = fitIntro) {
+  new ResizeObserver(() => { if (box.offsetParent && box.dataset.fit !== `${innerWidth}x${innerHeight}`) fit(box); }).observe(box);
+}
+// After a click: keep the scroll box's place, and line the example up under the part bar.
+function afterStep(box, top, sel = '.pe-title', fit = fitIntro) {
+  const el = box.querySelector(sel);
+  if (el) el.scrollTop = top;
+  fit(box);
   if (!PHONE.matches) return;
   const bar = document.querySelector('.part-bar')?.offsetHeight || 0;
   const off = box.getBoundingClientRect().top - bar - 6;
   if (Math.abs(off) > 2) window.scrollBy(0, off);
+  // A note too long for a small screen: scroll it into view, but keep the top of the hands in sight.
+  const note = box.querySelector('.pe-result'), hands = box.querySelector('.te-table, .pe-layout');
+  const over = note ? note.getBoundingClientRect().bottom + 6 - innerHeight : 0;
+  if (over > 0 && hands) window.scrollBy(0, Math.min(over, hands.getBoundingClientRect().top - bar - 6));
+}
+// A phone hides an example's auction until this button is pressed (the box keeps the choice).
+function bidToggle(box) {
+  return `<button class="te-bid" type="button" aria-expanded="${box.classList.contains('show-bid')}">${L('Bidding', 'הכרזה')} ${box.classList.contains('show-bid') ? '▴' : '▾'}</button>`;
+}
+function wireBidToggle(box) {
+  box.querySelector('.te-bid').addEventListener('click', e => {
+    const on = box.classList.toggle('show-bid');
+    e.currentTarget.setAttribute('aria-expanded', on);
+    e.currentTarget.textContent = `${L('Bidding', 'הכרזה')} ${on ? '▴' : '▾'}`;
+  });
 }
 
 const SEAT_LABELS = () => ({ N: L('North (dummy)', 'צפון (דומם)'), W: L('West', 'מערב'), E: L('East', 'מזרח'), S: L('South (you)', 'דרום (אתם)') });
