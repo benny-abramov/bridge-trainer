@@ -3,9 +3,9 @@
 // the perfect-defense solver are in js/advanced.js.
 
 const DECLARER_GROUPS = [
-  { label: L('Basic suit play', 'משחק בסדרה'), topics: ['develop', 'finesse'] },
+  { label: L('Basic suit play', 'משחק בסדרה'), topics: ['develop', 'finesse', 'holdup', 'duck'] },
   { label: L('Trump contracts', 'חוזים בשליט'), topics: ['draw', 'ruff', 'crossruff'] },
-  { label: L('Advanced play', 'משחק מתקדם'), topics: ['holdup', 'duck', 'safety'] },
+  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety'] },
   { label: L('Expert play', 'משחק מומחים'), topics: ['squeeze', 'endplay'] },
 ];
 

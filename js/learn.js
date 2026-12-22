@@ -918,6 +918,24 @@ const LESSONS_EN = [
           </table>
         </div>
       </details>
+      <h3 data-key="holdup">Hold up</h3>
+      <p>When the defenders lead their long suit against no-trump, <strong>hold up</strong> your stopper: refuse to win the trick until the second or third round.</p>
+      <ul>
+        <li>The aim is to <strong>exhaust one defender</strong> of the suit. If that defender gets the lead later, they have no card of the suit left to lead to partner's winners.</li>
+        <li>Count: if the defenders have eight cards in the suit and the leader has five, holding up twice leaves the other defender with none.</li>
+        <li>Hold up when the defender who can get the lead is the one you're exhausting, and when you can afford to give up those tricks.</li>
+      </ul>
+      <div class="deal-example" data-deal="holdup"></div>
+      <p class="part-practice" data-topic="holdup"></p>
+      <h3 data-key="duck">Ducking</h3>
+      <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
+      <ul>
+        <li><strong>Keep your communications.</strong> With a long suit in a hand with no other entry (A-K-x-x-x opposite x-x-x), duck the first round while the short hand still has a card to lead to the long one.</li>
+        <li><strong>Cut the defenders' link.</strong> Ducking can leave one defender with no cards in a suit, so they can't reach their partner's winners (as in the hold-up).</li>
+        <li><strong>Lose the trick you have to lose early</strong>, while you still control the other suits.</li>
+      </ul>
+      <div class="deal-example" data-deal="duck"></div>
+      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="draw">Drawing trumps</h3>
       <ul>
         <li>In a trump contract the defenders' trumps are a danger: they can <strong>ruff your winners</strong>. <em>Drawing trumps</em> means leading trumps until the defenders have none left, so your winners in the other suits are safe.</li>
@@ -977,7 +995,7 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
-      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Hold up, ducking, safety plays, squeezes and endplays are in the next lesson.</p>`,
+      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Safety plays, squeezes and endplays are in the next lesson.</p>`,
     tryIt: 'declarer',
   },
   {
@@ -985,24 +1003,6 @@ const LESSONS_EN = [
     parts: true,
     body: `
       <p>Once the basics feel comfortable, these techniques win tricks in harder hands. The last two, squeezes and endplays, win tricks that look impossible.</p>
-      <h3 data-key="holdup">Hold up</h3>
-      <p>When the defenders lead their long suit against no-trump, <strong>hold up</strong> your stopper: refuse to win the trick until the second or third round.</p>
-      <ul>
-        <li>The aim is to <strong>exhaust one defender</strong> of the suit. If that defender gets the lead later, they have no card of the suit left to lead to partner's winners.</li>
-        <li>Count: if the defenders have eight cards in the suit and the leader has five, holding up twice leaves the other defender with none.</li>
-        <li>Hold up when the defender who can get the lead is the one you're exhausting, and when you can afford to give up those tricks.</li>
-      </ul>
-      <div class="deal-example" data-deal="holdup"></div>
-      <p class="part-practice" data-topic="holdup"></p>
-      <h3 data-key="duck">Ducking</h3>
-      <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
-      <ul>
-        <li><strong>Keep your communications.</strong> With a long suit in a hand with no other entry (A-K-x-x-x opposite x-x-x), duck the first round while the short hand still has a card to lead to the long one.</li>
-        <li><strong>Cut the defenders' link.</strong> Ducking can leave one defender with no cards in a suit, so they can't reach their partner's winners (as in the hold-up).</li>
-        <li><strong>Lose the trick you have to lose early</strong>, while you still control the other suits.</li>
-      </ul>
-      <div class="deal-example" data-deal="duck"></div>
-      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="safety">Safety plays</h3>
       <p>A <strong>safety play</strong> gives up the chance of an extra trick to protect the contract against a bad split.</p>
       <ul>
@@ -1837,6 +1837,24 @@ const LESSONS_HE = [
           </table>
         </div>
       </details>
+      <h3 data-key="holdup">השהיה (הולד-אפ)</h3>
+      <p>כשהמגינים מובילים את הסדרה הארוכה שלהם נגד ללא שליט, <strong>השהו</strong> את העוצר שלכם (הולד-אפ): סרבו לזכות בלקיחה עד הסיבוב השני או השלישי.</p>
+      <ul>
+        <li>המטרה היא <strong>לרוקן מגן אחד</strong> מהסדרה. אם המגן הזה יקבל אחר כך את ההובלה, לא יישאר לו קלף בסדרה כדי להוביל לזוכים של השותף.</li>
+        <li>ספרו: אם למגינים יש שמונה קלפים בסדרה ולמוביל יש חמישה, השהיה פעמיים משאירה את המגן השני בלי קלפים בסדרה.</li>
+        <li>השהו כשהמגן שיכול לקבל את ההובלה הוא זה שאתם מרוקנים, וכשאתם יכולים להרשות לעצמכם למסור את הלקיחות האלה.</li>
+      </ul>
+      <div class="deal-example" data-deal="holdup"></div>
+      <p class="part-practice" data-topic="holdup"></p>
+      <h3 data-key="duck">ויתור (דאק)</h3>
+      <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
+      <ul>
+        <li><strong>שמירה על הקשר.</strong> עם סדרה ארוכה ביד שאין לה כניסה אחרת (A-K-x-x-x מול x-x-x), ותרו על הסיבוב הראשון כל עוד ליד הקצרה יש קלף להוביל אל היד הארוכה.</li>
+        <li><strong>ניתוק הקשר של המגינים.</strong> ויתור יכול להשאיר מגן אחד בלי קלפים בסדרה, כך שהוא לא יוכל להגיע לזוכים של השותף (כמו בהשהיה).</li>
+        <li><strong>מסרו מוקדם את הלקיחה שאתם חייבים למסור</strong>, כל עוד אתם שולטים בסדרות האחרות.</li>
+      </ul>
+      <div class="deal-example" data-deal="duck"></div>
+      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="draw">הוצאת שליטים</h3>
       <ul>
         <li>בחוזה שליט, השליטים של המגינים מסוכנים: הם יכולים <strong>לחתוך את הזוכים שלכם</strong>. <em>הוצאת שליטים</em> פירושה להוביל שליטים עד שלמגינים לא נשאר אף שליט, וכך הזוכים שלכם בסדרות האחרות בטוחים.</li>
@@ -1896,7 +1914,7 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
-      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". השהיה, ויתור, משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור הבא.</p>`,
+      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור הבא.</p>`,
     tryIt: 'declarer',
   },
   {
@@ -1904,24 +1922,6 @@ const LESSONS_HE = [
     parts: true,
     body: `
       <p>כשהיסודות כבר נוחים, הטכניקות האלה זוכות בלקיחות בידיים קשות יותר. שתי האחרונות, לחץ ומשחקי סיום, זוכות בלקיחות שנראות בלתי אפשריות.</p>
-      <h3 data-key="holdup">השהיה (הולד-אפ)</h3>
-      <p>כשהמגינים מובילים את הסדרה הארוכה שלהם נגד ללא שליט, <strong>השהו</strong> את העוצר שלכם (הולד-אפ): סרבו לזכות בלקיחה עד הסיבוב השני או השלישי.</p>
-      <ul>
-        <li>המטרה היא <strong>לרוקן מגן אחד</strong> מהסדרה. אם המגן הזה יקבל אחר כך את ההובלה, לא יישאר לו קלף בסדרה כדי להוביל לזוכים של השותף.</li>
-        <li>ספרו: אם למגינים יש שמונה קלפים בסדרה ולמוביל יש חמישה, השהיה פעמיים משאירה את המגן השני בלי קלפים בסדרה.</li>
-        <li>השהו כשהמגן שיכול לקבל את ההובלה הוא זה שאתם מרוקנים, וכשאתם יכולים להרשות לעצמכם למסור את הלקיחות האלה.</li>
-      </ul>
-      <div class="deal-example" data-deal="holdup"></div>
-      <p class="part-practice" data-topic="holdup"></p>
-      <h3 data-key="duck">ויתור (דאק)</h3>
-      <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
-      <ul>
-        <li><strong>שמירה על הקשר.</strong> עם סדרה ארוכה ביד שאין לה כניסה אחרת (A-K-x-x-x מול x-x-x), ותרו על הסיבוב הראשון כל עוד ליד הקצרה יש קלף להוביל אל היד הארוכה.</li>
-        <li><strong>ניתוק הקשר של המגינים.</strong> ויתור יכול להשאיר מגן אחד בלי קלפים בסדרה, כך שהוא לא יוכל להגיע לזוכים של השותף (כמו בהשהיה).</li>
-        <li><strong>מסרו מוקדם את הלקיחה שאתם חייבים למסור</strong>, כל עוד אתם שולטים בסדרות האחרות.</li>
-      </ul>
-      <div class="deal-example" data-deal="duck"></div>
-      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="safety">משחקי ביטחון</h3>
       <p><strong>משחק ביטחון</strong> מוותר על סיכוי ללקיחה נוספת כדי להגן על החוזה מפני חלוקה רעה.</p>
       <ul>
