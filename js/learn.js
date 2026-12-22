@@ -886,6 +886,7 @@ const LESSONS_EN = [
         <tr><th>Kind</th><th>Holding (dummy / you)</th><th>How</th><th>Works when</th></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="simple">Simple finesse</button></td><td>A-Q / x-x</td><td>Lead toward A-Q and play the queen</td><td>The king is with the player on your left (before dummy)</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="toward">Leading toward an honor</button></td><td>K-x / x-x</td><td>Lead toward the honor</td><td>The ace is with the player before the king</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="honor">Leading an honor</button></td><td>A-x-x / Q-J-10</td><td>Lead the queen; if it isn't covered, play low from dummy</td><td>The king is with the player before dummy</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="queen">Finesse against the queen</button></td><td>A-K-J / x-x-x</td><td>Lead toward dummy and play the jack</td><td>The queen is with the player before dummy</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="repeat">Repeating finesse</button></td><td>A-Q-J / x-x-x</td><td>Lead toward dummy and play the jack; come back to your hand and lead toward the queen</td><td>The king is with the player before dummy (you need an entry to your hand for each finesse)</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="kj">Leading toward K-J</button></td><td>K-J-x / x-x-x</td><td>Lead low toward dummy and play the jack. If it loses to the queen, lead toward the king later: it wins when West has the ace</td><td>One trick if the player before dummy has the ace or the queen; two if they have both</td></tr>
@@ -1804,6 +1805,7 @@ const LESSONS_HE = [
         <tr><th>סוג</th><th>החזקה (דומם / אתם)</th><th>איך</th><th>עובדת כאשר</th></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="simple">עקיפה פשוטה</button></td><td>A-Q / x-x</td><td>הובילו לעבר A-Q ושחקו את המלכה</td><td>המלך אצל השחקן משמאלכם (לפני הדומם)</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="toward">הובלה לעבר הונור</button></td><td>K-x / x-x</td><td>הובילו לעבר ההונור</td><td>האס אצל השחקן שלפני המלך</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-finesse="honor">הובלת הונור</button></td><td>A-x-x / Q-J-10</td><td>הובילו את המלכה; אם לא מכסים אותה, שחקו נמוך מהדומם</td><td>המלך אצל השחקן שלפני הדומם</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="queen">עקיפה נגד המלכה</button></td><td>A-K-J / x-x-x</td><td>הובילו לעבר הדומם ושחקו את הנסיך</td><td>המלכה אצל השחקן שלפני הדומם</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="repeat">עקיפה חוזרת</button></td><td>A-Q-J / x-x-x</td><td>הובילו לעבר הדומם ושחקו את הנסיך; חזרו לידכם והובילו לעבר המלכה</td><td>המלך אצל השחקן שלפני הדומם (צריך כניסה לידכם לכל עקיפה)</td></tr>
         <tr><td><button class="finesse-link" type="button" data-finesse="kj">הובלה לעבר K-J</button></td><td>K-J-x / x-x-x</td><td>הובילו נמוך לעבר הדומם ושחקו את הנסיך. אם הוא מפסיד למלכה, הובילו מאוחר יותר לעבר המלך: הוא זוכה כשהאס אצל מערב</td><td>לקיחה אחת אם לשחקן שלפני הדומם יש את האס או את המלכה; שתיים אם יש לו את שניהם</td></tr>
@@ -2848,6 +2850,19 @@ const FinesseLayouts = (() => {
       chance: ['One trick whenever the ace is with the player before the king: about 50%. Leading the king itself never wins a trick. With the king in your hand, lead from dummy: then the ace has to be on your right.',
         'לקיחה אחת בכל פעם שהאס אצל השחקן שלפני המלך: בערך 50%. הובלת המלך עצמו אף פעם לא זוכה. כשהמלך בידכם, הובילו מהדומם: אז האס צריך להיות מימינכם.'],
     },
+    honor: {
+      title: ['Leading an honor: A-x-x / Q-J-10', 'הובלת הונור: A-x-x / Q-J-10'], north: 'Axx', south: 'QJT', lead: ['s', 0],
+      cases: [
+        { w: 'K', e: '', tricks: 3, title: ['King with West (on your left)', 'המלך אצל מערב (משמאלכם)'],
+          text: ['Lead the queen. If West plays low, play low from dummy and the queen wins; then lead the jack the same way. If West covers with the king, win with the ace: the jack and 10 are high.',
+            'הובילו את המלכה. אם מערב משחק נמוך, שחקו נמוך מהדומם והמלכה זוכה; אחר כך הובילו את הנסיך באותה דרך. אם מערב מכסה עם המלך, זכו עם האס: הנסיך וה-10 גבוהים.'] },
+        { w: '', e: 'K', tricks: 2, title: ['King with East (on your right)', 'המלך אצל מזרח (מימינכם)'],
+          text: ["East plays after dummy, so the queen loses to the king. The ace and jack still win.",
+            'מזרח משחק אחרי הדומם, ולכן המלכה מפסידה למלך. האס והנסיך עדיין זוכים.'] },
+      ],
+      chance: ['Three tricks whenever West has the king: about 50%. Lead an honor only when you also hold the cards just below it (here the J-10): then covering it gains the defenders nothing.',
+        'שלוש לקיחות בכל פעם שהמלך אצל מערב: בערך 50%. הובילו הונור רק כשיש לכם גם את הקלפים שמתחתיו (כאן J-10): אז כיסוי לא מרוויח למגינים דבר.'],
+    },
     queen: {
       title: ['Finesse against the queen: A-K-J', 'עקיפה נגד המלכה: A-K-J'], north: 'AKJ', south: 'xxx', lead: ['s', 2],
       cases: [
@@ -2993,6 +3008,10 @@ const FinesseLayouts = (() => {
     toward: [
       ['S:x W:x N:K E:x', 'N:x E:x S:x W:A'],
       ['S:x W:x N:K E:A', 'E:x S:x W:x N:x'],
+    ],
+    honor: [
+      ['S:Q W:x N:x E:x', 'S:J W:x N:x E:x', 'S:T W:K N:A E:x'],
+      ['S:Q W:x N:x E:K', 'E:x S:J W:x N:x', 'S:T W:x N:A E:x'],
     ],
     queen: [
       ['S:x W:x N:J E:x', 'N:A E:x S:x W:x', 'N:K E:x S:x W:Q'],
