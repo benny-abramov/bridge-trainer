@@ -3571,7 +3571,11 @@ function dealExample(cfg) {
         </div>
       </div>
       <p class="pe-result${bad ? ' bad' : ''}">${note}</p>`;
-    box.querySelector('.te-card')?.addEventListener('click', () => renderCards(box, n + 1, alt));
+    box.querySelector('.te-card')?.addEventListener('click', () => {
+      Sound.cardPlayed();
+      renderCards(box, n + 1, alt);
+      if (n + 1 === order.length) setTimeout(() => (alt && !alt.good ? Sound.wrong() : Sound.correct()), 150); // after the card's own sound
+    });
     box.querySelector('.te-alt')?.addEventListener('click', () => renderCards(box, 0, cfg.alt));
     box.querySelector('.te-reset')?.addEventListener('click', () => renderCards(box, 0, null));
   }
@@ -3611,7 +3615,7 @@ function dealExample(cfg) {
         </div>
       </div>
       <p class="pe-result${alt ? ' bad' : ''}">${alt ? alt.note : cfg.steps[step].note}</p>`;
-    box.querySelector('.te-next')?.addEventListener('click', () => render(box, step + 1, null));
+    box.querySelector('.te-next')?.addEventListener('click', () => { Sound.cardPlayed(); render(box, step + 1, null); });
     box.querySelector('.te-alt')?.addEventListener('click', () => render(box, 0, cfg.alt));
     box.querySelector('.te-reset')?.addEventListener('click', () => render(box, 0, null));
   }
