@@ -125,6 +125,7 @@ length tricks = לקיחות אורך
 duck = ויתור (דאק)
 finesse = עקיפה
 double finesse = עקיפה כפולה
+repeating finesse = עקיפה חוזרת
 ruffing finesse = עקיפת חיתוך
 tenace (e.g. A-Q) = מזלג
 fourth best = הרביעי מלמעלה
