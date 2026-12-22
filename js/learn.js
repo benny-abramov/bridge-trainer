@@ -326,19 +326,12 @@ const LESSONS_EN = [
         <tr><td><button class="finesse-link" type="button" data-opening="minor">12–22 HCP, no 5-card major</button></td><td>1${C} or 1${D} (longer minor; 1${C} with 3${C}-3${D}, 1${D} with 4${D}-4${C})</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="nt1">15–17 HCP, balanced</button></td><td>1NT <button class="btn secondary balanced-btn" type="button" data-balanced>All balanced ranges</button></td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="nt2">20–22 HCP, balanced</button></td><td>2NT</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-opening="c2">23+ HCP, any shape</button></td><td>2${C} (strong and artificial)</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-opening="c2">23+ HCP, any shape</button></td><td>2${C} (strong and artificial) <button class="btn secondary balanced-btn" type="button" data-strong2c>How it works</button></td></tr>
         <tr class="tbl-section obstructive"><th colspan="2">Obstructive openings: 5–10 HCP and a long suit, blocking the opponents</th></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="weak2">5–10 HCP with a good 6-card ${D}, ${H} or ${S} suit</button></td><td>Weak two: 2${D}, 2${H} or 2${S}</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pre3">5–10 HCP with a good 7-card suit</button></td><td>Preempt at the 3-level</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pre4">5–10 HCP with a good 8-card suit</button></td><td>Preempt at the 4-level</td></tr>
       </table>
-      <details class="why-more">
-        <summary class="btn secondary">💡 The strong 2${C} opening</summary>
-        <div class="why-body">
-          <p>2${C} shows 23+ HCP (or a hand with nine tricks) and is forcing. Responder bids <strong>2${D}</strong> (artificial, "waiting") with most hands.
-          With 8+ HCP and a good 5-card suit (two of the top three honors), make a positive response in it (2${H}, 2${S}, 3${C}, 3${D}). With 8+ balanced, bid 2NT.</p>
-        </div>
-      </details>
       <p>A <strong>good suit</strong> for a weak two or a preempt has two of the top four honors (A, K, Q, J). With a weaker suit, pass.</p>
       <details class="why-more">
         <summary class="btn secondary">💡 Why open with a preempt?</summary>
@@ -1247,19 +1240,12 @@ const LESSONS_HE = [
         <tr><td><button class="finesse-link" type="button" data-opening="minor">12-22 נק', בלי סדרת מייגור של 5</button></td><td>${B('1C')} או ${B('1D')} (סדרת המיינור הארוכה יותר; ${B('1C')} עם ${ltr(`3${C}-3${D}`)}, ${B('1D')} עם ${ltr(`4${D}-4${C}`)})</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="nt1">15-17 נק', מאוזנת</button></td><td>1NT <button class="btn secondary balanced-btn" type="button" data-balanced>כל הטווחים של יד מאוזנת</button></td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="nt2">20-22 נק', מאוזנת</button></td><td>2NT</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-opening="c2">23 נק' ומעלה, כל חלוקה</button></td><td>${B('2C')} (חזקה ומלאכותית)</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-opening="c2">23 נק' ומעלה, כל חלוקה</button></td><td>${B('2C')} (חזקה ומלאכותית) <button class="btn secondary balanced-btn" type="button" data-strong2c>איך זה עובד</button></td></tr>
         <tr class="tbl-section obstructive"><th colspan="2">פתיחות חוסמות: 5-10 נק' וסדרה ארוכה, לוקחות ליריבים את מרחב ההכרזה</th></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="weak2">5-10 נק' עם סדרה טובה של 6 קלפים ב-${D}, ${H} או ${S}</button></td><td>הכרזת שתיים חלשה: ${B('2D')}, ${B('2H')} או ${B('2S')}</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pre3">5-10 נק' עם סדרה טובה של 7 קלפים</button></td><td>הכרזת חסימה ברמת 3</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pre4">5-10 נק' עם סדרה טובה של 8 קלפים</button></td><td>הכרזת חסימה ברמת 4</td></tr>
       </table>
-      <details class="why-more">
-        <summary class="btn secondary">💡 פתיחת ${B('2C')} חזקה</summary>
-        <div class="why-body">
-          <p>${B('2C')} מראה 23 נק' ומעלה (או יד עם תשע לקיחות) ומחייבת. המשיב מכריז <strong>${B('2D')}</strong> (מלאכותית, "המתנה") עם רוב הידיים.
-          עם 8 נק' ומעלה וסדרה טובה של 5 קלפים (שניים משלושת הקלפים הגבוהים), תנו תשובה חיובית בסדרה (${B('2H')}, ${B('2S')}, ${B('3C')}, ${B('3D')}). עם 8 ומעלה ויד מאוזנת, הכריזו 2NT.</p>
-        </div>
-      </details>
       <p><strong>סדרה טובה</strong> להכרזת שתיים חלשה או להכרזת חסימה כוללת שניים מארבעת ההונורים העליונים (A, K, Q, J). עם סדרה חלשה יותר, פאס.</p>
       <details class="why-more">
         <summary class="btn secondary">💡 למה לפתוח בהכרזת חסימה?</summary>
@@ -2259,6 +2245,37 @@ const BalancedRanges = (() => {
       <p class="balanced-intro">${L(
         `When you open a suit, choose it as usual: a 5-card major, otherwise your longer minor. If partner shows a fit for your major, or a major you also hold four of, support it instead of bidding no-trump.`,
         `כשפותחים בסדרה, בוחרים אותה כרגיל: מייגור של 5, אחרת המיינור הארוך יותר. אם השותף מראה התאמה למייגור שלכם, או מכריז מייגור שגם לכם יש בו ארבעה קלפים, תמכו בו במקום להכריז ללא שליט.`)}</p>`;
+    const close = document.createElement('button');
+    close.className = 'btn secondary';
+    close.type = 'button';
+    close.textContent = L('Close', 'סגירה');
+    close.addEventListener('click', () => dialog.close());
+    dialog.appendChild(close);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  return { show };
+})();
+
+// The 2C row of "Opening the bidding": a window explaining the strong 2C opening and partner's responses.
+const Strong2C = (() => {
+  let dialog;
+
+  function show() {
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'finesse-dialog balanced-dialog';
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); // the backdrop
+      document.body.appendChild(dialog);
+    }
+    dialog.innerHTML = `
+      <h3>${L(`Strong ${B('2C')}`, `${B('2C')} חזקה`)}</h3>
+      <p class="balanced-intro">${L(
+        `${B('2C')} shows 23+ HCP (or a hand with nine tricks) and is forcing. Responder bids <strong>${B('2D')}</strong> (artificial, "waiting") with most hands.
+        With 8+ HCP and a good 5-card suit (two of the top three honors), make a positive response in it (${B('2H')}, ${B('2S')}, ${B('3C')}, ${B('3D')}). With 8+ balanced, bid ${B('2N')}.`,
+        `${B('2C')} מראה 23 נק' ומעלה (או יד עם תשע לקיחות) ומחייבת. המשיב מכריז <strong>${B('2D')}</strong> (מלאכותית, "המתנה") עם רוב הידיים.
+        עם 8 נק' ומעלה וסדרה טובה של 5 קלפים (שניים משלושת הקלפים הגבוהים), תנו תשובה חיובית בסדרה (${B('2H')}, ${B('2S')}, ${B('3C')}, ${B('3D')}). עם 8 ומעלה ויד מאוזנת, הכריזו ${B('2N')}.`)}</p>`;
     const close = document.createElement('button');
     close.className = 'btn secondary';
     close.type = 'button';
@@ -4493,6 +4510,7 @@ const Learn = (() => {
     document.querySelectorAll('#lesson-body [data-overcall]').forEach(b => b.addEventListener('click', () => OvercallExamples.show(b.dataset.overcall, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-response]').forEach(b => b.addEventListener('click', () => ResponseExamples.show(b.dataset.response, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-balanced]').forEach(b => b.addEventListener('click', BalancedRanges.show));
+    document.querySelectorAll('#lesson-body [data-strong2c]').forEach(b => b.addEventListener('click', Strong2C.show));
     // A link to a heading further on in the same lesson.
     document.querySelectorAll('#lesson-body [data-jump]').forEach(b => b.addEventListener('click', () =>
       document.getElementById(b.dataset.jump)?.scrollIntoView({ block: 'start', behavior: 'smooth' })));
