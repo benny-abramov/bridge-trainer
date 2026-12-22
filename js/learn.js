@@ -3510,6 +3510,15 @@ const PlanExample = (() => {
 // wrong line. Cards are marked by `mark(seat, suit, rank, step)` and crossed out once played.
 function dealExample(cfg) {
   const rank = r => (r === 'T' ? '10' : r);
+  // A phone shows a seat's letter beside the hand instead of its name above it.
+  const seatLabel = seat => `<div class="pe-seat"><span class="seat-name">${cfg.names[seat]}</span><span class="seat-letter">${{ N: L('N', 'צ'), E: L('E', 'מז'), S: L('S', 'ד'), W: L('W', 'מע') }[seat]}</span></div>`;
+  // A phone hides the auction until this button is pressed (the box keeps the choice between cards).
+  const bidToggle = box => `<button class="te-bid" type="button" aria-expanded="${box.classList.contains('show-bid')}">${L('Bidding', 'הכרזה')} ${box.classList.contains('show-bid') ? '▴' : '▾'}</button>`;
+  const wireBidToggle = box => box.querySelector('.te-bid').addEventListener('click', e => {
+    const on = box.classList.toggle('show-bid');
+    e.currentTarget.setAttribute('aria-expanded', on);
+    e.currentTarget.textContent = `${L('Bidding', 'הכרזה')} ${on ? '▴' : '▾'}`;
+  });
   if (cfg.tricks) return box => renderCards(box, 0, null);
 
   // Card by card: `cfg.tricks` lists each trick's four cards in play order, with a note. An
@@ -3537,7 +3546,7 @@ function dealExample(cfg) {
       if (onTable.includes(k)) return 'played on-table' + (k === win ? ' trick-win' : ''); // highlighted in the hand on a phone
       return played.has(k) ? 'played' : cfg.mark(seat, suit, r, ctx) || '';
     };
-    const hand = seat => `<div class="pe-hand te-${seat}"><div class="pe-seat">${cfg.names[seat]}</div>${SUITS.map(z =>
+    const hand = seat => `<div class="pe-hand te-${seat}">${seatLabel(seat)}${SUITS.map(z =>
       `<div class="pe-line">${suitHtml(z)} <bdi dir="ltr">${[...cfg.hands[seat][z]].map(r => {
         const c = cls(seat, z, r);
         return c ? `<span class="pe-card ${c}">${rank(r)}</span>` : `<span class="pe-small">${rank(r)}</span>`;
@@ -3552,9 +3561,9 @@ function dealExample(cfg) {
     const counter = `${cfg.count.label}: <strong>${left}</strong>`;
     box.innerHTML = `
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${cfg.intro}</p>
-      <p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-card ${c}">${r}</span> ${text}`).join(' ')}</p>
+      <p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-leg"><span class="pe-card ${c}">${r}</span> ${text}</span>`).join(' ')}</p>
       <div class="te-table">
-        ${exampleAuction(cfg.dealer, cfg.auction)}
+        ${exampleAuction(cfg.dealer, cfg.auction)}${bidToggle(box)}
         ${hand('N')}${hand('W')}
         <div class="te-center tr-center">
           <span class="tr-contract">${bidHtml(cfg.contract)}</span>
@@ -3563,7 +3572,7 @@ function dealExample(cfg) {
           <span>${counter}</span>
         </div>
         ${hand('E')}${hand('S')}
-        <p class="te-tally">${bidHtml(cfg.contract)} <span>${tally}</span> <span>${counter}</span></p>
+        <p class="te-tally">${bidHtml(cfg.contract)} <span>${L('N-S', 'צ-ד')} <strong>${won.ns}</strong> · ${L('E-W', 'מז-מע')} <strong>${won.ew}</strong></span> <span>${counter}</span></p>
         <div class="pe-action">
           ${n < order.length ? `<button class="btn te-card" type="button">${L('Next card', 'הקלף הבא')} ${L('▶', '◀')}</button>` : ''}
           ${!alt && n === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
@@ -3571,6 +3580,7 @@ function dealExample(cfg) {
         </div>
       </div>
       <p class="pe-result${bad ? ' bad' : ''}">${note}</p>`;
+    wireBidToggle(box);
     box.querySelector('.te-card')?.addEventListener('click', () => {
       Sound.cardPlayed();
       renderCards(box, n + 1, alt);
@@ -3588,7 +3598,7 @@ function dealExample(cfg) {
       if (played.has(k)) return 'played';
       return cfg.mark(seat, suit, r, step) || '';
     };
-    const hand = seat => `<div class="pe-hand te-${seat}"><div class="pe-seat">${cfg.names[seat]}</div>${SUITS.map(z =>
+    const hand = seat => `<div class="pe-hand te-${seat}">${seatLabel(seat)}${SUITS.map(z =>
       `<div class="pe-line">${suitHtml(z)} <bdi dir="ltr">${[...cfg.hands[seat][z]].map(r => {
         const c = cls(seat, z, r);
         return c ? `<span class="pe-card ${c}">${rank(r)}</span>` : `<span class="pe-small">${rank(r)}</span>`;
@@ -3601,9 +3611,9 @@ function dealExample(cfg) {
     const next = cfg.steps[step + 1];
     box.innerHTML = `
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${cfg.intro}</p>
-      <p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-card ${c}">${r}</span> ${text}`).join(' ')}</p>
+      <p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-leg"><span class="pe-card ${c}">${r}</span> ${text}</span>`).join(' ')}</p>
       <div class="te-table">
-        ${exampleAuction(cfg.dealer, cfg.auction)}
+        ${exampleAuction(cfg.dealer, cfg.auction)}${bidToggle(box)}
         ${hand('N')}${hand('W')}
         <div class="te-center">${bidHtml(cfg.contract)}<span>${cfg.count.label}: <strong>${left}</strong></span></div>
         ${hand('E')}${hand('S')}
@@ -3615,6 +3625,7 @@ function dealExample(cfg) {
         </div>
       </div>
       <p class="pe-result${alt ? ' bad' : ''}">${alt ? alt.note : cfg.steps[step].note}</p>`;
+    wireBidToggle(box);
     box.querySelector('.te-next')?.addEventListener('click', () => { Sound.cardPlayed(); render(box, step + 1, null); });
     box.querySelector('.te-alt')?.addEventListener('click', () => render(box, 0, cfg.alt));
     box.querySelector('.te-reset')?.addEventListener('click', () => render(box, 0, null));

@@ -303,28 +303,38 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .pe-card.ruff { background: var(--bad); color: var(--surface); border: 1.5px solid var(--bad); }
 .pe-result.bad { background: var(--bad-soft); }
 .pe-action { display: flex; flex-wrap: wrap; gap: .5rem; }
-.te-tally { display: none; } /* a phone's one-line stand-in for the middle box */
+.te-tally, .te-bid, .seat-letter { display: none; } /* phone only: the score beside North, the auction button, the seat letters */
 @media (max-width: 620px) {
-  /* No middle box: the trick's cards are highlighted in the hands, the score is one line, and the
-     buttons come right under the hands, above the explanation. */
-  .deal-example { display: flex; flex-direction: column; padding: .7rem .5rem; }
+  /* A phone fits the explanation and the whole table on one screen: no middle box (the trick's cards
+     are highlighted in the hands), the auction behind a button, the score beside North, a letter
+     beside each hand instead of its name, and the buttons beside South. */
+  .deal-example { padding: .6rem .4rem; }
   .deal-example .te-center { display: none; }
-  .te-tally { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .2rem .8rem; margin: 0 0 .5rem; font-size: .85rem; color: var(--muted); }
-  .te-tally > bdi:first-child { font-size: 1rem; font-weight: 700; color: var(--text); }
-  .te-tally strong { color: var(--text); }
-  .deal-example .pe-action { margin-top: 0; }
   .pe-card.on-table { opacity: 1; text-decoration: none; color: var(--text); background: var(--accent-soft); border: 1.5px solid var(--accent); }
   .pe-card.trick-win { box-shadow: 0 0 0 2px var(--hint); }
-  .te-table { grid-template-columns: repeat(2, auto); grid-template-areas: "a a" "n n" "w e" "s s" "t t" "b b"; justify-items: center; }
-  .te-table > .pe-action { flex-direction: row; justify-content: center; align-self: auto; width: auto; }
-  .te-table > .pe-action .btn { width: auto; }
-  .te-table > .te-tally { margin: 0; }
-  .te-table .ex-auction { justify-self: center; }
-  .te-center { flex-direction: row; font-size: 1.05rem; padding: .35rem .8rem; }
-  .deal-example .pe-hand { min-width: 9rem; padding: .4rem .5rem; }
-  .deal-example .te-N, .deal-example .te-S { justify-self: center; min-width: 11rem; }
-  .deal-example .pe-line { font-size: .92rem; letter-spacing: 0; }
-  .te-center.tr-center { flex-direction: column; font-size: 1rem; }
+  .te-table { grid-template-columns: 1fr auto auto 1fr; grid-template-areas: "u u u u" "a n n t" "w w e e" ". s s b" ". s s r" "x x x x"; gap: .4rem; margin: .4rem 0; }
+  .te-table .ex-auction { grid-area: u; justify-self: center; display: none; }
+  .deal-example.show-bid .te-table .ex-auction { display: block; }
+  .te-bid { display: block; grid-area: a; align-self: start; justify-self: start; font: inherit; font-size: .75rem; font-weight: 600; padding: .2rem .5rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--accent); cursor: pointer; }
+  [dir="rtl"] .te-bid { direction: rtl; }
+  .te-table > .te-tally { grid-area: t; display: flex; flex-direction: column; align-items: center; align-self: start; gap: .15rem; margin: 0; font-size: .72rem; line-height: 1.25; text-align: center; color: var(--muted); }
+  [dir="rtl"] .te-table > .te-tally { direction: rtl; }
+  .te-tally > bdi:first-child { font-size: 1rem; font-weight: 700; color: var(--text); }
+  .te-tally strong { color: var(--text); }
+  .te-table > .pe-action { display: contents; }
+  .te-table > .pe-action .btn { width: auto; font-size: .85rem; padding: .45rem .5rem; line-height: 1.2; }
+  .te-table .te-card, .te-table .te-next { grid-area: b; align-self: start; }
+  .te-table .te-reset { grid-area: r; align-self: start; }
+  .te-table .te-alt { grid-area: x; justify-self: center; }
+  [dir="rtl"] .te-table > .pe-action .btn { direction: rtl; }
+  .deal-example .pe-hand, .deal-example .te-N, .deal-example .te-S { min-width: 0; width: auto; display: grid; grid-template-columns: auto 1fr; column-gap: .35rem; align-items: center; padding: .3rem .45rem; justify-self: stretch; }
+  .deal-example .te-N, .deal-example .te-S { justify-self: center; }
+  .deal-example .pe-seat { grid-row: 1 / span 4; margin: 0; }
+  .seat-name { display: none; }
+  .seat-letter { display: inline; font-size: .85rem; font-weight: 800; color: var(--accent); }
+  .deal-example .pe-line { font-size: .92rem; letter-spacing: 0; padding-block: .05rem; }
+  .deal-example .pe-legend { font-size: .8rem; gap: .2rem .4rem; }
+  .pe-leg { display: inline-block; margin-inline-end: .5rem; }
 }
 
 /* A lesson in parts (Learn.splitParts): the pill bar sticks under the top bar. */
