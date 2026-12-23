@@ -163,3 +163,269 @@ Each step is useful on its own and can be pushed as it's done.
   should some go to the Advanced techniques lesson?
 - **Hands:** written by hand (with the importer's checks), or also a generator like the one in
   `declarer-play-generation.md`? Question hands are short enough to write by hand.
+
+---
+
+## 8. A sample deal for every part
+
+One deal per part (and one for the overview), each built around one defender's decision. All
+sixteen were checked with the double-dummy solver: at the key moment, the right card beats the
+contract and the wrong card lets it make. `tools/check_defense_deals.py` holds the deals and
+repeats the check (it needs `python -m pip install endplay`). In the lesson each becomes a deal
+example with Next card, and the wrong card a "what if" line, like the Declarer play examples.
+
+### Overview: cash your tricks before declarer discards (`overview`)
+
+You are **West**. Auction: N 1♣ – S 1♠ – N 2♠ – S 4♠ (East-West pass).
+
+| | |
+|---|---|
+| North (dummy) | ♠ Q 10 4  ♥ 8 6 3  ♦ K 5  ♣ A K Q J 2 |
+| West | ♠ 7 3  ♥ A K Q 10  ♦ J 10 9 6  ♣ 9 8 5 |
+| East | ♠ 8 6  ♥ J 9 5 2  ♦ A Q 3 2  ♣ 10 7 4 |
+| South (declarer) | ♠ A K J 9 5 2  ♥ 7 4  ♦ 8 7 4  ♣ 6 3 |
+
+You lead the ♥A and cash the ♥K. Dummy has five club winners, so declarer will throw diamonds on them once trumps are drawn. Count: two hearts, so you need two more, and they can only be diamonds.
+
+- **Right:** Switch to the ♦J through dummy's ♦K: partner's ♦A-Q take two tricks. Down one.
+- **Wrong:** A third heart (ruffed) or a "safe" trump: declarer draws trumps and discards the diamonds on the clubs. Ten or eleven tricks.
+
+### Leading against no-trump (`lead-nt`)
+
+You are **West**. Auction: S 1NT – N 3NT.
+
+| | |
+|---|---|
+| North (dummy) | ♠ K 7 4  ♥ 7 6  ♦ K Q J 10 5  ♣ K 8 3 |
+| West | ♠ 9 6 3  ♥ K Q J 10 9  ♦ A 7 3  ♣ 9 6 |
+| East | ♠ Q 10 8  ♥ 8 5 2  ♦ 8 6 4  ♣ J 10 7 4 |
+| South (declarer) | ♠ A J 5 2  ♥ A 4 3  ♦ 9 2  ♣ A Q 5 2 |
+
+Lead from your long suit: the ♥K from K-Q-J-10-9.
+
+- **Right:** The ♥K: declarer can hold up the ♥A, but must give you the lead with the ♦A to set up diamonds, and then your hearts run. Five tricks.
+- **Wrong:** A spade, club or diamond: declarer knocks out the ♦A before your hearts are set up and takes ten or more tricks.
+
+### Leading against a suit contract (`lead-suit`)
+
+You are **West**. Auction: S 1♥ – N 2♥ – S 4♥.
+
+| | |
+|---|---|
+| North (dummy) | ♠ J 10 9  ♥ Q 9 6 4  ♦ J 4 3  ♣ K Q 5 |
+| West | ♠ A K 7 6 5 2  ♥ 8 3  ♦ 10 9 8 6  ♣ 2 |
+| East | ♠ 4 3  ♥ 7 2  ♦ 7 5 2  ♣ A J 10 9 7 3 |
+| South (declarer) | ♠ Q 8  ♥ A K J 10 5  ♦ A K Q  ♣ 8 6 4 |
+
+Lead your singleton ♣2. Partner wins the ♣A and returns a club for you to ruff, and you still have the ♠A-K.
+
+- **Right:** The ♣2 (or the ♠A or ♠K first and then the ♣2, before declarer can draw trumps): ♣A, a club ruff and two spades.
+- **Wrong:** A trump or a diamond: declarer wins and draws your two trumps, and the ruff is gone. Ten tricks.
+
+### Listening to the auction: lead partner's suit (`lead-auction`)
+
+You are **West**. Auction: N 1♦ – E 1♠ – S 2NT – N 3NT.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 7 5 2  ♥ A 4  ♦ A K Q J 3  ♣ 8 6 4 |
+| West | ♠ 8 4  ♥ Q J 10 7 2  ♦ 9 8 6  ♣ J 9 3 |
+| East | ♠ A K Q 10 6  ♥ 9 5  ♦ 10 4 2  ♣ Q 10 5 |
+| South (declarer) | ♠ J 9 3  ♥ K 8 6 3  ♦ 7 5  ♣ A K 7 2 |
+
+Partner overcalled 1♠. Your own hearts look tempting, but lead partner's suit.
+
+- **Right:** A spade: partner's ♠A-K-Q-10 run, five tricks at once.
+- **Wrong:** The ♥Q: declarer has nine tricks ready (five diamonds and the ♥A-K, ♣A-K) and takes them before you find spades.
+
+### Second hand low (`second`)
+
+You are **West**. Auction: S 1♠ – N 2♠ – S 4♠.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 10 4 3  ♥ 10 9 7 5  ♦ Q 6 2  ♣ K Q J |
+| West | ♠ 8 7  ♥ A 8 6 4  ♦ A 9 5  ♣ 8 7 6 5 |
+| East | ♠ 9 6 2  ♥ J 3 2  ♦ J 10 8 4  ♣ A 10 3 |
+| South (declarer) | ♠ A K Q J 5  ♥ K Q  ♦ K 7 3  ♣ 9 4 2 |
+
+Declarer draws a round of trumps and leads a low diamond toward dummy's ♦Q. You hold the ♦A-9-5.
+
+- **Right:** Play low: dummy's ♦Q wins, but later your ♦A captures declarer's ♦K, and partner's ♦J-10 take a trick too. With the ♥A and ♣A, down one.
+- **Wrong:** The ♦A: it captures only small cards, and declarer's ♦K and ♦Q both win. Ten tricks.
+
+### Third hand high (and the Rule of 11) (`third`)
+
+You are **East**. Auction: S 1♣ – N 1♦ – S 2NT – N 3NT.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 8 5 3  ♥ K 7 4  ♦ K Q J 10 9  ♣ 7 3 |
+| West | ♠ Q 10 7 6 2  ♥ J 10 9  ♦ 8 7  ♣ J 10 9 |
+| East | ♠ K 9 4  ♥ 6 5 3  ♦ A 3 2  ♣ Q 8 6 4 |
+| South (declarer) | ♠ A J  ♥ A Q 8 2  ♦ 6 5 4  ♣ A K 5 2 |
+
+Partner leads the ♠6, fourth best. Rule of 11: 11 − 6 = 5 cards above the 6 in the other three hands; you see the 8 in dummy and your K-9, so declarer has two. Dummy plays low.
+
+- **Right:** The ♠K: it forces out declarer's ♠A. When you win the ♦A, your ♠9 goes through declarer's ♠J to partner's ♠Q-10, and partner runs the suit. Five tricks.
+- **Wrong:** The ♠9: declarer wins cheaply with the ♠J and still has the ♠A as a second stopper. Twelve tricks.
+
+### Covering an honor with an honor (`cover`)
+
+You are **West**. Auction: S 1♠ – N 2♠ – S 4♠.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 10 4 3  ♥ 10 9 7 5  ♦ A 6 4  ♣ K Q J |
+| West | ♠ 8 7  ♥ A 8 6 4  ♦ K 7 2  ♣ 8 7 6 5 |
+| East | ♠ 9 6 2  ♥ J 3 2  ♦ J 10 9 5  ♣ A 10 3 |
+| South (declarer) | ♠ A K Q J 5  ♥ K Q  ♦ Q 8 3  ♣ 9 4 2 |
+
+Declarer leads the ♦Q from hand. You hold the ♦K-7-2; dummy has the ♦A-6-4.
+
+- **Right:** Cover with the ♦K: dummy's ♦A takes it, and partner's ♦J-10 are now the highest diamonds: two diamond tricks, plus the ♥A and ♣A.
+- **Wrong:** Play low: the ♦Q wins, and later your ♦K falls to the ♦A or wins only one trick. Ten tricks.
+
+### Holding up as a defender (`def-holdup`)
+
+You are **East**. Auction: S 2NT – N 3NT.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 7 5 2  ♥ 8 6 3  ♦ K Q J 10 9  ♣ 4 2 |
+| West | ♠ Q J 10 9  ♥ Q J 10 9  ♦ 8 7 4  ♣ 8 3 |
+| East | ♠ 8 6 3  ♥ 7 4 2  ♦ A 5 2  ♣ Q J 10 9 |
+| South (declarer) | ♠ A K 4  ♥ A K 5  ♦ 6 3  ♣ A K 7 6 5 |
+
+Dummy has ♦K-Q-J-10-9 and no other entry. Declarer leads a diamond to dummy's ♦K.
+
+- **Right:** Duck: when declarer leads the second diamond, take the ♦A. Declarer has no diamond left, and dummy's winners are cut off. Down one.
+- **Wrong:** Take the first diamond: declarer still has a diamond to reach dummy and runs the suit. Ten tricks.
+
+### Unblocking (`unblock`)
+
+You are **East**. Auction: S 1♣ – N 1♠ – S 2NT – N 3NT.
+
+| | |
+|---|---|
+| North (dummy) | ♠ K J 5 2  ♥ 9 7 2  ♦ 6 4 3  ♣ A K 5 |
+| West | ♠ 8 4  ♥ K Q J 10 6  ♦ 7 5 2  ♣ 9 7 6 |
+| East | ♠ 10 9 6 3  ♥ A 4  ♦ J 10 9 8  ♣ 10 8 4 |
+| South (declarer) | ♠ A Q 7  ♥ 8 5 3  ♦ A K Q  ♣ Q J 3 2 |
+
+Partner leads the ♥K from K-Q-J-10-6. You hold the ♥A-4.
+
+- **Right:** Overtake with the ♥A and return the ♥4: partner's hearts run. Five tricks.
+- **Wrong:** Play low: the ♥K wins, but on the next heart your ♥A has to win, and partner's ♥J-10-6 are stranded. Eleven tricks for declarer.
+
+### Attitude signals (`attitude`)
+
+You are **West (partner signals)**. Auction: S 1♠ – N 2♦ – S 2♠ – N 4♠.
+
+| | |
+|---|---|
+| North (dummy) | ♠ K 8 4  ♥ 8 6 5  ♦ A K Q J 2  ♣ 7 3 |
+| West | ♠ 7 6  ♥ A K 7 4  ♦ 10 9 8 7  ♣ 9 8 5 |
+| East | ♠ 5 3 2  ♥ Q 9 2  ♦ 5 4 3  ♣ A 10 6 2 |
+| South (declarer) | ♠ A Q J 10 9  ♥ J 10 3  ♦ 6  ♣ K Q J 4 |
+
+You lead the ♥A from A-K-7-4. Partner plays the ♥9: high, encouraging (partner has the ♥Q). Dummy's diamonds will take care of declarer's other losers.
+
+- **Right:** Continue hearts: the ♥K and a third heart to partner's ♥Q, and partner's ♣A sets it.
+- **Wrong:** A "safe" trump or diamond: declarer draws trumps and throws the hearts on dummy's diamonds. Eleven tricks.
+
+### Count signals (`count`)
+
+You are **West (partner signals)**. Auction: S 2NT – N 3NT.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 7 5 2  ♥ 8 6 3  ♦ K Q J 10 9  ♣ 4 2 |
+| West | ♠ Q J 10 9  ♥ Q J 10 9  ♦ A 8 7  ♣ 8 3 |
+| East | ♠ 8 6 3  ♥ 7 4 2  ♦ 5 2  ♣ Q J 10 9 5 |
+| South (declarer) | ♠ A K 4  ♥ A K 5  ♦ 6 4 3  ♣ A K 7 6 |
+
+Dummy's ♦K-Q-J-10-9 has no outside entry. On the first diamond partner plays the ♦5, then the ♦2 later: high-low shows an even number (two), so declarer has three.
+
+- **Right:** Duck twice and take the ♦A on the third round: declarer is out of diamonds and dummy's are dead. Down one.
+- **Wrong:** Take the ♦A on the second round: declarer still has a diamond to reach dummy. Ten tricks.
+
+### Suit-preference signals (`preference`)
+
+You are **West (partner signals)**. Auction: E 1♣ – S 1♠ – W pass – N 4♠.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 10 9 4  ♥ Q J 10  ♦ K Q J 10  ♣ K 6 3 |
+| West | ♠ 7 6 2  ♥ 8 6 5 4 3 2  ♦ 9 8 7  ♣ 2 |
+| East | ♠ 8 3  ♥ A 7  ♦ 5 3 2  ♣ A Q J 10 9 8 |
+| South (declarer) | ♠ A K Q J 5  ♥ K 9  ♦ A 6 4  ♣ 7 5 4 |
+
+You lead your singleton ♣2. Partner wins and returns the ♣J for you to ruff: a high card asks for the higher of the other two suits, hearts.
+
+- **Right:** Return a heart to partner's ♥A, and ruff another club: ♣A, two ruffs and the ♥A.
+- **Wrong:** Return a diamond: declarer wins, draws trumps, and the second ruff is gone. Ten tricks.
+
+### Discards (`discards`)
+
+You are **West**. Auction: S 1♣ – N 1♥ – S 2NT – N 3NT.
+
+| | |
+|---|---|
+| North (dummy) | ♠ J 7 6  ♥ A 8 6 5  ♦ Q 5  ♣ 10 8 3 2 |
+| West | ♠ K Q 10 9  ♥ J 10 9 2  ♦ 10 9 8  ♣ 7 6 |
+| East | ♠ 8 4 2  ♥ 7 3  ♦ A K J 6 2  ♣ 9 5 4 |
+| South (declarer) | ♠ A 5 3  ♥ K Q 4  ♦ 7 4 3  ♣ A K Q J |
+
+Declarer runs four clubs. You must discard twice, holding ♠Q-10-9, ♥J-10-9-2 and ♦10-9-8.
+
+- **Right:** Throw spades or diamonds: keep all four hearts, so dummy's fourth heart never becomes a winner, and keep the ♠Q against dummy's ♠J. Declarer has eight tricks and must lose the lead to partner's diamonds.
+- **Wrong:** A heart (or the ♠Q): declarer's ninth trick appears. Nine tricks.
+
+### Counting declarer's points (`count-hcp`)
+
+You are **West**. Auction: S pass – W pass – N 1♦ – E pass – S 1♠ – W pass – N 2♠ – E pass – S 4♠.
+
+| | |
+|---|---|
+| North (dummy) | ♠ K J 3  ♥ 7 5 4  ♦ K Q J 10 9  ♣ K 6 |
+| West | ♠ 6 5  ♥ K Q J 3  ♦ A 8 7  ♣ 10 9 5 3 |
+| East | ♠ 4 2  ♥ 10 9 8 2  ♦ 6 5 4  ♣ A Q J 2 |
+| South (declarer) | ♠ A Q 10 9 8 7  ♥ A 6  ♦ 3 2  ♣ 8 7 4 |
+
+Declarer passed as dealer, so has at most 11 HCP. You lead the ♥K and declarer shows the ♥A, ♠A and ♠Q: 10 HCP. You win the ♦A. Declarer can't also hold the ♣A, so partner has it.
+
+- **Right:** Switch to clubs (you may cash the ♥Q first): partner's ♣A-Q sit over dummy's ♣K. ♦A, ♥Q and two clubs.
+- **Wrong:** A diamond: declarer discards the clubs on dummy's diamonds. Eleven tricks.
+
+### Counting your tricks: defend passively (`count-tricks`)
+
+You are **West**. Auction: S 1♠ – N 2♠ – S 4♠.
+
+| | |
+|---|---|
+| North (dummy) | ♠ Q 8 4  ♥ J 5 3  ♦ Q 6 5 4  ♣ 7 6 5 |
+| West | ♠ 7 6 5  ♥ A K 8 4  ♦ 7 2  ♣ K 9 8 2 |
+| East | ♠ 3 2  ♥ Q 10 9 2  ♦ J 10 9 8  ♣ J 10 3 |
+| South (declarer) | ♠ A K J 10 9  ♥ 7 6  ♦ A K 3  ♣ A Q 4 |
+
+You cash the ♥A-K. Dummy is flat, with no long suit and no ruffs, so declarer can't get rid of losers: wait for your tricks.
+
+- **Right:** Exit with a trump: declarer must play clubs alone and loses two of them to your ♣K and partner's ♣J-10. Down one.
+- **Wrong:** A club from your ♣K: declarer's ♣Q wins cheaply. Ten tricks.
+
+### Defending against trumps: the uppercut (`def-trumps`)
+
+You are **East**. Auction: S 1♠ – W 2♥ – N 2♠ – E pass – S 4♠.
+
+| | |
+|---|---|
+| North (dummy) | ♠ 7 6 3  ♥ J 10 9  ♦ 7 6 5 4  ♣ Q J 4 |
+| West | ♠ Q 5  ♥ A K Q 8 6 2  ♦ A 9 8  ♣ 9 8 |
+| East | ♠ J 4 2  ♥ 7 4  ♦ 10 3 2  ♣ 10 7 6 3 2 |
+| South (declarer) | ♠ A K 10 9 8  ♥ 5 3  ♦ K Q J  ♣ A K 5 |
+
+Partner cashes the ♥A-K (you play high-low: a doubleton) and leads the ♥Q. You have ♠J-4-2.
+
+- **Right:** Ruff with the ♠J: declarer has to overruff with an honor, and partner's ♠Q-5 becomes a trump trick. ♥A, ♥K, ♦A and the ♠Q.
+- **Wrong:** Ruff low: declarer overruffs with the ♠8, keeps the ♠A-K and drops partner's ♠Q. Ten tricks.
