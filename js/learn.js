@@ -987,9 +987,9 @@ const LESSONS_EN = [
       <p><strong>Against a suit contract</strong>, length matters less, because declarer can ruff your long suit. Take your tricks quickly and look for ruffs. In order of preference:</p>
       <table class="tbl">
         <tr><th>Holding</th><th>Lead</th></tr>
-        <tr><td><strong>A</strong>-K-x</td><td>The <strong>A</strong></td></tr>
-        <tr><td>Touching honors: <span class="holding"><strong>K</strong>-Q-x</span>, <span class="holding"><strong>Q</strong>-J-x</span>, <span class="holding"><strong>J</strong>-10-x</span></td><td>The top one</td></tr>
+        <tr><td><strong>A</strong>-K-x</td><td>The <strong>A</strong>: it wins the trick, and you see dummy and get an attitude signal from partner before you decide what to do next</td></tr>
         <tr><td>A small singleton (with trumps to ruff)</td><td>The singleton</td></tr>
+        <tr><td>Touching honors: <span class="holding"><strong>K</strong>-Q-x</span>, <span class="holding"><strong>Q</strong>-J-x</span>, <span class="holding"><strong>J</strong>-10-x</span></td><td>The top one</td></tr>
         <tr><td>A small doubleton: <span class="holding"><strong>7</strong>-3</span></td><td>The top: <strong>7</strong></td></tr>
         <tr><td>An honor and 3+ cards: <span class="holding">K-9-6-<strong>3</strong></span></td><td>Fourth best: <strong>3</strong> (low from <span class="holding">K-9-<strong>3</strong></span>)</td></tr>
         <tr><td>Three small cards: <span class="holding"><strong>8</strong>-6-2</span></td><td>The top, "top of nothing": <strong>8</strong></td></tr>
@@ -2005,9 +2005,9 @@ const LESSONS_HE = [
       <p><strong>נגד חוזה בשליט</strong> האורך חשוב פחות, כי הכרוז יכול לחתוך את הסדרה הארוכה שלכם. קחו את הלקיחות שלכם מהר וחפשו חיתוכים. לפי סדר עדיפות:</p>
       <table class="tbl">
         <tr><th>החזקה</th><th>הובלה</th></tr>
-        <tr><td><bdi dir="ltr" class="holding"><strong>A</strong>-K-x</bdi></td><td>ה-<strong>A</strong></td></tr>
-        <tr><td>הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-x</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-x</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-x</bdi></td><td>העליון</td></tr>
+        <tr><td><bdi dir="ltr" class="holding"><strong>A</strong>-K-x</bdi></td><td>ה-<strong>A</strong>: הוא זוכה בלקיחה, ואתם רואים את הדומם ומקבלים מהשותף איתות רוצה / לא רוצה לפני שאתם מחליטים מה לעשות הלאה</td></tr>
         <tr><td>סינגלטון קטן (עם שליטים לחיתוך)</td><td>הסינגלטון</td></tr>
+        <tr><td>הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-x</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-x</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-x</bdi></td><td>העליון</td></tr>
         <tr><td>דאבלטון קטן: <bdi dir="ltr" class="holding"><strong>7</strong>-3</bdi></td><td>העליון: <strong>7</strong></td></tr>
         <tr><td>הונור ו-3 קלפים ומעלה: <bdi dir="ltr" class="holding">K-9-6-<strong>3</strong></bdi></td><td>הרביעי מלמעלה: <strong>3</strong> (הנמוך מתוך <bdi dir="ltr" class="holding">K-9-<strong>3</strong></bdi>)</td></tr>
         <tr><td>שלושה קלפים קטנים: <bdi dir="ltr" class="holding"><strong>8</strong>-6-2</bdi></td><td>העליון, "עליון מכלום": <strong>8</strong></td></tr>
