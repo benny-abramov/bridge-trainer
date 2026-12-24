@@ -69,6 +69,8 @@ def check(h):
     # remaining tricks counted from the current trick
     rem_tricks = len(held['N']) + (1 if any(s == 'N' for s, _ in trick) else 0)
     to_move_def = seat not in declarer_side
+    for c in h.get('right', []) + h.get('wrong', []):
+        assert c in held[seat], f"{h['name']}: {seat} doesn't hold {c} (right/wrong)"
     res = []
     for card, tricks in solve_board(d):
         cs = str(card)
@@ -98,7 +100,7 @@ HANDS = [
        prefix=[], right=['HK'], wrong=['S9', 'C9', 'D3']),
   dict(name='lead-suit: singleton (4H)', trump='H', leader='W', need=4,
        deal=['JT9.Q964.J43.KQ5', '43.72.752.AJT973', 'Q8.AKJT5.AKQ.864', 'AK7652.83.T986.2'],
-       prefix=[], right=['C2'], wrong=['D7', 'D2', 'H8']),
+       prefix=[], right=['C2'], wrong=['DT', 'H8']),
   dict(name="lead-auction: partner's overcall (3NT)", trump='N', leader='W', need=5,
        deal=['752.A4.AKQJ3.864', 'AKQT6.95.T42.QT5', 'J93.K863.75.AK72', '84.QJT72.986.J93'],
        prefix=[], right=['S8', 'S4'], wrong=['HQ']),
