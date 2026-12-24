@@ -106,7 +106,7 @@ HANDS = [
        prefix=[], right=['S8', 'S4'], wrong=['HQ']),
   dict(name='second hand low (4S)', trump='S', leader='W', need=4,
        deal=['T43.T975.Q62.KQJ', '962.J32.JT84.AT3', 'AKQJ5.KQ.K73.942', '87.A864.A95.8765'],
-       prefix=['S8', 'S3', 'S2', 'SJ', 'D3'], right=['D5', 'D9'], wrong=['DA']),
+       prefix=['S8', 'S3', 'S2', 'SJ', 'SA', 'S7', 'S4', 'S6', 'SK', 'C5', 'ST', 'S9', 'D3'], right=['D5', 'D9'], wrong=['DA']),
   dict(name='third hand high (3NT)', trump='N', leader='W', need=5,
        deal=['853.K74.KQJT9.73', 'K94.653.A32.Q864', 'AJ.AQ82.654.AK52', 'QT762.JT9.87.JT9'],
        prefix=['S6', 'S3'], right=['SK'], wrong=['S9', 'S4']),

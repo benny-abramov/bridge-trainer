@@ -4140,8 +4140,10 @@ const DEAL_EXAMPLES = {
       mark: (seat, suit, r) => marks[seat + suit + r],
       startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you take the ♦A at once.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם לוקחים מיד את ה-♦A.`)),
       tricks: [
-        T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins.`, `אתם מובילים שליט, והכרוז זוכה.`),
-        T(["SD3", "WD5", "NDQ", "ED4"], `Declarer leads a low diamond toward dummy's ♦Q. <strong>Second hand low</strong>: play the ♦5. The ♦Q wins.`, `הכרוז מוביל דיאמונד נמוך לעבר ה-♦Q של הדומם. <strong>יד שנייה נמוך</strong>: שחקו את ה-♦5. ה-♦Q זוכה.`),
+        T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins the ♠J.`, `אתם מובילים שליט, והכרוז זוכה ב-♠J.`),
+        T(["SSA", "WS7", "NS4", "ES6"], `Declarer draws trumps: the ♠A...`, `הכרוז מוציא שליטים: ה-♠A...`),
+        T(["SSK", "WC5", "NST", "ES9"], `...and the ♠K. You have no trumps left and throw a club.`, `...וה-♠K. לא נשארו לכם שליטים ואתם משליכים קלאב.`),
+        T(["SD3", "WD5", "NDQ", "ED4"], `Now declarer leads a low diamond toward dummy's ♦Q. <strong>Second hand low</strong>: play the ♦5. The ♦Q wins.`, `עכשיו הכרוז מוביל דיאמונד נמוך לעבר ה-♦Q של הדומם. <strong>יד שנייה נמוך</strong>: שחקו את ה-♦5. ה-♦Q זוכה.`),
         T(["ND2", "ED8", "SDK", "WDA"], `Later declarer leads a diamond toward the ♦K. This time you play after it: your ♦A captures the king.`, `בהמשך הכרוז מוביל דיאמונד לעבר ה-♦K. הפעם אתם משחקים אחריו: ה-♦A שלכם תופס את המלך.`),
         T(["WD9", "ND6", "EDT", "SD7"], `Partner's ♦10 wins the third round. With the ♥A and ♣A still to come, that's four tricks, <strong>down one</strong>.`, `ה-♦10 של השותף זוכה בסיבוב השלישי. עם ה-♥A וה-♣A שעוד יבואו, אלה ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
       ],
@@ -4149,7 +4151,9 @@ const DEAL_EXAMPLES = {
         button: s(L(`What if you take the ♦A?`, `ומה אם לוקחים את ה-♦A?`)),
         startNote: s(L(`This time you take the ♦A as soon as declarer leads a diamond. Press <strong>Next card</strong>.`, `הפעם אתם לוקחים את ה-♦A ברגע שהכרוז מוביל דיאמונד. לחצו על <strong>הקלף הבא</strong>.`)),
         tricks: [
-          T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins.`, `אתם מובילים שליט, והכרוז זוכה.`),
+          T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins the ♠J.`, `אתם מובילים שליט, והכרוז זוכה ב-♠J.`),
+          T(["SSA", "WS7", "NS4", "ES6"], `Declarer draws trumps: the ♠A...`, `הכרוז מוציא שליטים: ה-♠A...`),
+          T(["SSK", "WC5", "NST", "ES9"], `...and the ♠K. You have no trumps left and throw a club.`, `...וה-♠K. לא נשארו לכם שליטים ואתם משליכים קלאב.`),
           T(["SD3", "WDA", "ND2", "ED4"], `You take the ♦A at once. It captures only small cards: declarer's ♦K and dummy's ♦Q are both winners now, and partner's ♦J-10 never win. Three tricks for you, and declarer makes {{4S}}.`, `אתם לוקחים מיד את ה-♦A. הוא תופס רק קלפים קטנים: ה-♦K של הכרוז וה-♦Q של הדומם זוכים עכשיו שניהם, וה-♦J-10 של השותף לא יזכו. שלוש לקיחות לכם, והכרוז מבצע {{4S}}.`),
         ],
       },

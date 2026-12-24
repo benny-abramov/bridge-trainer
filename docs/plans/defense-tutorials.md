@@ -249,7 +249,7 @@ You are **West**. Auction: S 1♠ – N 2♠ – S 4♠.
 | East | ♠ 9 6 2  ♥ J 3 2  ♦ J 10 8 4  ♣ A 10 3 |
 | South (declarer) | ♠ A K Q J 5  ♥ K Q  ♦ K 7 3  ♣ 9 4 2 |
 
-Declarer draws a round of trumps and leads a low diamond toward dummy's ♦Q. You hold the ♦A-9-5.
+Declarer draws trumps (three rounds) and leads a low diamond toward dummy's ♦Q. You hold the ♦A-9-5.
 
 - **Right:** Play low: dummy's ♦Q wins, but later your ♦A captures declarer's ♦K, and partner's ♦J-10 take a trick too. With the ♥A and ♣A, down one.
 - **Wrong:** The ♦A: it captures only small cards, and declarer's ♦K and ♦Q both win. Ten tricks.
