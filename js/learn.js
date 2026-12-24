@@ -4400,14 +4400,14 @@ const BID_EXAMPLES = {
     result: defText(L(`North makes <strong>12 tricks</strong> with 27 HCP: the diamond losers are ruffed in dummy, and only the ♦A is lost.`, `צפון מבצע <strong>12 לקיחות</strong> עם 27 נק': המפסידים בדיאמונד נחתכים בדומם, ומפסידים רק ל-♦A.`)),
   }),
   'slam-grand': () => ({
-    hands: handsOf('Q954.Q63.AJ2.AK4', '8.T42.T853.J7652', 'AKJ76.AK5.KQ4.83', 'T32.J987.976.QT9'),
+    hands: handsOf('Q954.Q63.AQ2.AK4', '8.T42.T853.J7652', 'AKJ76.AK5.KJ4.83', 'T32.J987.976.QT9'),
     dealer: 2,
     marks: { SSA: 'sure', SSK: 'sure', SHA: 'sure', NDA: 'sure', NCA: 'sure', NSQ: 'potential', SHK: 'entry', SDK: 'entry' },
     legend: [['sure', 'A', L('key card', 'קלף מפתח')], ['potential', 'Q', L('the trump queen', 'מלכת השליט')], ['entry', 'K', L('side kings', 'מלכים צדדיים')]],
     intro: defText(L(`North and South have 36 HCP and a spade fit. Can they count 13 tricks?`, `לצפון ולדרום יש 36 נק' והתאמה בספייד. האם אפשר לספור 13 לקיחות?`)),
     startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
     calls: [
-      ['1S', `20 HCP and five spades.`, `20 נק' וחמישה ספייד.`],
+      ['1S', `19 HCP and five spades: too strong for 1NT, not balanced 20–22 for 2NT.`, `19 נק' וחמישה ספייד: חזק מדי ל-1NT, ולא 20-22 מאוזנת ל-2NT.`],
       'P',
       ['2N', `Jacoby 2NT: four spades and 13+ HCP.`, `ג'קובי 2NT: ארבעה ספייד ו-13 נק' ומעלה.`],
       'P',

@@ -15,7 +15,7 @@ DEALS = {
     'slam-cue': ('AKJ65.AQ4.752.KQ', 'T3.JT983.J4.T984', 'Q874.K6.A83.A765', '92.752.KQT96.J32', 'N', 'S', 12),
     'slam-rkcb': ('J4.A863.J52.AJ62', 'T6.52.A964.Q8753', 'AK52.KQJ74.KQ3.4', 'Q9873.T9.T87.KT9', 'S', 'H', 12),
     'slam-splinter': ('AQ864.KJ3.752.A4', '9.T62.AQ983.8765', 'KJ75.A54.6.KQ932', 'T32.Q987.KJT4.JT', 'N', 'S', 12),
-    'slam-grand': ('Q954.Q63.AJ2.AK4', '8.T42.T853.J7652', 'AKJ76.AK5.KQ4.83', 'T32.J987.976.QT9', 'N', 'N', 13),
+    'slam-grand': ('Q954.Q63.AQ2.AK4', '8.T42.T853.J7652', 'AKJ76.AK5.KJ4.83', 'T32.J987.976.QT9', 'N', 'N', 13),
 }
 DENOM = {'S': Denom.spades, 'H': Denom.hearts, 'D': Denom.diamonds, 'C': Denom.clubs, 'N': Denom.nt}
 SEAT = {'N': Player.north, 'S': Player.south}
