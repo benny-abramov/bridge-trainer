@@ -1201,7 +1201,7 @@ const LESSONS_EN = [
         <li>a <strong>singleton or void</strong> in the suit you bid.</li>
       </ul>
       <p>Over ${B('1S')}, ${B('4C')} and ${B('4D')} are splinters (and for many pairs ${B('4H')}). Over ${B('1H')}, ${B('3S')}, ${B('4C')} and ${B('4D')} are.
-      Opener can splinter too: after <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')}</bdi>, a jump to ${B('4C')} shows four spades and a short club.</p>
+      Opener can splinter too: after <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')}</bdi>, a jump to ${B('4C')} shows four spades and a short club, with about 15–19 HCP.</p>
       <p>Partner then looks at their cards in the short suit. <strong>Honors there are wasted</strong>; small cards and the ace are good, because they can be ruffed or win the first round.</p>
       <table class="tbl">
         <tr><th>Opener, after ${B('1S')} – ${B('4D')}</th><th>Diamonds</th><th>Decision</th></tr>
@@ -2343,7 +2343,7 @@ const LESSONS_HE = [
         <li><strong>סינגלטון או חוסר</strong> בסדרה שהכרזתם.</li>
       </ul>
       <p>מול ${B('1S')}, ${B('4C')} ו-${B('4D')} הם ספלינטר (ואצל זוגות רבים גם ${B('4H')}). מול ${B('1H')}, ${B('3S')}, ${B('4C')} ו-${B('4D')} הם ספלינטר.
-      גם הפותח יכול להכריז ספלינטר: אחרי <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')}</bdi>, קפיצה ל-${B('4C')} מראה ארבעה ספייד וקלאב קצר.</p>
+      גם הפותח יכול להכריז ספלינטר: אחרי <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')}</bdi>, קפיצה ל-${B('4C')} מראה ארבעה ספייד וקלאב קצר, עם בערך 15-19 נק'.</p>
       <p>השותף מסתכל אז על הקלפים שלו בסדרה הקצרה. <strong>הונורים שם מבוזבזים</strong>; קלפים קטנים והאס טובים, כי אפשר לחתוך אותם או לזכות בסיבוב הראשון.</p>
       <table class="tbl">
         <tr><th>הפותח, אחרי <bdi dir="ltr" class="nowrap">${B('1S')} – ${B('4D')}</bdi></th><th>דיאמונד</th><th>החלטה</th></tr>
