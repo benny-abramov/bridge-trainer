@@ -1982,7 +1982,7 @@ const LESSONS_HE = [
       <ol>
         <li><strong>כמה לקיחות אנחנו צריכים?</strong></li>
         <li><strong>מאיפה הן יבואו?</strong> ספרו את הזוכים הבטוחים שלכם, ואז חפשו את השאר: סדרה ארוכה לפתח, חיתוך, הונור שיושב מעל הונור של הכרוז.</li>
-        <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שתקבל את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות ותנו לכרוז לטעות.</li>
+        <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שאפשר להשליך עליה את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות ותנו לכרוז לטעות.</li>
       </ol>
       <p><strong>ספרו נקודות.</strong> בחפיסה יש 40 נק'. חברו את שלכם ושל הדומם, הורידו את מה שהמכרז הראה אצל הכרוז, ותדעו בערך כמה יש לשותף.
       וספרו את היד של הכרוז כשהקלפים נופלים, כמו שהכרוז סופר את שלכם.</p>
@@ -4000,7 +4000,7 @@ const DEAL_EXAMPLES = {
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
       dealer: 0, auction: ["1C", "P", "1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
       count: { seats: ["N"], suit: 'C', label: L(`Dummy's clubs left`, `קלאבים שנשארו לדומם`) },
-      intro: s(L(`You are West, defending {{4S}}: declarer needs 10 tricks, so you need <strong>4</strong>. You lead the ♥A from ♥A-K-Q-10. Dummy has five clubs, ready to take care of declarer's losers.`, `אתם במערב, מגינים נגד {{4S}}: הכרוז צריך 10 לקיחות, ולכן אתם צריכים <strong>4</strong>. אתם מובילים את ה-♥A מתוך ♥A-K-Q-10. לדומם יש חמישה קלאבים, מוכנים לקבל את המפסידים של הכרוז.`)),
+      intro: s(L(`You are West, defending {{4S}}: declarer needs 10 tricks, so you need <strong>4</strong>. You lead the ♥A from ♥A-K-Q-10. Dummy has five clubs, ready to take care of declarer's losers.`, `אתם במערב, מגינים נגד {{4S}}: הכרוז צריך 10 לקיחות, ולכן אתם צריכים <strong>4</strong>. אתם מובילים את ה-♥A מתוך ♥A-K-Q-10. לדומם יש חמישה קלאבים, שאפשר להשליך עליהם את המפסידים של הכרוז.`)),
       legend: [['potential', 'J', L(`your switch`, `המעבר שלכם`)], ['danger', 'A', L(`dummy's long suit`, `הסדרה הארוכה של הדומם`)]],
       mark: (seat, suit, r) => marks[seat + suit + r],
       startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you play a third heart.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם משחקים הארט שלישי.`)),
@@ -4293,7 +4293,7 @@ const DEAL_EXAMPLES = {
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
       dealer: 2, auction: ["1S", "P", "2D", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
       count: { seats: ["W", "E"], suit: 'H', label: L(`Your side's hearts left`, `ההארט שנשארו לצד שלכם`) },
-      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. You lead the ♥A from ♥A-K-7-4. Dummy's diamonds are ready to take declarer's losers.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. אתם מובילים את ה-♥A מתוך ♥A-K-7-4. הדיאמונדים של הדומם מוכנים לקבל את המפסידים של הכרוז.`)),
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. You lead the ♥A from ♥A-K-7-4. Dummy's diamonds are ready to take declarer's losers.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. אתם מובילים את ה-♥A מתוך ♥A-K-7-4. על הדיאמונדים של הדומם אפשר להשליך את המפסידים של הכרוז.`)),
       legend: [['potential', '9', L(`partner's signal`, `האיתות של השותף`)], ['danger', 'A', L(`dummy's long suit`, `הסדרה הארוכה של הדומם`)]],
       mark: (seat, suit, r) => marks[seat + suit + r],
       startNote: s(L(`Press <strong>Next card</strong> to follow partner's signal, or see what happens if you switch to a trump.`, `לחצו על <strong>הקלף הבא</strong> כדי לפעול לפי האיתות של השותף, או ראו מה קורה אם עוברים לשליט.`)),
