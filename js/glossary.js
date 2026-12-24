@@ -94,6 +94,9 @@ const GLOSSARY = [
   { name: ['Finesse', 'עקיפה'], en: ['finesse[sd]?', 'finessing'], he: ['עקיפה', 'עקיפות', 'לעקוף'],
     def: ['Trying to win a trick with a lower card while an opponent holds a higher one, hoping it sits in the right place. Example: lead toward A-Q and play the queen, hoping West has the king.',
       'ניסיון לזכות בלקיחה עם קלף נמוך כשליריב יש קלף גבוה ממנו, בתקווה שהוא יושב במקום הנכון. לדוגמה: מובילים לכיוון A-Q ומשחקים את המלכה, בתקווה שהמלך אצל מערב.'] },
+  { name: ['Uppercut (trump promotion)', 'אפרקאט (קידום שליט)'], en: ['uppercuts?', 'trump promotion'], he: ['אפרקאט', 'קידום שליט'],
+    def: [`A defender ruffs with a high trump, even though declarer can overruff, so that partner's trump becomes a winner. For example, your ${S}J forces out declarer's ${S}K, and partner's ${S}Q-5 now takes a trick.`,
+      `מגן חותך בשליט גבוה, גם כשהכרוז יכול לחתוך מעליו, כדי שהשליט של השותף יהפוך לזוכה. לדוגמה, ה-${ltr(`J${S}`)} שלכם מוציא את ה-${ltr(`K${S}`)} של הכרוז, ועכשיו ה-${ltr(`Q${S}`)} של השותף זוכה בלקיחה.`] },
   { name: ['Unblocking', 'שחרור חסימה'], en: ['unblock(?:s|ed|ing)?'], he: ['שחרור חסימה', 'השלכת קלף גובה'],
     def: ['Playing the high cards from the short side of a suit first, so the suit doesn\'t get stuck in the short hand. For example, with K-Q opposite A-J-10-9-8, play the king and queen before the ace.',
       'משחק הקלפים הגבוהים מהצד הקצר של סדרה קודם, כדי שהסדרה לא תיתקע ביד הקצרה. לדוגמה, עם K-Q מול A-J-10-9-8, שחקו את המלך והמלכה לפני האס.'] },
@@ -226,7 +229,8 @@ const Glossary = (() => {
   // Marks the first use of each word in `root` (a lesson's text, before its pictures are added),
   // and also the first place it stands alone in bold ("A <strong>stopper</strong> is ..."), which
   // is usually where the lesson explains it. Each collapsible box counts on its own, since it is
-  // read when opened, apart from the text around it.
+  // read when opened, apart from the text around it. So does each part of a lesson split into
+  // parts, since only one part is shown at a time.
   function mark(root) {
     const scopes = new Map();
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -236,7 +240,7 @@ const Glossary = (() => {
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
       const text = node.nodeValue;
-      const scope = node.parentElement.closest('.why-body') || root;
+      const scope = node.parentElement.closest('.why-body') || node.parentElement.closest('.lesson-part') || root;
       if (!scopes.has(scope)) scopes.set(scope, { seen: new Set(), seenBold: new Set() });
       const { seen, seenBold } = scopes.get(scope);
       const strong = node.parentElement.closest('strong');

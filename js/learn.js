@@ -4952,11 +4952,11 @@ const DEAL_EXAMPLES = {
     const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
     const marks = {"ESJ": "potential", "WSQ": "entry"};
     return {
-      hands: { N: { S: '763', H: 'JT9', D: '7654', C: 'QJ4' }, W: { S: 'Q5', H: 'AKQ862', D: 'A98', C: '98' }, E: { S: 'J42', H: '74', D: 'T32', C: 'T7632' }, S: { S: 'AKT98', H: '53', D: 'KQJ', C: 'AK5' } },
+      hands: { N: { S: '763', H: 'JT9', D: '7654', C: 'QJ4' }, W: { S: 'Q5', H: 'AKQ862', D: 'A98', C: '98' }, E: { S: 'J4', H: '74', D: 'T32', C: 'T76532' }, S: { S: 'AKT982', H: '53', D: 'KQJ', C: 'AK' } },
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), E: L('East (you)', 'מזרח (אתם)'), W: L('West (partner)', 'מערב (השותף)') },
       dealer: 2, auction: ["1S", "2H", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
       count: { seats: ["W"], suit: 'S', label: L(`Partner's trumps left`, `השליטים שנשארו לשותף`) },
-      intro: s(L(`You are East, defending {{4S}}: you need <strong>4</strong> tricks. Partner overcalled {{2H}} and leads the ♥A. You have a doubleton heart and the ♠J-4-2.`, `אתם במזרח, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. השותף התערב ב-{{2H}} ומוביל את ה-♥A. יש לכם דאבלטון בהארט ו-♠J-4-2.`)),
+      intro: s(L(`You are East, defending {{4S}}: you need <strong>4</strong> tricks. Partner overcalled {{2H}} and leads the ♥A. You have a doubleton heart and the ♠J-4. Declarer's six spades, ♠A-K-10-9-8-2, would drop partner's ♠Q-5 and your ♠J-4 together.`, `אתם במזרח, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. השותף התערב ב-{{2H}} ומוביל את ה-♥A. יש לכם דאבלטון בהארט ו-♠J-4. ששת הספיידים של הכרוז, ♠A-K-10-9-8-2, יפילו יחד את ה-♠Q-5 של השותף ואת ה-♠J-4 שלכם.`)),
       legend: [['potential', 'J', L(`ruff high`, `חתכו גבוה`)], ['entry', 'Q', L(`partner's trump`, `השליט של השותף`)]],
       mark: (seat, suit, r) => marks[seat + suit + r],
       startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you ruff low.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם חותכים נמוך.`)),
@@ -4964,11 +4964,9 @@ const DEAL_EXAMPLES = {
         T(["WHA", "NH9", "EH7", "SH3"], `Partner leads the ♥A. You play the ♥7: the start of a high-low with a doubleton.`, `השותף מוביל את ה-♥A. אתם משחקים את ה-♥7: תחילת גבוה-נמוך עם דאבלטון.`),
         T(["WHK", "NHT", "EH4", "SH5"], `The ♥K, and your ♥4 completes the high-low.`, `ה-♥K, וה-♥4 שלכם משלים את הגבוה-נמוך.`),
         T(["WHQ", "NHJ", "ESJ", "SSK"], `Partner leads a third heart. <strong>Ruff high</strong> with the ♠J: declarer has to overruff with the ♠K.`, `השותף מוביל הארט שלישי. <strong>חתכו גבוה</strong> עם ה-♠J: הכרוז חייב לחתוך מעליכם עם ה-♠K.`),
-        T(["SSA", "WS5", "NS3", "ES2"], `Declarer cashes the ♠A, but partner's ♠Q is now higher than declarer's other trumps.`, `הכרוז מממש את ה-♠A, אבל ה-♠Q של השותף גבוה עכשיו מהשליטים האחרים של הכרוז.`),
-        T(["SCA", "WC8", "NC4", "EC2"], `Declarer plays clubs: the ♣A...`, `הכרוז משחק קלאב: ה-♣A...`),
-        T(["SCK", "WC9", "NCJ", "EC3"], `...the ♣K...`, `...ה-♣K...`),
-        T(["SC5", "WSQ", "NCQ", "EC6"], `...and partner ruffs the third club with the ♠Q.`, `...והשותף חותך את הקלאב השלישי עם ה-♠Q.`),
-        T(["WDA", "ND4", "ED2", "SDJ"], `Partner cashes the ♦A: four tricks, <strong>down one</strong>. Your ♠J <strong>promoted</strong> partner's ♠Q.`, `השותף מממש את ה-♦A: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>. ה-♠J שלכם <strong>קידם</strong> את ה-♠Q של השותף.`),
+        T(["SSA", "WS5", "NS3", "ES4"], `Declarer cashes the ♠A, but partner's ♠Q is now higher than declarer's other trumps, the ♠10-9-8-2.`, `הכרוז מממש את ה-♠A, אבל ה-♠Q של השותף גבוה עכשיו מהשליטים האחרים של הכרוז, ♠10-9-8-2.`),
+        T(["SDK", "WDA", "ND4", "ED2"], `Declarer leads the ♦K, and partner wins the ♦A...`, `הכרוז מוביל את ה-♦K, והשותף זוכה ב-♦A...`),
+        T(["WSQ", "NS6", "EC2", "SS2"], `...and cashes the ♠Q: four tricks, <strong>down one</strong>. Your ♠J <strong>promoted</strong> partner's ♠Q.`, `...ומממש את ה-♠Q: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>. ה-♠J שלכם <strong>קידם</strong> את ה-♠Q של השותף.`),
       ],
       alt: {
         button: s(L(`What if you ruff low?`, `ומה אם חותכים נמוך?`)),
@@ -4976,10 +4974,9 @@ const DEAL_EXAMPLES = {
         tricks: [
           T(["WHA", "NH9", "EH7", "SH3"], `Partner leads the ♥A. You play the ♥7.`, `השותף מוביל את ה-♥A. אתם משחקים את ה-♥7.`),
           T(["WHK", "NHT", "EH4", "SH5"], `The ♥K, and your ♥4.`, `ה-♥K, וה-♥4 שלכם.`),
-          T(["WHQ", "NHJ", "ES2", "SS8"], `You ruff the third heart with the ♠2, and declarer overruffs cheaply with the ♠8.`, `אתם חותכים את ההארט השלישי עם ה-♠2, והכרוז חותך מעליכם בזול עם ה-♠8.`),
-          T(["SSA", "WS5", "NS3", "ES4"], `Declarer still has the ♠A-K: the ♠A...`, `לכרוז עדיין יש את ה-♠A-K: ה-♠A...`),
-          T(["SCA", "WC8", "NC4", "EC2"], `The ♣A.`, `ה-♣A.`),
-          T(["SSK", "WSQ", "NS6", "ESJ"], `...and the ♠K drops partner's ♠Q. Only the ♦A is left for you: declarer makes <strong>ten tricks</strong>.`, `...וה-♠K מפיל את ה-♠Q של השותף. נשאר לכם רק ה-♦A: הכרוז עושה <strong>עשר לקיחות</strong>.`),
+          T(["WHQ", "NHJ", "ES4", "SS8"], `You ruff the third heart with the ♠4, and declarer overruffs cheaply with the ♠8.`, `אתם חותכים את ההארט השלישי עם ה-♠4, והכרוז חותך מעליכם בזול עם ה-♠8.`),
+          T(["SSA", "WS5", "NS3", "ESJ"], `Declarer still has the ♠A-K: the ♠A takes your ♠J...`, `לכרוז עדיין יש את ה-♠A-K: ה-♠A לוקח את ה-♠J שלכם...`),
+          T(["SSK", "WSQ", "NS6", "EC2"], `...and the ♠K drops partner's ♠Q. Only the ♦A is left for you: declarer makes <strong>ten tricks</strong>.`, `...וה-♠K מפיל את ה-♠Q של השותף. נשאר לכם רק ה-♦A: הכרוז עושה <strong>עשר לקיחות</strong>.`),
         ],
       },
     };

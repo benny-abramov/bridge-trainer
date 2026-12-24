@@ -139,8 +139,8 @@ HANDS = [
        deal=['Q84.J53.Q654.765', '32.QT92.JT98.JT3', 'AKJT9.76.AK3.AQ4', '765.AK84.72.K982'],
        prefix=['HA', 'H3', 'H2', 'H6', 'HK', 'H5', 'H9', 'H7'], right=['S5', 'S6', 'S7'], wrong=['C2', 'C8', 'CK']),
   dict(name='def-trumps: uppercut (4S)', trump='S', leader='W', need=4,
-       deal=['763.JT9.7654.QJ4', 'J42.74.T32.T7632', 'AKT98.53.KQJ.AK5', 'Q5.AKQ862.A98.98'],
-       prefix=['HA', 'H9', 'H7', 'H3', 'HK', 'HT', 'H4', 'H5', 'HQ', 'HJ'], right=['SJ'], wrong=['S2', 'S4']),
+       deal=['763.JT9.7654.QJ4', 'J4.74.T32.T76532', 'AKT982.53.KQJ.AK', 'Q5.AKQ862.A98.98'],
+       prefix=['HA', 'H9', 'H7', 'H3', 'HK', 'HT', 'H4', 'H5', 'HQ', 'HJ'], right=['SJ'], wrong=['S4']),
 ]
 
 if __name__ == '__main__':

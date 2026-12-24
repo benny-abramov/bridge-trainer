@@ -422,10 +422,10 @@ You are **East**. Auction: S 1♠ – W 2♥ – N 2♠ – E pass – S 4♠.
 |---|---|
 | North (dummy) | ♠ 7 6 3  ♥ J 10 9  ♦ 7 6 5 4  ♣ Q J 4 |
 | West | ♠ Q 5  ♥ A K Q 8 6 2  ♦ A 9 8  ♣ 9 8 |
-| East | ♠ J 4 2  ♥ 7 4  ♦ 10 3 2  ♣ 10 7 6 3 2 |
-| South (declarer) | ♠ A K 10 9 8  ♥ 5 3  ♦ K Q J  ♣ A K 5 |
+| East | ♠ J 4  ♥ 7 4  ♦ 10 3 2  ♣ 10 7 6 5 3 2 |
+| South (declarer) | ♠ A K 10 9 8 2  ♥ 5 3  ♦ K Q J  ♣ A K |
 
-Partner cashes the ♥A-K (you play high-low: a doubleton) and leads the ♥Q. You have ♠J-4-2.
+Partner cashes the ♥A-K (you play high-low: a doubleton) and leads the ♥Q. You have ♠J-4; declarer's ♠A-K-10-9-8-2 would drop both defenders' trumps.
 
 - **Right:** Ruff with the ♠J: declarer has to overruff with an honor, and partner's ♠Q-5 becomes a trump trick. ♥A, ♥K, ♦A and the ♠Q.
-- **Wrong:** Ruff low: declarer overruffs with the ♠8, keeps the ♠A-K and drops partner's ♠Q. Ten tricks.
+- **Wrong:** Ruff with the ♠4: declarer overruffs with the ♠8, keeps the ♠A-K and drops partner's ♠Q and your ♠J. Ten tricks.
