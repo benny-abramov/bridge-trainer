@@ -967,7 +967,7 @@ const LESSONS_EN = [
         <li><strong>Attack or wait?</strong> If dummy has a long suit that will take care of declarer's losers, take your tricks now. If dummy has nothing to offer, defend safely and avoid taking risks by opening new suits.</li>
       </ol>
       <p><strong>Count the points.</strong> The deck has 40 HCP. Add yours and dummy's, take away what the auction showed for declarer, and you know about how many partner has.
-      And count declarer's hand as the cards fall, the way declarer counts yours.</p>
+      And count declarer's hand as the cards are played, the way declarer counts yours.</p>
       <p>Declarer sees both of the partnership's hands; you see only yours and dummy. <strong>Signals</strong> are how you and partner tell each other what you hold.</p>
       <div class="deal-example" data-deal="def-overview"></div>
       <h3 data-key="lead-nt">Leading against no-trump</h3>
@@ -1985,7 +1985,7 @@ const LESSONS_HE = [
         <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שאפשר להשליך עליה את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות והימנעו מסיכונים של פתיחת סדרות חדשות.</li>
       </ol>
       <p><strong>ספרו נקודות.</strong> בחפיסה יש 40 נק'. חברו את שלכם ושל הדומם, הורידו את מה שהמכרז הראה אצל הכרוז, ותדעו בערך כמה יש לשותף.
-      וספרו את היד של הכרוז כשהקלפים נופלים, כמו שהכרוז סופר את שלכם.</p>
+      וספרו את היד של הכרוז כשהקלפים משוחקים, כמו שהכרוז סופר את שלכם.</p>
       <p>הכרוז רואה את שתי הידיים של הצד שלו; אתם רואים רק את שלכם ואת הדומם. <strong>איתותים</strong> הם הדרך שבה אתם והשותף מספרים זה לזה מה יש לכם.</p>
       <div class="deal-example" data-deal="def-overview"></div>
       <h3 data-key="lead-nt">הובלה נגד ללא שליט</h3>
