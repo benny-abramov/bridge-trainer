@@ -322,10 +322,10 @@ const LESSONS_EN = [
         <tr><th>Your hand</th><th>Open</th></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pass">Fewer than 12 HCP (and no long suit)</button></td><td>Pass</td></tr>
         <tr class="tbl-section"><th colspan="2">Constructive openings: 12+ HCP, describing your hand</th></tr>
+        <tr><td><button class="finesse-link" type="button" data-opening="nt1">15–17 HCP, balanced (even with a 5-card major)</button></td><td>1NT <button class="btn secondary balanced-btn" type="button" data-balanced>All balanced ranges</button></td></tr>
+        <tr><td><button class="finesse-link" type="button" data-opening="nt2">20–22 HCP, balanced</button></td><td>2NT</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="major">12–22 HCP with a 5+ card major</button></td><td>1${H} or 1${S} (longer major; spades with 5${S}-5${H})</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="minor">12–22 HCP, no 5-card major</button></td><td>1${C} or 1${D} (longer minor; 1${C} with 3${C}-3${D}, 1${D} with 4${D}-4${C})</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-opening="nt1">15–17 HCP, balanced</button></td><td>1NT <button class="btn secondary balanced-btn" type="button" data-balanced>All balanced ranges</button></td></tr>
-        <tr><td><button class="finesse-link" type="button" data-opening="nt2">20–22 HCP, balanced</button></td><td>2NT</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="c2">23+ HCP, any shape</button></td><td>2${C} (strong and artificial) <button class="btn secondary balanced-btn" type="button" data-strong2c>How it works</button></td></tr>
         <tr class="tbl-section obstructive"><th colspan="2">Obstructive openings: 5–10 HCP and a long suit, blocking the opponents</th></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="weak2">5–10 HCP with a good 6-card ${D}, ${H} or ${S} suit</button></td><td>Weak two: 2${D}, 2${H} or 2${S}</td></tr>
@@ -1205,10 +1205,10 @@ const LESSONS_EN = [
       <p>Partner then looks at their cards in the short suit. <strong>Honors there are wasted</strong>; small cards and the ace are good, because they can be ruffed or win the first round.</p>
       <table class="tbl">
         <tr><th>Opener, after ${B('1S')} – ${B('4D')}</th><th>Diamonds</th><th>Decision</th></tr>
-        <tr><td>${S}A Q 8 6 4 ${H}K Q 3 ${D}7 5 2 ${C}A 4</td><td>Small: no points wasted</td><td>Look for slam: cue-bid or ask for key cards</td></tr>
-        <tr><td>${S}A Q 8 6 4 ${H}7 5 2 ${D}K Q 3 ${C}A 4</td><td>K-Q wasted opposite the singleton</td><td>Sign off in ${B('4S')}</td></tr>
+        <tr><td>${S}A Q 8 6 4 ${H}K J 3 ${D}7 5 2 ${C}A 4</td><td>Small: no points wasted</td><td>Look for slam: cue-bid or ask for key cards</td></tr>
+        <tr><td>${S}A Q 8 6 4 ${H}7 5 2 ${D}K J 3 ${C}A 4</td><td>K-J wasted opposite the singleton</td><td>Sign off in ${B('4S')}</td></tr>
       </table>
-      <p>The two hands have the same 15 HCP, but only the first one fits well with partner's hand.</p>
+      <p>The two hands have the same 14 HCP, but only the first one fits well with partner's hand.</p>
       <div class="bid-example" data-bid="slam-splinter"></div>
       <h3 data-key="slam-grand">Grand slam tools</h3>
       <p>A grand slam needs <strong>13 tricks</strong>: all five key cards and the trump queen, and no loser anywhere. A small slam that makes scores far more than a grand slam that goes down, so bid seven only when you can count thirteen tricks.</p>
@@ -1463,10 +1463,10 @@ const LESSONS_HE = [
         <tr><th>היד שלכם</th><th>פתיחה</th></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="pass">פחות מ-12 נק' (ואין סדרה ארוכה)</button></td><td>פאס</td></tr>
         <tr class="tbl-section"><th colspan="2">פתיחות בונות: 12 נק' ומעלה, מתארות את היד</th></tr>
+        <tr><td><button class="finesse-link" type="button" data-opening="nt1">15-17 נק', מאוזנת (גם עם סדרת מייגור של 5 קלפים)</button></td><td>1NT <button class="btn secondary balanced-btn" type="button" data-balanced>כל הטווחים של יד מאוזנת</button></td></tr>
+        <tr><td><button class="finesse-link" type="button" data-opening="nt2">20-22 נק', מאוזנת</button></td><td>2NT</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="major">12-22 נק' עם סדרת מייגור של 5 קלפים ומעלה</button></td><td>${B('1H')} או ${B('1S')} (סדרת המייגור הארוכה יותר; ספייד עם ${ltr(`5${S}-5${H}`)})</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="minor">12-22 נק', בלי סדרת מייגור של 5</button></td><td>${B('1C')} או ${B('1D')} (סדרת המיינור הארוכה יותר; ${B('1C')} עם ${ltr(`3${C}-3${D}`)}, ${B('1D')} עם ${ltr(`4${D}-4${C}`)})</td></tr>
-        <tr><td><button class="finesse-link" type="button" data-opening="nt1">15-17 נק', מאוזנת</button></td><td>1NT <button class="btn secondary balanced-btn" type="button" data-balanced>כל הטווחים של יד מאוזנת</button></td></tr>
-        <tr><td><button class="finesse-link" type="button" data-opening="nt2">20-22 נק', מאוזנת</button></td><td>2NT</td></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="c2">23 נק' ומעלה, כל חלוקה</button></td><td>${B('2C')} (חזקה ומלאכותית) <button class="btn secondary balanced-btn" type="button" data-strong2c>איך זה עובד</button></td></tr>
         <tr class="tbl-section obstructive"><th colspan="2">פתיחות חוסמות: 5-10 נק' וסדרה ארוכה, לוקחות ליריבים את מרחב ההכרזה</th></tr>
         <tr><td><button class="finesse-link" type="button" data-opening="weak2">5-10 נק' עם סדרה טובה של 6 קלפים ב-${D}, ${H} או ${S}</button></td><td>הכרזת שתיים חלשה: ${B('2D')}, ${B('2H')} או ${B('2S')}</td></tr>
@@ -2347,10 +2347,10 @@ const LESSONS_HE = [
       <p>השותף מסתכל אז על הקלפים שלו בסדרה הקצרה. <strong>הונורים שם מבוזבזים</strong>; קלפים קטנים והאס טובים, כי אפשר לחתוך אותם או לזכות בסיבוב הראשון.</p>
       <table class="tbl">
         <tr><th>הפותח, אחרי <bdi dir="ltr" class="nowrap">${B('1S')} – ${B('4D')}</bdi></th><th>דיאמונד</th><th>החלטה</th></tr>
-        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}K Q 3 ${D}7 5 2 ${C}A 4</bdi></td><td>קטנים: אין נקודות מבוזבזות</td><td>חפשו סלאם: קיו-ביד או שאלה על קלפי מפתח</td></tr>
-        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}7 5 2 ${D}K Q 3 ${C}A 4</bdi></td><td>K-Q מבוזבזים מול הסינגלטון</td><td>עצרו ב-${B('4S')}</td></tr>
+        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}K J 3 ${D}7 5 2 ${C}A 4</bdi></td><td>קטנים: אין נקודות מבוזבזות</td><td>חפשו סלאם: קיו-ביד או שאלה על קלפי מפתח</td></tr>
+        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}7 5 2 ${D}K J 3 ${C}A 4</bdi></td><td>K-J מבוזבזים מול הסינגלטון</td><td>עצרו ב-${B('4S')}</td></tr>
       </table>
-      <p>לשתי הידיים אותן 15 נק', אבל רק הראשונה מתאימה היטב ליד של השותף.</p>
+      <p>לשתי הידיים אותן 14 נק', אבל רק הראשונה מתאימה היטב ליד של השותף.</p>
       <div class="bid-example" data-bid="slam-splinter"></div>
       <h3 data-key="slam-grand">כלים לסלאם גדול</h3>
       <p>סלאם גדול צריך <strong>13 לקיחות</strong>: את כל חמשת קלפי המפתח ואת מלכת השליט, ואף מפסיד. סלאם קטן שמתבצע שווה הרבה יותר מסלאם גדול שנופל, ולכן הכריזו שבע רק כשאפשר לספור שלוש עשרה לקיחות.</p>
@@ -4379,25 +4379,25 @@ const BID_EXAMPLES = {
     result: defText(L(`South makes <strong>12 tricks</strong>, losing only the ♦A.`, `דרום מבצע <strong>12 לקיחות</strong>, ומפסיד רק את ה-♦A.`)),
   }),
   'slam-splinter': () => ({
-    hands: handsOf('AQ864.KQ3.752.A4', '9.T62.AQ983.8765', 'KJ75.A54.6.KQ932', 'T32.J987.KJT4.JT'),
+    hands: handsOf('AQ864.KJ3.752.A4', '9.T62.AQ983.8765', 'KJ75.A54.6.KQ932', 'T32.Q987.KJT4.JT'),
     dealer: 0,
     marks: { SD6: 'danger', ND7: 'potential', ND5: 'potential', ND2: 'potential' },
     legend: [['danger', '6', L("South's singleton", 'הסינגלטון של דרום')], ['potential', '7', L("North's diamonds: nothing wasted", 'הדיאמונד של צפון: שום דבר לא מבוזבז')]],
     intro: defText(L(`North has the first opener hand from the splinter table: small diamonds opposite partner's singleton.`, `לצפון יש את יד הפותח הראשונה מטבלת הספלינטר: דיאמונד קטנים מול הסינגלטון של השותף.`)),
     startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
     calls: [
-      ['1S', `15 HCP and five spades.`, `15 נק' וחמישה ספייד.`],
+      ['1S', `14 HCP and five spades.`, `14 נק' וחמישה ספייד.`],
       'P',
       ['4D', `A <strong>splinter</strong>: four spades, values for game, and a singleton or void in diamonds.`, `<strong>ספלינטר</strong>: ארבעה ספייד, כוח למשחק מלא, וסינגלטון או חוסר בדיאמונד.`],
       'P',
-      ['4N', `North has <strong>no honors in diamonds</strong>: all 15 points are working. With ♦K-Q-3 instead, North would sign off in {{4S}}. Now Key Card Blackwood.`, `לצפון <strong>אין הונורים בדיאמונד</strong>: כל 15 הנקודות עובדות. עם ♦K-Q-3 במקום, צפון היה עוצר ב-{{4S}}. עכשיו בלאקווד קלפי מפתח.`],
+      ['4N', `North has <strong>no honors in diamonds</strong>: all 14 points are working. With ♦K-J-3 instead, North would sign off in {{4S}}. Now Key Card Blackwood.`, `לצפון <strong>אין הונורים בדיאמונד</strong>: כל 14 הנקודות עובדות. עם ♦K-J-3 במקום, צפון היה עוצר ב-{{4S}}. עכשיו בלאקווד קלפי מפתח.`],
       'P',
       ['5H', `Two key cards (the ♠K and ♥A), without the ♠Q.`, `שני קלפי מפתח (♠K ו-♥A), בלי ה-♠Q.`],
       'P',
       ['6S', `North has the ♠A, ♣A and ♠Q: only the ♦A is missing. {{6S}}.`, `לצפון יש ♠A, ♣A ו-♠Q: חסר רק ה-♦A. {{6S}}.`],
       'P', 'P', 'P',
     ],
-    result: defText(L(`North makes <strong>12 tricks</strong> with 28 HCP: the diamond losers are ruffed in dummy, and only the ♦A is lost.`, `צפון מבצע <strong>12 לקיחות</strong> עם 28 נק': המפסידים בדיאמונד נחתכים בדומם, ורק ה-♦A הולך לאיבוד.`)),
+    result: defText(L(`North makes <strong>12 tricks</strong> with 27 HCP: the diamond losers are ruffed in dummy, and only the ♦A is lost.`, `צפון מבצע <strong>12 לקיחות</strong> עם 27 נק': המפסידים בדיאמונד נחתכים בדומם, ורק ה-♦A הולך לאיבוד.`)),
   }),
   'slam-grand': () => ({
     hands: handsOf('Q954.Q63.AJ2.AK4', '8.T42.T853.J7652', 'AKJ76.AK5.KQ4.83', 'T32.J987.976.QT9'),
@@ -4638,7 +4638,7 @@ const DEAL_EXAMPLES = {
     const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
     const marks = {"WDK": "potential"};
     return {
-      hands: { N: { S: 'T43', H: 'T975', D: 'A64', C: 'KQJ' }, W: { S: '87', H: 'A864', D: 'K72', C: '8765' }, E: { S: '962', H: 'J32', D: 'JT95', C: 'AT3' }, S: { S: 'AKQJ5', H: 'KQ', D: 'Q83', C: '942' } },
+      hands: { N: { S: 'T43', H: 'T975', D: 'A64', C: 'KQ9' }, W: { S: '87', H: 'A864', D: 'K72', C: '8765' }, E: { S: '962', H: 'J32', D: 'JT95', C: 'AT3' }, S: { S: 'AKQJ5', H: 'KQ', D: 'Q83', C: 'J42' } },
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
       dealer: 2, auction: ["1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
       count: { seats: ["W", "E"], suit: 'D', label: L(`Your side's diamonds left`, `הדיאמונדים שנשארו לצד שלכם`) },

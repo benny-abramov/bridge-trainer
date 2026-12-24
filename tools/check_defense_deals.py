@@ -111,7 +111,7 @@ HANDS = [
        deal=['853.K74.KQJT9.73', 'K94.653.A32.Q864', 'AJ.AQ82.654.AK52', 'QT762.JT9.87.JT9'],
        prefix=['S6', 'S3'], right=['SK'], wrong=['S9', 'S4']),
   dict(name='cover an honor with an honor (4S)', trump='S', leader='W', need=4,
-       deal=['T43.T975.A64.KQJ', '962.J32.JT95.AT3', 'AKQJ5.KQ.Q83.942', '87.A864.K72.8765'],
+       deal=['T43.T975.A64.KQ9', '962.J32.JT95.AT3', 'AKQJ5.KQ.Q83.J42', '87.A864.K72.8765'],
        prefix=['S8', 'S3', 'S2', 'SJ', 'DQ'], right=['DK'], wrong=['D2', 'D7']),
   dict(name='def-holdup: East holds up the ace (3NT)', trump='N', leader='W', need=5,
        deal=['752.863.KQJT9.42', '863.742.A52.QJT9', 'AK4.AK5.63.AK765', 'QJT9.QJT9.874.83'],

@@ -276,10 +276,10 @@ You are **West**. Auction: S 1♠ – N 2♠ – S 4♠.
 
 | | |
 |---|---|
-| North (dummy) | ♠ 10 4 3  ♥ 10 9 7 5  ♦ A 6 4  ♣ K Q J |
+| North (dummy) | ♠ 10 4 3  ♥ 10 9 7 5  ♦ A 6 4  ♣ K Q 9 |
 | West | ♠ 8 7  ♥ A 8 6 4  ♦ K 7 2  ♣ 8 7 6 5 |
 | East | ♠ 9 6 2  ♥ J 3 2  ♦ J 10 9 5  ♣ A 10 3 |
-| South (declarer) | ♠ A K Q J 5  ♥ K Q  ♦ Q 8 3  ♣ 9 4 2 |
+| South (declarer) | ♠ A K Q J 5  ♥ K Q  ♦ Q 8 3  ♣ J 4 2 |
 
 Declarer leads the ♦Q from hand. You hold the ♦K-7-2; dummy has the ♦A-6-4.
 
