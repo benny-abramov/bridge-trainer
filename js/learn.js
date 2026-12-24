@@ -1205,8 +1205,8 @@ const LESSONS_EN = [
       <p>Partner then looks at their cards in the short suit. <strong>Honors there are wasted</strong>; small cards and the ace are good, because they can be ruffed or win the first round.</p>
       <table class="tbl">
         <tr><th>Opener, after ${B('1S')} – ${B('4D')}</th><th>Diamonds</th><th>Decision</th></tr>
-        <tr><td>${S}A Q 8 6 4 ${H}K J 3 ${D}7 5 2 ${C}A 4</td><td>Small: no points wasted</td><td>Look for slam: cue-bid or ask for key cards</td></tr>
-        <tr><td>${S}A Q 8 6 4 ${H}7 5 2 ${D}K J 3 ${C}A 4</td><td>K-J wasted opposite the singleton</td><td>Sign off in ${B('4S')}</td></tr>
+        <tr><td>${S}A Q 8 6 4<br>${H}K J 3<br>${D}7 5 2<br>${C}A 4</td><td>Small: no points wasted</td><td>Look for slam: cue-bid or ask for key cards</td></tr>
+        <tr><td>${S}A Q 8 6 4<br>${H}7 5 2<br>${D}K J 3<br>${C}A 4</td><td>K-J wasted opposite the singleton</td><td>Sign off in ${B('4S')}</td></tr>
       </table>
       <p>The two hands have the same 14 HCP, but only the first one fits well with partner's hand.</p>
       <div class="bid-example" data-bid="slam-splinter"></div>
@@ -2347,8 +2347,8 @@ const LESSONS_HE = [
       <p>השותף מסתכל אז על הקלפים שלו בסדרה הקצרה. <strong>הונורים שם מבוזבזים</strong>; קלפים קטנים והאס טובים, כי אפשר לחתוך אותם או לזכות בסיבוב הראשון.</p>
       <table class="tbl">
         <tr><th>הפותח, אחרי <bdi dir="ltr" class="nowrap">${B('1S')} – ${B('4D')}</bdi></th><th>דיאמונד</th><th>החלטה</th></tr>
-        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}K J 3 ${D}7 5 2 ${C}A 4</bdi></td><td>קטנים: אין נקודות מבוזבזות</td><td>חפשו סלאם: קיו-ביד או שאלה על קלפי מפתח</td></tr>
-        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}7 5 2 ${D}K J 3 ${C}A 4</bdi></td><td>K-J מבוזבזים מול הסינגלטון</td><td>עצרו ב-${B('4S')}</td></tr>
+        <tr><td><bdi dir="ltr">${S}A Q 8 6 4<br>${H}K J 3<br>${D}7 5 2<br>${C}A 4</bdi></td><td>קטנים: אין נקודות מבוזבזות</td><td>חפשו סלאם: קיו-ביד או שאלה על קלפי מפתח</td></tr>
+        <tr><td><bdi dir="ltr">${S}A Q 8 6 4<br>${H}7 5 2<br>${D}K J 3<br>${C}A 4</bdi></td><td>K-J מבוזבזים מול הסינגלטון</td><td>עצרו ב-${B('4S')}</td></tr>
       </table>
       <p>לשתי הידיים אותן 14 נק', אבל רק הראשונה מתאימה היטב ליד של השותף.</p>
       <div class="bid-example" data-bid="slam-splinter"></div>
