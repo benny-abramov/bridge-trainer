@@ -767,17 +767,7 @@ const LESSONS_EN = [
         <tr><td>4 of the major</td><td>Minimum, no shortness</td></tr>
       </table>
 
-      <h3>Asking for aces: Blackwood and Gerber</h3>
-      <p>Before bidding a slam, check that the opponents can't take two aces. <strong>Blackwood</strong> is 4NT once a trump suit is agreed.
-      <strong>Gerber</strong> is a jump to 4${C} over partner's 1NT or 2NT.</p>
-      <table class="tbl">
-        <tr><th>Aces</th><th>Answer to Blackwood (4NT)</th><th>Answer to Gerber (4${C})</th></tr>
-        <tr><td>0 or 4</td><td>5${C}</td><td>4${D}</td></tr>
-        <tr><td>1</td><td>5${D}</td><td>4${H}</td></tr>
-        <tr><td>2</td><td>5${H}</td><td>4${S}</td></tr>
-        <tr><td>3</td><td>5${S}</td><td>4NT</td></tr>
-      </table>
-      <p>Then 5NT (after Blackwood) or 5${C} (after Gerber) asks for kings in the same way.</p>
+      <p><strong>Blackwood</strong> and <strong>Gerber</strong> (asking for aces) are in the Slam bidding lesson, with the other slam tools.</p>
 
       <h3>Competitive bidding</h3>
       <ul>
@@ -951,7 +941,7 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
-      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Safety plays, squeezes and endplays are in the Advanced techniques lesson, after Defense.</p>`,
+      <p class="lesson-outro">Each technique has its own practice hands in the Declarer Play tab. Safety plays, squeezes and endplays are in the Advanced techniques lesson.</p>`,
     tryIt: 'declarer',
   },
   {
@@ -1095,6 +1085,134 @@ const LESSONS_EN = [
       <div class="deal-example" data-deal="def-trumps"></div>
 `,
     tryIt: 'defense',
+  },
+  {
+    title: 'Slam bidding',
+    parts: true, // shown one part at a time, like Declarer play
+    body: `
+      <p>A <strong>slam</strong> is a contract for 12 tricks (a <strong>small slam</strong>, at the 6-level) or all 13 (a <strong>grand slam</strong>, at the 7-level).
+      The bonuses are big, but so is the loss when it fails. Before learning any conventions, know when a slam is possible.</p>
+      <h4>When to look for slam</h4>
+      <ul>
+        <li><strong>Points:</strong> about <strong>33+ HCP</strong> between you for a small slam and <strong>37+</strong> for a grand slam, when both hands are balanced and you play in no-trump.</li>
+        <li><strong>A trump fit:</strong> with a good fit (especially 9+ cards) or a long side suit to set up, slam often needs only <strong>29–31 HCP</strong>.
+        Short suits let you ruff losers, and the long suit gives extra tricks.</li>
+        <li><strong>Re-evaluate your hand</strong> as the auction goes. <em>Upgrade</em> it for voids and singletons once you have a fit, for aces and kings (controls), and for honors in partner's suits.
+        <em>Downgrade</em> it for wasted honors, such as K-Q opposite partner's known singleton.</li>
+        <li><strong>Every side suit is controlled</strong>, at least on the second round: an ace or a void wins the first round, a king or a singleton stops the second. Otherwise the opponents can take two quick tricks.</li>
+        <li><strong>No more than one ace is missing</strong> for a small slam (none for a grand slam).</li>
+      </ul>
+      <h4>Common pitfalls</h4>
+      <ul>
+        <li><strong>Counting points only:</strong> honors opposite partner's shortness take no tricks.</li>
+        <li><strong>Asking for aces with an uncontrolled suit:</strong> the answer tells you <em>how many</em> aces partner has, not <em>which</em>. With two quick losers in a suit nobody has shown, cue-bid first.</li>
+        <li><strong>Asking for aces with a void:</strong> you won't know whether partner's ace is the one you need.</li>
+        <li><strong>Going past your safe level:</strong> make sure every answer still leaves you a contract you can make.</li>
+      </ul>
+      <h4>Checklist at the table</h4>
+      <ol>
+        <li>Do we have enough combined points, or tricks?</li>
+        <li>Do we have a safe trump fit (or balanced hands for no-trump)?</li>
+        <li>Are all the side suits controlled?</li>
+        <li>Do we have enough key cards?</li>
+      </ol>
+      <h4>The slam tools</h4>
+      <ul>
+        <li><strong>Quantitative 4NT:</strong> an invitation to 6NT with balanced hands.</li>
+        <li><strong>Blackwood:</strong> asking for aces (and with Key Card, the trump king and queen).</li>
+        <li><strong>Cue bid:</strong> showing control of a side suit.</li>
+        <li><strong>Splinter:</strong> showing a singleton or void in a side suit.</li>
+      </ul>
+      <h3 data-key="slam-quant">Quantitative 4NT</h3>
+      <p>When partner's last bid was no-trump and no trump suit has been agreed, <strong>4NT is not Blackwood</strong>. It's natural: it invites <strong>6NT</strong>.
+      Partner passes with a minimum and bids 6NT with a maximum. You need about 33 HCP between you.</p>
+      <table class="tbl">
+        <tr><th>Your HCP, balanced</th><th>Over 1NT (15–17)</th><th>Over 2NT (20–22)</th></tr>
+        <tr><td>Invite 6NT</td><td>16–17: <strong>4NT</strong></td><td>11–12: <strong>4NT</strong></td></tr>
+        <tr><td>Small slam</td><td>18–19: <strong>6NT</strong></td><td>13–14: <strong>6NT</strong></td></tr>
+        <tr><td>Invite 7NT (forces 6NT)</td><td>20–21: <strong>5NT</strong></td><td>15–16: <strong>5NT</strong></td></tr>
+        <tr><td>Grand slam</td><td>22+: <strong>7NT</strong></td><td>17+: <strong>7NT</strong></td></tr>
+      </table>
+      <p>The same applies later in the auction: after <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')} – 2NT</bdi>, a raise to 4NT invites 6NT.</p>
+      <h4>Gerber: asking for aces over no-trump</h4>
+      <p>Over partner's 1NT or 2NT, a jump to <strong>${B('4C')}</strong> (<strong>Gerber</strong>) asks for aces, because 4NT is quantitative there. Partner answers in steps:</p>
+      <table class="tbl">
+        <tr><th>Aces</th><th>Answer to Gerber (${B('4C')})</th></tr>
+        <tr><td>0 or 4</td><td>${B('4D')}</td></tr>
+        <tr><td>1</td><td>${B('4H')}</td></tr>
+        <tr><td>2</td><td>${B('4S')}</td></tr>
+        <tr><td>3</td><td>4NT</td></tr>
+      </table>
+      <p>Then ${B('5C')} asks for kings in the same way.</p>
+      <h3 data-key="slam-cue">Cue bids</h3>
+      <p>Once a trump suit is agreed and the auction is forcing to game, a bid in a new suit at the 4-level (or 5-level) is not a suit you want to play.
+      It's a <strong>cue bid</strong> (a <em>control bid</em>): it shows <strong>control of that suit</strong> and interest in slam.</p>
+      <ul>
+        <li><strong>First-round control</strong> (an ace or a void) is shown first. Later in the auction, a cue bid can show second-round control (a king or a singleton).</li>
+        <li><strong>Cheapest first:</strong> show your controls in order. <strong>Skipping a suit denies control</strong> of it.</li>
+        <li><strong>Bidding the trump suit</strong> at the cheapest level says "I have nothing more to show": a signoff, unless partner goes on.</li>
+      </ul>
+      <p>Cue bids answer the question Blackwood can't: <strong>is every suit covered?</strong> If neither of you controls a suit, the opponents can take two tricks there, however many aces you have.</p>
+      <table class="tbl">
+        <tr><th>Bid</th><th>Meaning</th></tr>
+        <tr><td>${B('1S')}</td><td>Opener</td></tr>
+        <tr><td>2NT</td><td>Jacoby 2NT: 4+ spades, 13+ HCP, game forcing</td></tr>
+        <tr><td>${B('3S')}</td><td>18+ HCP, no shortness: slam interest</td></tr>
+        <tr><td>${B('4C')}</td><td>Cue bid: control of clubs</td></tr>
+        <tr><td>${B('4H')}</td><td>Cue bid: control of hearts. Skipping ${B('4D')} <strong>denies</strong> control of diamonds</td></tr>
+        <tr><td>4NT</td><td>Responder has diamond control, so every suit is covered: now ask for key cards</td></tr>
+      </table>
+      <p>If responder had no diamond control either, they would sign off in ${B('4S')}: two diamond losers could beat any slam.</p>
+      <h3 data-key="slam-rkcb">Roman Key Card Blackwood</h3>
+      <p><strong>Blackwood</strong> is 4NT once a trump suit is agreed. In its simple form it asks how many <strong>aces</strong> partner has:</p>
+      <table class="tbl">
+        <tr><th>Aces</th><th>Answer to Blackwood (4NT)</th></tr>
+        <tr><td>0 or 4</td><td>${B('5C')}</td></tr>
+        <tr><td>1</td><td>${B('5D')}</td></tr>
+        <tr><td>2</td><td>${B('5H')}</td></tr>
+        <tr><td>3</td><td>${B('5S')}</td></tr>
+      </table>
+      <p><strong>Roman Key Card Blackwood</strong> (RKCB) does better. It counts <strong>five key cards</strong>: the four aces and the <strong>king of trumps</strong>, and also tells you about the <strong>queen of trumps</strong>.
+      This course uses the common <strong>1430</strong> answers:</p>
+      <table class="tbl">
+        <tr><th>Answer to 4NT</th><th>Key cards</th></tr>
+        <tr><td>${B('5C')}</td><td>1 or 4</td></tr>
+        <tr><td>${B('5D')}</td><td>0 or 3</td></tr>
+        <tr><td>${B('5H')}</td><td>2, without the trump queen</td></tr>
+        <tr><td>${B('5S')}</td><td>2, with the trump queen</td></tr>
+      </table>
+      <p>The auction so far almost always tells you which of the two numbers partner has (1 or 4, 0 or 3).</p>
+      <ul>
+        <li><strong>Asking for the trump queen:</strong> after ${B('5C')} or ${B('5D')}, the next suit up (not the trump suit) asks for it. Without the queen, partner bids the trump suit at the cheapest level; with it, partner bids higher.
+        With 10+ trumps between you, treat the queen as held: the suit will usually run anyway.</li>
+        <li><strong>Then decide:</strong> two key cards missing, sign off at the 5-level. One missing, bid the small slam. None missing, with the trump queen, think about a grand slam (see Grand slam tools).</li>
+        <li><strong>Don't use it</strong> with a void, or with two quick losers in a suit nobody has shown: cue-bid instead.</li>
+      </ul>
+      <p>For example, after <bdi dir="ltr" class="nowrap">${B('1H')} – ${B('3H')} – 4NT – ${B('5H')}</bdi>, partner has 2 key cards and not the ${H}Q. If you hold two key cards and the ${H}Q yourself, one key card is missing: bid ${B('6H')}.</p>
+      <h3 data-key="slam-splinter">Splinters</h3>
+      <p>A <strong>splinter</strong> is an unusual <strong>double jump in a new suit</strong>. It shows:</p>
+      <ul>
+        <li><strong>4+ card support</strong> for partner's suit;</li>
+        <li><strong>game-forcing values</strong> (about 12–15 HCP as responder);</li>
+        <li>a <strong>singleton or void</strong> in the suit you bid.</li>
+      </ul>
+      <p>Over ${B('1S')}, ${B('4C')} and ${B('4D')} are splinters (and for many pairs ${B('4H')}). Over ${B('1H')}, ${B('3S')}, ${B('4C')} and ${B('4D')} are.
+      Opener can splinter too: after <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')}</bdi>, a jump to ${B('4C')} shows four spades and a short club.</p>
+      <p>Partner then looks at their cards in the short suit. <strong>Honors there are wasted</strong>; small cards and the ace are good, because they can be ruffed or win the first round.</p>
+      <table class="tbl">
+        <tr><th>Opener, after ${B('1S')} – ${B('4D')}</th><th>Diamonds</th><th>Decision</th></tr>
+        <tr><td>${S}A Q 8 6 4 ${H}K Q 3 ${D}7 5 2 ${C}A 4</td><td>Small: no points wasted</td><td>Look for slam: cue-bid or ask for key cards</td></tr>
+        <tr><td>${S}A Q 8 6 4 ${H}7 5 2 ${D}K Q 3 ${C}A 4</td><td>K-Q wasted opposite the singleton</td><td>Sign off in ${B('4S')}</td></tr>
+      </table>
+      <p>The two hands have the same 15 HCP, but only the first one fits well with partner's hand.</p>
+      <h3 data-key="slam-grand">Grand slam tools</h3>
+      <p>A grand slam needs <strong>13 tricks</strong>: all five key cards and the trump queen, and no loser anywhere. A small slam that makes scores far more than a grand slam that goes down, so bid seven only when you can count thirteen tricks.</p>
+      <ul>
+        <li><strong>5NT asks for kings.</strong> After Blackwood, 5NT promises that your side has all the key cards (and the trump queen) and asks for kings outside the trump suit:
+        ${B('6C')} = 0, ${B('6D')} = 1, ${B('6H')} = 2, ${B('6S')} = 3. Partner can also bid the grand slam directly with enough tricks.</li>
+        <li><strong>The Grand Slam Force:</strong> a jump to <strong>5NT</strong> without a 4NT bid first asks only about the trumps: partner bids <strong>7</strong> of the trump suit with two of the top three trump honors (A, K, Q), and <strong>6</strong> otherwise.</li>
+        <li><strong>7NT or seven of a suit?</strong> With a long suit of your own that runs, and every suit controlled, 7NT scores more and avoids a ruff. Otherwise play in the trump fit.</li>
+      </ul>`,
   },
   {
     title: 'Advanced techniques',
@@ -1785,17 +1903,7 @@ const LESSONS_HE = [
         <tr><td>4 בסדרת המייגור</td><td>מינימום, בלי קוצר</td></tr>
       </table>
 
-      <h3>שאלה על אסים: בלאקווד וגרבר</h3>
-      <p>לפני הכרזת סלאם, ודאו שהיריבים לא יכולים לקחת שני אסים. <strong>בלאקווד</strong> הוא 4NT אחרי שסוכם על שליט.
-      <strong>גרבר</strong> הוא קפיצה ל-${B('4C')} מעל 1NT או 2NT של השותף.</p>
-      <table class="tbl">
-        <tr><th>אסים</th><th>תשובה לבלאקווד (4NT)</th><th>תשובה לגרבר (${B('4C')})</th></tr>
-        <tr><td>0 או 4</td><td>${B('5C')}</td><td>${B('4D')}</td></tr>
-        <tr><td>1</td><td>${B('5D')}</td><td>${B('4H')}</td></tr>
-        <tr><td>2</td><td>${B('5H')}</td><td>${B('4S')}</td></tr>
-        <tr><td>3</td><td>${B('5S')}</td><td>4NT</td></tr>
-      </table>
-      <p>אחר כך 5NT (אחרי בלאקווד) או ${B('5C')} (אחרי גרבר) שואלים על מלכים באותה דרך.</p>
+      <p><strong>בלאקווד</strong> ו<strong>גרבר</strong> (שאלה על אסים) נמצאים בשיעור "הכרזת סלאם", עם שאר הכלים לסלאם.</p>
 
       <h3>הכרזה תחרותית</h3>
       <ul>
@@ -1969,7 +2077,7 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="crossruff"></div>
       <p class="part-practice" data-topic="crossruff"></p>
-      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור "טכניקות מתקדמות", אחרי "הגנה".</p>`,
+      <p class="lesson-outro">לכל טכניקה יש ידיים משלה לתרגול בלשונית "משחק הכרוז". משחקי ביטחון, לחץ ומשחקי סיום נמצאים בשיעור "טכניקות מתקדמות".</p>`,
     tryIt: 'declarer',
   },
   {
@@ -2113,6 +2221,134 @@ const LESSONS_HE = [
       <div class="deal-example" data-deal="def-trumps"></div>
 `,
     tryIt: 'defense',
+  },
+  {
+    title: 'הכרזת סלאם',
+    parts: true,
+    body: `
+      <p><strong>סלאם</strong> הוא חוזה ל-12 לקיחות (<strong>סלאם קטן</strong>, ברמה 6) או לכל 13 (<strong>סלאם גדול</strong>, ברמה 7).
+      הבונוסים גדולים, אבל גם ההפסד כשהוא נכשל. לפני שלומדים מוסכמות, צריך לדעת מתי סלאם אפשרי.</p>
+      <h4>מתי לחפש סלאם</h4>
+      <ul>
+        <li><strong>נקודות:</strong> בערך <strong>33 נק' ומעלה</strong> ביחד לסלאם קטן ו-<strong>37 ומעלה</strong> לסלאם גדול, כששתי הידיים מאוזנות ומשחקים ללא שליט.</li>
+        <li><strong>התאמה בשליט:</strong> עם התאמה טובה (במיוחד 9 קלפים ומעלה) או סדרה צדדית ארוכה לפתח, סלאם צריך לעיתים קרובות רק <strong>29-31 נק'</strong>.
+        סדרות קצרות מאפשרות לחתוך מפסידים, והסדרה הארוכה נותנת לקיחות נוספות.</li>
+        <li><strong>העריכו מחדש את היד</strong> במהלך המכרז. <em>שדרגו</em> אותה בגלל חוסרים וסינגלטונים כשיש התאמה, בגלל אסים ומלכים (שליטות), ובגלל הונורים בסדרות של השותף.
+        <em>הורידו</em> את הערכתה בגלל הונורים מבוזבזים, כמו K-Q מול סינגלטון ידוע של השותף.</li>
+        <li><strong>בכל סדרה צדדית יש שליטה</strong>, לפחות בסיבוב השני: אס או חוסר זוכים בסיבוב הראשון, מלך או סינגלטון עוצרים את השני. אחרת היריבים יכולים לקחת שתי לקיחות מהירות.</li>
+        <li><strong>חסר לכל היותר אס אחד</strong> לסלאם קטן (אף אחד לסלאם גדול).</li>
+      </ul>
+      <h4>טעויות נפוצות</h4>
+      <ul>
+        <li><strong>לספור רק נקודות:</strong> הונורים מול קוצר של השותף לא לוקחים לקיחות.</li>
+        <li><strong>לשאול על אסים כשיש סדרה בלי שליטה:</strong> התשובה אומרת <em>כמה</em> אסים יש לשותף, לא <em>אילו</em>. עם שני מפסידים מהירים בסדרה שאף אחד לא הראה, הכריזו קודם קיו-ביד.</li>
+        <li><strong>לשאול על אסים עם חוסר:</strong> לא תדעו אם האס של השותף הוא האס שאתם צריכים.</li>
+        <li><strong>לעבור את הרמה הבטוחה:</strong> ודאו שכל תשובה עדיין משאירה לכם חוזה שאפשר לבצע.</li>
+      </ul>
+      <h4>רשימת בדיקה ליד השולחן</h4>
+      <ol>
+        <li>יש לנו מספיק נקודות, או לקיחות, ביחד?</li>
+        <li>יש לנו התאמה בטוחה בשליט (או ידיים מאוזנות למשחק בללא שליט)?</li>
+        <li>יש שליטה בכל הסדרות הצדדיות?</li>
+        <li>יש לנו מספיק קלפי מפתח?</li>
+      </ol>
+      <h4>הכלים לסלאם</h4>
+      <ul>
+        <li><strong>4NT כמותי:</strong> הזמנה ל-6NT עם ידיים מאוזנות.</li>
+        <li><strong>בלאקווד:</strong> שאלה על אסים (ובגרסת קלפי המפתח, גם על המלך והמלכה בשליט).</li>
+        <li><strong>קיו-ביד:</strong> מראה שליטה בסדרה צדדית.</li>
+        <li><strong>ספלינטר:</strong> מראה סינגלטון או חוסר בסדרה צדדית.</li>
+      </ul>
+      <h3 data-key="slam-quant">4NT כמותי</h3>
+      <p>כשההכרזה האחרונה של השותף הייתה ללא שליט ולא סוכם על שליט, <strong>4NT אינו בלאקווד</strong>. הוא טבעי: הוא מזמין ל-<strong>6NT</strong>.
+      השותף עובר עם מינימום ומכריז 6NT עם מקסימום. צריך בערך 33 נק' ביחד.</p>
+      <table class="tbl">
+        <tr><th>הנקודות שלכם, יד מאוזנת</th><th>מול 1NT (15-17)</th><th>מול 2NT (20-22)</th></tr>
+        <tr><td>הזמנה ל-6NT</td><td>16-17: <strong>4NT</strong></td><td>11-12: <strong>4NT</strong></td></tr>
+        <tr><td>סלאם קטן</td><td>18-19: <strong>6NT</strong></td><td>13-14: <strong>6NT</strong></td></tr>
+        <tr><td>הזמנה ל-7NT (מחייב 6NT)</td><td>20-21: <strong>5NT</strong></td><td>15-16: <strong>5NT</strong></td></tr>
+        <tr><td>סלאם גדול</td><td>22 ומעלה: <strong>7NT</strong></td><td>17 ומעלה: <strong>7NT</strong></td></tr>
+      </table>
+      <p>כך גם בהמשך המכרז: אחרי <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')} – 2NT</bdi>, העלאה ל-4NT מזמינה ל-6NT.</p>
+      <h4>גרבר: שאלה על אסים מול ללא שליט</h4>
+      <p>מול 1NT או 2NT של השותף, קפיצה ל-<strong>${B('4C')}</strong> (<strong>גרבר</strong>) שואלת על אסים, כי שם 4NT הוא כמותי. השותף עונה במדרגות:</p>
+      <table class="tbl">
+        <tr><th>אסים</th><th>תשובה לגרבר (${B('4C')})</th></tr>
+        <tr><td>0 או 4</td><td>${B('4D')}</td></tr>
+        <tr><td>1</td><td>${B('4H')}</td></tr>
+        <tr><td>2</td><td>${B('4S')}</td></tr>
+        <tr><td>3</td><td>4NT</td></tr>
+      </table>
+      <p>אחר כך ${B('5C')} שואל על מלכים באותה דרך.</p>
+      <h3 data-key="slam-cue">קיו-בידים</h3>
+      <p>אחרי שסוכם על שליט והמכרז מחייב למשחק מלא, הכרזה בסדרה חדשה ברמה 4 (או 5) אינה סדרה שרוצים לשחק בה.
+      זהו <strong>קיו-ביד</strong> (<em>הכרזת שליטה</em>): הוא מראה <strong>שליטה בסדרה</strong> ועניין בסלאם.</p>
+      <ul>
+        <li><strong>שליטה בסיבוב הראשון</strong> (אס או חוסר) מראים קודם. בהמשך המכרז, קיו-ביד יכול להראות שליטה בסיבוב השני (מלך או סינגלטון).</li>
+        <li><strong>הזולה קודם:</strong> הראו את השליטות לפי הסדר. <strong>דילוג על סדרה שולל שליטה</strong> בה.</li>
+        <li><strong>הכרזת השליט</strong> ברמה הזולה ביותר אומרת "אין לי עוד מה להראות": הכרזת עצירה, אלא אם השותף ממשיך.</li>
+      </ul>
+      <p>קיו-בידים עונים על השאלה שבלאקווד לא עונה עליה: <strong>האם כל סדרה מכוסה?</strong> אם לאף אחד מכם אין שליטה בסדרה, היריבים יכולים לקחת בה שתי לקיחות, לא משנה כמה אסים יש לכם.</p>
+      <table class="tbl">
+        <tr><th>הכרזה</th><th>משמעות</th></tr>
+        <tr><td>${B('1S')}</td><td>הפותח</td></tr>
+        <tr><td>2NT</td><td>ג'קובי 2NT: 4 ספייד ומעלה, 13 נק' ומעלה, מחייב למשחק מלא</td></tr>
+        <tr><td>${B('3S')}</td><td>18 נק' ומעלה, בלי קוצר: עניין בסלאם</td></tr>
+        <tr><td>${B('4C')}</td><td>קיו-ביד: שליטה בקלאב</td></tr>
+        <tr><td>${B('4H')}</td><td>קיו-ביד: שליטה בהארט. הדילוג על ${B('4D')} <strong>שולל</strong> שליטה בדיאמונד</td></tr>
+        <tr><td>4NT</td><td>למשיב יש שליטה בדיאמונד, כך שכל סדרה מכוסה: עכשיו שואלים על קלפי מפתח</td></tr>
+      </table>
+      <p>אילו גם למשיב לא הייתה שליטה בדיאמונד, הוא היה עוצר ב-${B('4S')}: שני מפסידים בדיאמונד יכולים להפיל כל סלאם.</p>
+      <h3 data-key="slam-rkcb">בלאקווד קלפי מפתח (Roman Key Card)</h3>
+      <p><strong>בלאקווד</strong> הוא 4NT אחרי שסוכם על שליט. בגרסה הפשוטה הוא שואל כמה <strong>אסים</strong> יש לשותף:</p>
+      <table class="tbl">
+        <tr><th>אסים</th><th>תשובה לבלאקווד (4NT)</th></tr>
+        <tr><td>0 או 4</td><td>${B('5C')}</td></tr>
+        <tr><td>1</td><td>${B('5D')}</td></tr>
+        <tr><td>2</td><td>${B('5H')}</td></tr>
+        <tr><td>3</td><td>${B('5S')}</td></tr>
+      </table>
+      <p><strong>בלאקווד קלפי מפתח</strong> (RKCB) טוב יותר. הוא סופר <strong>חמישה קלפי מפתח</strong>: ארבעת האסים ו<strong>מלך השליט</strong>, וגם מספר על <strong>מלכת השליט</strong>.
+      בקורס הזה משתמשים בתשובות הנפוצות <strong>1430</strong>:</p>
+      <table class="tbl">
+        <tr><th>תשובה ל-4NT</th><th>קלפי מפתח</th></tr>
+        <tr><td>${B('5C')}</td><td>1 או 4</td></tr>
+        <tr><td>${B('5D')}</td><td>0 או 3</td></tr>
+        <tr><td>${B('5H')}</td><td>2, בלי מלכת השליט</td></tr>
+        <tr><td>${B('5S')}</td><td>2, עם מלכת השליט</td></tr>
+      </table>
+      <p>המכרז עד כה כמעט תמיד מגלה איזה משני המספרים יש לשותף (1 או 4, 0 או 3).</p>
+      <ul>
+        <li><strong>שאלה על מלכת השליט:</strong> אחרי ${B('5C')} או ${B('5D')}, הסדרה הבאה (לא השליט) שואלת עליה. בלי המלכה, השותף מכריז את השליט ברמה הזולה ביותר; עם המלכה, הוא מכריז גבוה יותר.
+        עם 10 שליטים ומעלה ביחד, התייחסו למלכה כאילו היא אצלכם: הסדרה בדרך כלל תרוץ בכל מקרה.</li>
+        <li><strong>אחר כך החליטו:</strong> חסרים שני קלפי מפתח, עצרו ברמה 5. חסר אחד, הכריזו סלאם קטן. לא חסר אף אחד, ויש לכם את מלכת השליט, שקלו סלאם גדול (ראו כלים לסלאם גדול).</li>
+        <li><strong>אל תשתמשו בו</strong> עם חוסר, או עם שני מפסידים מהירים בסדרה שאף אחד לא הראה: הכריזו קיו-ביד במקום.</li>
+      </ul>
+      <p>לדוגמה, אחרי <bdi dir="ltr" class="nowrap">${B('1H')} – ${B('3H')} – 4NT – ${B('5H')}</bdi>, לשותף יש 2 קלפי מפתח ואין לו את ה-${H}Q. אם יש לכם שני קלפי מפתח ואת ה-${H}Q, חסר קלף מפתח אחד: הכריזו ${B('6H')}.</p>
+      <h3 data-key="slam-splinter">ספלינטר</h3>
+      <p><strong>ספלינטר</strong> הוא <strong>קפיצה כפולה בסדרה חדשה</strong>, הכרזה לא רגילה. הוא מראה:</p>
+      <ul>
+        <li><strong>4 קלפים ומעלה בתמיכה</strong> בסדרה של השותף;</li>
+        <li><strong>כוח למשחק מלא</strong> (בערך 12-15 נק' אצל המשיב);</li>
+        <li><strong>סינגלטון או חוסר</strong> בסדרה שהכרזתם.</li>
+      </ul>
+      <p>מול ${B('1S')}, ${B('4C')} ו-${B('4D')} הם ספלינטר (ואצל זוגות רבים גם ${B('4H')}). מול ${B('1H')}, ${B('3S')}, ${B('4C')} ו-${B('4D')} הם ספלינטר.
+      גם הפותח יכול להכריז ספלינטר: אחרי <bdi dir="ltr" class="nowrap">${B('1D')} – ${B('1S')}</bdi>, קפיצה ל-${B('4C')} מראה ארבעה ספייד וקלאב קצר.</p>
+      <p>השותף מסתכל אז על הקלפים שלו בסדרה הקצרה. <strong>הונורים שם מבוזבזים</strong>; קלפים קטנים והאס טובים, כי אפשר לחתוך אותם או לזכות בסיבוב הראשון.</p>
+      <table class="tbl">
+        <tr><th>הפותח, אחרי <bdi dir="ltr" class="nowrap">${B('1S')} – ${B('4D')}</bdi></th><th>דיאמונד</th><th>החלטה</th></tr>
+        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}K Q 3 ${D}7 5 2 ${C}A 4</bdi></td><td>קטנים: אין נקודות מבוזבזות</td><td>חפשו סלאם: קיו-ביד או שאלה על קלפי מפתח</td></tr>
+        <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}7 5 2 ${D}K Q 3 ${C}A 4</bdi></td><td>K-Q מבוזבזים מול הסינגלטון</td><td>עצרו ב-${B('4S')}</td></tr>
+      </table>
+      <p>לשתי הידיים אותן 15 נק', אבל רק הראשונה מתאימה היטב ליד של השותף.</p>
+      <h3 data-key="slam-grand">כלים לסלאם גדול</h3>
+      <p>סלאם גדול צריך <strong>13 לקיחות</strong>: את כל חמשת קלפי המפתח ואת מלכת השליט, ואף מפסיד. סלאם קטן שמתבצע שווה הרבה יותר מסלאם גדול שנופל, ולכן הכריזו שבע רק כשאפשר לספור שלוש עשרה לקיחות.</p>
+      <ul>
+        <li><strong>5NT שואל על מלכים.</strong> אחרי בלאקווד, 5NT מבטיח שלצד שלכם יש את כל קלפי המפתח (ואת מלכת השליט) ושואל על מלכים מחוץ לשליט:
+        ${B('6C')} = 0, ${B('6D')} = 1, ${B('6H')} = 2, ${B('6S')} = 3. השותף יכול גם להכריז ישר סלאם גדול כשיש מספיק לקיחות.</li>
+        <li><strong>כפייה לסלאם גדול (Grand Slam Force):</strong> קפיצה ל-<strong>5NT</strong> בלי 4NT לפניה שואלת רק על השליטים: השותף מכריז <strong>7</strong> בשליט עם שניים משלושת ההונורים העליונים (A, K, Q), ו-<strong>6</strong> אחרת.</li>
+        <li><strong>7NT או שבע בסדרה?</strong> עם סדרה ארוכה שרצה, ושליטה בכל הסדרות, 7NT שווה יותר ומונע חיתוך. אחרת שחקו בהתאמה בשליט.</li>
+      </ul>`,
   },
   {
     title: 'טכניקות מתקדמות',

@@ -10,7 +10,7 @@ const DECLARER_GROUPS = [
 ];
 
 // Each technique's name and a short reminder of the idea; the full explanation, with example deals,
-// is in the lesson part with the same key (lessons 14 and 16), which the reminder links to.
+// is in the lesson part with the same key (lessons 14 and 17), which the reminder links to.
 const DECLARER_SECTIONS = {
   develop: {
     label: L('Developing suits', 'פיתוח סדרות'),
@@ -90,7 +90,7 @@ const DECLARER_TOPICS = (() => {
 
 const DeclarerPlay = makePuzzleSection('dp', DECLARER_TOPICS, DECLARER_GROUPS);
 
-// The "Example" drawings in the Squeeze part of lesson 16: the ending laid out suit by suit, with the threats,
+// The "Example" drawings in the Squeeze part of lesson 17: the ending laid out suit by suit, with the threats,
 // the guards and the free suit labelled, and an arrow from each threat to the card that guards it.
 const SqueezeDiagram = (() => {
   const sym = suitHtml;
