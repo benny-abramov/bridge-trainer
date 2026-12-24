@@ -1123,6 +1123,7 @@ const LESSONS_EN = [
       <p><button class="btn secondary" type="button" data-squeeze-diagram="simple">Example</button></p>
       <p>The last winner you cash is the <strong>squeeze card</strong>. A <em>positional</em> squeeze only works against the defender who discards <em>before</em> the hand holding the threats. An <em>automatic</em> squeeze works against either defender, because the hand opposite the squeeze card has a spare card to throw.</p>
       <p>The rule of thumb is: <strong>cash your winners in the other suits first and keep the threats</strong>. Then watch what the victim throws.</p>
+      <div class="deal-example" data-deal="squeeze"></div>
       <h4>Double squeeze</h4>
       <p>In a <strong>double squeeze</strong>, one card squeezes both defenders. Each defender guards one threat alone (West a threat in North, East a threat in South), and <em>both</em> guard a third suit.
       When you cash the squeeze card, each defender must keep their own guard, so both throw a card in the shared suit, and your last card in it wins.</p>
@@ -2140,6 +2141,7 @@ const LESSONS_HE = [
       <p><button class="btn secondary" type="button" data-squeeze-diagram="simple">דוגמה</button></p>
       <p>הזוכה האחרון שאתם מממשים הוא <strong>קלף הלחץ</strong>. לחץ <em>מבוסס מיקום</em> עובד רק נגד המגן שמשליך <em>לפני</em> היד שמחזיקה את האיומים. לחץ <em>אוטומטי</em> עובד נגד כל אחד מהמגינים, כי ליד שמול קלף הלחץ יש קלף מיותר להשליך.</p>
       <p>כלל האצבע: <strong>ממשו קודם את הזוכים בסדרות האחרות, ושמרו את האיומים</strong>. אחר כך הסתכלו מה הקורבן משליך.</p>
+      <div class="deal-example" data-deal="squeeze"></div>
       <h4>לחץ כפול</h4>
       <p>ב<strong>לחץ כפול</strong> קלף אחד לוחץ את שני המגינים. כל מגן שומר לבדו על איום אחד (מערב על איום בצפון, מזרח על איום בדרום), ו<em>שניהם</em> שומרים על סדרה שלישית.
       כשאתם מממשים את קלף הלחץ, כל מגן חייב לשמור את השמירה שלו, ולכן שניהם משליכים קלף בסדרה המשותפת, והקלף האחרון שלכם בה זוכה.</p>
@@ -4531,6 +4533,74 @@ const DEAL_EXAMPLES = {
           T(["SSA", "WS5", "NS3", "ES4"], `Declarer still has the ♠A-K: the ♠A...`, `לכרוז עדיין יש את ה-♠A-K: ה-♠A...`),
           T(["SCA", "WC8", "NC4", "EC2"], `The ♣A.`, `ה-♣A.`),
           T(["SSK", "WSQ", "NS6", "ESJ"], `...and the ♠K drops partner's ♠Q. Only the ♦A is left for you: declarer makes <strong>ten tricks</strong>.`, `...וה-♠K מפיל את ה-♠Q של השותף. נשאר לכם רק ה-♦A: הכרוז עושה <strong>עשר לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Simple squeeze with rectifying the count: 6NT, 11 sure tricks. Duck the opening ♠K (the ♠A still
+  // stops spades), then the last club squeezes East in hearts and diamonds. Winning the ♠A at once
+  // leaves East a spare spade: down one. Checked with the double-dummy solver, card by card.
+  'squeeze': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    return {
+      hands: {
+        N: { S: '632', H: 'KQ54', D: '32', C: 'AQJ7' },
+        W: { S: 'KQJT9', H: '76', D: '764', C: '653' },
+        E: { S: '87', H: 'JT98', D: 'JT98', C: 'T98' },
+        S: { S: 'A54', H: 'A32', D: 'AKQ5', C: 'K42' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['2N', 'P', '6N', 'P', 'P', 'P'], contract: '6N',
+      count: { seats: ['E'], suit: 'D', label: L("East's diamonds left", 'הדיאמונדים שנשארו למזרח') },
+      intro: s(L(`You are South, declarer in ${bidHtml('6N')}: you need <strong>12 tricks</strong>. Sure tricks: the ♠A, ♥A-K-Q, ♦A-K-Q and ♣A-K-Q-J: <strong>11</strong>. The 12th can come from a squeeze: dummy's ♥5 and your ♦5 are <strong>threats</strong>, and only East can guard both suits. West leads the ♠K.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('6N')}: אתם צריכים <strong>12 לקיחות</strong>. לקיחות בטוחות: ה-♠A, ♥A-K-Q, ♦A-K-Q ו-♣A-K-Q-J: <strong>11</strong>. הלקיחה ה-12 יכולה לבוא מלחץ: ה-♥5 של הדומם וה-♦5 שלכם הם <strong>איומים</strong>, ורק מזרח יכול לשמור על שתי הסדרות. מערב מוביל את ה-♠K.`)),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '5', L('threat', 'איום')], ['danger', 'J', L("East's guards", 'השמירות של מזרח')]],
+      mark: (seat, suit, r) => {
+        if ((seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'H' && r === 'A') || (suit === 'D' && 'AKQ'.includes(r)) || (suit === 'C' && r === 'K')))
+          || (seat === 'N' && ((suit === 'H' && 'KQ'.includes(r)) || (suit === 'C' && 'AQJ'.includes(r))))) return 'sure';
+        if ((seat === 'N' && suit === 'H' && r === '5') || (seat === 'S' && suit === 'D' && r === '5')) return 'potential';
+        if (seat === 'E' && (suit === 'H' || suit === 'D')) return 'danger';
+      },
+      startNote: s(L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you win the first spade.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם זוכים בספייד הראשון.`)),
+      tricks: [
+        T(['WSK', 'NS2', 'ES7', 'SS4'], `West leads the ♠K. A squeeze only works when you can win <strong>all the remaining tricks but one</strong>. Now you have 11 winners and 13 tricks to play, so lose one first: <strong>duck</strong> the ♠K. That's <strong>rectifying the count</strong>, and it's safe now, while your ♠A still stops the spades.`,
+          `מערב מוביל את ה-♠K. לחץ עובד רק כשאתם יכולים לזכות <strong>בכל הלקיחות שנשארו פרט לאחת</strong>. עכשיו יש לכם 11 זוכים ו-13 לקיחות לשחק, ולכן מסרו קודם לקיחה אחת: <strong>ותרו</strong> על ה-♠K. זה <strong>תיקון הספירה</strong>, והוא בטוח עכשיו, כל עוד ה-♠A שלכם עוצר את הספיידים.`),
+        T(['WSQ', 'NS3', 'ES8', 'SSA'], `West continues with the ♠Q, and you win the ♠A. Now 11 tricks are left and you have 10 winners: all but one.`,
+          `מערב ממשיך עם ה-♠Q, ואתם זוכים ב-♠A. עכשיו נשארו 11 לקיחות ויש לכם 10 זוכים: כולן פרט לאחת.`),
+        T(['SCK', 'WC3', 'NC7', 'EC8'], `Cash your winners in the suit with no threat, clubs: the ♣K...`, `ממשו את הזוכים בסדרה שאין בה איום, קלאב: ה-♣K...`),
+        T(['SC2', 'WC5', 'NCA', 'EC9'], `...the ♣A...`, `...ה-♣A...`),
+        T(['NCQ', 'ECT', 'SC4', 'WC6'], `...the ♣Q...`, `...ה-♣Q...`),
+        T(['NCJ', 'ED8', 'SS5', 'WS9'], `...and the ♣J, the <strong>squeeze card</strong>. East has only hearts and diamonds left, four of each, and must throw one of them: here a diamond. You throw your last spade.`,
+          `...וה-♣J, <strong>קלף הלחץ</strong>. למזרח נשארו רק הארט ודיאמונד, ארבעה מכל אחד, והוא חייב להשליך אחד מהם: כאן דיאמונד. אתם משליכים את הספייד האחרון שלכם.`),
+        T(['ND2', 'ED9', 'SDA', 'WD4'], `East no longer guards diamonds: the ♦A...`, `מזרח כבר לא שומר על הדיאמונד: ה-♦A...`),
+        T(['SDK', 'WD6', 'ND3', 'EDT'], `...the ♦K...`, `...ה-♦K...`),
+        T(['SDQ', 'WD7', 'NS6', 'EDJ'], `...the ♦Q, and East's last diamond falls...`, `...ה-♦Q, והדיאמונד האחרון של מזרח נופל...`),
+        T(['SD5', 'WST', 'NH4', 'EH8'], `...so the ♦5 wins: the 12th trick.`, `...ולכן ה-♦5 זוכה: הלקיחה ה-12.`),
+        T(['SHA', 'WH6', 'NH5', 'EH9'], `The ♥A...`, `ה-♥A...`),
+        T(['SH2', 'WH7', 'NHK', 'EHT'], `...the ♥K...`, `...ה-♥K...`),
+        T(['NHQ', 'EHJ', 'SH3', 'WSJ'], `...and the ♥Q: <strong>12 tricks</strong>, ${bidHtml('6N')} made. If East had thrown a heart instead, dummy's ♥5 would have won the 12th trick.`,
+          `...וה-♥Q: <strong>12 לקיחות</strong>, ${bidHtml('6N')} בוצע. אילו מזרח היה משליך הארט, ה-♥5 של הדומם היה זוכה בלקיחה ה-12.`),
+      ],
+      alt: {
+        button: L('What if you win the first spade?', 'ומה אם זוכים בספייד הראשון?'),
+        startNote: s(L(`This time you win the first spade with the ♠A. Press <strong>Next card</strong>.`, `הפעם אתם זוכים בספייד הראשון עם ה-♠A. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(['WSK', 'NS2', 'ES7', 'SSA'], `You win the ♠A at once: 12 tricks to play and 11 winners.`, `אתם זוכים מיד ב-♠A: נשארו 12 לקיחות ו-11 זוכים.`),
+          T(['SCK', 'WC3', 'NC7', 'EC8'], `The ♣K...`, `ה-♣K...`),
+          T(['SC2', 'WC5', 'NCA', 'EC9'], `...the ♣A...`, `...ה-♣A...`),
+          T(['NCQ', 'ECT', 'SC4', 'WC6'], `...the ♣Q...`, `...ה-♣Q...`),
+          T(['NCJ', 'ES8', 'SS4', 'WS9'], `...and the ♣J. But East still has a <strong>spare card</strong>, the ♠8, and throws it. No squeeze.`,
+            `...וה-♣J. אבל למזרח עדיין יש <strong>קלף מיותר</strong>, ה-♠8, והוא משליך אותו. אין לחץ.`),
+          T(['ND2', 'ED8', 'SDA', 'WD4'], `The ♦A...`, `ה-♦A...`),
+          T(['SDK', 'WD6', 'ND3', 'ED9'], `...the ♦K...`, `...ה-♦K...`),
+          T(['SDQ', 'WD7', 'NS3', 'EDT'], `...and the ♦Q. East keeps the ♦J to guard your ♦5.`, `...וה-♦Q. מזרח שומר את ה-♦J מול ה-♦5 שלכם.`),
+          T(['SH2', 'WH6', 'NHK', 'EH8'], `The ♥K...`, `ה-♥K...`),
+          T(['NHQ', 'EH9', 'SH3', 'WH7'], `...the ♥Q...`, `...ה-♥Q...`),
+          T(['NH4', 'EHT', 'SHA', 'WST'], `...and the ♥A. East keeps the ♥J to guard dummy's ♥5.`, `...וה-♥A. מזרח שומר את ה-♥J מול ה-♥5 של הדומם.`),
+          T(['SD5', 'WSJ', 'NS6', 'EDJ'], `East wins the ♦J...`, `מזרח זוכה ב-♦J...`),
+          T(['EHJ', 'SS5', 'WSQ', 'NH5'], `...and the ♥J: 11 tricks, <strong>down one</strong>. Duck the first spade, so that East has no spare card when you cash the squeeze card.`,
+            `...וב-♥J: 11 לקיחות, <strong>נפילה של לקיחה אחת</strong>. ותרו על הספייד הראשון, כך שלמזרח לא יהיה קלף מיותר כשאתם מממשים את קלף הלחץ.`),
         ],
       },
     };
