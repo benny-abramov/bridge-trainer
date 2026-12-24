@@ -1010,7 +1010,7 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="def-lead-auction"></div>
       <h3 data-key="second">Second hand low</h3>
-      <p>When declarer leads a small card toward dummy (or dummy toward declarer), you play <strong>second</strong>. Usually play <strong>low</strong>: save your high cards for capturing declarer's honors,
+      <p>When declarer leads a small card toward dummy (or dummy toward declarer), and you are the <strong>second</strong> to play, usually play <strong>low</strong>: save your high cards for capturing declarer's honors,
       and let partner, who plays last, take care of the trick. <button class="finesse-link" type="button" data-finesse="second">Tap for the layouts</button>.</p>
       <div class="deal-example" data-deal="def-second"></div>
       <h3 data-key="third">Third hand high</h3>
@@ -2028,7 +2028,7 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="def-lead-auction"></div>
       <h3 data-key="second">יד שנייה נמוך</h3>
-      <p>כשהכרוז מוביל קלף קטן לעבר הדומם (או הדומם לעבר הכרוז), אתם משחקים <strong>שניים</strong>. בדרך כלל שחקו <strong>נמוך</strong>: שמרו את הקלפים הגבוהים כדי לתפוס את ההונורים של הכרוז,
+      <p>כשהכרוז מוביל קלף קטן לעבר הדומם (או הדומם לעבר הכרוז), ואתם <strong>השניים</strong> לשחק, בדרך כלל שחקו <strong>נמוך</strong>: שמרו את הקלפים הגבוהים כדי לתפוס את ההונורים של הכרוז,
       ותנו לשותף, שמשחק אחרון, לטפל בלקיחה. <button class="finesse-link" type="button" data-finesse="second">לחצו לראות את החלוקות</button>.</p>
       <div class="deal-example" data-deal="def-second"></div>
       <h3 data-key="third">יד שלישית גבוה</h3>
