@@ -2028,7 +2028,7 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="def-lead-auction"></div>
       <h3 data-key="second">יד שנייה נמוך</h3>
-      <p>כשהכרוז מוביל קלף קטן לעבר הדומם (או הדומם לעבר הכרוז), ואתם <strong>השניים</strong> לשחק, בדרך כלל שחקו <strong>נמוך</strong>: שמרו את הקלפים הגבוהים כדי לתפוס את ההונורים של הכרוז,
+      <p>כשהכרוז מוביל קלף קטן לעבר הדומם (או הדומם לעבר הכרוז), ואתם <strong>השניים</strong> לשחק, בדרך כלל שחקו <strong>נמוך</strong>: שמרו את הקלפים הגבוהים כדי ללכוד את ההונורים של הכרוז,
       ותנו לשותף, שמשחק אחרון, לטפל בלקיחה. <button class="finesse-link" type="button" data-finesse="second">לחצו לראות את החלוקות</button>.</p>
       <div class="deal-example" data-deal="def-second"></div>
       <h3 data-key="third">יד שלישית גבוה</h3>
