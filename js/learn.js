@@ -313,7 +313,7 @@ const LESSONS_EN = [
           <p><strong>Decide between game and a part score.</strong> Bidding and making a game earns a much bigger bonus, so try to bid game when you have the strength for it.
           Otherwise settle for a part score, and stop at the lowest level you can: every part score earns the same bonus, so bidding higher only adds risk.</p>
           <p><strong>Choose trumps or no-trump.</strong> To play in a trump suit, your side should hold most of the trumps, more than the opponents.
-          You always have at least one suit with 7 cards between you, but you usually want an <strong>8-card fit</strong> before choosing it as trumps.</p>
+          You always have at least one suit with 7 cards between you, but you usually want at least an <strong>8-card fit</strong> before choosing it as trumps.</p>
           <p>That is why a major opening needs 5 cards: if partner has 3 cards in it, you already know about an 8-card fit early in the bidding.</p>
         </div>
       </details>
@@ -1454,7 +1454,7 @@ const LESSONS_HE = [
           <p><strong>להחליט בין משחק מלא לחוזה חלקי.</strong> הכרזה וביצוע של משחק מלא מזכים בבונוס גדול בהרבה, ולכן נסו להכריז משחק מלא כשיש לכם מספיק כוח.
           אחרת הסתפקו בחוזה חלקי, ועצרו ברמה הנמוכה ביותר שאפשר: כל חוזה חלקי מזכה באותו בונוס, ולכן הכרזה גבוהה יותר רק מוסיפה סיכון.</p>
           <p><strong>לבחור בין שליט לבין ללא שליט.</strong> כדי לשחק עם סדרת שליט, לצד שלכם צריכים להיות רוב קלפי השליט, יותר מאשר ליריבים.
-          תמיד יש לכם לפחות סדרה אחת עם 7 קלפים ביחד, אבל בדרך כלל רוצים <strong>התאמה של 8 קלפים</strong> לפני שבוחרים בה כשליט.</p>
+          תמיד יש לכם לפחות סדרה אחת עם 7 קלפים ביחד, אבל בדרך כלל רוצים <strong>התאמה של 8 קלפים לפחות</strong> לפני שבוחרים בה כשליט.</p>
           <p>לכן פתיחה בסדרת מייגור דורשת 5 קלפים: אם לשותף יש בה 3 קלפים, כבר בתחילת המכרז ידוע שיש התאמה של 8 קלפים.</p>
         </div>
       </details>
