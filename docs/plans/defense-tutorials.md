@@ -368,19 +368,19 @@ You lead your singleton ♣2. Partner wins and returns the ♣J for you to ruff:
 
 ### Discards (`discards`)
 
-You are **West**. Auction: S 1♣ – N 1♥ – S 2NT – N 3NT.
+You are **West**. Auction: S 1♣ – N 1NT – S 3NT.
 
 | | |
 |---|---|
-| North (dummy) | ♠ J 7 6  ♥ A 8 6 5  ♦ Q 5  ♣ 10 8 3 2 |
-| West | ♠ K Q 10 9  ♥ J 10 9 2  ♦ 10 9 8  ♣ 7 6 |
-| East | ♠ 8 4 2  ♥ 7 3  ♦ A K J 6 2  ♣ 9 5 4 |
-| South (declarer) | ♠ A 5 3  ♥ K Q 4  ♦ 7 4 3  ♣ A K Q J |
+| North (dummy) | ♠ 7 3 2  ♥ K 6 5  ♦ K 5 4  ♣ 6 5 4 3 |
+| West | ♠ Q J 10  ♥ 10 9 8  ♦ 10 9 8  ♣ A 9 8 7 |
+| East | ♠ 9 8 6 5  ♥ J 3 2  ♦ A Q J 7 6  ♣ 2 |
+| South (declarer) | ♠ A K 4  ♥ A Q 7 4  ♦ 3 2  ♣ K Q J 10 |
 
-Declarer runs four clubs. You must discard twice, holding ♠Q-10-9, ♥J-10-9-2 and ♦10-9-8.
+You lead the ♠Q; partner discourages with the ♠5. You hold up the ♣A twice, and on the second club partner discards the ♥2 (low: no hearts). You take the ♣A on the third round and must switch, holding the same ♥10-9-8 and ♦10-9-8.
 
-- **Right:** Throw spades or diamonds: keep all four hearts, so dummy's fourth heart never becomes a winner, and keep the ♠Q against dummy's ♠J. Declarer has eight tricks and must lose the lead to partner's diamonds.
-- **Wrong:** A heart (or the ♠Q): declarer's ninth trick appears. Nine tricks.
+- **Right:** A diamond: partner said no to spades and no to hearts, so diamonds. Partner lets the ♦10 hold so you can lead through dummy's ♦K again: five diamond tricks and the ♣A, down three.
+- **Wrong:** A heart or a spade: declarer takes the ♠A-K, four hearts and three clubs. Nine tricks.
 
 ### Counting declarer's points (`count-hcp`)
 

@@ -4386,41 +4386,45 @@ const DEAL_EXAMPLES = {
       },
     };
   },
-  // Defense: discards: keep your guard (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  // Defense: discards: partner's signals point to the switch (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
   'def-discards': () => {
     const s = defText;
     const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
-    const marks = {"WHJ": "potential", "WHT": "potential", "WH9": "potential", "WH2": "potential"};
+    const marks = {"WCA": "potential", "ES5": "danger", "EH2": "danger", "EH3": "danger"};
+    const pre = [
+      T(["WSQ", "NS2", "ES5", "SSA"], `You lead the ♠Q from ♠Q-J-10. Partner plays the ♠5, a low card: <strong>discouraging</strong>. Declarer wins the ♠A.`, `אתם מובילים את ה-♠Q מתוך ♠Q-J-10. השותף משחק את ה-♠5, קלף נמוך: <strong>לא רוצה</strong>. הכרוז זוכה ב-♠A.`),
+      T(["SCK", "WC7", "NC3", "EC2"], `Declarer needs the clubs and leads the ♣K. <strong>Hold up</strong> your ♣A: play low and watch partner's cards.`, `הכרוז צריך את הקלאבים ומוביל את ה-♣K. <strong>השהו</strong> את ה-♣A: שחקו נמוך ושימו לב לקלפים של השותף.`),
+      T(["SCQ", "WC8", "NC4", "EH2"], `The ♣Q: hold up again. Partner has no more clubs and <strong>discards the ♥2</strong>: a low card says "I don't want hearts".`, `ה-♣Q: השהו שוב. לשותף אין יותר קלאב והוא <strong>משליך את ה-♥2</strong>: קלף נמוך אומר "לא רוצה הארט".`),
+      T(["SCJ", "WCA", "NC5", "EH3"], `Now take the ♣A. Time to switch, and you hold ♥10-9-8 and ♦10-9-8: which suit? Partner said no to spades (the ♠5) and no to hearts (the ♥2), so it must be <strong>diamonds</strong>.`, `עכשיו קחו את ה-♣A. הגיע הזמן לעבור לסדרה אחרת, ויש לכם ♥10-9-8 ו-♦10-9-8: איזו? השותף אמר לא רוצה ספייד (ה-♠5) ולא רוצה הארט (ה-♥2), ולכן זה חייב להיות <strong>דיאמונד</strong>.`),
+    ];
     return {
-      hands: { N: { S: 'J76', H: 'A865', D: 'Q5', C: 'T832' }, W: { S: 'KQT9', H: 'JT92', D: 'T98', C: '76' }, E: { S: '842', H: '73', D: 'AKJ62', C: '954' }, S: { S: 'A53', H: 'KQ4', D: '743', C: 'AKQJ' } },
+      hands: { N: { S: '732', H: 'K65', D: 'K54', C: '6543' }, W: { S: 'QJT', H: 'T98', D: 'T98', C: 'A987' }, E: { S: '9865', H: 'J32', D: 'AQJ76', C: '2' }, S: { S: 'AK4', H: 'AQ74', D: '32', C: 'KQJT' } },
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
-      dealer: 2, auction: ["1C", "P", "1H", "P", "2N", "P", "3N", "P", "P", "P"], contract: '3N',
-      count: { seats: ["W"], suit: 'H', label: L(`Your hearts left`, `ההארט שנשארו לכם`) },
-      intro: s(L(`You are West, defending {{3N}}: you need <strong>5</strong> tricks. Declarer has eight tricks on top. Dummy has ♥A-8-6-5 and declarer ♥K-Q-4: if you keep your four hearts, dummy's fourth heart never wins.`, `אתם במערב, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. לכרוז יש שמונה לקיחות בטוחות. לדומם יש ♥A-8-6-5 ולכרוז ♥K-Q-4: אם תשמרו את ארבעת ההארט שלכם, ההארט הרביעי של הדומם לא יזכה.`)),
-      legend: [['potential', 'J', L(`keep these`, `שמרו את אלה`)]],
+      dealer: 2, auction: ["1C", "P", "1N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["W"], suit: 'C', label: L(`Your clubs left`, `הקלאבים שנשארו לכם`) },
+      intro: s(L(`You are West, defending {{3N}}: you need <strong>5</strong> tricks. You have the ♣A, and the same ♥10-9-8 and ♦10-9-8 in both red suits. When you get in, which one do you switch to? Watch partner's signals.`, `אתם במערב, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. יש לכם את ה-♣A, ואותם ♥10-9-8 ו-♦10-9-8 בשתי הסדרות האדומות. כשתזכו בלקיחה, לאיזו מהן תעברו? שימו לב לאיתותים של השותף.`)),
+      legend: [['potential', 'A', L(`your ♣A: wait with it`, `ה-♣A שלכם: חכו איתו`)], ['danger', '2', L(`partner's signals`, `האיתותים של השותף`)]],
       mark: (seat, suit, r) => marks[seat + suit + r],
-      startNote: s(L(`Press <strong>Next card</strong> to discard the right cards, or see what happens if you throw a heart.`, `לחצו על <strong>הקלף הבא</strong> כדי להשליך את הקלפים הנכונים, או ראו מה קורה אם משליכים הארט.`)),
+      startNote: s(L(`Press <strong>Next card</strong> to read partner's signals, or see what happens if you switch to a heart.`, `לחצו על <strong>הקלף הבא</strong> כדי לקרוא את האיתותים של השותף, או ראו מה קורה אם עוברים להארט.`)),
       tricks: [
-        T(["WSK", "NS6", "ES2", "SSA"], `You lead the ♠K. Declarer wins the ♠A.`, `אתם מובילים את ה-♠K. הכרוז זוכה ב-♠A.`),
-        T(["SCA", "WC6", "NC2", "EC4"], `Declarer runs the clubs: the ♣A...`, `הכרוז מריץ את הקלאבים: ה-♣A...`),
-        T(["SCK", "WC7", "NC3", "EC5"], `...the ♣K...`, `...ה-♣K...`),
-        T(["SCQ", "WDT", "NC8", "EC9"], `...the ♣Q. You have no clubs left: discard the ♦10. Keep all your hearts, and the ♠Q against dummy's ♠J.`, `...ה-♣Q. לא נשארו לכם קלאבים: השליכו את ה-♦10. שמרו את כל ההארט, ואת ה-♠Q מול ה-♠J של הדומם.`),
-        T(["SCJ", "WD8", "NCT", "ED2"], `On the ♣J, throw another diamond.`, `על ה-♣J, השליכו עוד דיאמונד.`),
-        T(["SS3", "WSQ", "NS7", "ES4"], `Declarer has only eight tricks and must give up the lead: your ♠Q wins, and a diamond to partner's ♦A-K-J brings the defense to five tricks: <strong>down one</strong>.`, `לכרוז יש רק שמונה לקיחות והוא חייב למסור את ההובלה: ה-♠Q שלכם זוכה, ודיאמונד ל-♦A-K-J של השותף מביא את ההגנה לחמש לקיחות: <strong>נפילה של לקיחה אחת</strong>.`),
+        ...pre,
+        T(["WDT", "ND4", "ED6", "SD2"], `Lead the ♦10 through dummy's ♦K. Partner plays low and lets it win, so that you can lead diamonds through dummy again.`, `הובילו את ה-♦10 דרך ה-♦K של הדומם. השותף משחק נמוך ונותן לו לזכות, כדי שתוכלו להוביל שוב דיאמונד דרך הדומם.`),
+        T(["WD9", "ND5", "EDJ", "SD3"], `The ♦9: partner's ♦J wins...`, `ה-♦9: ה-♦J של השותף זוכה...`),
+        T(["EDA", "SS4", "WD8", "NDK"], `...the ♦A brings down dummy's ♦K...`, `...ה-♦A מפיל את ה-♦K של הדומם...`),
+        T(["EDQ", "SCT", "WC9", "NC6"], `...the ♦Q...`, `...ה-♦Q...`),
+        T(["ED7", "SH4", "WST", "NH5"], `...and the ♦7: six tricks, <strong>down three</strong>.`, `...וה-♦7: שש לקיחות, <strong>נפילה של שלוש לקיחות</strong>.`),
       ],
       alt: {
-        button: s(L(`What if you throw a heart?`, `ומה אם משליכים הארט?`)),
-        startNote: s(L(`This time your first discard is a heart. Press <strong>Next card</strong>.`, `הפעם ההשלכה הראשונה שלכם היא הארט. לחצו על <strong>הקלף הבא</strong>.`)),
+        button: s(L(`What if you switch to a heart?`, `ומה אם עוברים להארט?`)),
+        startNote: s(L(`This time you switch to a heart after taking the ♣A. Press <strong>Next card</strong>.`, `הפעם אתם עוברים להארט אחרי שאתם לוקחים את ה-♣A. לחצו על <strong>הקלף הבא</strong>.`)),
         tricks: [
-          T(["WSK", "NS6", "ES2", "SSA"], `You lead the ♠K. Declarer wins the ♠A.`, `אתם מובילים את ה-♠K. הכרוז זוכה ב-♠A.`),
-          T(["SCA", "WC6", "NC2", "EC4"], `Declarer runs the clubs: the ♣A...`, `הכרוז מריץ את הקלאבים: ה-♣A...`),
-          T(["SCK", "WC7", "NC3", "EC5"], `...the ♣K...`, `...ה-♣K...`),
-          T(["SCQ", "WH2", "NC8", "EC9"], `...the ♣Q, and you discard the ♥2.`, `...ה-♣Q, ואתם משליכים את ה-♥2.`),
-          T(["SCJ", "WD8", "NCT", "ED2"], `On the ♣J you throw a diamond.`, `על ה-♣J אתם משליכים דיאמונד.`),
-          T(["SHQ", "WH9", "NH5", "EH3"], `Now declarer plays hearts: the ♥Q...`, `עכשיו הכרוז משחק הארט: ה-♥Q...`),
-          T(["SHK", "WHT", "NH6", "EH7"], `...the ♥K...`, `...ה-♥K...`),
-          T(["SH4", "WHJ", "NHA", "ES4"], `...the ♥A...`, `...ה-♥A...`),
-          T(["NH8", "ED6", "SD3", "WS9"], `...and dummy's ♥8 wins: you have no heart left. That's declarer's <strong>ninth trick</strong>.`, `...וה-♥8 של הדומם זוכה: לא נשאר לכם הארט. זו הלקיחה ה<strong>תשיעית</strong> של הכרוז.`),
+          ...pre,
+          T(["WHT", "NH5", "EHJ", "SHA"], `You switch to the ♥10, the suit partner said no to. Declarer wins the ♥A.`, `אתם עוברים ל-♥10, הסדרה שהשותף אמר עליה לא רוצה. הכרוז זוכה ב-♥A.`),
+          T(["SSK", "WSJ", "NS3", "ES6"], `The ♠K...`, `ה-♠K...`),
+          T(["SH4", "WH8", "NHK", "ES8"], `...the ♥K...`, `...ה-♥K...`),
+          T(["NH6", "ES9", "SHQ", "WH9"], `...the ♥Q...`, `...ה-♥Q...`),
+          T(["SH7", "WD8", "NC6", "ED6"], `...the ♥7, the fourth heart...`, `...ה-♥7, ההארט הרביעי...`),
+          T(["SCT", "WC9", "NS7", "EDJ"], `...and the ♣10: <strong>nine tricks</strong>, {{3N}} made. Partner's ♦A-Q-J never won a trick. Partner said no to spades and no to hearts: that means diamonds.`, `...וה-♣10: <strong>תשע לקיחות</strong>, {{3N}} בוצע. ה-♦A-Q-J של השותף לא זכו בלקיחה. השותף אמר לא רוצה ספייד ולא רוצה הארט: זה אומר דיאמונד.`),
         ],
       },
     };
