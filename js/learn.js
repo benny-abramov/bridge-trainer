@@ -956,12 +956,23 @@ const LESSONS_EN = [
   },
   {
     title: 'Defense',
+    parts: true, // shown one part at a time, like Declarer play
     body: `
-      <p>When the other side wins the auction, you and partner are the <strong>defenders</strong>.
-      To defeat a contract of, say, 4${S}, declarer needs 10 tricks, so you need <strong>4</strong>.</p>
-      <h3>The opening lead</h3>
+      <p>When the other side wins the auction, you and partner are the <strong>defenders</strong>. You need the tricks declarer can't afford to lose:
+      against ${B('4S')} declarer needs 10, so you need <strong>4</strong>; against ${B('3N')} you need <strong>5</strong>.</p>
+      <p><strong>Make a plan when dummy comes down</strong>, just as declarer does:</p>
+      <ol>
+        <li><strong>How many tricks do we need?</strong></li>
+        <li><strong>Where can they come from?</strong> Count your sure winners, then look for the rest: a long suit to set up, a ruff, an honor sitting over one of declarer's.</li>
+        <li><strong>Attack or wait?</strong> If dummy has a long suit that will take care of declarer's losers, take your tricks now. If dummy has nothing to offer, defend safely and let declarer go wrong.</li>
+      </ol>
+      <p><strong>Count the points.</strong> The deck has 40 HCP. Add yours and dummy's, take away what the auction showed for declarer, and you know about how many partner has.
+      And count declarer's hand as the cards fall, the way declarer counts yours.</p>
+      <p>Declarer sees both of the partnership's hands; you see only yours and dummy. <strong>Signals</strong> are how you and partner tell each other what you hold.</p>
+      <div class="deal-example" data-deal="def-overview"></div>
+      <h3 data-key="lead-nt">Leading against no-trump</h3>
       <p>The player on declarer's left leads before dummy is shown, so it's the one card you choose without seeing dummy. Pick the suit first, then the card.</p>
-      <p><strong>Against no-trump</strong>, set up your long suit. A suit with a sequence comes first:</p>
+      <p><strong>Against no-trump</strong>, set up your long suit, even if you have to give up a trick or two first: once its high cards are gone, your small cards win. A suit with a sequence comes first:</p>
       <table class="tbl">
         <tr><th>Holding</th><th>Lead</th></tr>
         <tr><td>Three touching honors: <span class="holding"><strong>K</strong>-Q-J</span>, <span class="holding"><strong>Q</strong>-J-10</span>, <span class="holding"><strong>J</strong>-10-9</span></td><td>The top one</td></tr>
@@ -970,7 +981,10 @@ const LESSONS_EN = [
         <tr><td>Interior sequence: <span class="holding">K-<strong>10</strong>-9</span>, <span class="holding">Q-<strong>10</strong>-9</span></td><td>The <strong>10</strong></td></tr>
         <tr><td>No sequence: your longest, strongest suit, <span class="holding">K-J-7-<strong>4</strong>-2</span></td><td>Fourth best: <strong>4</strong></td></tr>
       </table>
-      <p><strong>Against a suit contract</strong>, take your tricks quickly and look for ruffs. In order of preference:</p>
+      <p>Keep an <strong>entry</strong> (an ace or king in another suit) so you can get back to the long suit once it is set up.</p>
+      <div class="deal-example" data-deal="def-lead-nt"></div>
+      <h3 data-key="lead-suit">Leading against a suit contract</h3>
+      <p><strong>Against a suit contract</strong>, length matters less, because declarer can ruff your long suit. Take your tricks quickly and look for ruffs. In order of preference:</p>
       <table class="tbl">
         <tr><th>Holding</th><th>Lead</th></tr>
         <tr><td><strong>A</strong>-K-x</td><td>The <strong>A</strong></td></tr>
@@ -983,15 +997,75 @@ const LESSONS_EN = [
       </table>
       <p><strong>Avoid</strong> leading low from a suit headed by the ace against a suit contract, because declarer may win a cheap king and then ruff your ace. Also avoid leading from a doubleton honor such as K-x.
       When every lead looks dangerous, a small trump is often safe.</p>
-      <h3>During the play</h3>
-      <p>Tap a rule to see an example.</p>
+      <div class="deal-example" data-deal="def-lead-suit"></div>
+      <h3 data-key="lead-auction">Listening to the auction</h3>
+      <p>The auction tells you a lot about the hands you can't see. Use it before you choose the lead:</p>
       <ul>
-        <li><button class="finesse-link" type="button" data-finesse="second">Second hand low</button>: when declarer leads toward an honor, play low and save your high cards for capturing theirs.</li>
-        <li><button class="finesse-link" type="button" data-finesse="third">Third hand high</button>: when partner leads, play your highest card (or the cheaper of touching cards) to win the trick or push out declarer's.</li>
-        <li><button class="finesse-link" type="button" data-finesse="cover">Cover an honor with an honor</button>: if declarer leads a queen, cover it with your king. They may have to spend their ace to win it, which can promote a lower card of yours or partner's.</li>
-        <li><button class="finesse-link" type="button" data-finesse="return">Return partner's suit</button> when you win a trick, unless you have something clearly better.</li>
+        <li><strong>Partner bid a suit?</strong> Lead it, usually even ahead of your own suit: partner has length and strength there.</li>
+        <li><strong>The opponents bid three suits?</strong> The fourth, unbid suit is often the best lead.</li>
+        <li><strong>${B('1N')} – ${B('3N')}?</strong> Nobody showed a long suit: lead your own long suit.</li>
+        <li><strong>Declarer bid two suits and dummy supported the second?</strong> Dummy is probably short in declarer's first suit, ready to ruff losers there: lead a trump to cut down the ruffs.</li>
+        <li><strong>Don't lead declarer's second suit</strong>: declarer wants to set it up.</li>
+        <li><strong>Partner doubled an artificial bid</strong> (such as Stayman or a transfer)? That double asks you to lead the suit.</li>
       </ul>
-      <p>Many partnerships also <em>signal</em>: playing a high spot card encourages partner to continue a suit, and a low one discourages.</p>`,
+      <div class="deal-example" data-deal="def-lead-auction"></div>
+      <h3 data-key="second">Second hand low</h3>
+      <p>When declarer leads a small card toward dummy (or dummy toward declarer), you play <strong>second</strong>. Usually play <strong>low</strong>: save your high cards for capturing declarer's honors,
+      and let partner, who plays last, take care of the trick. <button class="finesse-link" type="button" data-finesse="second">Tap for the layouts</button>.</p>
+      <div class="deal-example" data-deal="def-second"></div>
+      <h3 data-key="third">Third hand high</h3>
+      <p>When partner leads and dummy plays low, you play <strong>third</strong>: play your <strong>highest</strong> card (or the cheaper of touching cards, the Q from Q-J) to win the trick or push out declarer's. <button class="finesse-link" type="button" data-finesse="third">Tap for the layouts</button>.</p>
+      <p><strong>The Rule of 11:</strong> when partner leads fourth best, take the card's number away from 11. The answer is how many higher cards are in the other three hands. Take away the ones you see in dummy and in your hand, and you know how many declarer has.</p>
+      <p>When you win a trick, <button class="finesse-link" type="button" data-finesse="return">return partner's suit</button> unless you have something clearly better.</p>
+      <div class="deal-example" data-deal="def-third"></div>
+      <h3 data-key="cover">Covering an honor</h3>
+      <p>If declarer leads an honor (say the queen) and you hold a higher one, <strong>cover it</strong>: declarer has to spend a second honor to win the trick, and that can promote a lower card of yours or partner's. <button class="finesse-link" type="button" data-finesse="cover">Tap for the layouts</button>.</p>
+      <p>Don't cover when declarer leads from <strong>touching honors</strong> (Q-J-10): you can't promote anything yet. Cover the last of them instead.</p>
+      <div class="deal-example" data-deal="def-cover"></div>
+      <h3 data-key="def-holdup">Holding up as a defender</h3>
+      <p>Defenders can hold up too. When dummy has a long suit and <strong>no other entry</strong>, don't take your ace at once: wait until declarer has no card of the suit left to reach dummy with.
+      Then dummy's winners are stranded.</p>
+      <div class="deal-example" data-deal="def-holdup"></div>
+      <h3 data-key="unblock">Unblocking</h3>
+      <p>When partner leads a long suit and you have a <strong>short honor</strong> in it (A-x, K-x), it can block the suit: you win a trick in it and have none left to lead back.
+      <strong>Unblock</strong>: play the honor early, even overtaking partner's card, and return the suit while partner can still run it.</p>
+      <div class="deal-example" data-deal="def-unblock"></div>
+      <h3 data-key="attitude">Attitude signals</h3>
+      <p>When partner leads a suit and you can't win the trick, the card you play tells partner whether you like it. <strong>A high spot card encourages</strong> (continue the suit); <strong>a low one discourages</strong> (switch).</p>
+      <p>With touching honors, play the top of them when you can't win: the K from K-Q tells partner you have the queen too.</p>
+      <div class="deal-example" data-deal="def-attitude"></div>
+      <h3 data-key="count">Count signals</h3>
+      <p>When declarer plays a suit, you can tell partner how many cards you hold in it: <strong>high then low shows an even number</strong> (two or four), <strong>low then high an odd number</strong> (three).</p>
+      <p>The main use: dummy has a long suit and no other entry, and partner has to choose when to take the ace. Your count tells partner how many cards declarer started with.</p>
+      <div class="deal-example" data-deal="def-count"></div>
+      <h3 data-key="preference">Suit-preference signals</h3>
+      <p>Sometimes the card you play is clearly not about the suit itself: for example, when you lead a card for partner to ruff. Then its size points to one of the other two suits (not trumps):
+      <strong>a high card asks for the higher suit, a low card for the lower one</strong>.</p>
+      <div class="deal-example" data-deal="def-preference"></div>
+      <h3 data-key="discards">Discards</h3>
+      <p>When you can't follow suit, your discard is a signal too: throw a high card in a suit you like, or low cards from suits you don't need.</p>
+      <p>But first, <strong>keep the cards that matter</strong>: as many cards as dummy (or declarer) has in a long suit, and your guards on declarer's honors. Throwing one of them can give declarer the trick that makes the contract.</p>
+      <div class="deal-example" data-deal="def-discards"></div>
+      <h3 data-key="count-hcp">Counting declarer's points</h3>
+      <p>The auction gives declarer a range: a ${B('1N')} opener has 15–17, a player who passed at first has at most 11. As declarer plays honors, add them up.
+      When declarer has shown almost everything the auction allows, the missing honors must be with partner, and you can play for them.</p>
+      <div class="deal-example" data-deal="def-count-hcp"></div>
+      <h3 data-key="count-tricks">Active or passive defense</h3>
+      <p>Count the tricks your side can take, and where declarer's will come from.</p>
+      <ul>
+        <li><strong>Attack</strong> when dummy has a long suit or ruffs that will take care of declarer's losers: take or set up your tricks now.</li>
+        <li><strong>Wait</strong> when dummy is flat and declarer has no way to get rid of losers: don't lead away from honors or open new suits. Exit safely (often with a trump) and let declarer lead those suits.</li>
+      </ul>
+      <div class="deal-example" data-deal="def-count-tricks"></div>
+      <h3 data-key="def-trumps">Defending against trump contracts</h3>
+      <ul>
+        <li><strong>Ruffs:</strong> lead a singleton, or give partner a ruff, before declarer draws trumps.</li>
+        <li><strong>Trump promotion (uppercut):</strong> ruff with a high trump, even when declarer can overruff, to promote partner's trump.</li>
+        <li><strong>Force declarer:</strong> with four or more trumps, keep leading your long suit so declarer has to ruff and runs out of trumps.</li>
+        <li><strong>Don't give a ruff and discard</strong>: leading a suit both declarer and dummy are out of lets declarer ruff in one hand and throw a loser from the other.</li>
+      </ul>
+      <div class="deal-example" data-deal="def-trumps"></div>
+`,
     tryIt: 'defense',
   },
   {
@@ -1871,12 +1945,23 @@ const LESSONS_HE = [
   },
   {
     title: 'הגנה',
+    parts: true,
     body: `
-      <p>כשהצד השני זוכה במכרז, אתם והשותף הם <strong>המגינים</strong>.
-      כדי להפיל חוזה של, נניח, ${B('4S')}, הכרוז צריך 10 לקיחות, ולכן אתם צריכים <strong>4</strong>.</p>
-      <h3>הובלת הפתיחה</h3>
+      <p>כשהצד השני זוכה במכרז, אתם והשותף הם <strong>המגינים</strong>. אתם צריכים את הלקיחות שהכרוז לא יכול להרשות לעצמו להפסיד:
+      נגד ${B('4S')} הכרוז צריך 10, ולכן אתם צריכים <strong>4</strong>; נגד ${B('3N')} אתם צריכים <strong>5</strong>.</p>
+      <p><strong>תכננו כשהדומם נחשף</strong>, בדיוק כמו הכרוז:</p>
+      <ol>
+        <li><strong>כמה לקיחות אנחנו צריכים?</strong></li>
+        <li><strong>מאיפה הן יבואו?</strong> ספרו את הזוכים הבטוחים שלכם, ואז חפשו את השאר: סדרה ארוכה לפתח, חיתוך, הונור שיושב מעל הונור של הכרוז.</li>
+        <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שתקבל את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות ותנו לכרוז לטעות.</li>
+      </ol>
+      <p><strong>ספרו נקודות.</strong> בחפיסה יש 40 נק'. חברו את שלכם ושל הדומם, הורידו את מה שהמכרז הראה אצל הכרוז, ותדעו בערך כמה יש לשותף.
+      וספרו את היד של הכרוז כשהקלפים נופלים, כמו שהכרוז סופר את שלכם.</p>
+      <p>הכרוז רואה את שתי הידיים של הצד שלו; אתם רואים רק את שלכם ואת הדומם. <strong>איתותים</strong> הם הדרך שבה אתם והשותף מספרים זה לזה מה יש לכם.</p>
+      <div class="deal-example" data-deal="def-overview"></div>
+      <h3 data-key="lead-nt">הובלה נגד ללא שליט</h3>
       <p>השחקן משמאל לכרוז מוביל לפני שהדומם נחשף, כך שזה הקלף היחיד שבוחרים בלי לראות את הדומם. בחרו קודם את הסדרה, ואז את הקלף.</p>
-      <p><strong>נגד ללא שליט</strong>, פתחו את הסדרה הארוכה שלכם. סדרה עם רצף קודמת:</p>
+      <p><strong>נגד ללא שליט</strong>, פתחו את הסדרה הארוכה שלכם, גם אם צריך למסור קודם לקיחה או שתיים: כשהקלפים הגבוהים בה יוצאים, הקלפים הקטנים שלכם זוכים. סדרה עם רצף קודמת:</p>
       <table class="tbl">
         <tr><th>החזקה</th><th>הובלה</th></tr>
         <tr><td>שלושה הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-J</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-10</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-9</bdi></td><td>העליון</td></tr>
@@ -1885,7 +1970,10 @@ const LESSONS_HE = [
         <tr><td>רצף פנימי: <bdi dir="ltr" class="holding">K-<strong>10</strong>-9</bdi>, <bdi dir="ltr" class="holding">Q-<strong>10</strong>-9</bdi></td><td>ה-<strong>10</strong></td></tr>
         <tr><td>בלי רצף: הסדרה הארוכה והחזקה ביותר, <bdi dir="ltr" class="holding">K-J-7-<strong>4</strong>-2</bdi></td><td>הרביעי מלמעלה: <strong>4</strong></td></tr>
       </table>
-      <p><strong>נגד חוזה בשליט</strong>, קחו את הלקיחות שלכם מהר וחפשו חיתוכים. לפי סדר עדיפות:</p>
+      <p>שמרו <strong>כניסה</strong> (אס או מלך בסדרה אחרת) כדי לחזור לסדרה הארוכה כשהיא מפותחת.</p>
+      <div class="deal-example" data-deal="def-lead-nt"></div>
+      <h3 data-key="lead-suit">הובלה נגד חוזה בשליט</h3>
+      <p><strong>נגד חוזה בשליט</strong> האורך חשוב פחות, כי הכרוז יכול לחתוך את הסדרה הארוכה שלכם. קחו את הלקיחות שלכם מהר וחפשו חיתוכים. לפי סדר עדיפות:</p>
       <table class="tbl">
         <tr><th>החזקה</th><th>הובלה</th></tr>
         <tr><td><bdi dir="ltr" class="holding"><strong>A</strong>-K-x</bdi></td><td>ה-<strong>A</strong></td></tr>
@@ -1898,15 +1986,75 @@ const LESSONS_HE = [
       </table>
       <p><strong>הימנעו</strong> מהובלה נמוכה מסדרה שבראשה אס נגד חוזה בשליט: הכרוז עשוי לזכות במלך בזול ואחר כך לחתוך את האס שלכם. הימנעו גם מהובלה מדאבלטון עם הונור, כמו K-x.
       כשכל הובלה נראית מסוכנת, שליט קטן הוא לעיתים קרובות הובלה בטוחה.</p>
-      <h3>במהלך המשחק</h3>
-      <p>לחצו על כלל כדי לראות דוגמה.</p>
+      <div class="deal-example" data-deal="def-lead-suit"></div>
+      <h3 data-key="lead-auction">הקשבה למכרז</h3>
+      <p>המכרז מספר הרבה על הידיים שאתם לא רואים. השתמשו בו לפני שאתם בוחרים הובלה:</p>
       <ul>
-        <li><button class="finesse-link" type="button" data-finesse="second">יד שנייה נמוך</button>: כשהכרוז מוביל לעבר הונור, שחקו נמוך ושמרו את הקלפים הגבוהים כדי לתפוס את שלו.</li>
-        <li><button class="finesse-link" type="button" data-finesse="third">יד שלישית גבוה</button>: כשהשותף מוביל, שחקו את הקלף הגבוה שלכם (או הזול מבין קלפים צמודים) כדי לזכות בלקיחה או להוציא את הקלף של הכרוז.</li>
-        <li><button class="finesse-link" type="button" data-finesse="cover">כסו הונור בהונור</button>: אם הכרוז מוביל מלכה, כסו אותה במלך. ייתכן שהוא יצטרך להוציא את האס כדי לזכות, וזה עשוי לקדם קלף נמוך יותר שלכם או של השותף.</li>
-        <li><button class="finesse-link" type="button" data-finesse="return">החזירו את הסדרה של השותף</button> כשאתם זוכים בלקיחה, אלא אם יש לכם משהו טוב יותר בבירור.</li>
+        <li><strong>השותף הכריז סדרה?</strong> הובילו אותה, בדרך כלל אפילו לפני הסדרה שלכם: לשותף יש בה אורך וכוח.</li>
+        <li><strong>היריבים הכריזו שלוש סדרות?</strong> הסדרה הרביעית, שלא הוכרזה, היא לעיתים קרובות ההובלה הטובה ביותר.</li>
+        <li><strong>${B('1N')} – ${B('3N')}?</strong> אף אחד לא הראה סדרה ארוכה: הובילו את הסדרה הארוכה שלכם.</li>
+        <li><strong>הכרוז הכריז שתי סדרות והדומם תמך בשנייה?</strong> לדומם כנראה מעט קלפים בסדרה הראשונה של הכרוז, והוא מוכן לחתוך בה מפסידים: הובילו שליט כדי לצמצם את החיתוכים.</li>
+        <li><strong>אל תובילו את הסדרה השנייה של הכרוז</strong>: הכרוז רוצה לפתח אותה.</li>
+        <li><strong>השותף הכפיל הכרזה מלאכותית</strong> (כמו סטיימן או טרנספר)? הכפל הזה מבקש שתובילו את הסדרה.</li>
       </ul>
-      <p>זוגות רבים גם <em>מאותתים</em>: קלף גבוה מעודד את השותף להמשיך בסדרה, וקלף נמוך מבקש ממנו לא להמשיך.</p>`,
+      <div class="deal-example" data-deal="def-lead-auction"></div>
+      <h3 data-key="second">יד שנייה נמוך</h3>
+      <p>כשהכרוז מוביל קלף קטן לעבר הדומם (או הדומם לעבר הכרוז), אתם משחקים <strong>שניים</strong>. בדרך כלל שחקו <strong>נמוך</strong>: שמרו את הקלפים הגבוהים כדי לתפוס את ההונורים של הכרוז,
+      ותנו לשותף, שמשחק אחרון, לטפל בלקיחה. <button class="finesse-link" type="button" data-finesse="second">לחצו לראות את החלוקות</button>.</p>
+      <div class="deal-example" data-deal="def-second"></div>
+      <h3 data-key="third">יד שלישית גבוה</h3>
+      <p>כשהשותף מוביל והדומם משחק נמוך, אתם משחקים <strong>שלישיים</strong>: שחקו את הקלף <strong>הגבוה</strong> שלכם (או הזול מבין קלפים צמודים, ה-Q מתוך Q-J) כדי לזכות בלקיחה או להוציא את הקלף של הכרוז. <button class="finesse-link" type="button" data-finesse="third">לחצו לראות את החלוקות</button>.</p>
+      <p><strong>כלל ה-11:</strong> כשהשותף מוביל את הרביעי מלמעלה, הורידו את המספר של הקלף מ-11. התוצאה היא כמה קלפים גבוהים ממנו יש בשלוש הידיים האחרות. הורידו את אלה שאתם רואים בדומם וביד שלכם, ותדעו כמה יש לכרוז.</p>
+      <p>כשאתם זוכים בלקיחה, <button class="finesse-link" type="button" data-finesse="return">החזירו את הסדרה של השותף</button>, אלא אם יש לכם משהו טוב יותר בבירור.</p>
+      <div class="deal-example" data-deal="def-third"></div>
+      <h3 data-key="cover">כיסוי הונור בהונור</h3>
+      <p>אם הכרוז מוביל הונור (נניח מלכה) ויש לכם הונור גבוה ממנו, <strong>כסו אותו</strong>: הכרוז צריך להוציא הונור שני כדי לזכות בלקיחה, וזה עשוי לקדם קלף נמוך יותר שלכם או של השותף. <button class="finesse-link" type="button" data-finesse="cover">לחצו לראות את החלוקות</button>.</p>
+      <p>אל תכסו כשהכרוז מוביל מתוך <strong>הונורים צמודים</strong> (Q-J-10): עדיין אין מה לקדם. כסו את האחרון שבהם.</p>
+      <div class="deal-example" data-deal="def-cover"></div>
+      <h3 data-key="def-holdup">השהיה של המגינים</h3>
+      <p>גם המגינים יכולים להשהות. כשלדומם יש סדרה ארוכה ו<strong>אין לו כניסה אחרת</strong>, אל תיקחו את האס מיד: חכו עד שלכרוז לא נשאר קלף בסדרה כדי להגיע לדומם.
+      אז הזוכים של הדומם תקועים.</p>
+      <div class="deal-example" data-deal="def-holdup"></div>
+      <h3 data-key="unblock">שחרור חסימה</h3>
+      <p>כשהשותף מוביל סדרה ארוכה ויש לכם בה <strong>הונור קצר</strong> (A-x, K-x), הוא עלול לחסום את הסדרה: אתם זוכים בה בלקיחה ולא נשאר לכם קלף להחזיר.
+      <strong>שחררו את החסימה</strong>: שחקו את ההונור מוקדם, אפילו מעל הקלף של השותף, והחזירו את הסדרה כל עוד השותף יכול להריץ אותה.</p>
+      <div class="deal-example" data-deal="def-unblock"></div>
+      <h3 data-key="attitude">איתות עידוד</h3>
+      <p>כשהשותף מוביל סדרה ואתם לא יכולים לזכות בלקיחה, הקלף שאתם משחקים אומר לשותף אם אתם אוהבים אותה. <strong>קלף גבוה מעודד</strong> (המשיכו בסדרה); <strong>קלף נמוך מייאש</strong> (עברו לסדרה אחרת).</p>
+      <p>עם הונורים צמודים, שחקו את העליון שבהם כשאתם לא יכולים לזכות: ה-K מתוך K-Q אומר לשותף שיש לכם גם את המלכה.</p>
+      <div class="deal-example" data-deal="def-attitude"></div>
+      <h3 data-key="count">איתות ספירה</h3>
+      <p>כשהכרוז משחק סדרה, אפשר לספר לשותף כמה קלפים יש לכם בה: <strong>גבוה ואחר כך נמוך מראה מספר זוגי</strong> (שניים או ארבעה), <strong>נמוך ואחר כך גבוה מספר אי-זוגי</strong> (שלושה).</p>
+      <p>השימוש העיקרי: לדומם יש סדרה ארוכה בלי כניסה אחרת, והשותף צריך לבחור מתי לקחת את האס. הספירה שלכם אומרת לשותף כמה קלפים היו לכרוז.</p>
+      <div class="deal-example" data-deal="def-count"></div>
+      <h3 data-key="preference">איתות העדפת סדרה</h3>
+      <p>לפעמים ברור שהקלף שאתם משחקים לא קשור לסדרה עצמה: למשל, כשאתם מובילים קלף שהשותף יחתוך. אז הגודל שלו מצביע על אחת משתי הסדרות האחרות (לא השליט):
+      <strong>קלף גבוה מבקש את הסדרה הגבוהה, קלף נמוך את הנמוכה</strong>.</p>
+      <div class="deal-example" data-deal="def-preference"></div>
+      <h3 data-key="discards">השלכות</h3>
+      <p>כשאין לכם קלף בסדרה, גם ההשלכה היא איתות: השליכו קלף גבוה בסדרה שאתם אוהבים, או קלפים נמוכים מסדרות שאתם לא צריכים.</p>
+      <p>אבל קודם כול, <strong>שמרו את הקלפים החשובים</strong>: כמה קלפים כמו שיש לדומם (או לכרוז) בסדרה ארוכה, ואת השומרים על ההונורים של הכרוז. השלכה של אחד מהם עלולה לתת לכרוז את הלקיחה שמבצעת את החוזה.</p>
+      <div class="deal-example" data-deal="def-discards"></div>
+      <h3 data-key="count-hcp">ספירת הנקודות של הכרוז</h3>
+      <p>המכרז נותן לכרוז טווח: פותח ${B('1N')} מחזיק 15-17 נק', ושחקן שעבר בהתחלה מחזיק לכל היותר 11. כשהכרוז משחק הונורים, חברו אותם.
+      כשהכרוז כבר הראה כמעט את כל מה שהמכרז מאפשר, ההונורים החסרים חייבים להיות אצל השותף, ואפשר לשחק בהתאם.</p>
+      <div class="deal-example" data-deal="def-count-hcp"></div>
+      <h3 data-key="count-tricks">הגנה פעילה או סבילה</h3>
+      <p>ספרו את הלקיחות שהצד שלכם יכול לקחת, ומאיפה יבואו הלקיחות של הכרוז.</p>
+      <ul>
+        <li><strong>תקפו</strong> כשלדומם יש סדרה ארוכה או חיתוכים שיטפלו במפסידים של הכרוז: קחו או פתחו את הלקיחות שלכם עכשיו.</li>
+        <li><strong>חכו</strong> כשהדומם שטוח ולכרוז אין דרך להיפטר ממפסידים: אל תובילו מתחת להונורים ואל תפתחו סדרות חדשות. צאו בבטחה (לעיתים קרובות בשליט) ותנו לכרוז להוביל את הסדרות האלה.</li>
+      </ul>
+      <div class="deal-example" data-deal="def-count-tricks"></div>
+      <h3 data-key="def-trumps">הגנה נגד חוזה בשליט</h3>
+      <ul>
+        <li><strong>חיתוכים:</strong> הובילו סינגלטון, או תנו לשותף חיתוך, לפני שהכרוז מוציא שליטים.</li>
+        <li><strong>קידום שליט:</strong> חתכו בשליט גבוה, גם כשהכרוז יכול לחתוך מעליכם, כדי לקדם את השליט של השותף.</li>
+        <li><strong>הכריחו את הכרוז לחתוך:</strong> עם ארבעה שליטים ומעלה, המשיכו להוביל את הסדרה הארוכה שלכם כך שהכרוז יצטרך לחתוך ושליטיו ייגמרו.</li>
+        <li><strong>אל תתנו חיתוך והשלכה</strong>: הובלה של סדרה שאין לכרוז ולדומם מאפשרת לכרוז לחתוך ביד אחת ולהשליך מפסיד מהשנייה.</li>
+      </ul>
+      <div class="deal-example" data-deal="def-trumps"></div>
+`,
     tryIt: 'defense',
   },
   {
@@ -3777,8 +3925,560 @@ function wireBidToggle(box) {
 
 const SEAT_LABELS = () => ({ N: L('North (dummy)', 'צפון (דומם)'), W: L('West', 'מערב'), E: L('East', 'מזרח'), S: L('South (you)', 'דרום (אתם)') });
 
+// The Defense examples' text: suit symbols colored, and {{4S}} replaced by the bid.
+function defText(t) {
+  return t.split(/\{\{(\w+)\}\}/).map((part, i) => (i % 2 ? bidHtml(part) : colorSuits(part))).join('');
+}
+
 // The example deals, by the class of their placeholder in a lesson (<div class="deal-example ..."></div>).
 const DEAL_EXAMPLES = {
+  // Defense: overview: cash out (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-overview': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WDJ": "potential", "NCA": "danger", "NCK": "danger", "NCQ": "danger", "NCJ": "danger", "NC2": "danger"};
+    return {
+      hands: { N: { S: 'QT4', H: '863', D: 'K5', C: 'AKQJ2' }, W: { S: '73', H: 'AKQT', D: 'JT96', C: '985' }, E: { S: '86', H: 'J952', D: 'AQ32', C: 'T74' }, S: { S: 'AKJ952', H: '74', D: '874', C: '63' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 0, auction: ["1C", "P", "1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["N"], suit: 'C', label: L(`Dummy's clubs left`, `קלאבים שנשארו לדומם`) },
+      intro: s(L(`You are West, defending {{4S}}: declarer needs 10 tricks, so you need <strong>4</strong>. You lead the ♥A from ♥A-K-Q-10. Dummy has five clubs, ready to take care of declarer's losers.`, `אתם במערב, מגינים נגד {{4S}}: הכרוז צריך 10 לקיחות, ולכן אתם צריכים <strong>4</strong>. אתם מובילים את ה-♥A מתוך ♥A-K-Q-10. לדומם יש חמישה קלאבים, מוכנים לקבל את המפסידים של הכרוז.`)),
+      legend: [['potential', 'J', L(`your switch`, `המעבר שלכם`)], ['danger', 'A', L(`dummy's long suit`, `הסדרה הארוכה של הדומם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you play a third heart.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם משחקים הארט שלישי.`)),
+      tricks: [
+        T(["WHA", "NH3", "EH2", "SH4"], `You lead the ♥A: it wins.`, `אתם מובילים את ה-♥A: הוא זוכה.`),
+        T(["WHK", "NH6", "EH5", "SH7"], `The ♥K wins too. <strong>Count:</strong> two tricks, so you need two more. Once trumps are drawn, declarer will throw losers on dummy's clubs, so the tricks must come now, and only diamonds can give them.`, `גם ה-♥K זוכה. <strong>ספרו:</strong> שתי לקיחות, ולכן חסרות עוד שתיים. אחרי הוצאת השליטים הכרוז ישליך מפסידים על הקלאבים של הדומם, ולכן הלקיחות צריכות לבוא עכשיו, ורק דיאמונד יכול לתת אותן.`),
+        T(["WDJ", "NDK", "EDA", "SD4"], `Switch to the ♦J, through dummy's ♦K. Partner wins the ♦A...`, `עברו ל-♦J, דרך ה-♦K של הדומם. השותף זוכה ב-♦A...`),
+        T(["EDQ", "SD7", "WD6", "ND5"], `...and cashes the ♦Q: four tricks, <strong>down one</strong>. Declarer takes the rest.`, `...ומממש את ה-♦Q: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>. הכרוז לוקח את השאר.`),
+      ],
+      alt: {
+        button: s(L(`What if you play a third heart?`, `ומה אם משחקים הארט שלישי?`)),
+        startNote: s(L(`This time you continue hearts. Press <strong>Next card</strong>.`, `הפעם אתם ממשיכים בהארט. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHA", "NH3", "EH2", "SH4"], `You lead the ♥A: it wins.`, `אתם מובילים את ה-♥A: הוא זוכה.`),
+          T(["WHK", "NH6", "EH5", "SH7"], `The ♥K wins too.`, `גם ה-♥K זוכה.`),
+          T(["WHQ", "NH8", "EH9", "SS2"], `You lead a third heart, and declarer ruffs.`, `אתם מובילים הארט שלישי, והכרוז חותך.`),
+          T(["SSA", "WS3", "NS4", "ES6"], `Declarer draws trumps: the ♠A...`, `הכרוז מוציא שליטים: ה-♠A...`),
+          T(["SSK", "WS7", "NST", "ES8"], `...and the ♠K. The defenders have none left.`, `...וה-♠K. למגינים לא נשארו שליטים.`),
+          T(["SC3", "WC5", "NCA", "EC4"], `Now the clubs: the ♣A...`, `עכשיו הקלאבים: ה-♣A...`),
+          T(["NCK", "EC7", "SC6", "WC8"], `...the ♣K...`, `...ה-♣K...`),
+          T(["NCQ", "ECT", "SD4", "WC9"], `...and on the ♣Q declarer throws a diamond. The ♣J and ♣2 take care of the other two: <strong>eleven tricks</strong>. Switch to diamonds while partner's ♦A-Q can still win.`, `...ועל ה-♣Q הכרוז משליך דיאמונד. ה-♣J וה-♣2 מטפלים בשניים האחרים: <strong>אחת עשרה לקיחות</strong>. עברו לדיאמונד כל עוד ה-♦A-Q של השותף עדיין יכולים לזכות.`),
+        ],
+      },
+    };
+  },
+  // Defense: lead-nt: lead your long suit (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-lead-nt': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WHK": "potential", "WHQ": "potential", "WHJ": "potential", "WHT": "potential", "WH9": "potential", "WDA": "entry"};
+    return {
+      hands: { N: { S: 'K74', H: '76', D: 'KQJT5', C: 'K83' }, W: { S: '963', H: 'KQJT9', D: 'A73', C: '96' }, E: { S: 'QT8', H: '852', D: '864', C: 'JT74' }, S: { S: 'AJ52', H: 'A43', D: '92', C: 'AQ52' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["1N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["W"], suit: 'H', label: L(`Your hearts left`, `ההארט שנשארו לכם`) },
+      intro: s(L(`You are West, on lead against {{3N}}: declarer needs 9 tricks, so you need <strong>5</strong>. You hold ♥K-Q-J-10-9 and the ♦A.`, `אתם במערב, מובילים נגד {{3N}}: הכרוז צריך 9 לקיחות, ולכן אתם צריכים <strong>5</strong>. יש לכם ♥K-Q-J-10-9 ואת ה-♦A.`)),
+      legend: [['potential', 'K', L(`your long suit`, `הסדרה הארוכה שלכם`)], ['entry', 'A', L(`your entry`, `הכניסה שלכם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to lead your long suit, or see what happens if you lead a spade.`, `לחצו על <strong>הקלף הבא</strong> כדי להוביל את הסדרה הארוכה שלכם, או ראו מה קורה אם מובילים ספייד.`)),
+      tricks: [
+        T(["WHK", "NH6", "EH2", "SHA"], `You lead the ♥K, the top of your sequence. Declarer wins the ♥A.`, `אתם מובילים את ה-♥K, העליון ברצף שלכם. הכרוז זוכה ב-♥A.`),
+        T(["SD2", "WD3", "NDT", "ED4"], `Declarer needs the diamonds and leads one to dummy's ♦10. You can play low: your ♦A will still win later.`, `הכרוז צריך את הדיאמונדים ומוביל אחד ל-♦10 של הדומם. אפשר לשחק נמוך: ה-♦A שלכם עדיין יזכה בהמשך.`),
+        T(["NDK", "ED6", "SD9", "WDA"], `Dummy continues with the ♦K and you win the ♦A. Your hearts are set up: declarer has nothing left that beats them.`, `הדומם ממשיך עם ה-♦K ואתם זוכים ב-♦A. ההארט שלכם מפותחים: לכרוז לא נשאר קלף שגובר עליהם.`),
+        T(["WHQ", "NH7", "EH5", "SH3"], `Cash the ♥Q...`, `ממשו את ה-♥Q...`),
+        T(["WHJ", "NC3", "EH8", "SH4"], `...the ♥J...`, `...את ה-♥J...`),
+        T(["WHT", "NS4", "EC4", "SS2"], `...the ♥10...`, `...את ה-♥10...`),
+        T(["WH9", "ND5", "EC7", "SC2"], `...and the ♥9: five tricks, <strong>down one</strong>.`, `...ואת ה-♥9: חמש לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you lead a spade?`, `ומה אם מובילים ספייד?`)),
+        startNote: s(L(`This time you lead the ♠9, top of nothing. Press <strong>Next card</strong>.`, `הפעם אתם מובילים את ה-♠9, העליון מכלום. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WS9", "NSK", "ES8", "SS2"], `You lead the ♠9. Dummy wins the ♠K.`, `אתם מובילים את ה-♠9. הדומם זוכה ב-♠K.`),
+          T(["NDK", "ED4", "SD2", "WDA"], `Declarer knocks out your ♦A at once.`, `הכרוז מוציא מיד את ה-♦A שלכם.`),
+          T(["WHK", "NH6", "EH2", "SHA"], `Now you lead the ♥K, but it's too late: declarer wins the ♥A and takes all the rest, <strong>twelve tricks</strong>. Against no-trump, set up your long suit from the first trick.`, `עכשיו אתם מובילים את ה-♥K, אבל מאוחר מדי: הכרוז זוכה ב-♥A ולוקח את כל השאר, <strong>שתים עשרה לקיחות</strong>. נגד ללא שליט, פתחו את הסדרה הארוכה שלכם מהלקיחה הראשונה.`),
+        ],
+      },
+    };
+  },
+  // Defense: lead-suit: singleton (4H). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-lead-suit': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WC2": "potential"};
+    return {
+      hands: { N: { S: 'JT9', H: 'Q964', D: 'J43', C: 'KQ5' }, W: { S: 'AK7652', H: '83', D: 'T986', C: '2' }, E: { S: '43', H: '72', D: '752', C: 'AJT973' }, S: { S: 'Q8', H: 'AKJT5', D: 'AKQ', C: '864' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["1H", "P", "2H", "P", "4H", "P", "P", "P"], contract: '4H',
+      count: { seats: ["W"], suit: 'H', label: L(`Your trumps left`, `השליטים שנשארו לכם`) },
+      intro: s(L(`You are West, on lead against {{4H}}: you need <strong>4</strong> tricks. You have a singleton ♣2, two small trumps, and the ♠A-K.`, `אתם במערב, מובילים נגד {{4H}}: אתם צריכים <strong>4</strong> לקיחות. יש לכם ♣2 בודד, שני שליטים קטנים ו-♠A-K.`)),
+      legend: [['potential', '2', L(`your singleton`, `הסינגלטון שלכם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to lead the singleton, or see what happens if you lead a diamond.`, `לחצו על <strong>הקלף הבא</strong> כדי להוביל את הסינגלטון, או ראו מה קורה אם מובילים דיאמונד.`)),
+      tricks: [
+        T(["WC2", "NCQ", "ECA", "SC4"], `You lead your singleton ♣2. Partner wins the ♣A.`, `אתם מובילים את ה-♣2 הבודד. השותף זוכה ב-♣A.`),
+        T(["ECT", "SC6", "WH3", "NC5"], `Partner returns a club and you <strong>ruff</strong> it.`, `השותף מחזיר קלאב ואתם <strong>חותכים</strong>.`),
+        T(["WSA", "NS9", "ES3", "SS8"], `Cash the ♠A...`, `ממשו את ה-♠A...`),
+        T(["WSK", "NST", "ES4", "SSQ"], `...and the ♠K: four tricks, <strong>down one</strong>.`, `...ואת ה-♠K: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you lead a diamond?`, `ומה אם מובילים דיאמונד?`)),
+        startNote: s(L(`This time you lead the ♦10. Press <strong>Next card</strong>.`, `הפעם אתם מובילים את ה-♦10. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WDT", "NDJ", "ED2", "SDA"], `You lead the ♦10. Declarer wins the ♦A.`, `אתם מובילים את ה-♦10. הכרוז זוכה ב-♦A.`),
+          T(["SHA", "WH3", "NH4", "EH2"], `Declarer draws trumps: the ♥A...`, `הכרוז מוציא שליטים: ה-♥A...`),
+          T(["SHK", "WH8", "NH6", "EH7"], `...and the ♥K. You have no trumps left, so the club ruff is gone: just the ♠A-K and partner's ♣A. Declarer makes <strong>ten tricks</strong>.`, `...וה-♥K. לא נשארו לכם שליטים, ולכן החיתוך בקלאב אבד: רק ה-♠A-K וה-♣A של השותף. הכרוז עושה <strong>עשר לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: lead-auction: partner's overcall (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-lead-auction': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WS8": "potential", "ESA": "sure", "ESK": "sure", "ESQ": "sure", "EST": "sure"};
+    return {
+      hands: { N: { S: '752', H: 'A4', D: 'AKQJ3', C: '864' }, W: { S: '84', H: 'QJT72', D: '986', C: 'J93' }, E: { S: 'AKQT6', H: '95', D: 'T42', C: 'QT5' }, S: { S: 'J93', H: 'K863', D: '75', C: 'AK72' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 0, auction: ["1D", "1S", "2N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["E"], suit: 'S', label: L(`Partner's spades left`, `הספיידים שנשארו לשותף`) },
+      intro: s(L(`You are West, on lead against {{3N}}: you need <strong>5</strong> tricks. Partner overcalled {{1S}}. Your own hearts, ♥Q-J-10-7-2, look tempting.`, `אתם במערב, מובילים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. השותף התערב ב-{{1S}}. ההארט שלכם, ♥Q-J-10-7-2, נראים מפתים.`)),
+      legend: [['potential', '8', L(`your lead`, `ההובלה שלכם`)], ['sure', 'A', L(`partner's suit`, `הסדרה של השותף`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to lead partner's suit, or see what happens if you lead your own.`, `לחצו על <strong>הקלף הבא</strong> כדי להוביל את הסדרה של השותף, או ראו מה קורה אם מובילים את שלכם.`)),
+      tricks: [
+        T(["WS8", "NS2", "ESQ", "SS3"], `Partner bid spades, so you lead one: the ♠8, the top of your doubleton. Partner wins the ♠Q.`, `השותף הכריז ספייד, ולכן אתם מובילים ספייד: ה-♠8, העליון מהדאבלטון שלכם. השותף זוכה ב-♠Q.`),
+        T(["ESA", "SS9", "WS4", "NS5"], `Partner cashes the ♠A...`, `השותף מממש את ה-♠A...`),
+        T(["ESK", "SSJ", "WH2", "NS7"], `...the ♠K, and declarer's ♠J falls...`, `...את ה-♠K, וה-♠J של הכרוז נופל...`),
+        T(["EST", "SC2", "WC3", "ND3"], `...the ♠10...`, `...את ה-♠10...`),
+        T(["ES6", "SH3", "WD6", "NC4"], `...and the ♠6: five tricks, <strong>down one</strong>.`, `...ואת ה-♠6: חמש לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you lead your own hearts?`, `ומה אם מובילים את ההארט שלכם?`)),
+        startNote: s(L(`This time you lead the ♥Q. Press <strong>Next card</strong>.`, `הפעם אתם מובילים את ה-♥Q. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHQ", "NHA", "EH5", "SH3"], `You lead the ♥Q. Dummy wins the ♥A.`, `אתם מובילים את ה-♥Q. הדומם זוכה ב-♥A.`),
+          T(["NDA", "ED2", "SD5", "WD6"], `Declarer runs the diamonds: the ♦A...`, `הכרוז מריץ את הדיאמונדים: ה-♦A...`),
+          T(["NDK", "ED4", "SD7", "WD8"], `...the ♦K...`, `...ה-♦K...`),
+          T(["NDQ", "EDT", "SC2", "WD9"], `...the ♦Q...`, `...ה-♦Q...`),
+          T(["NDJ", "EC5", "SS3", "WH2"], `...the ♦J...`, `...ה-♦J...`),
+          T(["ND3", "ES6", "SH6", "WS4"], `...and the ♦3. With the ♥K and ♣A-K still to cash, declarer has <strong>nine tricks</strong> before you ever lead a spade.`, `...וה-♦3. עם ה-♥K וה-♣A-K שעוד נשארו, לכרוז יש <strong>תשע לקיחות</strong> לפני שאתם בכלל מובילים ספייד.`),
+        ],
+      },
+    };
+  },
+  // Defense: second hand low (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-second': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WDA": "potential"};
+    return {
+      hands: { N: { S: 'T43', H: 'T975', D: 'Q62', C: 'KQJ' }, W: { S: '87', H: 'A864', D: 'A95', C: '8765' }, E: { S: '962', H: 'J32', D: 'JT84', C: 'AT3' }, S: { S: 'AKQJ5', H: 'KQ', D: 'K73', C: '942' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["W", "E"], suit: 'D', label: L(`Your side's diamonds left`, `הדיאמונדים שנשארו לצד שלכם`) },
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. You have the ♥A and partner the ♣A, so you need two diamond tricks. You hold the ♦A-9-5.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. יש לכם את ה-♥A ולשותף את ה-♣A, ולכן אתם צריכים שתי לקיחות בדיאמונד. יש לכם ♦A-9-5.`)),
+      legend: [['potential', 'A', L(`your ace: wait with it`, `האס שלכם: חכו איתו`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you take the ♦A at once.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם לוקחים מיד את ה-♦A.`)),
+      tricks: [
+        T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins.`, `אתם מובילים שליט, והכרוז זוכה.`),
+        T(["SD3", "WD5", "NDQ", "ED4"], `Declarer leads a low diamond toward dummy's ♦Q. <strong>Second hand low</strong>: play the ♦5. The ♦Q wins.`, `הכרוז מוביל דיאמונד נמוך לעבר ה-♦Q של הדומם. <strong>יד שנייה נמוך</strong>: שחקו את ה-♦5. ה-♦Q זוכה.`),
+        T(["ND2", "ED8", "SDK", "WDA"], `Later declarer leads a diamond toward the ♦K. This time you play after it: your ♦A captures the king.`, `בהמשך הכרוז מוביל דיאמונד לעבר ה-♦K. הפעם אתם משחקים אחריו: ה-♦A שלכם תופס את המלך.`),
+        T(["WD9", "ND6", "EDT", "SD7"], `Partner's ♦10 wins the third round. With the ♥A and ♣A still to come, that's four tricks, <strong>down one</strong>.`, `ה-♦10 של השותף זוכה בסיבוב השלישי. עם ה-♥A וה-♣A שעוד יבואו, אלה ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you take the ♦A?`, `ומה אם לוקחים את ה-♦A?`)),
+        startNote: s(L(`This time you take the ♦A as soon as declarer leads a diamond. Press <strong>Next card</strong>.`, `הפעם אתם לוקחים את ה-♦A ברגע שהכרוז מוביל דיאמונד. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins.`, `אתם מובילים שליט, והכרוז זוכה.`),
+          T(["SD3", "WDA", "ND2", "ED4"], `You take the ♦A at once. It captures only small cards: declarer's ♦K and dummy's ♦Q are both winners now, and partner's ♦J-10 never win. Three tricks for you, and declarer makes {{4S}}.`, `אתם לוקחים מיד את ה-♦A. הוא תופס רק קלפים קטנים: ה-♦K של הכרוז וה-♦Q של הדומם זוכים עכשיו שניהם, וה-♦J-10 של השותף לא יזכו. שלוש לקיחות לכם, והכרוז מבצע {{4S}}.`),
+        ],
+      },
+    };
+  },
+  // Defense: third hand high (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-third': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"ESK": "potential", "EDA": "entry"};
+    return {
+      hands: { N: { S: '853', H: 'K74', D: 'KQJT9', C: '73' }, W: { S: 'QT762', H: 'JT9', D: '87', C: 'JT9' }, E: { S: 'K94', H: '653', D: 'A32', C: 'Q864' }, S: { S: 'AJ', H: 'AQ82', D: '654', C: 'AK52' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), E: L('East (you)', 'מזרח (אתם)'), W: L('West (partner)', 'מערב (השותף)') },
+      dealer: 2, auction: ["1C", "P", "1D", "P", "2N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["W", "E"], suit: 'S', label: L(`Your side's spades left`, `הספיידים שנשארו לצד שלכם`) },
+      intro: s(L(`You are East, defending {{3N}}: you need <strong>5</strong> tricks. Partner leads the ♠6, fourth best. <strong>Rule of 11:</strong> ${ltr('11 − 6 = 5')} cards higher than the 6 are in the other three hands. You can see three (dummy's 8 and your K-9), so declarer has two.`, `אתם במזרח, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. השותף מוביל את ה-♠6, הרביעי מלמעלה. <strong>כלל ה-11:</strong> ${ltr('11 − 6 = 5')} קלפים גבוהים מה-6 נמצאים בשלוש הידיים האחרות. אתם רואים שלושה (ה-8 של הדומם וה-K-9 שלכם), ולכן לכרוז יש שניים.`)),
+      legend: [['potential', 'K', L(`third hand high`, `יד שלישית גבוה`)], ['entry', 'A', L(`your entry`, `הכניסה שלכם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you play the ♠9.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם משחקים את ה-♠9.`)),
+      tricks: [
+        T(["WS6", "NS3", "ESK", "SSA"], `Dummy plays low. <strong>Third hand high</strong>: you play the ♠K, and declarer has to win the ♠A.`, `הדומם משחק נמוך. <strong>יד שלישית גבוה</strong>: אתם משחקים את ה-♠K, והכרוז חייב לזכות ב-♠A.`),
+        T(["SD4", "WD7", "NDK", "EDA"], `Declarer leads a diamond to set up the suit, and you win the ♦A.`, `הכרוז מוביל דיאמונד כדי לפתח את הסדרה, ואתם זוכים ב-♦A.`),
+        T(["ES9", "SSJ", "WSQ", "NS5"], `Return your ♠9 <strong>through</strong> declarer's ♠J: partner's ♠Q wins.`, `החזירו את ה-♠9 <strong>דרך</strong> ה-♠J של הכרוז: ה-♠Q של השותף זוכה.`),
+        T(["WST", "NS8", "ES4", "SH2"], `Partner's spades are all winners now: the ♠10...`, `כל הספיידים של השותף זוכים עכשיו: ה-♠10...`),
+        T(["WS7", "NC3", "ED2", "SC2"], `...the ♠7...`, `...ה-♠7...`),
+        T(["WS2", "NH4", "EH3", "SC5"], `...and the ♠2: five tricks, <strong>down one</strong>.`, `...וה-♠2: חמש לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you play the ♠9?`, `ומה אם משחקים את ה-♠9?`)),
+        startNote: s(L(`This time you keep the ♠K and play the ♠9. Press <strong>Next card</strong>.`, `הפעם אתם שומרים את ה-♠K ומשחקים את ה-♠9. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WS6", "NS3", "ES9", "SSJ"], `You play the ♠9, and declarer wins cheaply with the ♠J.`, `אתם משחקים את ה-♠9, והכרוז זוכה בזול עם ה-♠J.`),
+          T(["SD4", "WD7", "NDK", "EDA"], `You win the ♦A...`, `אתם זוכים ב-♦A...`),
+          T(["ES4", "SSA", "WS2", "NS5"], `...and return a spade, but declarer still has the ♠A, a second stopper. Declarer takes the rest: <strong>twelve tricks</strong>.`, `...ומחזירים ספייד, אבל לכרוז עדיין יש את ה-♠A, עוצר שני. הכרוז לוקח את השאר: <strong>שתים עשרה לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: cover an honor with an honor (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-cover': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WDK": "potential"};
+    return {
+      hands: { N: { S: 'T43', H: 'T975', D: 'A64', C: 'KQJ' }, W: { S: '87', H: 'A864', D: 'K72', C: '8765' }, E: { S: '962', H: 'J32', D: 'JT95', C: 'AT3' }, S: { S: 'AKQJ5', H: 'KQ', D: 'Q83', C: '942' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["W", "E"], suit: 'D', label: L(`Your side's diamonds left`, `הדיאמונדים שנשארו לצד שלכם`) },
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks: the ♥A, partner's ♣A, and two diamonds. You hold the ♦K-7-2; dummy has the ♦A-6-4.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות: ה-♥A, ה-♣A של השותף ושתיים בדיאמונד. יש לכם ♦K-7-2; לדומם יש ♦A-6-4.`)),
+      legend: [['potential', 'K', L(`cover the queen`, `כסו את המלכה`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you play low.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם משחקים נמוך.`)),
+      tricks: [
+        T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins.`, `אתם מובילים שליט, והכרוז זוכה.`),
+        T(["SDQ", "WDK", "NDA", "ED5"], `Declarer leads the ♦Q. <strong>Cover an honor with an honor</strong>: play the ♦K. Dummy's ♦A has to take it.`, `הכרוז מוביל את ה-♦Q. <strong>כסו הונור בהונור</strong>: שחקו את ה-♦K. ה-♦A של הדומם חייב לקחת אותו.`),
+        T(["ND4", "ED9", "SD8", "WD7"], `With the ace, king and queen gone, partner's ♦J-10-9 are the highest diamonds: the ♦9 wins...`, `כשהאס, המלך והמלכה יצאו, ה-♦J-10-9 של השותף הם הדיאמונדים הגבוהים: ה-♦9 זוכה...`),
+        T(["EDJ", "SD3", "WD2", "ND6"], `...and so does the ♦J. With the ♥A and ♣A, four tricks, <strong>down one</strong>.`, `...וגם ה-♦J. עם ה-♥A וה-♣A, ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you play low?`, `ומה אם משחקים נמוך?`)),
+        startNote: s(L(`This time you play low on the ♦Q. Press <strong>Next card</strong>.`, `הפעם אתם משחקים נמוך על ה-♦Q. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WS8", "NS3", "ES2", "SSJ"], `You lead a trump, and declarer wins.`, `אתם מובילים שליט, והכרוז זוכה.`),
+          T(["SDQ", "WD2", "ND4", "ED5"], `You play low, and the ♦Q wins. Dummy's ♦A is still there, so your side makes only one diamond trick. With the ♥A and ♣A that's three: declarer makes {{4S}}.`, `אתם משחקים נמוך, וה-♦Q זוכה. ה-♦A של הדומם עדיין שם, ולכן הצד שלכם לוקח רק לקיחה אחת בדיאמונד. עם ה-♥A וה-♣A אלה שלוש: הכרוז מבצע {{4S}}.`),
+        ],
+      },
+    };
+  },
+  // Defense: def-holdup: East holds up the ace (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-holdup': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"EDA": "potential", "NDK": "danger", "NDQ": "danger", "NDJ": "danger", "NDT": "danger", "ND9": "danger"};
+    return {
+      hands: { N: { S: '752', H: '863', D: 'KQJT9', C: '42' }, W: { S: 'QJT9', H: 'QJT9', D: '874', C: '83' }, E: { S: '863', H: '742', D: 'A52', C: 'QJT9' }, S: { S: 'AK4', H: 'AK5', D: '63', C: 'AK765' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), E: L('East (you)', 'מזרח (אתם)'), W: L('West (partner)', 'מערב (השותף)') },
+      dealer: 2, auction: ["2N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["S"], suit: 'D', label: L(`Declarer's diamonds left`, `הדיאמונדים שנשארו לכרוז`) },
+      intro: s(L(`You are East, defending {{3N}}: you need <strong>5</strong> tricks. Dummy has ♦K-Q-J-10-9 and <strong>no other entry</strong>. You hold the ♦A-5-2.`, `אתם במזרח, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. לדומם יש ♦K-Q-J-10-9 ו<strong>אין לו כניסה אחרת</strong>. יש לכם ♦A-5-2.`)),
+      legend: [['potential', 'A', L(`hold it up`, `השהו אותו`)], ['danger', 'K', L(`dummy's long suit`, `הסדרה הארוכה של הדומם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you take the first diamond.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם לוקחים את הדיאמונד הראשון.`)),
+      tricks: [
+        T(["WHQ", "NH3", "EH2", "SHA"], `Partner leads the ♥Q. Declarer wins the ♥A.`, `השותף מוביל את ה-♥Q. הכרוז זוכה ב-♥A.`),
+        T(["SD6", "WD4", "NDK", "ED2"], `Declarer leads a diamond to dummy's ♦K. <strong>Hold up</strong> your ♦A: play low.`, `הכרוז מוביל דיאמונד ל-♦K של הדומם. <strong>השהו</strong> את ה-♦A: שחקו נמוך.`),
+        T(["NDQ", "EDA", "SD3", "WD7"], `Dummy continues with the ♦Q, and declarer's last diamond falls. Now take the ♦A: dummy's ♦J-10-9 can never be reached. Declarer is stuck with eight tricks: <strong>down one</strong>.`, `הדומם ממשיך עם ה-♦Q, והדיאמונד האחרון של הכרוז נופל. עכשיו קחו את ה-♦A: אי אפשר להגיע יותר ל-♦J-10-9 של הדומם. הכרוז נשאר עם שמונה לקיחות: <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you take the first diamond?`, `ומה אם לוקחים את הדיאמונד הראשון?`)),
+        startNote: s(L(`This time you win the first diamond. Press <strong>Next card</strong>.`, `הפעם אתם זוכים בדיאמונד הראשון. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHQ", "NH3", "EH2", "SHA"], `Partner leads the ♥Q. Declarer wins the ♥A.`, `השותף מוביל את ה-♥Q. הכרוז זוכה ב-♥A.`),
+          T(["SD6", "WD4", "NDK", "EDA"], `You take the ♦A at once.`, `אתם לוקחים מיד את ה-♦A.`),
+          T(["ED2", "SD3", "WD7", "ND9"], `Declarer still has a diamond, and it reaches dummy...`, `לכרוז עדיין יש דיאמונד, והוא מגיע לדומם...`),
+          T(["NDQ", "ED5", "SS4", "WD8"], `...so dummy's diamonds run: the ♦Q...`, `...ולכן הדיאמונדים של הדומם רצים: ה-♦Q...`),
+          T(["NDJ", "ES3", "SC5", "WC3"], `...the ♦J...`, `...ה-♦J...`),
+          T(["NDT", "EH4", "SH5", "WC8"], `...and the ♦10. With the ♠A-K, ♥K and ♣A-K, declarer has <strong>ten tricks</strong>.`, `...וה-♦10. עם ה-♠A-K, ה-♥K וה-♣A-K, לכרוז יש <strong>עשר לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: unblock: overtake to unblock (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-unblock': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"EHA": "potential"};
+    return {
+      hands: { N: { S: 'KJ52', H: '972', D: '643', C: 'AK5' }, W: { S: '84', H: 'KQJT6', D: '752', C: '976' }, E: { S: 'T963', H: 'A4', D: 'JT98', C: 'T84' }, S: { S: 'AQ7', H: '853', D: 'AKQ', C: 'QJ32' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), E: L('East (you)', 'מזרח (אתם)'), W: L('West (partner)', 'מערב (השותף)') },
+      dealer: 2, auction: ["1C", "P", "1S", "P", "2N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["W", "E"], suit: 'H', label: L(`Your side's hearts left`, `ההארט שנשארו לצד שלכם`) },
+      intro: s(L(`You are East, defending {{3N}}: you need <strong>5</strong> tricks. Partner leads the ♥K, from a long suit. You hold the ♥A-4, and partner has no other entry.`, `אתם במזרח, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. השותף מוביל את ה-♥K, מסדרה ארוכה. יש לכם ♥A-4, ולשותף אין כניסה אחרת.`)),
+      legend: [['potential', 'A', L(`overtake`, `עלו מעל`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you play low.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם משחקים נמוך.`)),
+      tricks: [
+        T(["WHK", "NH2", "EHA", "SH3"], `<strong>Unblock</strong>: overtake partner's ♥K with your ♥A...`, `<strong>שחררו את החסימה</strong>: עלו על ה-♥K של השותף עם ה-♥A שלכם...`),
+        T(["EH4", "SH5", "WHT", "NH7"], `...and return the ♥4. Partner wins...`, `...והחזירו את ה-♥4. השותף זוכה...`),
+        T(["WHQ", "NH9", "ES3", "SH8"], `...and runs the hearts: the ♥Q...`, `...ומריץ את ההארט: ה-♥Q...`),
+        T(["WHJ", "NS2", "EC4", "SC2"], `...the ♥J...`, `...ה-♥J...`),
+        T(["WH6", "ND3", "ES6", "SC3"], `...and the ♥6: five tricks, <strong>down one</strong>.`, `...וה-♥6: חמש לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you play low?`, `ומה אם משחקים נמוך?`)),
+        startNote: s(L(`This time you play the ♥4 under partner's king. Press <strong>Next card</strong>.`, `הפעם אתם משחקים את ה-♥4 מתחת למלך של השותף. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHK", "NH2", "EH4", "SH3"], `You play the ♥4, and partner's ♥K wins.`, `אתם משחקים את ה-♥4, וה-♥K של השותף זוכה.`),
+          T(["WHQ", "NH7", "EHA", "SH5"], `Partner continues with the ♥Q, and your bare ♥A has to win it. You have no heart to return, and partner's ♥J-10-6 are stranded. Declarer takes the rest: <strong>eleven tricks</strong>.`, `השותף ממשיך עם ה-♥Q, וה-♥A הבודד שלכם חייב לזכות בה. אין לכם הארט להחזיר, וה-♥J-10-6 של השותף תקועים. הכרוז לוקח את השאר: <strong>אחת עשרה לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: attitude: continue the encouraged suit (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-attitude': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"EH9": "potential", "NDA": "danger", "NDK": "danger", "NDQ": "danger", "NDJ": "danger"};
+    return {
+      hands: { N: { S: 'K84', H: '865', D: 'AKQJ2', C: '73' }, W: { S: '76', H: 'AK74', D: 'T987', C: '985' }, E: { S: '532', H: 'Q92', D: '543', C: 'AT62' }, S: { S: 'AQJT9', H: 'JT3', D: '6', C: 'KQJ4' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["1S", "P", "2D", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["W", "E"], suit: 'H', label: L(`Your side's hearts left`, `ההארט שנשארו לצד שלכם`) },
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. You lead the ♥A from ♥A-K-7-4. Dummy's diamonds are ready to take declarer's losers.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. אתם מובילים את ה-♥A מתוך ♥A-K-7-4. הדיאמונדים של הדומם מוכנים לקבל את המפסידים של הכרוז.`)),
+      legend: [['potential', '9', L(`partner's signal`, `האיתות של השותף`)], ['danger', 'A', L(`dummy's long suit`, `הסדרה הארוכה של הדומם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to follow partner's signal, or see what happens if you switch to a trump.`, `לחצו על <strong>הקלף הבא</strong> כדי לפעול לפי האיתות של השותף, או ראו מה קורה אם עוברים לשליט.`)),
+      tricks: [
+        T(["WHA", "NH5", "EH9", "SH3"], `You lead the ♥A. Partner plays the ♥9: a high card <strong>encourages</strong>, so partner likes hearts.`, `אתם מובילים את ה-♥A. השותף משחק את ה-♥9: קלף גבוה <strong>מעודד</strong>, ולכן השותף אוהב הארט.`),
+        T(["WHK", "NH6", "EH2", "SHT"], `Continue with the ♥K...`, `המשיכו עם ה-♥K...`),
+        T(["WH4", "NH8", "EHQ", "SHJ"], `...and a third heart to partner's ♥Q.`, `...והארט שלישי ל-♥Q של השותף.`),
+        T(["ECA", "SC4", "WC5", "NC3"], `Partner cashes the ♣A: four tricks, <strong>down one</strong>.`, `השותף מממש את ה-♣A: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you switch to a trump?`, `ומה אם עוברים לשליט?`)),
+        startNote: s(L(`This time you ignore the signal and switch to a trump. Press <strong>Next card</strong>.`, `הפעם אתם מתעלמים מהאיתות ועוברים לשליט. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHA", "NH5", "EH9", "SH3"], `You lead the ♥A, and partner encourages with the ♥9.`, `אתם מובילים את ה-♥A, והשותף מעודד עם ה-♥9.`),
+          T(["WS7", "NS8", "ES2", "SS9"], `You switch to a trump. Declarer wins.`, `אתם עוברים לשליט. הכרוז זוכה.`),
+          T(["SSA", "WS6", "NS4", "ES3"], `Declarer draws another round of trumps.`, `הכרוז מוציא עוד סיבוב שליטים.`),
+          T(["SD6", "WD7", "NDJ", "ED3"], `A diamond to dummy...`, `דיאמונד לדומם...`),
+          T(["NDA", "ED4", "SC4", "WD8"], `...and declarer throws losers on the diamonds: a club on the ♦A...`, `...והכרוז משליך מפסידים על הדיאמונדים: קלאב על ה-♦A...`),
+          T(["NDK", "ED5", "SHT", "WD9"], `...and a heart on the ♦K. Your heart tricks are gone: declarer makes <strong>eleven tricks</strong>.`, `...והארט על ה-♦K. הלקיחות שלכם בהארט אבדו: הכרוז עושה <strong>אחת עשרה לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: count: take the ace at the right time (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-count': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"ED5": "potential", "ED2": "potential", "WDA": "entry"};
+    return {
+      hands: { N: { S: '752', H: '863', D: 'KQJT9', C: '42' }, W: { S: 'QJT9', H: 'QJT9', D: 'A87', C: '83' }, E: { S: '863', H: '742', D: '52', C: 'QJT95' }, S: { S: 'AK4', H: 'AK5', D: '643', C: 'AK76' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["2N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["S"], suit: 'D', label: L(`Declarer's diamonds left`, `הדיאמונדים שנשארו לכרוז`) },
+      intro: s(L(`You are West, defending {{3N}}: you need <strong>5</strong> tricks. Dummy has ♦K-Q-J-10-9 and no other entry. You hold the ♦A-8-7: take the ace when declarer has no diamond left. Partner's <strong>count signal</strong> tells you when.`, `אתם במערב, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. לדומם יש ♦K-Q-J-10-9 ואין לו כניסה אחרת. יש לכם ♦A-8-7: קחו את האס כשלכרוז לא נשאר דיאמונד. <strong>איתות הספירה</strong> של השותף אומר לכם מתי.`)),
+      legend: [['potential', '5', L(`partner's count signal`, `איתות הספירה של השותף`)], ['entry', 'A', L(`your ace`, `האס שלכם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you take the ♦A on the second round.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם לוקחים את ה-♦A בסיבוב השני.`)),
+      tricks: [
+        T(["WSQ", "NS2", "ES3", "SSA"], `You lead the ♠Q. Declarer wins the ♠A.`, `אתם מובילים את ה-♠Q. הכרוז זוכה ב-♠A.`),
+        T(["SD3", "WD7", "ND9", "ED5"], `Declarer leads a diamond. You duck, and partner plays the ♦5: the start of a high-low, which shows an <strong>even</strong> number.`, `הכרוז מוביל דיאמונד. אתם מוותרים, והשותף משחק את ה-♦5: תחילת גבוה-נמוך, שמראה מספר <strong>זוגי</strong>.`),
+        T(["NH3", "EH2", "SHA", "WHJ"], `Declarer comes back to hand with the ♥A...`, `הכרוז חוזר ליד שלו עם ה-♥A...`),
+        T(["SD4", "WD8", "NDT", "ED2"], `...and leads another diamond. Partner's ♦2 completes the high-low: two diamonds, so declarer started with three. Duck again.`, `...ומוביל עוד דיאמונד. ה-♦2 של השותף משלים את הגבוה-נמוך: שני דיאמונדים, ולכן לכרוז היו שלושה. ותרו שוב.`),
+        T(["NDJ", "EH4", "SD6", "WDA"], `Take the ♦A on the third round: declarer has no diamond left, and dummy's ♦K-Q are cut off. Declarer is held to eight tricks: <strong>down one</strong>.`, `קחו את ה-♦A בסיבוב השלישי: לכרוז לא נשאר דיאמונד, וה-♦K-Q של הדומם מנותקים. הכרוז נשאר עם שמונה לקיחות: <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you take the ♦A on the second round?`, `ומה אם לוקחים את ה-♦A בסיבוב השני?`)),
+        startNote: s(L(`This time you take the ♦A on the second diamond. Press <strong>Next card</strong>.`, `הפעם אתם לוקחים את ה-♦A בדיאמונד השני. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WSQ", "NS2", "ES3", "SSA"], `You lead the ♠Q. Declarer wins the ♠A.`, `אתם מובילים את ה-♠Q. הכרוז זוכה ב-♠A.`),
+          T(["SD3", "WD7", "ND9", "ED5"], `Declarer leads a diamond. You duck, and partner plays the ♦5.`, `הכרוז מוביל דיאמונד. אתם מוותרים, והשותף משחק את ה-♦5.`),
+          T(["NH3", "EH2", "SHA", "WHJ"], `Declarer comes back to hand with the ♥A.`, `הכרוז חוזר ליד שלו עם ה-♥A.`),
+          T(["SD4", "WDA", "NDT", "ED2"], `You take the ♦A on the second round, but declarer still has the ♦6 to reach dummy: <strong>ten tricks</strong>. Partner's ♦5, then ♦2, said two diamonds, so declarer had three.`, `אתם לוקחים את ה-♦A בסיבוב השני, אבל לכרוז עדיין יש את ה-♦6 כדי להגיע לדומם: <strong>עשר לקיחות</strong>. ה-♦5 ואחריו ה-♦2 של השותף אמרו שני דיאמונדים, ולכן לכרוז היו שלושה.`),
+        ],
+      },
+    };
+  },
+  // Defense: suit preference: return the suit partner asks for (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-preference': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"ECJ": "potential", "EHA": "entry"};
+    return {
+      hands: { N: { S: 'T94', H: 'QJT', D: 'KQJT', C: 'K63' }, W: { S: '762', H: '865432', D: '987', C: '2' }, E: { S: '83', H: 'A7', D: '532', C: 'AQJT98' }, S: { S: 'AKQJ5', H: 'K9', D: 'A64', C: '754' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 1, auction: ["1C", "1S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["W"], suit: 'S', label: L(`Your trumps left`, `השליטים שנשארו לכם`) },
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. Partner opened {{1C}}, and you lead your singleton ♣2.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. השותף פתח {{1C}}, ואתם מובילים את ה-♣2 הבודד.`)),
+      legend: [['potential', 'J', L(`partner's suit-preference signal`, `איתות העדפת הסדרה של השותף`)], ['entry', 'A', L(`partner's entry`, `הכניסה של השותף`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to follow partner's signal, or see what happens if you return a diamond.`, `לחצו על <strong>הקלף הבא</strong> כדי לפעול לפי האיתות של השותף, או ראו מה קורה אם מחזירים דיאמונד.`)),
+      tricks: [
+        T(["WC2", "NC3", "EC8", "SC4"], `You lead the ♣2. Partner wins the ♣8.`, `אתם מובילים את ה-♣2. השותף זוכה ב-♣8.`),
+        T(["ECJ", "SC5", "WS2", "NC6"], `Partner returns the ♣J and you ruff. The size of the card is a <strong>suit-preference signal</strong>: a high card asks for the higher of the other two suits (spades are trumps), hearts.`, `השותף מחזיר את ה-♣J ואתם חותכים. גודל הקלף הוא <strong>איתות העדפת סדרה</strong>: קלף גבוה מבקש את הגבוהה מבין שתי הסדרות האחרות (ספייד הוא השליט), הארט.`),
+        T(["WH2", "NHT", "EHA", "SH9"], `So you lead a heart, and partner wins the ♥A...`, `לכן אתם מובילים הארט, והשותף זוכה ב-♥A...`),
+        T(["ECQ", "SC7", "WS6", "NCK"], `...and gives you a second ruff: four tricks, <strong>down one</strong>.`, `...ונותן לכם חיתוך שני: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you return a diamond?`, `ומה אם מחזירים דיאמונד?`)),
+        startNote: s(L(`This time you return a diamond after the first ruff. Press <strong>Next card</strong>.`, `הפעם אתם מחזירים דיאמונד אחרי החיתוך הראשון. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WC2", "NC3", "EC8", "SC4"], `You lead the ♣2. Partner wins the ♣8.`, `אתם מובילים את ה-♣2. השותף זוכה ב-♣8.`),
+          T(["ECJ", "SC5", "WS2", "NC6"], `Partner returns the ♣J and you ruff.`, `השותף מחזיר את ה-♣J ואתם חותכים.`),
+          T(["WD9", "NDT", "ED2", "SD4"], `You lead a diamond. Dummy wins.`, `אתם מובילים דיאמונד. הדומם זוכה.`),
+          T(["NS4", "ES8", "SSJ", "WS6"], `Declarer draws trumps...`, `הכרוז מוציא שליטים...`),
+          T(["SSA", "WS7", "NS9", "ES3"], `...and you have none left for a second ruff. Declarer makes <strong>ten tricks</strong>.`, `...ולא נשארו לכם שליטים לחיתוך שני. הכרוז עושה <strong>עשר לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: discards: keep your guard (3NT). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-discards': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WHJ": "potential", "WHT": "potential", "WH9": "potential", "WH2": "potential"};
+    return {
+      hands: { N: { S: 'J76', H: 'A865', D: 'Q5', C: 'T832' }, W: { S: 'KQT9', H: 'JT92', D: 'T98', C: '76' }, E: { S: '842', H: '73', D: 'AKJ62', C: '954' }, S: { S: 'A53', H: 'KQ4', D: '743', C: 'AKQJ' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["1C", "P", "1H", "P", "2N", "P", "3N", "P", "P", "P"], contract: '3N',
+      count: { seats: ["W"], suit: 'H', label: L(`Your hearts left`, `ההארט שנשארו לכם`) },
+      intro: s(L(`You are West, defending {{3N}}: you need <strong>5</strong> tricks. Declarer has eight tricks on top. Dummy has ♥A-8-6-5 and declarer ♥K-Q-4: if you keep your four hearts, dummy's fourth heart never wins.`, `אתם במערב, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. לכרוז יש שמונה לקיחות בטוחות. לדומם יש ♥A-8-6-5 ולכרוז ♥K-Q-4: אם תשמרו את ארבעת ההארט שלכם, ההארט הרביעי של הדומם לא יזכה.`)),
+      legend: [['potential', 'J', L(`keep these`, `שמרו את אלה`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to discard the right cards, or see what happens if you throw a heart.`, `לחצו על <strong>הקלף הבא</strong> כדי להשליך את הקלפים הנכונים, או ראו מה קורה אם משליכים הארט.`)),
+      tricks: [
+        T(["WSK", "NS6", "ES2", "SSA"], `You lead the ♠K. Declarer wins the ♠A.`, `אתם מובילים את ה-♠K. הכרוז זוכה ב-♠A.`),
+        T(["SCA", "WC6", "NC2", "EC4"], `Declarer runs the clubs: the ♣A...`, `הכרוז מריץ את הקלאבים: ה-♣A...`),
+        T(["SCK", "WC7", "NC3", "EC5"], `...the ♣K...`, `...ה-♣K...`),
+        T(["SCQ", "WDT", "NC8", "EC9"], `...the ♣Q. You have no clubs left: discard the ♦10. Keep all your hearts, and the ♠Q against dummy's ♠J.`, `...ה-♣Q. לא נשארו לכם קלאבים: השליכו את ה-♦10. שמרו את כל ההארט, ואת ה-♠Q מול ה-♠J של הדומם.`),
+        T(["SCJ", "WD8", "NCT", "ED2"], `On the ♣J, throw another diamond.`, `על ה-♣J, השליכו עוד דיאמונד.`),
+        T(["SS3", "WSQ", "NS7", "ES4"], `Declarer has only eight tricks and must give up the lead: your ♠Q wins, and a diamond to partner's ♦A-K-J brings the defense to five tricks: <strong>down one</strong>.`, `לכרוז יש רק שמונה לקיחות והוא חייב למסור את ההובלה: ה-♠Q שלכם זוכה, ודיאמונד ל-♦A-K-J של השותף מביא את ההגנה לחמש לקיחות: <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you throw a heart?`, `ומה אם משליכים הארט?`)),
+        startNote: s(L(`This time your first discard is a heart. Press <strong>Next card</strong>.`, `הפעם ההשלכה הראשונה שלכם היא הארט. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WSK", "NS6", "ES2", "SSA"], `You lead the ♠K. Declarer wins the ♠A.`, `אתם מובילים את ה-♠K. הכרוז זוכה ב-♠A.`),
+          T(["SCA", "WC6", "NC2", "EC4"], `Declarer runs the clubs: the ♣A...`, `הכרוז מריץ את הקלאבים: ה-♣A...`),
+          T(["SCK", "WC7", "NC3", "EC5"], `...the ♣K...`, `...ה-♣K...`),
+          T(["SCQ", "WH2", "NC8", "EC9"], `...the ♣Q, and you discard the ♥2.`, `...ה-♣Q, ואתם משליכים את ה-♥2.`),
+          T(["SCJ", "WD8", "NCT", "ED2"], `On the ♣J you throw a diamond.`, `על ה-♣J אתם משליכים דיאמונד.`),
+          T(["SHQ", "WH9", "NH5", "EH3"], `Now declarer plays hearts: the ♥Q...`, `עכשיו הכרוז משחק הארט: ה-♥Q...`),
+          T(["SHK", "WHT", "NH6", "EH7"], `...the ♥K...`, `...ה-♥K...`),
+          T(["SH4", "WHJ", "NHA", "ES4"], `...the ♥A...`, `...ה-♥A...`),
+          T(["NH8", "ED6", "SD3", "WS9"], `...and dummy's ♥8 wins: you have no heart left. That's declarer's <strong>ninth trick</strong>.`, `...וה-♥8 של הדומם זוכה: לא נשאר לכם הארט. זו הלקיחה ה<strong>תשיעית</strong> של הכרוז.`),
+        ],
+      },
+    };
+  },
+  // Defense: count-hcp: place the missing ace (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-count-hcp': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WCT": "potential", "NDK": "danger", "NDQ": "danger", "NDJ": "danger", "NDT": "danger", "ND9": "danger"};
+    return {
+      hands: { N: { S: 'KJ3', H: '754', D: 'KQJT9', C: 'K6' }, W: { S: '65', H: 'KQJ3', D: 'A87', C: 'T953' }, E: { S: '42', H: 'T982', D: '654', C: 'AQJ2' }, S: { S: 'AQT987', H: 'A6', D: '32', C: '874' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["P", "P", "1D", "P", "1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["N"], suit: 'D', label: L(`Dummy's diamonds left`, `הדיאמונדים שנשארו לדומם`) },
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. Declarer <strong>passed as dealer</strong>, so has at most 11 HCP. Count the points declarer shows.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. הכרוז <strong>עבר כמחלק</strong>, ולכן יש לו לכל היותר 11 נק'. ספרו את הנקודות שהכרוז מראה.`)),
+      legend: [['potential', '10', L(`the switch`, `המעבר`)], ['danger', 'K', L(`dummy's long suit`, `הסדרה הארוכה של הדומם`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you exit with a diamond.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם יוצאים בדיאמונד.`)),
+      tricks: [
+        T(["WHK", "NH4", "EH2", "SHA"], `You lead the ♥K. Declarer wins the ♥A: <strong>4 HCP</strong>.`, `אתם מובילים את ה-♥K. הכרוז זוכה ב-♥A: <strong>4 נק'</strong>.`),
+        T(["SSA", "WS5", "NS3", "ES2"], `Declarer draws trumps: the ♠A...`, `הכרוז מוציא שליטים: ה-♠A...`),
+        T(["SSQ", "WS6", "NSJ", "ES4"], `...and the ♠Q. Declarer has shown <strong>10 HCP</strong>, and has at most 11, so can't also hold the ♣A: partner has it.`, `...וה-♠Q. הכרוז הראה <strong>10 נק'</strong>, ויש לו לכל היותר 11, ולכן אין לו גם את ה-♣A: הוא אצל השותף.`),
+        T(["SD2", "WDA", "ND9", "ED4"], `Declarer leads a diamond, and you win the ♦A. Dummy's diamonds are all winners now: take your tricks.`, `הכרוז מוביל דיאמונד, ואתם זוכים ב-♦A. כל הדיאמונדים של הדומם זוכים עכשיו: קחו את הלקיחות שלכם.`),
+        T(["WHQ", "NH5", "EH8", "SH6"], `Cash the ♥Q...`, `ממשו את ה-♥Q...`),
+        T(["WCT", "NCK", "ECA", "SC4"], `...and switch to the ♣10, through dummy's ♣K. Partner wins the ♣A...`, `...ועברו ל-♣10, דרך ה-♣K של הדומם. השותף זוכה ב-♣A...`),
+        T(["ECQ", "SC7", "WC3", "NC6"], `...and the ♣Q: four tricks, <strong>down one</strong>.`, `...וב-♣Q: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you exit with a diamond?`, `ומה אם יוצאים בדיאמונד?`)),
+        startNote: s(L(`This time you play a diamond after winning the ♦A. Press <strong>Next card</strong>.`, `הפעם אתם משחקים דיאמונד אחרי שזכיתם ב-♦A. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHK", "NH4", "EH2", "SHA"], `You lead the ♥K. Declarer wins the ♥A.`, `אתם מובילים את ה-♥K. הכרוז זוכה ב-♥A.`),
+          T(["SSA", "WS5", "NS3", "ES2"], `Declarer draws trumps: the ♠A...`, `הכרוז מוציא שליטים: ה-♠A...`),
+          T(["SSQ", "WS6", "NSJ", "ES4"], `...and the ♠Q.`, `...וה-♠Q.`),
+          T(["SD2", "WDA", "ND9", "ED4"], `Declarer leads a diamond, and you win the ♦A.`, `הכרוז מוביל דיאמונד, ואתם זוכים ב-♦A.`),
+          T(["WD8", "NDT", "ED5", "SD3"], `You exit with a diamond. Dummy wins.`, `אתם יוצאים בדיאמונד. הדומם זוכה.`),
+          T(["NDK", "ED6", "SC4", "WD7"], `Declarer throws a club on each diamond: <strong>eleven tricks</strong>.`, `הכרוז משליך קלאב על כל דיאמונד: <strong>אחת עשרה לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: count-tricks: defend passively (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-count-tricks': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"WCK": "potential", "ECJ": "potential"};
+    return {
+      hands: { N: { S: 'Q84', H: 'J53', D: 'Q654', C: '765' }, W: { S: '765', H: 'AK84', D: '72', C: 'K982' }, E: { S: '32', H: 'QT92', D: 'JT98', C: 'JT3' }, S: { S: 'AKJT9', H: '76', D: 'AK3', C: 'AQ4' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
+      dealer: 2, auction: ["1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["W", "E"], suit: 'C', label: L(`Your side's clubs left`, `הקלאבים שנשארו לצד שלכם`) },
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. You cash the ♥A-K. Dummy is flat, with no long suit and no ruffs, so declarer can't get rid of losers: <strong>wait</strong> for your club tricks.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. אתם מממשים את ה-♥A-K. הדומם שטוח, בלי סדרה ארוכה ובלי חיתוכים, ולכן הכרוז לא יכול להיפטר ממפסידים: <strong>חכו</strong> ללקיחות שלכם בקלאב.`)),
+      legend: [['potential', 'K', L(`wait for these`, `חכו לאלה`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend passively, or see what happens if you lead a club.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן באופן סביל, או ראו מה קורה אם מובילים קלאב.`)),
+      tricks: [
+        T(["WHA", "NH3", "EH2", "SH6"], `You lead the ♥A...`, `אתם מובילים את ה-♥A...`),
+        T(["WHK", "NH5", "EH9", "SH7"], `...and cash the ♥K. Now <strong>defend passively</strong>: give nothing away.`, `...ומממשים את ה-♥K. עכשיו <strong>הגנו באופן סביל</strong>: אל תתנו כלום.`),
+        T(["WS5", "NS8", "ES2", "SS9"], `Exit with a trump. Declarer wins.`, `צאו בשליט. הכרוז זוכה.`),
+        T(["SSA", "WS6", "NS4", "ES3"], `Declarer draws trumps.`, `הכרוז מוציא שליטים.`),
+        T(["SDA", "WD2", "ND4", "ED8"], `The ♦A...`, `ה-♦A...`),
+        T(["SCA", "WC2", "NC5", "EC3"], `...the ♣A...`, `...ה-♣A...`),
+        T(["SDK", "WD7", "ND5", "ED9"], `...the ♦K...`, `...ה-♦K...`),
+        T(["SSK", "WS7", "NSQ", "EHT"], `Declarer runs the trumps...`, `הכרוז מריץ את השליטים...`),
+        T(["SSJ", "WH4", "ND6", "ECT"], `...one after another...`, `...אחד אחרי השני...`),
+        T(["SST", "WC8", "NC6", "EDT"], `...but you and partner keep your clubs.`, `...אבל אתם והשותף שומרים את הקלאבים.`),
+        T(["SD3", "WH8", "NDQ", "EDJ"], `The ♦Q.`, `ה-♦Q.`),
+        T(["NC7", "ECJ", "SCQ", "WCK"], `At last declarer has to play clubs alone: dummy's ♣7 toward the ♣Q. Your ♣K takes it...`, `לבסוף הכרוז חייב לשחק קלאב בעצמו: ה-♣7 של הדומם לעבר ה-♣Q. ה-♣K שלכם לוקח אותה...`),
+        T(["WC9", "NHJ", "EHQ", "SC4"], `...and your ♣9 wins the last trick: four tricks, <strong>down one</strong>.`, `...וה-♣9 שלכם זוכה בלקיחה האחרונה: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+      ],
+      alt: {
+        button: s(L(`What if you lead a club?`, `ומה אם מובילים קלאב?`)),
+        startNote: s(L(`This time you switch to a club after the ♥A-K. Press <strong>Next card</strong>.`, `הפעם אתם עוברים לקלאב אחרי ה-♥A-K. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHA", "NH3", "EH2", "SH6"], `You lead the ♥A...`, `אתם מובילים את ה-♥A...`),
+          T(["WHK", "NH5", "EH9", "SH7"], `...and cash the ♥K.`, `...ומממשים את ה-♥K.`),
+          T(["WC2", "NC5", "ECT", "SCQ"], `You lead a club from your ♣K. Declarer's ♣Q wins cheaply, and declarer loses only one more club: <strong>ten tricks</strong>.`, `אתם מובילים קלאב מתוך ה-♣K. ה-♣Q של הכרוז זוכה בזול, והכרוז מפסיד רק עוד קלאב אחד: <strong>עשר לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
+  // Defense: def-trumps: uppercut (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
+  'def-trumps': () => {
+    const s = defText;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const marks = {"ESJ": "potential", "WSQ": "entry"};
+    return {
+      hands: { N: { S: '763', H: 'JT9', D: '7654', C: 'QJ4' }, W: { S: 'Q5', H: 'AKQ862', D: 'A98', C: '98' }, E: { S: 'J42', H: '74', D: 'T32', C: 'T7632' }, S: { S: 'AKT98', H: '53', D: 'KQJ', C: 'AK5' } },
+      names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), E: L('East (you)', 'מזרח (אתם)'), W: L('West (partner)', 'מערב (השותף)') },
+      dealer: 2, auction: ["1S", "2H", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
+      count: { seats: ["W"], suit: 'S', label: L(`Partner's trumps left`, `השליטים שנשארו לשותף`) },
+      intro: s(L(`You are East, defending {{4S}}: you need <strong>4</strong> tricks. Partner overcalled {{2H}} and leads the ♥A. You have a doubleton heart and the ♠J-4-2.`, `אתם במזרח, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. השותף התערב ב-{{2H}} ומוביל את ה-♥A. יש לכם דאבלטון בהארט ו-♠J-4-2.`)),
+      legend: [['potential', 'J', L(`ruff high`, `חתכו גבוה`)], ['entry', 'Q', L(`partner's trump`, `השליט של השותף`)]],
+      mark: (seat, suit, r) => marks[seat + suit + r],
+      startNote: s(L(`Press <strong>Next card</strong> to defend the right way, or see what happens if you ruff low.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן נכון, או ראו מה קורה אם חותכים נמוך.`)),
+      tricks: [
+        T(["WHA", "NH9", "EH7", "SH3"], `Partner leads the ♥A. You play the ♥7: the start of a high-low with a doubleton.`, `השותף מוביל את ה-♥A. אתם משחקים את ה-♥7: תחילת גבוה-נמוך עם דאבלטון.`),
+        T(["WHK", "NHT", "EH4", "SH5"], `The ♥K, and your ♥4 completes the high-low.`, `ה-♥K, וה-♥4 שלכם משלים את הגבוה-נמוך.`),
+        T(["WHQ", "NHJ", "ESJ", "SSK"], `Partner leads a third heart. <strong>Ruff high</strong> with the ♠J: declarer has to overruff with the ♠K.`, `השותף מוביל הארט שלישי. <strong>חתכו גבוה</strong> עם ה-♠J: הכרוז חייב לחתוך מעליכם עם ה-♠K.`),
+        T(["SSA", "WS5", "NS3", "ES2"], `Declarer cashes the ♠A, but partner's ♠Q is now higher than declarer's other trumps.`, `הכרוז מממש את ה-♠A, אבל ה-♠Q של השותף גבוה עכשיו מהשליטים האחרים של הכרוז.`),
+        T(["SCA", "WC8", "NC4", "EC2"], `Declarer plays clubs: the ♣A...`, `הכרוז משחק קלאב: ה-♣A...`),
+        T(["SCK", "WC9", "NCJ", "EC3"], `...the ♣K...`, `...ה-♣K...`),
+        T(["SC5", "WSQ", "NCQ", "EC6"], `...and partner ruffs the third club with the ♠Q.`, `...והשותף חותך את הקלאב השלישי עם ה-♠Q.`),
+        T(["WDA", "ND4", "ED2", "SDJ"], `Partner cashes the ♦A: four tricks, <strong>down one</strong>. Your ♠J <strong>promoted</strong> partner's ♠Q.`, `השותף מממש את ה-♦A: ארבע לקיחות, <strong>נפילה של לקיחה אחת</strong>. ה-♠J שלכם <strong>קידם</strong> את ה-♠Q של השותף.`),
+      ],
+      alt: {
+        button: s(L(`What if you ruff low?`, `ומה אם חותכים נמוך?`)),
+        startNote: s(L(`This time you ruff the third heart with the ♠2. Press <strong>Next card</strong>.`, `הפעם אתם חותכים את ההארט השלישי עם ה-♠2. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          T(["WHA", "NH9", "EH7", "SH3"], `Partner leads the ♥A. You play the ♥7.`, `השותף מוביל את ה-♥A. אתם משחקים את ה-♥7.`),
+          T(["WHK", "NHT", "EH4", "SH5"], `The ♥K, and your ♥4.`, `ה-♥K, וה-♥4 שלכם.`),
+          T(["WHQ", "NHJ", "ES2", "SS8"], `You ruff the third heart with the ♠2, and declarer overruffs cheaply with the ♠8.`, `אתם חותכים את ההארט השלישי עם ה-♠2, והכרוז חותך מעליכם בזול עם ה-♠8.`),
+          T(["SSA", "WS5", "NS3", "ES4"], `Declarer still has the ♠A-K: the ♠A...`, `לכרוז עדיין יש את ה-♠A-K: ה-♠A...`),
+          T(["SCA", "WC8", "NC4", "EC2"], `The ♣A.`, `ה-♣A.`),
+          T(["SSK", "WSQ", "NS6", "ESJ"], `...and the ♠K drops partner's ♠Q. Only the ♦A is left for you: declarer makes <strong>ten tricks</strong>.`, `...וה-♠K מפיל את ה-♠Q של השותף. נשאר לכם רק ה-♦A: הכרוז עושה <strong>עשר לקיחות</strong>.`),
+        ],
+      },
+    };
+  },
   // Drawing trumps: 4♠ with a 5-3 fit and the defenders' trumps 3-2. Three rounds take all their
   // trumps; playing hearts first lets West ruff the third heart.
   'draw-trumps': () => {

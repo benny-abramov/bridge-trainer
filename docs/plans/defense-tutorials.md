@@ -140,13 +140,13 @@ follow suit, and, for play hands, that the defense can beat the contract.
 
 ## 6. Order of work
 
-1. **Lesson in parts**: restructure the Defense lesson into the 15 parts with the existing text
+1. **Lesson in parts** (done): restructure the Defense lesson into the 15 parts with the existing text
    moved into place and new explanations written (English and Hebrew). Ship on its own.
 2. **Defense tab layout**: the groups and sections like Declarer Play, with the opening-lead drill
    under its two topics and "coming soon" for the rest.
 3. **Question exercises**: the file fields, the importer, the question player, and the first
    hands (about 4 per topic, starting with signals and second/third hand).
-4. **Deal examples** for each part.
+4. **Deal examples** for each part (done, shipped with step 1).
 5. **Play-to-the-end exercises**: generalize the puzzle player, then hands for `def-holdup`,
    `unblock` and `def-trumps`.
 6. Optional: robots that signal in Play a Hand.
