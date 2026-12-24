@@ -4397,7 +4397,7 @@ const BID_EXAMPLES = {
       ['6S', `North has the ♠A, ♣A and ♠Q: only the ♦A is missing. {{6S}}.`, `לצפון יש ♠A, ♣A ו-♠Q: חסר רק ה-♦A. {{6S}}.`],
       'P', 'P', 'P',
     ],
-    result: defText(L(`North makes <strong>12 tricks</strong> with 27 HCP: the diamond losers are ruffed in dummy, and only the ♦A is lost.`, `צפון מבצע <strong>12 לקיחות</strong> עם 27 נק': המפסידים בדיאמונד נחתכים בדומם, ורק ה-♦A הולך לאיבוד.`)),
+    result: defText(L(`North makes <strong>12 tricks</strong> with 27 HCP: the diamond losers are ruffed in dummy, and only the ♦A is lost.`, `צפון מבצע <strong>12 לקיחות</strong> עם 27 נק': המפסידים בדיאמונד נחתכים בדומם, ומפסידים רק ל-♦A.`)),
   }),
   'slam-grand': () => ({
     hands: handsOf('Q954.Q63.AJ2.AK4', '8.T42.T853.J7652', 'AKJ76.AK5.KQ4.83', 'T32.J987.976.QT9'),
