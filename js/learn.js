@@ -1051,8 +1051,12 @@ const LESSONS_EN = [
         <li>when you <strong>give partner a ruff</strong>: the card you lead tells partner which suit to return to get you back in;</li>
         <li>when you <strong>follow suit to declarer's trumps</strong>: your small trumps can't win anything, so their order can show which suit you like.</li>
       </ul>
-      <p><strong>Other methods</strong> exist, and some partnerships agree on them instead. A well-known one is <strong>Italian (odd-even) discards</strong>:
-      an odd card encourages the suit you throw; an even card discourages it, and a high even card asks for the higher-ranking of the other suits, a low even card for the lower-ranking.</p>
+      <p><strong>Other methods</strong> exist, and some partnerships agree on them instead. A well-known one is <strong>Italian (odd-even) discards</strong>:</p>
+      <ul>
+        <li>An <strong>odd</strong> spot card (9, 7, 5, 3) <strong>encourages</strong> that suit.</li>
+        <li>A <strong>high even</strong> spot card (8, 6) discourages that suit, and is a suit-preference signal for the <strong>higher</strong> side suit.</li>
+        <li>A <strong>low even</strong> spot card (4, 2) discourages that suit, and is a suit-preference signal for the <strong>lower</strong> side suit.</li>
+      </ul>
       <p>Signals tell the truth, so partner can rely on them, but declarer sees them too. When a signal would help declarer more than partner, just play your cards.</p>
       <h3 data-key="attitude">Attitude signals</h3>
       <p>When partner leads a suit and you can't win the trick, the card you play tells partner whether you like it. <strong>A high spot card encourages</strong> (continue the suit); <strong>a low one discourages</strong> (switch).</p>
@@ -2064,8 +2068,12 @@ const LESSONS_HE = [
         <li>כש<strong>נותנים לשותף חיתוך</strong>: הקלף שאתם מובילים אומר לשותף איזו סדרה להחזיר כדי להגיע אליכם שוב;</li>
         <li>כש<strong>משרתים לשליטים של הכרוז</strong>: השליטים הקטנים שלכם לא יכולים לזכות בכלום, ולכן הסדר שבו אתם משחקים אותם יכול להראות איזו סדרה אתם רוצים.</li>
       </ul>
-      <p><strong>יש גם שיטות אחרות</strong>, ויש זוגות שמסכמים עליהן במקום. אחת המוכרות היא <strong>השלכות איטלקיות (זוגי / אי-זוגי)</strong>:
-      קלף אי-זוגי אומר "רוצה" בסדרה שאתם משליכים; קלף זוגי אומר "לא רוצה", וקלף זוגי גבוה מבקש את הגבוהה מבין הסדרות האחרות, קלף זוגי נמוך את הנמוכה.</p>
+      <p><strong>יש גם שיטות אחרות</strong>, ויש זוגות שמסכמים עליהן במקום. אחת המוכרות היא <strong>השלכות איטלקיות (זוגי / אי-זוגי)</strong>:</p>
+      <ul>
+        <li>קלף <strong>אי-זוגי</strong> (9, 7, 5, 3) אומר <strong>"רוצה"</strong> בסדרה הזאת.</li>
+        <li>קלף <strong>זוגי גבוה</strong> (8, 6) אומר "לא רוצה" בסדרה הזאת, והוא איתות העדפה לסדרה הצדדית <strong>הגבוהה</strong>.</li>
+        <li>קלף <strong>זוגי נמוך</strong> (4, 2) אומר "לא רוצה" בסדרה הזאת, והוא איתות העדפה לסדרה הצדדית <strong>הנמוכה</strong>.</li>
+      </ul>
       <p>איתותים אומרים את האמת, כדי שהשותף יוכל לסמוך עליהם, אבל גם הכרוז רואה אותם. כשאיתות יעזור לכרוז יותר מאשר לשותף, פשוט שחקו את הקלפים שלכם.</p>
       <h3 data-key="attitude">איתות רוצה / לא רוצה</h3>
       <p>כשהשותף מוביל סדרה ואתם לא יכולים לזכות בלקיחה, הקלף שאתם משחקים אומר לשותף אם אתם אוהבים אותה. <strong>קלף גבוה אומר "רוצה"</strong> (המשיכו בסדרה); <strong>קלף נמוך אומר "לא רוצה"</strong> (עברו לסדרה אחרת).</p>
