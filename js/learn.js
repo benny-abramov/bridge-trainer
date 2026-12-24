@@ -964,7 +964,7 @@ const LESSONS_EN = [
       <ol>
         <li><strong>How many tricks do we need?</strong></li>
         <li><strong>Where can they come from?</strong> Count your sure winners, then look for the rest: a long suit to set up, a ruff, an honor sitting over one of declarer's.</li>
-        <li><strong>Attack or wait?</strong> If dummy has a long suit that will take care of declarer's losers, take your tricks now. If dummy has nothing to offer, defend safely and let declarer go wrong.</li>
+        <li><strong>Attack or wait?</strong> If dummy has a long suit that will take care of declarer's losers, take your tricks now. If dummy has nothing to offer, defend safely and avoid taking risks by opening new suits.</li>
       </ol>
       <p><strong>Count the points.</strong> The deck has 40 HCP. Add yours and dummy's, take away what the auction showed for declarer, and you know about how many partner has.
       And count declarer's hand as the cards fall, the way declarer counts yours.</p>
@@ -1982,7 +1982,7 @@ const LESSONS_HE = [
       <ol>
         <li><strong>כמה לקיחות אנחנו צריכים?</strong></li>
         <li><strong>מאיפה הן יבואו?</strong> ספרו את הזוכים הבטוחים שלכם, ואז חפשו את השאר: סדרה ארוכה לפתח, חיתוך, הונור שיושב מעל הונור של הכרוז.</li>
-        <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שאפשר להשליך עליה את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות ותנו לכרוז לטעות.</li>
+        <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שאפשר להשליך עליה את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות והימנעו מסיכונים של פתיחת סדרות חדשות.</li>
       </ol>
       <p><strong>ספרו נקודות.</strong> בחפיסה יש 40 נק'. חברו את שלכם ושל הדומם, הורידו את מה שהמכרז הראה אצל הכרוז, ותדעו בערך כמה יש לשותף.
       וספרו את היד של הכרוז כשהקלפים נופלים, כמו שהכרוז סופר את שלכם.</p>
