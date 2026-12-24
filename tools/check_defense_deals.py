@@ -96,7 +96,7 @@ HANDS = [
        deal=['QT4.863.K5.AKQJ2', '86.J952.AQ32.T74', 'AKJ952.74.874.63', '73.AKQT.JT96.985'],
        prefix=['HA', 'H3', 'H2', 'H4', 'HK', 'H6', 'H5', 'H7'], right=['DJ'], wrong=['HQ', 'HT', 'S7']),
   dict(name='lead-nt: lead your long suit (3NT)', trump='N', leader='W', need=5,
-       deal=['K74.76.KQJT5.K83', 'QT8.852.864.JT74', 'AJ52.A43.92.AQ52', '963.KQJT9.A73.96'],
+       deal=['K74.A76.KQJT5.83', 'QT8.852.864.JT74', 'AJ52.43.92.AKQ52', '963.KQJT9.A73.96'],
        prefix=[], right=['HK'], wrong=['S9', 'C9', 'D3']),
   dict(name='lead-suit: singleton (4H)', trump='H', leader='W', need=4,
        deal=['JT9.Q964.J43.KQ5', '43.72.752.AJT973', 'Q8.AKJT5.AKQ.864', 'AK7652.83.T986.2'],

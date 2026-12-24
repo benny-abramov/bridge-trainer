@@ -192,19 +192,19 @@ You lead the ♥A and cash the ♥K. Dummy has five club winners, so declarer wi
 
 ### Leading against no-trump (`lead-nt`)
 
-You are **West**. Auction: S 1NT – N 3NT.
+You are **West**. Auction: S 1♣ – N 1♦ – S 1♠ – N 3NT.
 
 | | |
 |---|---|
-| North (dummy) | ♠ K 7 4  ♥ 7 6  ♦ K Q J 10 5  ♣ K 8 3 |
+| North (dummy) | ♠ K 7 4  ♥ A 7 6  ♦ K Q J 10 5  ♣ 8 3 |
 | West | ♠ 9 6 3  ♥ K Q J 10 9  ♦ A 7 3  ♣ 9 6 |
 | East | ♠ Q 10 8  ♥ 8 5 2  ♦ 8 6 4  ♣ J 10 7 4 |
-| South (declarer) | ♠ A J 5 2  ♥ A 4 3  ♦ 9 2  ♣ A Q 5 2 |
+| South (declarer) | ♠ A J 5 2  ♥ 4 3  ♦ 9 2  ♣ A K Q 5 2 |
 
 Lead from your long suit: the ♥K from K-Q-J-10-9.
 
-- **Right:** The ♥K: declarer can hold up the ♥A, but must give you the lead with the ♦A to set up diamonds, and then your hearts run. Five tricks.
-- **Wrong:** A spade, club or diamond: declarer knocks out the ♦A before your hearts are set up and takes ten or more tricks.
+- **Right:** The ♥K: declarer holds up twice and wins the third heart with dummy's ♥A, then leads the ♦K from dummy. You play last to that trick, so take the ♦A at once and cash the ♥10-9. Five tricks.
+- **Wrong:** A spade, club or diamond: declarer knocks out the ♦A before your hearts are set up and takes twelve tricks.
 
 ### Leading against a suit contract (`lead-suit`)
 

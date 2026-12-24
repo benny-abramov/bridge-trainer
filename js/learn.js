@@ -4032,22 +4032,21 @@ const DEAL_EXAMPLES = {
     const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
     const marks = {"WHK": "potential", "WHQ": "potential", "WHJ": "potential", "WHT": "potential", "WH9": "potential", "WDA": "entry"};
     return {
-      hands: { N: { S: 'K74', H: '76', D: 'KQJT5', C: 'K83' }, W: { S: '963', H: 'KQJT9', D: 'A73', C: '96' }, E: { S: 'QT8', H: '852', D: '864', C: 'JT74' }, S: { S: 'AJ52', H: 'A43', D: '92', C: 'AQ52' } },
+      hands: { N: { S: 'K74', H: 'A76', D: 'KQJT5', C: '83' }, W: { S: '963', H: 'KQJT9', D: 'A73', C: '96' }, E: { S: 'QT8', H: '852', D: '864', C: 'JT74' }, S: { S: 'AJ52', H: '43', D: '92', C: 'AKQ52' } },
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
-      dealer: 2, auction: ["1N", "P", "3N", "P", "P", "P"], contract: '3N',
+      dealer: 2, auction: ["1C", "P", "1D", "P", "1S", "P", "3N", "P", "P", "P"], contract: '3N',
       count: { seats: ["W"], suit: 'H', label: L(`Your hearts left`, `ההארט שנשארו לכם`) },
-      intro: s(L(`You are West, on lead against {{3N}}: declarer needs 9 tricks, so you need <strong>5</strong>. You hold ♥K-Q-J-10-9 and the ♦A.`, `אתם במערב, מובילים נגד {{3N}}: הכרוז צריך 9 לקיחות, ולכן אתם צריכים <strong>5</strong>. יש לכם ♥K-Q-J-10-9 ואת ה-♦A.`)),
+      intro: s(L(`You are West, on lead against {{3N}}: declarer needs 9 tricks, so you need <strong>5</strong>. You hold ♥K-Q-J-10-9, in the suit nobody bid, and the ♦A.`, `אתם במערב, מובילים נגד {{3N}}: הכרוז צריך 9 לקיחות, ולכן אתם צריכים <strong>5</strong>. יש לכם ♥K-Q-J-10-9, בסדרה שאף אחד לא הכריז, ואת ה-♦A.`)),
       legend: [['potential', 'K', L(`your long suit`, `הסדרה הארוכה שלכם`)], ['entry', 'A', L(`your entry`, `הכניסה שלכם`)]],
       mark: (seat, suit, r) => marks[seat + suit + r],
       startNote: s(L(`Press <strong>Next card</strong> to lead your long suit, or see what happens if you lead a spade.`, `לחצו על <strong>הקלף הבא</strong> כדי להוביל את הסדרה הארוכה שלכם, או ראו מה קורה אם מובילים ספייד.`)),
       tricks: [
-        T(["WHK", "NH6", "EH2", "SHA"], `You lead the ♥K, the top of your sequence. Declarer wins the ♥A.`, `אתם מובילים את ה-♥K, העליון ברצף שלכם. הכרוז זוכה ב-♥A.`),
-        T(["SD2", "WD3", "NDT", "ED4"], `Declarer needs the diamonds and leads one to dummy's ♦10. You can play low: your ♦A will still win later.`, `הכרוז צריך את הדיאמונדים ומוביל אחד ל-♦10 של הדומם. אפשר לשחק נמוך: ה-♦A שלכם עדיין יזכה בהמשך.`),
-        T(["NDK", "ED6", "SD9", "WDA"], `Dummy continues with the ♦K and you win the ♦A. Your hearts are set up: declarer has nothing left that beats them.`, `הדומם ממשיך עם ה-♦K ואתם זוכים ב-♦A. ההארט שלכם מפותחים: לכרוז לא נשאר קלף שגובר עליהם.`),
-        T(["WHQ", "NH7", "EH5", "SH3"], `Cash the ♥Q...`, `ממשו את ה-♥Q...`),
-        T(["WHJ", "NC3", "EH8", "SH4"], `...the ♥J...`, `...את ה-♥J...`),
-        T(["WHT", "NS4", "EC4", "SS2"], `...the ♥10...`, `...את ה-♥10...`),
-        T(["WH9", "ND5", "EC7", "SC2"], `...and the ♥9: five tricks, <strong>down one</strong>.`, `...ואת ה-♥9: חמש לקיחות, <strong>נפילה של לקיחה אחת</strong>.`),
+        T(["WHK", "NH6", "EH2", "SH3"], `You lead the ♥K, the top of your sequence. Declarer <strong>holds up</strong>: dummy plays low, and your ♥K wins.`, `אתם מובילים את ה-♥K, העליון ברצף שלכם. הכרוז <strong>משהה</strong>: הדומם משחק נמוך, וה-♥K שלכם זוכה.`),
+        T(["WHQ", "NH7", "EH5", "SH4"], `Continue with the ♥Q. Declarer holds up again.`, `המשיכו עם ה-♥Q. הכרוז משהה שוב.`),
+        T(["WHJ", "NHA", "EH8", "SS2"], `The ♥J. Dummy wins the ♥A, and declarer, out of hearts, throws a spade. Your ♥10-9 are now winners, and you still have the ♦A to get back in.`, `ה-♥J. הדומם זוכה ב-♥A, והכרוז, שאין לו הארט, משליך ספייד. ה-♥10-9 שלכם זוכים עכשיו, ועדיין יש לכם את ה-♦A כדי לחזור להובלה.`),
+        T(["NDK", "ED4", "SD2", "WDA"], `Declarer needs the diamonds, and dummy leads the ♦K. You play last to this trick, so <strong>take the ♦A at once</strong>: your hearts are ready to run.`, `הכרוז צריך את הדיאמונדים, והדומם מוביל את ה-♦K. אתם משחקים אחרונים בלקיחה הזאת, ולכן <strong>קחו מיד את ה-♦A</strong>: ההארט שלכם מוכנים לרוץ.`),
+        T(["WHT", "ND5", "ED6", "SS5"], `Cash the ♥10...`, `ממשו את ה-♥10...`),
+        T(["WH9", "NDT", "ED8", "SC2"], `...and the ♥9: five tricks, <strong>down one</strong>. The ♦A was the entry that brought you back to your long suit.`, `...ואת ה-♥9: חמש לקיחות, <strong>נפילה של לקיחה אחת</strong>. ה-♦A היה הכניסה שהחזירה אתכם לסדרה הארוכה.`),
       ],
       alt: {
         button: s(L(`What if you lead a spade?`, `ומה אם מובילים ספייד?`)),
@@ -4055,7 +4054,7 @@ const DEAL_EXAMPLES = {
         tricks: [
           T(["WS9", "NSK", "ES8", "SS2"], `You lead the ♠9. Dummy wins the ♠K.`, `אתם מובילים את ה-♠9. הדומם זוכה ב-♠K.`),
           T(["NDK", "ED4", "SD2", "WDA"], `Declarer knocks out your ♦A at once.`, `הכרוז מוציא מיד את ה-♦A שלכם.`),
-          T(["WHK", "NH6", "EH2", "SHA"], `Now you lead the ♥K, but it's too late: declarer wins the ♥A and takes all the rest, <strong>twelve tricks</strong>. Against no-trump, set up your long suit from the first trick.`, `עכשיו אתם מובילים את ה-♥K, אבל מאוחר מדי: הכרוז זוכה ב-♥A ולוקח את כל השאר, <strong>שתים עשרה לקיחות</strong>. נגד ללא שליט, פתחו את הסדרה הארוכה שלכם מהלקיחה הראשונה.`),
+          T(["WHK", "NHA", "EH2", "SH3"], `Now you lead the ♥K, but it's too late: dummy wins the ♥A, you have no entry left, and declarer takes all the rest, <strong>twelve tricks</strong>. Against no-trump, set up your long suit from the first trick, while you still have an entry.`, `עכשיו אתם מובילים את ה-♥K, אבל מאוחר מדי: הדומם זוכה ב-♥A, לא נשארה לכם כניסה, והכרוז לוקח את כל השאר, <strong>שתים עשרה לקיחות</strong>. נגד ללא שליט, פתחו את הסדרה הארוכה שלכם מהלקיחה הראשונה, כל עוד יש לכם כניסה.`),
         ],
       },
     };
