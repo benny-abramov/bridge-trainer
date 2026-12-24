@@ -4395,12 +4395,12 @@ const DEAL_EXAMPLES = {
       T(["WSQ", "NS2", "ES5", "SSA"], `You lead the ♠Q from ♠Q-J-10. Partner plays the ♠5, a low card: <strong>discouraging</strong>. Declarer wins the ♠A.`, `אתם מובילים את ה-♠Q מתוך ♠Q-J-10. השותף משחק את ה-♠5, קלף נמוך: <strong>לא רוצה</strong>. הכרוז זוכה ב-♠A.`),
       T(["SCK", "WC7", "NC3", "EC2"], `Declarer needs the clubs and leads the ♣K. <strong>Hold up</strong> your ♣A: play low and watch partner's cards.`, `הכרוז צריך את הקלאבים ומוביל את ה-♣K. <strong>השהו</strong> את ה-♣A: שחקו נמוך ושימו לב לקלפים של השותף.`),
       T(["SCQ", "WC8", "NC4", "EH2"], `The ♣Q: hold up again. Partner has no more clubs and <strong>discards the ♥2</strong>: a low card says "I don't want hearts".`, `ה-♣Q: השהו שוב. לשותף אין יותר קלאב והוא <strong>משליך את ה-♥2</strong>: קלף נמוך אומר "לא רוצה הארט".`),
-      T(["SCJ", "WCA", "NC5", "EH3"], `Now take the ♣A. Time to switch, and you hold ♥10-9-8 and ♦10-9-8: which suit? Partner said no to spades (the ♠5) and no to hearts (the ♥2), so it must be <strong>diamonds</strong>.`, `עכשיו קחו את ה-♣A. הגיע הזמן לעבור לסדרה אחרת, ויש לכם ♥10-9-8 ו-♦10-9-8: איזו? השותף אמר לא רוצה ספייד (ה-♠5) ולא רוצה הארט (ה-♥2), ולכן זה חייב להיות <strong>דיאמונד</strong>.`),
+      T(["SCT", "WCA", "NC5", "EH3"], `Now take the ♣A. Time to switch, and you hold ♥10-9-8 and ♦10-9-8: which suit? Partner said no to spades (the ♠5) and no to hearts (the ♥2), so it must be <strong>diamonds</strong>.`, `עכשיו קחו את ה-♣A. הגיע הזמן לעבור לסדרה אחרת, ויש לכם ♥10-9-8 ו-♦10-9-8: איזו? השותף אמר לא רוצה ספייד (ה-♠5) ולא רוצה הארט (ה-♥2), ולכן זה חייב להיות <strong>דיאמונד</strong>.`),
     ];
     return {
-      hands: { N: { S: '732', H: 'K65', D: 'K54', C: '6543' }, W: { S: 'QJT', H: 'T98', D: 'T98', C: 'A987' }, E: { S: '9865', H: 'J32', D: 'AQJ76', C: '2' }, S: { S: 'AK4', H: 'AQ74', D: '32', C: 'KQJT' } },
+      hands: { N: { S: '732', H: 'K65', D: 'K54', C: 'J543' }, W: { S: 'QJT', H: 'T98', D: 'T98', C: 'A987' }, E: { S: '9865', H: 'J32', D: 'AQJ76', C: '2' }, S: { S: 'AK4', H: 'AQ74', D: '32', C: 'KQT6' } },
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
-      dealer: 2, auction: ["1C", "P", "1N", "P", "3N", "P", "P", "P"], contract: '3N',
+      dealer: 2, auction: ["1C", "P", "1N", "P", "2N", "P", "3N", "P", "P", "P"], contract: '3N',
       count: { seats: ["W"], suit: 'C', label: L(`Your clubs left`, `הקלאבים שנשארו לכם`) },
       intro: s(L(`You are West, defending {{3N}}: you need <strong>5</strong> tricks. You have the ♣A, and the same ♥10-9-8 and ♦10-9-8 in both red suits. When you get in, which one do you switch to? Watch partner's signals.`, `אתם במערב, מגינים נגד {{3N}}: אתם צריכים <strong>5</strong> לקיחות. יש לכם את ה-♣A, ואותם ♥10-9-8 ו-♦10-9-8 בשתי הסדרות האדומות. כשתזכו בלקיחה, לאיזו מהן תעברו? שימו לב לאיתותים של השותף.`)),
       legend: [['potential', 'A', L(`your ♣A: wait with it`, `ה-♣A שלכם: חכו איתו`)], ['danger', '2', L(`partner's signals`, `האיתותים של השותף`)]],
@@ -4411,7 +4411,7 @@ const DEAL_EXAMPLES = {
         T(["WDT", "ND4", "ED6", "SD2"], `Lead the ♦10 through dummy's ♦K. Partner plays low and lets it win, so that you can lead diamonds through dummy again.`, `הובילו את ה-♦10 דרך ה-♦K של הדומם. השותף משחק נמוך ונותן לו לזכות, כדי שתוכלו להוביל שוב דיאמונד דרך הדומם.`),
         T(["WD9", "ND5", "EDJ", "SD3"], `The ♦9: partner's ♦J wins...`, `ה-♦9: ה-♦J של השותף זוכה...`),
         T(["EDA", "SS4", "WD8", "NDK"], `...the ♦A brings down dummy's ♦K...`, `...ה-♦A מפיל את ה-♦K של הדומם...`),
-        T(["EDQ", "SCT", "WC9", "NC6"], `...the ♦Q...`, `...ה-♦Q...`),
+        T(["EDQ", "SC6", "WC9", "NS3"], `...the ♦Q...`, `...ה-♦Q...`),
         T(["ED7", "SH4", "WST", "NH5"], `...and the ♦7: six tricks, <strong>down three</strong>.`, `...וה-♦7: שש לקיחות, <strong>נפילה של שלוש לקיחות</strong>.`),
       ],
       alt: {
@@ -4423,8 +4423,8 @@ const DEAL_EXAMPLES = {
           T(["SSK", "WSJ", "NS3", "ES6"], `The ♠K...`, `ה-♠K...`),
           T(["SH4", "WH8", "NHK", "ES8"], `...the ♥K...`, `...ה-♥K...`),
           T(["NH6", "ES9", "SHQ", "WH9"], `...the ♥Q...`, `...ה-♥Q...`),
-          T(["SH7", "WD8", "NC6", "ED6"], `...the ♥7, the fourth heart...`, `...ה-♥7, ההארט הרביעי...`),
-          T(["SCT", "WC9", "NS7", "EDJ"], `...and the ♣10: <strong>nine tricks</strong>, {{3N}} made. Partner's ♦A-Q-J never won a trick. Partner said no to spades and no to hearts: that means diamonds.`, `...וה-♣10: <strong>תשע לקיחות</strong>, {{3N}} בוצע. ה-♦A-Q-J של השותף לא זכו בלקיחה. השותף אמר לא רוצה ספייד ולא רוצה הארט: זה אומר דיאמונד.`),
+          T(["SH7", "WD8", "NS7", "ED6"], `...the ♥7, the fourth heart...`, `...ה-♥7, ההארט הרביעי...`),
+          T(["SC6", "WC9", "NCJ", "EDJ"], `...and dummy's ♣J: <strong>nine tricks</strong>, {{3N}} made. Partner's ♦A-Q-J never won a trick. Partner said no to spades and no to hearts: that means diamonds.`, `...וה-♣J של הדומם: <strong>תשע לקיחות</strong>, {{3N}} בוצע. ה-♦A-Q-J של השותף לא זכו בלקיחה. השותף אמר לא רוצה ספייד ולא רוצה הארט: זה אומר דיאמונד.`),
         ],
       },
     };

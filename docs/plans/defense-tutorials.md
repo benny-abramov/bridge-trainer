@@ -368,14 +368,14 @@ You lead your singleton ♣2. Partner wins and returns the ♣J for you to ruff:
 
 ### Discards (`discards`)
 
-You are **West**. Auction: S 1♣ – N 1NT – S 3NT.
+You are **West**. Auction: S 1♣ – N 1NT – S 2NT – N 3NT.
 
 | | |
 |---|---|
-| North (dummy) | ♠ 7 3 2  ♥ K 6 5  ♦ K 5 4  ♣ 6 5 4 3 |
+| North (dummy) | ♠ 7 3 2  ♥ K 6 5  ♦ K 5 4  ♣ J 5 4 3 |
 | West | ♠ Q J 10  ♥ 10 9 8  ♦ 10 9 8  ♣ A 9 8 7 |
 | East | ♠ 9 8 6 5  ♥ J 3 2  ♦ A Q J 7 6  ♣ 2 |
-| South (declarer) | ♠ A K 4  ♥ A Q 7 4  ♦ 3 2  ♣ K Q J 10 |
+| South (declarer) | ♠ A K 4  ♥ A Q 7 4  ♦ 3 2  ♣ K Q 10 6 |
 
 You lead the ♠Q; partner discourages with the ♠5. You hold up the ♣A twice, and on the second club partner discards the ♥2 (low: no hearts). You take the ♣A on the third round and must switch, holding the same ♥10-9-8 and ♦10-9-8.
 
