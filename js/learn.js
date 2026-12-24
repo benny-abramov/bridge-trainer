@@ -1030,6 +1030,30 @@ const LESSONS_EN = [
       <p>When partner leads a long suit and you have a <strong>short honor</strong> in it (A-x, K-x), it can block the suit: you win a trick in it and have none left to lead back.
       <strong>Unblock</strong>: play the honor early, even overtaking partner's card, and return the suit while partner can still run it.</p>
       <div class="deal-example" data-deal="def-unblock"></div>
+      <h3 data-key="signals">Signals: overview</h3>
+      <p>Declarer sees dummy, so declarer knows exactly what the two hands hold together. Defenders can't see each other's hands. Each of you sees only your own hand and dummy,
+      so you have to tell each other what you hold. The cards you play are how you do it: when a card doesn't matter for winning the trick, its size is a message to partner.</p>
+      <p>There are three main kinds of signal:</p>
+      <ol>
+        <li><strong>Attitude (encourage or discourage)</strong>, when <strong>partner leads</strong> a suit: do you want it continued?</li>
+        <li><strong>Count</strong>, when <strong>declarer leads</strong> a suit: how many cards do you hold in it?</li>
+        <li><strong>Discards</strong>, when you <strong>can't follow suit</strong>: which suit do you want, and which don't you?</li>
+      </ol>
+      <p><strong>The common methods</strong> (the ones used in this course):</p>
+      <ol>
+        <li><strong>Attitude:</strong> a high card encourages, a low card discourages.</li>
+        <li><strong>Count:</strong> a low card from an odd number of cards; high then low from an even number. The same goes when you lead a suit: from a doubleton, lead the higher card, then play the lower one.</li>
+        <li><strong>Discards:</strong> a high card shows interest in the suit, a low card shows no interest.</li>
+      </ol>
+      <p><strong>Suit preference</strong> is a signal about another suit: a high card asks for the higher-ranking of the other suits, a low card for the lower-ranking. You use it:</p>
+      <ul>
+        <li>in a <strong>discard</strong>, when a low card in one suit also points to the suit you want;</li>
+        <li>when you <strong>give partner a ruff</strong>: the card you lead tells partner which suit to return to get you back in;</li>
+        <li>when you <strong>follow suit to declarer's trumps</strong>: your small trumps can't win anything, so their order can show which suit you like.</li>
+      </ul>
+      <p><strong>Other methods</strong> exist, and some partnerships agree on them instead. A well-known one is <strong>Italian (odd-even) discards</strong>:
+      an odd card encourages the suit you throw; an even card discourages it, and a high even card asks for the higher-ranking of the other suits, a low even card for the lower-ranking.</p>
+      <p>Signals tell the truth, so partner can rely on them, but declarer sees them too. When a signal would help declarer more than partner, just play your cards.</p>
       <h3 data-key="attitude">Attitude signals</h3>
       <p>When partner leads a suit and you can't win the trick, the card you play tells partner whether you like it. <strong>A high spot card encourages</strong> (continue the suit); <strong>a low one discourages</strong> (switch).</p>
       <p>With touching honors, play the top of them when you can't win: the K from K-Q tells partner you have the queen too.</p>
@@ -2019,8 +2043,32 @@ const LESSONS_HE = [
       <p>כשהשותף מוביל סדרה ארוכה ויש לכם בה <strong>הונור קצר</strong> (A-x, K-x), הוא עלול לחסום את הסדרה: אתם זוכים בה בלקיחה ולא נשאר לכם קלף להחזיר.
       <strong>שחררו את החסימה</strong>: שחקו את ההונור מוקדם, אפילו מעל הקלף של השותף, והחזירו את הסדרה כל עוד השותף יכול להריץ אותה.</p>
       <div class="deal-example" data-deal="def-unblock"></div>
-      <h3 data-key="attitude">איתות עידוד</h3>
-      <p>כשהשותף מוביל סדרה ואתם לא יכולים לזכות בלקיחה, הקלף שאתם משחקים אומר לשותף אם אתם אוהבים אותה. <strong>קלף גבוה מעודד</strong> (המשיכו בסדרה); <strong>קלף נמוך מייאש</strong> (עברו לסדרה אחרת).</p>
+      <h3 data-key="signals">איתותים: סקירה</h3>
+      <p>הכרוז רואה את הדומם, ולכן הוא יודע בדיוק מה יש לשתי הידיים יחד. המגינים לא רואים זה את היד של זה. כל אחד מכם רואה רק את היד שלו ואת הדומם,
+      ולכן אתם צריכים לספר זה לזה מה יש לכם. הקלפים שאתם משחקים הם הדרך: כשקלף לא משנה לזכייה בלקיחה, הגודל שלו הוא הודעה לשותף.</p>
+      <p>יש שלושה סוגים עיקריים של איתות:</p>
+      <ol>
+        <li><strong>רוצה / לא רוצה</strong>, כש<strong>השותף מוביל</strong> סדרה: האם אתם רוצים שימשיך בה?</li>
+        <li><strong>ספירה</strong>, כש<strong>הכרוז מוביל</strong> סדרה: כמה קלפים יש לכם בה?</li>
+        <li><strong>השלכות</strong>, כש<strong>אין לכם קלף בסדרה</strong>: איזו סדרה אתם רוצים, ואיזו לא?</li>
+      </ol>
+      <p><strong>השיטות הנפוצות</strong> (אלה שבהן משתמשים בקורס הזה):</p>
+      <ol>
+        <li><strong>רוצה / לא רוצה:</strong> קלף גבוה אומר "רוצה", קלף נמוך אומר "לא רוצה".</li>
+        <li><strong>ספירה:</strong> קלף נמוך ממספר אי-זוגי של קלפים; גבוה ואחר כך נמוך ממספר זוגי. כך גם כשאתם מובילים סדרה: מדאבלטון הובילו את הקלף הגבוה, ואחר כך שחקו את הנמוך.</li>
+        <li><strong>השלכות:</strong> קלף גבוה מראה עניין בסדרה, קלף נמוך מראה שאין עניין.</li>
+      </ol>
+      <p><strong>העדפת סדרה</strong> היא איתות על סדרה אחרת: קלף גבוה מבקש את הגבוהה מבין הסדרות האחרות, קלף נמוך את הנמוכה. משתמשים בו:</p>
+      <ul>
+        <li>ב<strong>השלכה</strong>, כשקלף נמוך בסדרה אחת מצביע גם על הסדרה שאתם רוצים;</li>
+        <li>כש<strong>נותנים לשותף חיתוך</strong>: הקלף שאתם מובילים אומר לשותף איזו סדרה להחזיר כדי להגיע אליכם שוב;</li>
+        <li>כש<strong>משרתים לשליטים של הכרוז</strong>: השליטים הקטנים שלכם לא יכולים לזכות בכלום, ולכן הסדר שבו אתם משחקים אותם יכול להראות איזו סדרה אתם רוצים.</li>
+      </ul>
+      <p><strong>יש גם שיטות אחרות</strong>, ויש זוגות שמסכמים עליהן במקום. אחת המוכרות היא <strong>השלכות איטלקיות (זוגי / אי-זוגי)</strong>:
+      קלף אי-זוגי אומר "רוצה" בסדרה שאתם משליכים; קלף זוגי אומר "לא רוצה", וקלף זוגי גבוה מבקש את הגבוהה מבין הסדרות האחרות, קלף זוגי נמוך את הנמוכה.</p>
+      <p>איתותים אומרים את האמת, כדי שהשותף יוכל לסמוך עליהם, אבל גם הכרוז רואה אותם. כשאיתות יעזור לכרוז יותר מאשר לשותף, פשוט שחקו את הקלפים שלכם.</p>
+      <h3 data-key="attitude">איתות רוצה / לא רוצה</h3>
+      <p>כשהשותף מוביל סדרה ואתם לא יכולים לזכות בלקיחה, הקלף שאתם משחקים אומר לשותף אם אתם אוהבים אותה. <strong>קלף גבוה אומר "רוצה"</strong> (המשיכו בסדרה); <strong>קלף נמוך אומר "לא רוצה"</strong> (עברו לסדרה אחרת).</p>
       <p>עם הונורים צמודים, שחקו את העליון שבהם כשאתם לא יכולים לזכות: ה-K מתוך K-Q אומר לשותף שיש לכם גם את המלכה.</p>
       <div class="deal-example" data-deal="def-attitude"></div>
       <h3 data-key="count">איתות ספירה</h3>

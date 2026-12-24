@@ -137,6 +137,9 @@ second hand low = יד שנייה נמוך
 third hand high = יד שלישית גבוה
 cover an honor with an honor = לכסות הונור בהונור
 signal = איתות
+attitude signal (encourage / discourage) = איתות רוצה / לא רוצה
+suit preference = העדפת סדרה
+Italian (odd-even) discards = השלכות איטלקיות (זוגי / אי-זוגי)
 
 # ---- Advanced ----
 squeeze = לחץ
