@@ -97,8 +97,8 @@ Roman Key Card Blackwood = בלאקווד קלפי מפתח (RKCB)
 key card = קלף מפתח
 quantitative 4NT = 4NT כמותי
 splinter = ספלינטר
-control (first-round / second-round) = שליטה (בסיבוב הראשון / השני)
-control bid = הכרזת שליטה
+control (first-round / second-round) = קונטרול (בסיבוב הראשון / השני); controls = קונטרולים
+control bid = הכרזת קונטרול
 Grand Slam Force = כפייה לסלאם גדול
 wasted honors = הונורים מבוזבזים
 Michaels cuebid = קיו-ביד מייקלס

@@ -2239,15 +2239,15 @@ const LESSONS_HE = [
         <li><strong>נקודות:</strong> בערך <strong>33 נק' ומעלה</strong> ביחד לסלאם קטן ו-<strong>37 ומעלה</strong> לסלאם גדול, כששתי הידיים מאוזנות ומשחקים ללא שליט.</li>
         <li><strong>התאמה בשליט:</strong> עם התאמה טובה (במיוחד 9 קלפים ומעלה) או סדרה צדדית ארוכה לפתח, סלאם צריך לעיתים קרובות רק <strong>29-31 נק'</strong>.
         סדרות קצרות מאפשרות לחתוך מפסידים, והסדרה הארוכה נותנת לקיחות נוספות.</li>
-        <li><strong>העריכו מחדש את היד</strong> במהלך המכרז. <em>שדרגו</em> אותה בגלל חוסרים וסינגלטונים כשיש התאמה, בגלל אסים ומלכים (שליטות), ובגלל הונורים בסדרות של השותף.
+        <li><strong>העריכו מחדש את היד</strong> במהלך המכרז. <em>שדרגו</em> אותה בגלל חוסרים וסינגלטונים כשיש התאמה, בגלל אסים ומלכים (קונטרולים), ובגלל הונורים בסדרות של השותף.
         <em>הורידו</em> את הערכתה בגלל הונורים מבוזבזים, כמו K-Q מול סינגלטון ידוע של השותף.</li>
-        <li><strong>בכל סדרה צדדית יש שליטה</strong>, לפחות בסיבוב השני: אס או חוסר זוכים בסיבוב הראשון, מלך או סינגלטון עוצרים את השני. אחרת היריבים יכולים לקחת שתי לקיחות מהירות.</li>
+        <li><strong>בכל סדרה צדדית יש קונטרול</strong>, לפחות בסיבוב השני: אס או חוסר זוכים בסיבוב הראשון, מלך או סינגלטון עוצרים את השני. אחרת היריבים יכולים לקחת שתי לקיחות מהירות.</li>
         <li><strong>חסר לכל היותר אס אחד</strong> לסלאם קטן (אף אחד לסלאם גדול).</li>
       </ul>
       <h4>טעויות נפוצות</h4>
       <ul>
         <li><strong>לספור רק נקודות:</strong> הונורים מול קוצר של השותף לא לוקחים לקיחות.</li>
-        <li><strong>לשאול על אסים כשיש סדרה בלי שליטה:</strong> התשובה אומרת <em>כמה</em> אסים יש לשותף, לא <em>אילו</em>. עם שני מפסידים מהירים בסדרה שאף אחד לא הראה, הכריזו קודם קיו-ביד.</li>
+        <li><strong>לשאול על אסים כשיש סדרה בלי קונטרול:</strong> התשובה אומרת <em>כמה</em> אסים יש לשותף, לא <em>אילו</em>. עם שני מפסידים מהירים בסדרה שאף אחד לא הראה, הכריזו קודם קיו-ביד.</li>
         <li><strong>לשאול על אסים עם חוסר:</strong> לא תדעו אם האס של השותף הוא האס שאתם צריכים.</li>
         <li><strong>לעבור את הרמה הבטוחה:</strong> ודאו שכל תשובה עדיין משאירה לכם חוזה שאפשר לבצע.</li>
       </ul>
@@ -2255,14 +2255,14 @@ const LESSONS_HE = [
       <ol>
         <li>יש לנו מספיק נקודות, או לקיחות, ביחד?</li>
         <li>יש לנו התאמה בטוחה בשליט (או ידיים מאוזנות למשחק בללא שליט)?</li>
-        <li>יש שליטה בכל הסדרות הצדדיות?</li>
+        <li>יש קונטרול בכל הסדרות הצדדיות?</li>
         <li>יש לנו מספיק קלפי מפתח?</li>
       </ol>
       <h4>הכלים לסלאם</h4>
       <ul>
         <li><strong>4NT כמותי:</strong> הזמנה ל-6NT עם ידיים מאוזנות.</li>
         <li><strong>בלאקווד:</strong> שאלה על אסים (ובגרסת קלפי המפתח, גם על המלך והמלכה בשליט).</li>
-        <li><strong>קיו-ביד:</strong> מראה שליטה בסדרה צדדית.</li>
+        <li><strong>קיו-ביד:</strong> מראה קונטרול בסדרה צדדית.</li>
         <li><strong>ספלינטר:</strong> מראה סינגלטון או חוסר בסדרה צדדית.</li>
       </ul>
       <div class="bid-example" data-bid="slam-overview"></div>
@@ -2290,23 +2290,23 @@ const LESSONS_HE = [
       <div class="bid-example" data-bid="slam-quant"></div>
       <h3 data-key="slam-cue">קיו-בידים</h3>
       <p>אחרי שסוכם על שליט והמכרז מחייב למשחק מלא, הכרזה בסדרה חדשה ברמה 4 (או 5) אינה סדרה שרוצים לשחק בה.
-      זהו <strong>קיו-ביד</strong> (<em>הכרזת שליטה</em>): הוא מראה <strong>שליטה בסדרה</strong> ועניין בסלאם.</p>
+      זהו <strong>קיו-ביד</strong> (<em>הכרזת קונטרול</em>): הוא מראה <strong>קונטרול בסדרה</strong> ועניין בסלאם.</p>
       <ul>
-        <li><strong>שליטה בסיבוב הראשון</strong> (אס או חוסר) מראים קודם. בהמשך המכרז, קיו-ביד יכול להראות שליטה בסיבוב השני (מלך או סינגלטון).</li>
-        <li><strong>הזולה קודם:</strong> הראו את השליטות לפי הסדר. <strong>דילוג על סדרה שולל שליטה</strong> בה.</li>
+        <li><strong>קונטרול בסיבוב הראשון</strong> (אס או חוסר) מראים קודם. בהמשך המכרז, קיו-ביד יכול להראות קונטרול בסיבוב השני (מלך או סינגלטון).</li>
+        <li><strong>הזולה קודם:</strong> הראו את הקונטרולים לפי הסדר. <strong>דילוג על סדרה שולל קונטרול</strong> בה.</li>
         <li><strong>הכרזת השליט</strong> ברמה הזולה ביותר אומרת "אין לי עוד מה להראות": הכרזת עצירה, אלא אם השותף ממשיך.</li>
       </ul>
-      <p>קיו-בידים עונים על השאלה שבלאקווד לא עונה עליה: <strong>האם כל סדרה מכוסה?</strong> אם לאף אחד מכם אין שליטה בסדרה, היריבים יכולים לקחת בה שתי לקיחות, לא משנה כמה אסים יש לכם.</p>
+      <p>קיו-בידים עונים על השאלה שבלאקווד לא עונה עליה: <strong>האם כל סדרה מכוסה?</strong> אם לאף אחד מכם אין קונטרול בסדרה, היריבים יכולים לקחת בה שתי לקיחות, לא משנה כמה אסים יש לכם.</p>
       <table class="tbl">
         <tr><th>הכרזה</th><th>משמעות</th></tr>
         <tr><td>${B('1S')}</td><td>הפותח</td></tr>
         <tr><td>2NT</td><td>ג'קובי 2NT: 4 ספייד ומעלה, 13 נק' ומעלה, מחייב למשחק מלא</td></tr>
         <tr><td>${B('3S')}</td><td>18 נק' ומעלה, בלי קוצר: עניין בסלאם</td></tr>
-        <tr><td>${B('4C')}</td><td>קיו-ביד: שליטה בקלאב</td></tr>
-        <tr><td>${B('4H')}</td><td>קיו-ביד: שליטה בהארט. הדילוג על ${B('4D')} <strong>שולל</strong> שליטה בדיאמונד</td></tr>
-        <tr><td>4NT</td><td>למשיב יש שליטה בדיאמונד, כך שכל סדרה מכוסה: עכשיו שואלים על קלפי מפתח</td></tr>
+        <tr><td>${B('4C')}</td><td>קיו-ביד: קונטרול בקלאב</td></tr>
+        <tr><td>${B('4H')}</td><td>קיו-ביד: קונטרול בהארט. הדילוג על ${B('4D')} <strong>שולל</strong> קונטרול בדיאמונד</td></tr>
+        <tr><td>4NT</td><td>למשיב יש קונטרול בדיאמונד, כך שכל סדרה מכוסה: עכשיו שואלים על קלפי מפתח</td></tr>
       </table>
-      <p>אילו גם למשיב לא הייתה שליטה בדיאמונד, הוא היה עוצר ב-${B('4S')}: שני מפסידים בדיאמונד יכולים להפיל כל סלאם.</p>
+      <p>אילו גם למשיב לא היה קונטרול בדיאמונד, הוא היה עוצר ב-${B('4S')}: שני מפסידים בדיאמונד יכולים להפיל כל סלאם.</p>
       <div class="bid-example" data-bid="slam-cue"></div>
       <h3 data-key="slam-rkcb">בלאקווד קלפי מפתח (Roman Key Card)</h3>
       <p><strong>בלאקווד</strong> הוא 4NT אחרי שסוכם על שליט. בגרסה הפשוטה הוא שואל כמה <strong>אסים</strong> יש לשותף:</p>
@@ -2358,7 +2358,7 @@ const LESSONS_HE = [
         <li><strong>5NT שואל על מלכים.</strong> אחרי בלאקווד, 5NT מבטיח שלצד שלכם יש את כל קלפי המפתח (ואת מלכת השליט) ושואל על מלכים מחוץ לשליט:
         ${B('6C')} = 0, ${B('6D')} = 1, ${B('6H')} = 2, ${B('6S')} = 3. השותף יכול גם להכריז ישר סלאם גדול כשיש מספיק לקיחות.</li>
         <li><strong>כפייה לסלאם גדול (Grand Slam Force):</strong> קפיצה ל-<strong>5NT</strong> בלי 4NT לפניה שואלת רק על השליטים: השותף מכריז <strong>7</strong> בשליט עם שניים משלושת ההונורים העליונים (A, K, Q), ו-<strong>6</strong> אחרת.</li>
-        <li><strong>7NT או שבע בסדרה?</strong> עם סדרה ארוכה שרצה, ושליטה בכל הסדרות, 7NT שווה יותר ומונע חיתוך. אחרת שחקו בהתאמה בשליט.</li>
+        <li><strong>7NT או שבע בסדרה?</strong> עם סדרה ארוכה שרצה, וקונטרול בכל הסדרות, 7NT שווה יותר ומונע חיתוך. אחרת שחקו בהתאמה בשליט.</li>
       </ul>
       <div class="bid-example" data-bid="slam-grand"></div>`,
   },
@@ -4296,8 +4296,8 @@ const BID_EXAMPLES = {
     hands: handsOf('Q4.AKJ75.KQ62.73', '952.T4.983.KT965', 'K863.Q962.A75.A4', 'AJT7.83.JT4.QJ82'),
     dealer: 0,
     marks: { NHA: 'sure', NHK: 'sure', SDA: 'sure', SCA: 'sure', SHQ: 'potential', SSK: 'potential' },
-    legend: [['sure', 'A', L('key card', 'קלף מפתח')], ['potential', 'K', L('the ♥Q, and the second-round control in spades', 'ה-♥Q, והשליטה בסיבוב השני בספייד')]],
-    intro: defText(L(`North and South have only 28 HCP, but a 9-card heart fit and controls in every suit. Follow the checklist.`, `לצפון ולדרום יש רק 28 נק', אבל התאמה של 9 קלפים בהארט ושליטה בכל סדרה. עקבו אחרי רשימת הבדיקה.`)),
+    legend: [['sure', 'A', L('key card', 'קלף מפתח')], ['potential', 'K', L('the ♥Q, and the second-round control in spades', 'ה-♥Q, והקונטרול בסיבוב השני בספייד')]],
+    intro: defText(L(`North and South have only 28 HCP, but a 9-card heart fit and controls in every suit. Follow the checklist.`, `לצפון ולדרום יש רק 28 נק', אבל התאמה של 9 קלפים בהארט וקונטרול בכל סדרה. עקבו אחרי רשימת הבדיקה.`)),
     startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
     calls: [
       ['1H', `15 HCP and five hearts.`, `15 נק' וחמישה הארט.`],
@@ -4310,7 +4310,7 @@ const BID_EXAMPLES = {
       'P',
       ['5H', `Two key cards (the ♥A-K), without the ♥Q.`, `שני קלפי מפתח (♥A-K), בלי ה-♥Q.`],
       'P',
-      ['6H', `South has the ♦A, ♣A and ♥Q: only the ♠A is missing, and South's ♠K <strong>controls the second round</strong> of spades. Every box is ticked: {{6H}}.`, `לדרום יש ♦A, ♣A ו-♥Q: חסר רק ה-♠A, וה-♠K של דרום <strong>שולט בסיבוב השני</strong> בספייד. כל הסעיפים מתקיימים: {{6H}}.`],
+      ['6H', `South has the ♦A, ♣A and ♥Q: only the ♠A is missing, and South's ♠K <strong>controls the second round</strong> of spades. Every box is ticked: {{6H}}.`, `לדרום יש ♦A, ♣A ו-♥Q: חסר רק ה-♠A, וה-♠K של דרום הוא <strong>קונטרול בסיבוב השני</strong> בספייד. כל הסעיפים מתקיימים: {{6H}}.`],
       'P', 'P', 'P',
     ],
     result: defText(L(`North makes <strong>12 tricks</strong>: the only loser is the ♠A. Five hearts, four diamonds, the ♠K, the ♣A and a club ruff.`, `צפון מבצע <strong>12 לקיחות</strong>: המפסיד היחיד הוא ה-♠A. חמישה הארט, ארבעה דיאמונד, ה-♠K, ה-♣A וחיתוך בקלאב.`)),
@@ -4334,7 +4334,7 @@ const BID_EXAMPLES = {
     hands: handsOf('AKJ65.AQ4.752.KQ', 'T3.JT983.J4.T984', 'Q874.K6.A83.A765', '92.752.KQT96.J32'),
     dealer: 0,
     marks: { SCA: 'sure', NHA: 'sure', SDA: 'sure', ND7: 'danger', ND5: 'danger', ND2: 'danger' },
-    legend: [['sure', 'A', L('control shown by a cue bid', 'שליטה שהוצגה בקיו-ביד')], ['danger', '7', L("North's diamonds: no control", 'הדיאמונד של צפון: אין שליטה')]],
+    legend: [['sure', 'A', L('control shown by a cue bid', 'קונטרול שהוצג בקיו-ביד')], ['danger', '7', L("North's diamonds: no control", 'הדיאמונד של צפון: אין קונטרול')]],
     intro: defText(L(`North and South have a spade fit and slam values. The question is whether every suit is covered.`, `לצפון ולדרום יש התאמה בספייד וכוח לסלאם. השאלה היא אם כל סדרה מכוסה.`)),
     startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
     calls: [
@@ -4344,15 +4344,15 @@ const BID_EXAMPLES = {
       'P',
       ['3S', `18+ HCP and no shortness: North is interested in slam.`, `18 נק' ומעלה ובלי קוצר: לצפון יש עניין בסלאם.`],
       'P',
-      ['4C', `A <strong>cue bid</strong>: control of clubs, here the ♣A.`, `<strong>קיו-ביד</strong>: שליטה בקלאב, כאן ה-♣A.`],
+      ['4C', `A <strong>cue bid</strong>: control of clubs, here the ♣A.`, `<strong>קיו-ביד</strong>: קונטרול בקלאב, כאן ה-♣A.`],
       'P',
-      ['4H', `A cue bid in hearts, the ♥A. North <strong>skipped {{4D}}</strong>: no diamond control.`, `קיו-ביד בהארט, ה-♥A. צפון <strong>דילג על {{4D}}</strong>: אין לו שליטה בדיאמונד.`],
+      ['4H', `A cue bid in hearts, the ♥A. North <strong>skipped {{4D}}</strong>: no diamond control.`, `קיו-ביד בהארט, ה-♥A. צפון <strong>דילג על {{4D}}</strong>: אין לו קונטרול בדיאמונד.`],
       'P',
       ['4N', `South has the ♦A, so every suit is covered. Now ask for key cards. Without the ♦A, South would sign off in {{4S}}.`, `לדרום יש ♦A, כך שכל סדרה מכוסה. עכשיו שואלים על קלפי מפתח. בלי ה-♦A, דרום היה עוצר ב-{{4S}}.`],
       'P',
       ['5D', `0 or 3 key cards: with 19 HCP, three (the ♠A, ♠K and ♥A).`, `0 או 3 קלפי מפתח: עם 19 נק', שלושה (♠A, ♠K ו-♥A).`],
       'P',
-      ['6S', `All five key cards and the ♠Q are there, but South can't count 13 tricks: North has no diamond control beyond South's ♦A, so a diamond can be lost. {{6S}}.`, `כל חמשת קלפי המפתח וה-♠Q נמצאים, אבל דרום לא יכול לספור 13 לקיחות: לצפון אין שליטה בדיאמונד מעבר ל-♦A של דרום, ולכן אפשר להפסיד דיאמונד. {{6S}}.`],
+      ['6S', `All five key cards and the ♠Q are there, but South can't count 13 tricks: North has no diamond control beyond South's ♦A, so a diamond can be lost. {{6S}}.`, `כל חמשת קלפי המפתח וה-♠Q נמצאים, אבל דרום לא יכול לספור 13 לקיחות: לצפון אין קונטרול בדיאמונד מעבר ל-♦A של דרום, ולכן אפשר להפסיד דיאמונד. {{6S}}.`],
       'P', 'P', 'P',
     ],
     result: defText(L(`North makes <strong>12 tricks</strong>; the defenders take one diamond trick, so a grand slam would fail.`, `צפון מבצע <strong>12 לקיחות</strong>; המגינים לוקחים לקיחה אחת בדיאמונד, ולכן סלאם גדול היה נכשל.`)),
