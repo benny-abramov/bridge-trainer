@@ -1123,6 +1123,7 @@ const LESSONS_EN = [
         <li><strong>Cue bid:</strong> showing control of a side suit.</li>
         <li><strong>Splinter:</strong> showing a singleton or void in a side suit.</li>
       </ul>
+      <div class="bid-example" data-bid="slam-overview"></div>
       <h3 data-key="slam-quant">Quantitative 4NT</h3>
       <p>When partner's last bid was no-trump and no trump suit has been agreed, <strong>4NT is not Blackwood</strong>. It's natural: it invites <strong>6NT</strong>.
       Partner passes with a minimum and bids 6NT with a maximum. You need about 33 HCP between you.</p>
@@ -1144,6 +1145,7 @@ const LESSONS_EN = [
         <tr><td>3</td><td>4NT</td></tr>
       </table>
       <p>Then ${B('5C')} asks for kings in the same way.</p>
+      <div class="bid-example" data-bid="slam-quant"></div>
       <h3 data-key="slam-cue">Cue bids</h3>
       <p>Once a trump suit is agreed and the auction is forcing to game, a bid in a new suit at the 4-level (or 5-level) is not a suit you want to play.
       It's a <strong>cue bid</strong> (a <em>control bid</em>): it shows <strong>control of that suit</strong> and interest in slam.</p>
@@ -1163,6 +1165,7 @@ const LESSONS_EN = [
         <tr><td>4NT</td><td>Responder has diamond control, so every suit is covered: now ask for key cards</td></tr>
       </table>
       <p>If responder had no diamond control either, they would sign off in ${B('4S')}: two diamond losers could beat any slam.</p>
+      <div class="bid-example" data-bid="slam-cue"></div>
       <h3 data-key="slam-rkcb">Roman Key Card Blackwood</h3>
       <p><strong>Blackwood</strong> is 4NT once a trump suit is agreed. In its simple form it asks how many <strong>aces</strong> partner has:</p>
       <table class="tbl">
@@ -1189,6 +1192,7 @@ const LESSONS_EN = [
         <li><strong>Don't use it</strong> with a void, or with two quick losers in a suit nobody has shown: cue-bid instead.</li>
       </ul>
       <p>For example, after <bdi dir="ltr" class="nowrap">${B('1H')} – ${B('3H')} – 4NT – ${B('5H')}</bdi>, partner has 2 key cards and not the ${H}Q. If you hold two key cards and the ${H}Q yourself, one key card is missing: bid ${B('6H')}.</p>
+      <div class="bid-example" data-bid="slam-rkcb"></div>
       <h3 data-key="slam-splinter">Splinters</h3>
       <p>A <strong>splinter</strong> is an unusual <strong>double jump in a new suit</strong>. It shows:</p>
       <ul>
@@ -1205,6 +1209,7 @@ const LESSONS_EN = [
         <tr><td>${S}A Q 8 6 4 ${H}7 5 2 ${D}K Q 3 ${C}A 4</td><td>K-Q wasted opposite the singleton</td><td>Sign off in ${B('4S')}</td></tr>
       </table>
       <p>The two hands have the same 15 HCP, but only the first one fits well with partner's hand.</p>
+      <div class="bid-example" data-bid="slam-splinter"></div>
       <h3 data-key="slam-grand">Grand slam tools</h3>
       <p>A grand slam needs <strong>13 tricks</strong>: all five key cards and the trump queen, and no loser anywhere. A small slam that makes scores far more than a grand slam that goes down, so bid seven only when you can count thirteen tricks.</p>
       <ul>
@@ -1212,7 +1217,8 @@ const LESSONS_EN = [
         ${B('6C')} = 0, ${B('6D')} = 1, ${B('6H')} = 2, ${B('6S')} = 3. Partner can also bid the grand slam directly with enough tricks.</li>
         <li><strong>The Grand Slam Force:</strong> a jump to <strong>5NT</strong> without a 4NT bid first asks only about the trumps: partner bids <strong>7</strong> of the trump suit with two of the top three trump honors (A, K, Q), and <strong>6</strong> otherwise.</li>
         <li><strong>7NT or seven of a suit?</strong> With a long suit of your own that runs, and every suit controlled, 7NT scores more and avoids a ruff. Otherwise play in the trump fit.</li>
-      </ul>`,
+      </ul>
+      <div class="bid-example" data-bid="slam-grand"></div>`,
   },
   {
     title: 'Advanced techniques',
@@ -2259,6 +2265,7 @@ const LESSONS_HE = [
         <li><strong>קיו-ביד:</strong> מראה שליטה בסדרה צדדית.</li>
         <li><strong>ספלינטר:</strong> מראה סינגלטון או חוסר בסדרה צדדית.</li>
       </ul>
+      <div class="bid-example" data-bid="slam-overview"></div>
       <h3 data-key="slam-quant">4NT כמותי</h3>
       <p>כשההכרזה האחרונה של השותף הייתה ללא שליט ולא סוכם על שליט, <strong>4NT אינו בלאקווד</strong>. הוא טבעי: הוא מזמין ל-<strong>6NT</strong>.
       השותף עובר עם מינימום ומכריז 6NT עם מקסימום. צריך בערך 33 נק' ביחד.</p>
@@ -2280,6 +2287,7 @@ const LESSONS_HE = [
         <tr><td>3</td><td>4NT</td></tr>
       </table>
       <p>אחר כך ${B('5C')} שואל על מלכים באותה דרך.</p>
+      <div class="bid-example" data-bid="slam-quant"></div>
       <h3 data-key="slam-cue">קיו-בידים</h3>
       <p>אחרי שסוכם על שליט והמכרז מחייב למשחק מלא, הכרזה בסדרה חדשה ברמה 4 (או 5) אינה סדרה שרוצים לשחק בה.
       זהו <strong>קיו-ביד</strong> (<em>הכרזת שליטה</em>): הוא מראה <strong>שליטה בסדרה</strong> ועניין בסלאם.</p>
@@ -2299,6 +2307,7 @@ const LESSONS_HE = [
         <tr><td>4NT</td><td>למשיב יש שליטה בדיאמונד, כך שכל סדרה מכוסה: עכשיו שואלים על קלפי מפתח</td></tr>
       </table>
       <p>אילו גם למשיב לא הייתה שליטה בדיאמונד, הוא היה עוצר ב-${B('4S')}: שני מפסידים בדיאמונד יכולים להפיל כל סלאם.</p>
+      <div class="bid-example" data-bid="slam-cue"></div>
       <h3 data-key="slam-rkcb">בלאקווד קלפי מפתח (Roman Key Card)</h3>
       <p><strong>בלאקווד</strong> הוא 4NT אחרי שסוכם על שליט. בגרסה הפשוטה הוא שואל כמה <strong>אסים</strong> יש לשותף:</p>
       <table class="tbl">
@@ -2325,6 +2334,7 @@ const LESSONS_HE = [
         <li><strong>אל תשתמשו בו</strong> עם חוסר, או עם שני מפסידים מהירים בסדרה שאף אחד לא הראה: הכריזו קיו-ביד במקום.</li>
       </ul>
       <p>לדוגמה, אחרי <bdi dir="ltr" class="nowrap">${B('1H')} – ${B('3H')} – 4NT – ${B('5H')}</bdi>, לשותף יש 2 קלפי מפתח ואין לו את ה-${H}Q. אם יש לכם שני קלפי מפתח ואת ה-${H}Q, חסר קלף מפתח אחד: הכריזו ${B('6H')}.</p>
+      <div class="bid-example" data-bid="slam-rkcb"></div>
       <h3 data-key="slam-splinter">ספלינטר</h3>
       <p><strong>ספלינטר</strong> הוא <strong>קפיצה כפולה בסדרה חדשה</strong>, הכרזה לא רגילה. הוא מראה:</p>
       <ul>
@@ -2341,6 +2351,7 @@ const LESSONS_HE = [
         <tr><td><bdi dir="ltr">${S}A Q 8 6 4 ${H}7 5 2 ${D}K Q 3 ${C}A 4</bdi></td><td>K-Q מבוזבזים מול הסינגלטון</td><td>עצרו ב-${B('4S')}</td></tr>
       </table>
       <p>לשתי הידיים אותן 15 נק', אבל רק הראשונה מתאימה היטב ליד של השותף.</p>
+      <div class="bid-example" data-bid="slam-splinter"></div>
       <h3 data-key="slam-grand">כלים לסלאם גדול</h3>
       <p>סלאם גדול צריך <strong>13 לקיחות</strong>: את כל חמשת קלפי המפתח ואת מלכת השליט, ואף מפסיד. סלאם קטן שמתבצע שווה הרבה יותר מסלאם גדול שנופל, ולכן הכריזו שבע רק כשאפשר לספור שלוש עשרה לקיחות.</p>
       <ul>
@@ -2348,7 +2359,8 @@ const LESSONS_HE = [
         ${B('6C')} = 0, ${B('6D')} = 1, ${B('6H')} = 2, ${B('6S')} = 3. השותף יכול גם להכריז ישר סלאם גדול כשיש מספיק לקיחות.</li>
         <li><strong>כפייה לסלאם גדול (Grand Slam Force):</strong> קפיצה ל-<strong>5NT</strong> בלי 4NT לפניה שואלת רק על השליטים: השותף מכריז <strong>7</strong> בשליט עם שניים משלושת ההונורים העליונים (A, K, Q), ו-<strong>6</strong> אחרת.</li>
         <li><strong>7NT או שבע בסדרה?</strong> עם סדרה ארוכה שרצה, ושליטה בכל הסדרות, 7NT שווה יותר ומונע חיתוך. אחרת שחקו בהתאמה בשליט.</li>
-      </ul>`,
+      </ul>
+      <div class="bid-example" data-bid="slam-grand"></div>`,
   },
   {
     title: 'טכניקות מתקדמות',
@@ -4224,6 +4236,198 @@ function defText(t) {
   return t.split(/\{\{(\w+)\}\}/).map((part, i) => (i % 2 ? bidHtml(part) : colorSuits(part))).join('');
 }
 
+// A bidding example: the four hands, and the auction one call at a time with a note on each of
+// North-South's calls (the opponents' passes come with the next one). `calls` lists the auction;
+// a call with a note is [call, en, he], a pass with none is just 'P'. `result` is shown at the end.
+function bidExample(cfg) {
+  const rank = r => (r === 'T' ? '10' : r);
+  const SEAT = { N: 0, E: 1, S: 2, W: 3 };
+  const calls = cfg.calls.map(c => (Array.isArray(c) ? { call: c[0], note: defText(L(c[1], c[2])) } : { call: c }));
+  const noted = calls.map((c, i) => (c.note ? i : -1)).filter(i => i >= 0);
+  const seatOf = i => (cfg.dealer + i) % 4;
+  const seatLabel = seat => `<div class="pe-seat"><span class="seat-name">${SEAT_NAMES[SEAT[seat]]}</span><span class="seat-letter">${{ N: L('N', 'צ'), E: L('E', 'מז'), S: L('S', 'ד'), W: L('W', 'מע') }[seat]}</span></div>`;
+  const hand = seat => `<div class="pe-hand te-${seat}">${seatLabel(seat)}${SUITS.map(z =>
+    `<div class="pe-line">${suitHtml(z)} <bdi dir="ltr">${[...cfg.hands[seat][z]].map(r => {
+      const c = cfg.marks?.[seat + z + r];
+      return c ? `<span class="pe-card ${c}">${rank(r)}</span>` : `<span class="pe-small">${rank(r)}</span>`;
+    }).join('') || '–'}</bdi></div>`).join('')}</div>`;
+
+  function render(box, step) {
+    const last = step === noted.length;
+    const shown = step === 0 ? 0 : last ? calls.length : noted[step - 1] + 1;
+    const latest = step ? noted[step - 1] : -1;
+    const center = latest < 0 ? `<span>${L('The auction', 'המכרז')}</span>`
+      : `<span class="tr-contract">${bidHtml(calls[latest].call)}</span><span>${SEAT_NAMES[seatOf(latest)]}</span>`;
+    const note = step ? `<strong>${SEAT_NAMES[seatOf(latest)]}, ${bidHtml(calls[latest].call)}:</strong> ${calls[latest].note}${last ? `<br>${cfg.result}` : ''}` : cfg.startNote;
+    box.innerHTML = `
+      <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${cfg.intro}</p>
+      ${cfg.legend?.length ? `<p class="pe-legend">${cfg.legend.map(([c, r, text]) => `<span class="pe-leg"><span class="pe-card ${c}">${r}</span> ${text}</span>`).join(' ')}</p>` : ''}
+      <div class="te-table">
+        ${exampleAuction(cfg.dealer, calls.slice(0, shown).map(c => c.call))}
+        ${hand('N')}${hand('W')}
+        <div class="te-center tr-center">${center}</div>
+        ${hand('E')}${hand('S')}
+        <div class="pe-action">
+          ${!last ? `<button class="btn te-next" type="button">${L('Next bid', 'ההכרזה הבאה')} ${L('▶', '◀')}</button>` : ''}
+          ${step > 0 ? `<button class="btn secondary te-reset" type="button">${L('↺ Start again', '↺ מההתחלה')}</button>` : ''}
+        </div>
+      </div>
+      <p class="pe-result">${note}</p>`;
+    box.querySelector('.te-next')?.addEventListener('click', () => {
+      const top = box.querySelector('.pe-title').scrollTop;
+      render(box, step + 1);
+      afterStep(box, top);
+      if (step + 1 === noted.length) setTimeout(() => Sound.correct(), 150);
+    });
+    box.querySelector('.te-reset')?.addEventListener('click', () => { render(box, 0); afterStep(box, 0); });
+  }
+  return box => { box.classList.add('deal-example'); watchFit(box); render(box, 0); };
+}
+
+const handsOf = (n, e, s, w) => Object.fromEntries([['N', n], ['E', e], ['S', s], ['W', w]].map(([seat, h]) => {
+  const [S, H, D, C] = h.split('.');
+  return [seat, { S, H, D, C }];
+}));
+
+// The Slam bidding lesson's examples. Every final contract is checked with the double-dummy solver:
+// the small slams take exactly 12 tricks and the grand slam 13.
+const BID_EXAMPLES = {
+  'slam-overview': () => ({
+    hands: handsOf('Q4.AKJ75.KQ62.73', '952.T4.983.KT965', 'K863.Q962.A75.A4', 'AJT7.83.JT4.QJ82'),
+    dealer: 0,
+    marks: { NHA: 'sure', NHK: 'sure', SDA: 'sure', SCA: 'sure', SHQ: 'potential', SSK: 'potential' },
+    legend: [['sure', 'A', L('key card', 'קלף מפתח')], ['potential', 'K', L('the ♥Q, and the second-round control in spades', 'ה-♥Q, והשליטה בסיבוב השני בספייד')]],
+    intro: defText(L(`North and South have only 28 HCP, but a 9-card heart fit and controls in every suit. Follow the checklist.`, `לצפון ולדרום יש רק 28 נק', אבל התאמה של 9 קלפים בהארט ושליטה בכל סדרה. עקבו אחרי רשימת הבדיקה.`)),
+    startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
+    calls: [
+      ['1H', `15 HCP and five hearts.`, `15 נק' וחמישה הארט.`],
+      'P',
+      ['2N', `Jacoby 2NT: four hearts and 13+ HCP. <strong>A safe trump fit</strong>, 9 cards: slam may need only about 30 points.`, `ג'קובי 2NT: ארבעה הארט ו-13 נק' ומעלה. <strong>התאמה בטוחה בשליט</strong>, 9 קלפים: ייתכן שסלאם צריך רק כ-30 נקודות.`],
+      'P',
+      ['3N', `15–17 HCP, no shortness. Together 28–30 HCP, and South's points are all aces and kings: worth asking.`, `15-17 נק', בלי קוצר. ביחד 28-30 נק', וכל הנקודות של דרום הן אסים ומלכים: כדאי לשאול.`],
+      'P',
+      ['4N', `Key Card Blackwood: <strong>enough key cards?</strong>`, `בלאקווד קלפי מפתח: <strong>יש מספיק קלפי מפתח?</strong>`],
+      'P',
+      ['5H', `Two key cards (the ♥A-K), without the ♥Q.`, `שני קלפי מפתח (♥A-K), בלי ה-♥Q.`],
+      'P',
+      ['6H', `South has the ♦A, ♣A and ♥Q: only the ♠A is missing, and South's ♠K <strong>controls the second round</strong> of spades. Every box is ticked: {{6H}}.`, `לדרום יש ♦A, ♣A ו-♥Q: חסר רק ה-♠A, וה-♠K של דרום <strong>שולט בסיבוב השני</strong> בספייד. כל הסעיפים מתקיימים: {{6H}}.`],
+      'P', 'P', 'P',
+    ],
+    result: defText(L(`North makes <strong>12 tricks</strong>: the only loser is the ♠A. Five hearts, four diamonds, the ♠K, the ♣A and a club ruff.`, `צפון מבצע <strong>12 לקיחות</strong>: המפסיד היחיד הוא ה-♠A. חמישה הארט, ארבעה דיאמונד, ה-♠K, ה-♣A וחיתוך בקלאב.`)),
+  }),
+  'slam-quant': () => ({
+    hands: handsOf('A74.K82.AQ5.KT42', 'T3.9763.873.9865', 'KQ5.AQ4.KJ62.Q73', 'J9862.JT5.T94.AJ'),
+    dealer: 2,
+    intro: defText(L(`Two balanced hands with 33 HCP between them: a no-trump slam.`, `שתי ידיים מאוזנות עם 33 נק' ביחד: סלאם בללא שליט.`)),
+    startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
+    calls: [
+      ['1N', `15–17 HCP, balanced. South has 17, the top of the range.`, `15-17 נק', יד מאוזנת. לדרום יש 17, ראש הטווח.`],
+      'P',
+      ['4N', `North has 16, balanced: 31–33 together. No trump suit has been agreed, so 4NT is <strong>quantitative</strong>: "bid 6NT with a maximum".`, `לצפון יש 16, יד מאוזנת: 31-33 ביחד. לא סוכם על שליט, ולכן 4NT הוא <strong>כמותי</strong>: "הכריזו 6NT עם מקסימום".`],
+      'P',
+      ['6N', `17, a maximum: 33 together. With 15 South would pass, and with 16 could go either way.`, `17, מקסימום: 33 ביחד. עם 15 דרום היה עובר, ועם 16 יכול היה לבחור כל אחת מהאפשרויות.`],
+      'P', 'P', 'P',
+    ],
+    result: defText(L(`South makes <strong>12 tricks</strong> in 6NT, losing only the ♣A.`, `דרום מבצע <strong>12 לקיחות</strong> ב-6NT, ומפסיד רק את ה-♣A.`)),
+  }),
+  'slam-cue': () => ({
+    hands: handsOf('AKJ65.AQ4.752.KQ', 'T3.JT983.J4.T984', 'Q874.K6.A83.A765', '92.752.KQT96.J32'),
+    dealer: 0,
+    marks: { SCA: 'sure', NHA: 'sure', SDA: 'sure', ND7: 'danger', ND5: 'danger', ND2: 'danger' },
+    legend: [['sure', 'A', L('control shown by a cue bid', 'שליטה שהוצגה בקיו-ביד')], ['danger', '7', L("North's diamonds: no control", 'הדיאמונד של צפון: אין שליטה')]],
+    intro: defText(L(`North and South have a spade fit and slam values. The question is whether every suit is covered.`, `לצפון ולדרום יש התאמה בספייד וכוח לסלאם. השאלה היא אם כל סדרה מכוסה.`)),
+    startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
+    calls: [
+      ['1S', `19 HCP and five spades.`, `19 נק' וחמישה ספייד.`],
+      'P',
+      ['2N', `Jacoby 2NT: four spades and 13+ HCP, forcing to game.`, `ג'קובי 2NT: ארבעה ספייד ו-13 נק' ומעלה, מחייב למשחק מלא.`],
+      'P',
+      ['3S', `18+ HCP and no shortness: North is interested in slam.`, `18 נק' ומעלה ובלי קוצר: לצפון יש עניין בסלאם.`],
+      'P',
+      ['4C', `A <strong>cue bid</strong>: control of clubs, here the ♣A.`, `<strong>קיו-ביד</strong>: שליטה בקלאב, כאן ה-♣A.`],
+      'P',
+      ['4H', `A cue bid in hearts, the ♥A. North <strong>skipped {{4D}}</strong>: no diamond control.`, `קיו-ביד בהארט, ה-♥A. צפון <strong>דילג על {{4D}}</strong>: אין לו שליטה בדיאמונד.`],
+      'P',
+      ['4N', `South has the ♦A, so every suit is covered. Now ask for key cards. Without the ♦A, South would sign off in {{4S}}.`, `לדרום יש ♦A, כך שכל סדרה מכוסה. עכשיו שואלים על קלפי מפתח. בלי ה-♦A, דרום היה עוצר ב-{{4S}}.`],
+      'P',
+      ['5D', `0 or 3 key cards: with 19 HCP, three (the ♠A, ♠K and ♥A).`, `0 או 3 קלפי מפתח: עם 19 נק', שלושה (♠A, ♠K ו-♥A).`],
+      'P',
+      ['6S', `All five key cards and the ♠Q are there, but South can't count 13 tricks: North has no diamond control beyond South's ♦A, so a diamond can be lost. {{6S}}.`, `כל חמשת קלפי המפתח וה-♠Q נמצאים, אבל דרום לא יכול לספור 13 לקיחות: לצפון אין שליטה בדיאמונד מעבר ל-♦A של דרום, ולכן אפשר להפסיד דיאמונד. {{6S}}.`],
+      'P', 'P', 'P',
+    ],
+    result: defText(L(`North makes <strong>12 tricks</strong>; the defenders take one diamond trick, so a grand slam would fail.`, `צפון מבצע <strong>12 לקיחות</strong>; המגינים לוקחים לקיחה אחת בדיאמונד, ולכן סלאם גדול היה נכשל.`)),
+  }),
+  'slam-rkcb': () => ({
+    hands: handsOf('J4.A863.J52.AJ62', 'T6.52.A964.Q8753', 'AK52.KQJ74.KQ3.4', 'Q9873.T9.T87.KT9'),
+    dealer: 2,
+    marks: { SSA: 'sure', SHK: 'sure', NHA: 'sure', NCA: 'sure', SHQ: 'potential' },
+    legend: [['sure', 'A', L('key card', 'קלף מפתח')], ['potential', 'Q', L('the trump queen', 'מלכת השליט')]],
+    intro: defText(L(`South opens a strong hand and partner raises: is a key card missing?`, `דרום פותח עם יד חזקה והשותף מעלה: חסר קלף מפתח?`)),
+    startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
+    calls: [
+      ['1H', `18 HCP and five hearts.`, `18 נק' וחמישה הארט.`],
+      'P',
+      ['3H', `A limit raise: four hearts and 10–12 support points.`, `העלאה מוגבלת: ארבעה הארט ו-10-12 נקודות תמיכה.`],
+      'P',
+      ['4N', `Hearts are agreed, so 4NT is <strong>Key Card Blackwood</strong>. South has two key cards (the ♠A and ♥K) and the ♥Q.`, `הוסכם על הארט, ולכן 4NT הוא <strong>בלאקווד קלפי מפתח</strong>. לדרום יש שני קלפי מפתח (♠A ו-♥K) ואת ה-♥Q.`],
+      'P',
+      ['5H', `Two key cards, without the ♥Q: the ♥A and ♣A.`, `שני קלפי מפתח, בלי ה-♥Q: ♥A ו-♣A.`],
+      'P',
+      ['6H', `Four key cards and the ♥Q between you: <strong>one key card is missing</strong> (the ♦A). Bid the small slam.`, `ארבעה קלפי מפתח וה-♥Q ביחד: <strong>חסר קלף מפתח אחד</strong> (♦A). הכריזו סלאם קטן.`],
+      'P', 'P', 'P',
+    ],
+    result: defText(L(`South makes <strong>12 tricks</strong>, losing only the ♦A.`, `דרום מבצע <strong>12 לקיחות</strong>, ומפסיד רק את ה-♦A.`)),
+  }),
+  'slam-splinter': () => ({
+    hands: handsOf('AQ864.KQ3.752.A4', '9.T62.AQ983.8765', 'KJ75.A54.6.KQ932', 'T32.J987.KJT4.JT'),
+    dealer: 0,
+    marks: { SD6: 'danger', ND7: 'potential', ND5: 'potential', ND2: 'potential' },
+    legend: [['danger', '6', L("South's singleton", 'הסינגלטון של דרום')], ['potential', '7', L("North's diamonds: nothing wasted", 'הדיאמונד של צפון: שום דבר לא מבוזבז')]],
+    intro: defText(L(`North has the first opener hand from the splinter table: small diamonds opposite partner's singleton.`, `לצפון יש את יד הפותח הראשונה מטבלת הספלינטר: דיאמונד קטנים מול הסינגלטון של השותף.`)),
+    startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
+    calls: [
+      ['1S', `15 HCP and five spades.`, `15 נק' וחמישה ספייד.`],
+      'P',
+      ['4D', `A <strong>splinter</strong>: four spades, values for game, and a singleton or void in diamonds.`, `<strong>ספלינטר</strong>: ארבעה ספייד, כוח למשחק מלא, וסינגלטון או חוסר בדיאמונד.`],
+      'P',
+      ['4N', `North has <strong>no honors in diamonds</strong>: all 15 points are working. With ♦K-Q-3 instead, North would sign off in {{4S}}. Now Key Card Blackwood.`, `לצפון <strong>אין הונורים בדיאמונד</strong>: כל 15 הנקודות עובדות. עם ♦K-Q-3 במקום, צפון היה עוצר ב-{{4S}}. עכשיו בלאקווד קלפי מפתח.`],
+      'P',
+      ['5H', `Two key cards (the ♠K and ♥A), without the ♠Q.`, `שני קלפי מפתח (♠K ו-♥A), בלי ה-♠Q.`],
+      'P',
+      ['6S', `North has the ♠A, ♣A and ♠Q: only the ♦A is missing. {{6S}}.`, `לצפון יש ♠A, ♣A ו-♠Q: חסר רק ה-♦A. {{6S}}.`],
+      'P', 'P', 'P',
+    ],
+    result: defText(L(`North makes <strong>12 tricks</strong> with 28 HCP: the diamond losers are ruffed in dummy, and only the ♦A is lost.`, `צפון מבצע <strong>12 לקיחות</strong> עם 28 נק': המפסידים בדיאמונד נחתכים בדומם, ורק ה-♦A הולך לאיבוד.`)),
+  }),
+  'slam-grand': () => ({
+    hands: handsOf('Q954.Q63.AJ2.AK4', '8.T42.T853.J7652', 'AKJ76.AK5.KQ4.83', 'T32.J987.976.QT9'),
+    dealer: 2,
+    marks: { SSA: 'sure', SSK: 'sure', SHA: 'sure', NDA: 'sure', NCA: 'sure', NSQ: 'potential', SHK: 'entry', SDK: 'entry' },
+    legend: [['sure', 'A', L('key card', 'קלף מפתח')], ['potential', 'Q', L('the trump queen', 'מלכת השליט')], ['entry', 'K', L('side kings', 'מלכים צדדיים')]],
+    intro: defText(L(`North and South have 36 HCP and a spade fit. Can they count 13 tricks?`, `לצפון ולדרום יש 36 נק' והתאמה בספייד. האם אפשר לספור 13 לקיחות?`)),
+    startNote: L(`Press <strong>Next bid</strong> to follow the auction.`, `לחצו על <strong>ההכרזה הבאה</strong> כדי לעקוב אחרי המכרז.`),
+    calls: [
+      ['1S', `20 HCP and five spades.`, `20 נק' וחמישה ספייד.`],
+      'P',
+      ['2N', `Jacoby 2NT: four spades and 13+ HCP.`, `ג'קובי 2NT: ארבעה ספייד ו-13 נק' ומעלה.`],
+      'P',
+      ['3S', `18+ HCP, no shortness.`, `18 נק' ומעלה, בלי קוצר.`],
+      'P',
+      ['4N', `Key Card Blackwood. North has the ♦A, ♣A and ♠Q.`, `בלאקווד קלפי מפתח. לצפון יש ♦A, ♣A ו-♠Q.`],
+      'P',
+      ['5D', `0 or 3 key cards: here three (the ♠A, ♠K and ♥A).`, `0 או 3 קלפי מפתח: כאן שלושה (♠A, ♠K ו-♥A).`],
+      'P',
+      ['5N', `All five key cards and the ♠Q are there. <strong>5NT asks for kings</strong> outside the trump suit.`, `כל חמשת קלפי המפתח וה-♠Q נמצאים. <strong>5NT שואל על מלכים</strong> מחוץ לשליט.`],
+      'P',
+      ['6H', `Two side kings: the ♥K and ♦K.`, `שני מלכים צדדיים: ♥K ו-♦K.`],
+      'P',
+      ['7N', `North counts: five spades, three hearts, four diamonds and two clubs, <strong>14 tricks</strong> on top. No ruff is needed, so {{7N}} scores more than {{7S}}.`, `צפון סופר: חמישה ספייד, שלושה הארט, ארבעה דיאמונד ושני קלאב, <strong>14 לקיחות</strong> בטוחות. אין צורך בחיתוך, ולכן {{7N}} שווה יותר מ-{{7S}}.`],
+      'P', 'P', 'P',
+    ],
+    result: defText(L(`North makes all <strong>13 tricks</strong> in 7NT.`, `צפון מבצע את כל <strong>13 הלקיחות</strong> ב-7NT.`)),
+  }),
+};
+
 // The example deals, by the class of their placeholder in a lesson (<div class="deal-example ..."></div>).
 const DEAL_EXAMPLES = {
   // Defense: overview: cash out (4S). Checked with tools/check_defense_deals.py (lines played with the solver).
@@ -5575,6 +5779,7 @@ const Learn = (() => {
     document.querySelectorAll('#lesson-body .trick-picture').forEach(TrickPicture.mount);
     document.querySelectorAll('#lesson-body .plan-example').forEach(PlanExample.mount);
     document.querySelectorAll('#lesson-body .deal-example').forEach(box => dealExample(DEAL_EXAMPLES[box.dataset.deal]())(box));
+    document.querySelectorAll('#lesson-body .bid-example').forEach(box => bidExample(BID_EXAMPLES[box.dataset.bid]())(box));
     document.querySelectorAll('#lesson-body [data-opening]').forEach(b => b.addEventListener('click', () => OpeningExamples.show(b.dataset.opening, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-overcall]').forEach(b => b.addEventListener('click', () => OvercallExamples.show(b.dataset.overcall, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-response]').forEach(b => b.addEventListener('click', () => ResponseExamples.show(b.dataset.response, b.innerHTML)));
