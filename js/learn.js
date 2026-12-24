@@ -1197,7 +1197,7 @@ const LESSONS_EN = [
       <p>A <strong>splinter</strong> is an unusual <strong>double jump in a new suit</strong>. It shows:</p>
       <ul>
         <li><strong>4+ card support</strong> for partner's suit;</li>
-        <li><strong>game-forcing values</strong> (about 12–15 HCP as responder);</li>
+        <li><strong>game-forcing values</strong> (about 10–14 HCP as responder);</li>
         <li>a <strong>singleton or void</strong> in the suit you bid.</li>
       </ul>
       <p>Over ${B('1S')}, ${B('4C')} and ${B('4D')} are splinters (and for many pairs ${B('4H')}). Over ${B('1H')}, ${B('3S')}, ${B('4C')} and ${B('4D')} are.
@@ -2339,7 +2339,7 @@ const LESSONS_HE = [
       <p><strong>ספלינטר</strong> הוא <strong>קפיצה כפולה בסדרה חדשה</strong>, הכרזה לא רגילה. הוא מראה:</p>
       <ul>
         <li><strong>4 קלפים ומעלה בתמיכה</strong> בסדרה של השותף;</li>
-        <li><strong>כוח למשחק מלא</strong> (בערך 12-15 נק' אצל המשיב);</li>
+        <li><strong>כוח למשחק מלא</strong> (בערך 10-14 נק' אצל המשיב);</li>
         <li><strong>סינגלטון או חוסר</strong> בסדרה שהכרזתם.</li>
       </ul>
       <p>מול ${B('1S')}, ${B('4C')} ו-${B('4D')} הם ספלינטר (ואצל זוגות רבים גם ${B('4H')}). מול ${B('1H')}, ${B('3S')}, ${B('4C')} ו-${B('4D')} הם ספלינטר.
