@@ -134,6 +134,11 @@ Each line is one hand to generate. Existing hands are not repeated.
   defenders cash their suit: **beginner**
 - Two possible lines; the count of winners and losers shows which one makes the contract:
   **advanced**
+- Mirror shape: both hands have the same shape (e.g. 4-3-3-3 opposite 4-3-3-3), so there are no
+  ruffs and no discards; look for the extra trick in a long suit or an endplay instead (added from the fifth source, section 8):
+  **advanced**
+- Blind spot: the "automatic" play at trick one (the obvious discard or the obvious ruff) is the
+  one that loses; stop and plan before playing it (added from the fifth source, section 8): **advanced**
 
 ### Developing a suit (`develop`)
 - Give up a trick to set up dummy's long suit (A-K-x-x-x opposite x-x, the suit splits 3-2): **beginner**
@@ -144,6 +149,9 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Cash the top cards and hope the suit splits 3-3 for the 13th card: **beginner**
 - Ruff out a 4-2 split to set up dummy's long card, with trumps as entries: **advanced**
 - Test the split first, and take the finesse only if it fails (combining chances): **tournament**
+- The order of chances: with three chances (e.g. a 3-3 split, a finesse and a squeeze), try them in
+  the order that keeps the others open; avoid a finesse until the other chances have failed (added from the fifth source, section 8):
+  **tournament**
 
 ### Finesses (`finesse`), beyond the existing nine
 - Finesse into the safe hand when you can finesse either way: **tournament**
@@ -177,7 +185,9 @@ Each line is one hand to generate. Existing hands are not repeated.
 
 ### The hold up (`holdup`)
 - Hold up with A-x-x and Rule of 7 counting (one more than the existing hand): **beginner**
-- Hold up with two stoppers (A-J-x after the king lead): **advanced**
+- Hold up with two stoppers (A-J-x after the king lead, the Bath coup): **advanced**
+- Block the defenders' suit: play the card at trick one that leaves their long suit blocked (e.g.
+  win with the honor that strands the partner's doubleton honor) (added from the fifth source, section 8): **tournament**
 - Don't hold up: the switch to another suit is more dangerous: **tournament**
 
 ### Ruffing (`ruff`, `crossruff`)
@@ -192,6 +202,8 @@ Each line is one hand to generate. Existing hands are not repeated.
   suits; or refuse to ruff (discard a loser instead) so the long-trump defender can't shorten you
   (added from section 8): **advanced** and **tournament**
 - Trump coup (reduce your trumps to finesse without a trump): **expert**
+- Smother play: a trump coup where a defender's guarded trump honor is caught because their partner
+  must ruff in front of it (added from the fifth source, section 8): **expert**
 - Grand coup: ruff one of dummy's *winners* to shorten your trumps for the trump coup (added from
   section 8): **expert**
 
@@ -210,6 +222,10 @@ Each line is one hand to generate. Existing hands are not repeated.
   king, so play the other defender for the queen (uses the `Auction:` field): **tournament**
 - Discovery play: play the other suits first to learn the defenders' shape and points before a
   two-way finesse (added from section 8): **tournament**
+- Inferences from what was *not* bid or led: a defender who passed can't hold another ace; a
+  defender who didn't lead from A-K or K-Q in a suit doesn't hold both (added from the fifth source, section 8): **tournament**
+- False finesse for discovery: take a finesse that can't gain, to see who wins it, and use that to
+  place the other honors (added from the fifth source, section 8): **tournament**
 - Rule of 11 from the opening lead (fourth highest) tells you where the missing cards are:
   **tournament**
 - Vacant spaces: the defender with more unknown cards is more likely to hold the missing queen:
@@ -230,6 +246,10 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Take a finesse for an entry rather than for a trick: **tournament**
 - Win the opening lead in the right hand: choose which card wins trick one so you keep the entry
   you need later (added): **beginner** (an obvious version) and **advanced**
+- Jettison: discard (or play) a high card from the short hand on a winner, so it no longer blocks
+  the long suit (added from the fifth source, section 8): **advanced**
+- Keep a low trump in dummy as an entry: draw trumps with the high ones so the last trump can be
+  overtaken or ruffed to reach dummy (added from the fifth source, section 8): **advanced**
 
 ### Safety plays (`safety`)
 - A-K-10-x-x opposite x-x-x: cash one top honor first to guard against J-x-x-x: **tournament**
@@ -241,6 +261,11 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Frozen suit: throw a defender in when neither defender can lead the suit without giving you a
   trick (added from section 8; check the suit layout with the solver before writing the hand):
   **tournament**
+- Don't break a new suit: with a two-way guess (A-J-x opposite K-10-x) or a stopper that holds only
+  if the defenders lead the suit (Q-x opposite J-x-x), eliminate the other suits and make the
+  defenders open it (added from the fifth source, section 8): **tournament**
+- Delayed endplay: take out the defender's safe exit cards one by one before the throw-in, even when
+  that means giving up a trick early (added from the fifth source, section 8): **tournament**
 - Loser on loser to set up a throw-in: discard a loser on a defender's winner, leaving that
   defender on lead with no safe exit (added from section 8): **tournament**
 
@@ -264,7 +289,9 @@ full hands) cover the outline well. Possibly later:
   a defender's only entry to their long suit, or to make an entry you need (added from section 8):
   **expert**
 - Deception (falsecarding as declarer): win with the higher card to hide a holding, e.g. win with
-  the K from K-Q, or with the K from A-K: **tournament** (only when DDS can show it
+  the K from K-Q, or with the K from A-K; choose your spot cards so the defenders' signals are hard
+  to read (e.g. follow with the 6, not the 2); a false finesse to tempt a defender to win and
+  switch (added from the fifth source): **tournament** (only when DDS can show it
   matters, which it usually can't: see section 5)
 
 ---
@@ -452,3 +479,35 @@ subjects above. What it added:
 | Advanced | Loser on loser to keep control, keep trumps, or set up an endplay | `discard`, `trumps` (4-1 line) and `endplay` (section 3) |
 | Advanced | Endplays with a frozen suit | added: `endplay` |
 | Advanced | Falsecarding: win with the K from A-K | `other` (example added) |
+
+A fifth source (2026-12-25) was a book on declarer techniques (Bob McConnell, *Declarer
+Techniques*, 2014), arranged by subject from A to Z rather than by level. Its hands were not
+copied; only the subjects were checked. Most were already in the plan:
+
+| Subject there | Where it is covered |
+|---|---|
+| Play planning (three phases), advanced play planning | `plan`; added: the order of chances (`split`) |
+| Blind spot avoidance | added: `plan` |
+| Breaking a new suit | added: `endplay` (make the defenders open it) |
+| Blocking the opponents | added: `holdup` |
+| Unblocking, visualization | `entries` (unblock); added: jettison |
+| Card combinations, duplication of values | Section 7 drill; added: mirror shape (`plan`) |
+| Counting, reconciling the count | `counting`; rectifying the count in the `squeeze` endings |
+| Cross ruff, dummy reversal (also partial) | `crossruff`, `reversal` |
+| Dangerous opponent | `danger` |
+| Deception (false cards, spot cards, false finesse) | `other`: added spot cards and the false finesse |
+| Discovery (also by a false finesse) | `counting`; added: false finesse for discovery |
+| Split odds | `odds` |
+| Elimination, safe exit cards, throw-in, ruff and sluff | `endplay`; added: delayed endplay |
+| Entry management (low trumps as entries, a finesse for an entry) | `entries`; added: keep a low trump as an entry |
+| Extreme hand patterns, mirror hands | added: mirror shape (`plan`) |
+| Finesse avoidance | `split` (combining chances) and added: the order of chances |
+| Finesses (two-way, ruffing, vacant places) | `finesse`, `counting` (vacant spaces) |
+| Hold up, Bath coup, scissors coup | `holdup` (Bath coup named), `other` (scissors coup) |
+| Inference from the bidding and the lead | `counting`; added: what was not bid or led |
+| Jettison | added: `entries` |
+| Loser on loser, trading losers | `discard`, `endplay` |
+| Play a duck | `duck`: in the app |
+| Smother play | added: `trumps` |
+| Squeeze, strip squeeze | `squeeze` |
+| Trump management (4-0 splits, keep the danger hand off lead) | `trumps`, `danger` |
