@@ -1,6 +1,6 @@
 # Declarer play practice hands
 #
-# The Declarer Play tab has ten subsections. Each one shows its explanation and a "Practice hands"
+# The Declarer Play tab has eleven subsections. Each one shows its explanation and a "Practice hands"
 # button that plays the hands below for that subsection, in this order. You are South (declarer)
 # and play both your cards and dummy's (North); the computer plays East and West perfectly.
 # Lines starting with # are ignored. After editing, run from the project folder:
@@ -12,6 +12,7 @@
 #                   finesse   (Basic suit play: finesses)
 #                   draw      (Trump contracts: drawing trumps)
 #                   ruff      (Trump contracts: ruffing in dummy)
+#                   discard   (Trump contracts: discarding losers)
 #                   crossruff (Trump contracts: cross ruff)
 #                   holdup    (Advanced play: hold up)
 #                   duck      (Advanced play: ducking)
@@ -246,6 +247,21 @@ Note: You need every trick. Before drawing trumps, ruff heart losers in dummy.
 הערה: אתם צריכים את כל הלקיחות. לפני הוצאת שליטים, חתכו בדומם את המפסידים בהארט.
 Explanation: <p>Lead a heart and <strong>ruff it in dummy, get back to hand and ruff another heart.</strong> Only then draw trumps.</p>
 הסבר: <p>הובילו הארט ו<strong>חתכו אותו בדומם, חזרו ליד וחתכו הארט נוסף.</strong> רק אחר כך הוציאו שליטים.</p>
+
+Section: discard
+Title: Throw a heart, then ruff one
+כותרת: השליכו הארט, ואז חתכו הארט
+Contract: 4S
+Leader: S
+Need: 5
+North: S 2  H 654  C 32
+East:  H KQJ  D J  C KQ
+South: S AK  H A32  D A
+West:  S Q  H 1098  D Q  C 4
+Note: Spades are trumps, and you need five of the last six tricks. Dummy has three hearts, like you, so it can't ruff a heart yet. How can you get rid of a heart loser?
+הערה: ספייד שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. לדומם יש שלושה הארט, כמו לכם, ולכן הוא עוד לא יכול לחתוך הארט. איך תיפטרו ממפסיד בהארט?
+Explanation: <p>Cash the <strong>♦A</strong> first, and dummy throws a heart. Now play the ♥A and give up a heart, and dummy is out of hearts. Ruff your last heart with dummy's ♠2, then draw West's ♠Q with your ♠A-K.</p> <p>If you draw trumps first, dummy's ♠2 goes with them, and you lose two hearts.</p>
+הסבר: <p>ממשו קודם את ה-<strong>♦A</strong>, והדומם משליך הארט. עכשיו שחקו את ה-♥A ומסרו הארט, ולדומם כבר אין הארט. חתכו את ההארט האחרון שלכם עם ה-♠2 של הדומם, ואז הוציאו את ה-♠Q של מערב עם ה-♠A-K שלכם.</p> <p>אם תוציאו שליטים קודם, ה-♠2 של הדומם ייצא איתם, ותפסידו שני הארט.</p>
 
 Section: crossruff
 Title: Ruff back and forth

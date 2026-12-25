@@ -1600,6 +1600,30 @@ const PRACTICE = {
    }
   },
   {
+   "section": "discard",
+   "contract": "4S",
+   "leader": 2,
+   "hands": [
+    "S:2 H:654 C:32",
+    "H:KQJ D:J C:KQ",
+    "S:AK H:A32 D:A",
+    "S:Q H:T98 D:Q C:4"
+   ],
+   "need": 5,
+   "why": {
+    "en": "<p>Cash the <strong>♦A</strong> first, and dummy throws a heart. Now play the ♥A and give up a heart, and dummy is out of hearts. Ruff your last heart with dummy's ♠2, then draw West's ♠Q with your ♠A-K.</p> <p>If you draw trumps first, dummy's ♠2 goes with them, and you lose two hearts.</p>",
+    "he": "<p>ממשו קודם את ה-<strong>♦A</strong>, והדומם משליך הארט. עכשיו שחקו את ה-♥A ומסרו הארט, ולדומם כבר אין הארט. חתכו את ההארט האחרון שלכם עם ה-♠2 של הדומם, ואז הוציאו את ה-♠Q של מערב עם ה-♠A-K שלכם.</p> <p>אם תוציאו שליטים קודם, ה-♠2 של הדומם ייצא איתם, ותפסידו שני הארט.</p>"
+   },
+   "note": {
+    "en": "Spades are trumps, and you need five of the last six tricks. Dummy has three hearts, like you, so it can't ruff a heart yet. How can you get rid of a heart loser?",
+    "he": "ספייד שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. לדומם יש שלושה הארט, כמו לכם, ולכן הוא עוד לא יכול לחתוך הארט. איך תיפטרו ממפסיד בהארט?"
+   },
+   "title": {
+    "en": "Throw a heart, then ruff one",
+    "he": "השליכו הארט, ואז חתכו הארט"
+   }
+  },
+  {
    "section": "crossruff",
    "contract": "4S",
    "leader": 2,

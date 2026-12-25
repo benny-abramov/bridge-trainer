@@ -931,6 +931,15 @@ const LESSONS_EN = [
       <p>With a <strong>5-3 fit</strong>, three rounds of trumps take all of dummy's trumps. Ruff first:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="discard">Discarding losers</h3>
+      <p>Sometimes dummy can't ruff your loser yet, because it has as many cards in the suit as you do. First make dummy short: <strong>discard</strong> one of dummy's cards in that suit on a winner in another suit. Then dummy can ruff.</p>
+      <ul>
+        <li>Look for a suit where you have <strong>more winners than dummy has cards</strong>. On each extra winner, dummy throws a loser.</li>
+        <li>Do it <strong>before you draw trumps</strong>: dummy needs its trumps for the ruff.</li>
+        <li>Then give up the loser you can't avoid, ruff the last card in dummy, and <strong>draw trumps afterwards</strong>.</li>
+      </ul>
+      <div class="deal-example" data-deal="discard-ruff"></div>
+      <p class="part-practice" data-topic="discard"></p>
       <h3 data-key="crossruff">Cross ruff</h3>
       <p>In a <strong>cross ruff</strong> you ruff back and forth: one suit in dummy, another in your hand. Each trump scores a trick on its own, so you can make many more trump tricks than by drawing trumps.</p>
       <ul>
@@ -2073,6 +2082,15 @@ const LESSONS_HE = [
       <p>ב<strong>התאמה 5-3</strong>, שלושה סיבובי שליטים לוקחים את כל השליטים של הדומם. חתכו קודם:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="discard">השלכת מפסידים</h3>
+      <p>לפעמים הדומם עוד לא יכול לחתוך את המפסיד שלכם, כי יש לו באותה סדרה אותו מספר קלפים כמו לכם. קודם קצרו את הדומם: <strong>השליכו</strong> את אחד הקלפים שלו בסדרה הזאת על זוכה בסדרה אחרת. אחר כך הדומם יכול לחתוך.</p>
+      <ul>
+        <li>חפשו סדרה שבה יש לכם <strong>יותר זוכים ממספר הקלפים של הדומם</strong> בה. על כל זוכה עודף, הדומם משליך מפסיד.</li>
+        <li>עשו זאת <strong>לפני שאתם מוציאים שליטים</strong>: הדומם צריך את השליטים שלו לחיתוך.</li>
+        <li>אחר כך מסרו את המפסיד שאי אפשר להימנע ממנו, חתכו את הקלף האחרון בדומם, ו<strong>הוציאו שליטים אחר כך</strong>.</li>
+      </ul>
+      <div class="deal-example" data-deal="discard-ruff"></div>
+      <p class="part-practice" data-topic="discard"></p>
       <h3 data-key="crossruff">חיתוך צולב</h3>
       <p>ב<strong>חיתוך צולב</strong> חותכים הלוך ושוב: סדרה אחת בדומם וסדרה אחרת ביד שלכם. כל שליט זוכה בלקיחה בנפרד, כך שאפשר לעשות הרבה יותר לקיחות בשליט מאשר בהוצאת שליטים.</p>
       <ul>
@@ -5639,6 +5657,59 @@ const DEAL_EXAMPLES = {
 
   // Ruffing a loser in dummy, 5-3 fit: dummy has only three trumps, so the heart must be ruffed
   // before trumps are drawn. The "what if" draws trumps first and goes down one.
+  'discard-ruff': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '876', H: '654', D: '32', C: 'AJ765' },
+        W: { S: 'A54', H: 'KQ9', D: 'J987', C: '984' },
+        E: { S: '32', H: 'JT87', D: 'T654', C: 'KQT' },
+        S: { S: 'KQJT9', H: 'A32', D: 'AKQ', C: '32' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', 'P', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      count: { seats: ['N'], suit: 'S', label: L("Dummy's trumps left", 'שליטים שנשארו לדומם') },
+      intro: L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You must lose the ${s('♠A')}, a club and two hearts. Dummy has three hearts, like you, so it can't ruff your third heart yet. But you have <strong>three diamond winners</strong> and dummy has only two diamonds: on the third one, dummy throws a heart. <strong>Discard first, then ruff, then draw trumps.</strong>`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. אתם חייבים להפסיד את ה-${s('♠A')}, קלאב ושני הארט. לדומם יש שלושה הארט, כמו לכם, ולכן הוא עוד לא יכול לחתוך את ההארט השלישי שלכם. אבל יש לכם <strong>שלושה זוכים בדיאמונד</strong>, ולדומם רק שני דיאמונד: על השלישי הדומם משליך הארט. <strong>קודם משליכים, אחר כך חותכים, ורק אז מוציאים שליטים.</strong>`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '3', L('a loser to ruff in dummy', 'מפסיד לחיתוך בדומם')], ['danger', 'A', L("defenders' trump", 'שליט של המגינים')], ['loser', '2', L("a loser you can't avoid", 'מפסיד שאי אפשר להימנע ממנו')]],
+      mark: (seat, suit, r) => {
+        if (seat === 'S' && suit === 'H') return r === 'A' ? 'sure' : r === '3' ? 'potential' : 'loser';
+        if (seat === 'S' && suit === 'D') return 'sure';
+        if (seat === 'S' && suit === 'C' && r === '3') return 'loser';
+        if (seat === 'N' && suit === 'C' && r === 'A') return 'sure';
+        if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you draw trumps first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מוציאים שליטים קודם.`),
+      tricks: [
+        T(['WHK', 'NH4', 'EH7', 'SHA'], `West leads the ${s('♥K')} and you win the ${s('♥A')}.`, `מערב מוביל את ה-${s('♥K')} ואתם זוכים ב-${s('♥A')}.`),
+        T(['SDA', 'WD7', 'ND2', 'ED4'], `<strong>Don't touch trumps yet.</strong> Cash the ${s('♦A')}.`, `<strong>אל תיגעו עדיין בשליטים.</strong> ממשו את ה-${s('♦A')}.`),
+        T(['SDK', 'WD8', 'ND3', 'ED5'], `The ${s('♦K')}. Dummy has no diamonds left.`, `ה-${s('♦K')}. לדומם לא נשארו דיאמונד.`),
+        T(['SDQ', 'WD9', 'NH5', 'ED6'], `The ${s('♦Q')}, and <strong>dummy discards a heart</strong>. Now dummy has only two hearts.`, `ה-${s('♦Q')}, ו<strong>הדומם משליך הארט</strong>. עכשיו לדומם יש רק שני הארט.`),
+        T(['SH2', 'WHQ', 'NH6', 'EH8'], `Give up a heart: West wins the ${s('♥Q')}. Dummy is now out of hearts.`, `מסרו הארט: מערב זוכה ב-${s('♥Q')}. עכשיו לדומם אין הארט.`),
+        T(['WSA', 'NS6', 'ES2', 'SS9'], `West plays the ${s('♠A')} and another trump, to take dummy's trumps away.`, `מערב משחק את ה-${s('♠A')} ועוד שליט, כדי לקחת לדומם את השליטים.`),
+        T(['WS5', 'NS7', 'ES3', 'SST'], `You win, and dummy still has the ${s('♠8')}.`, `אתם זוכים, ולדומם עוד נשאר ה-${s('♠8')}.`),
+        T(['SH3', 'WH9', 'NS8', 'EHT'], `Lead your last heart and <strong>ruff it in dummy</strong>. The loser is gone.`, `הובילו את ההארט האחרון שלכם ו<strong>חתכו אותו בדומם</strong>. המפסיד נעלם.`),
+        T(['NCA', 'ECT', 'SC2', 'WC4'], `Dummy's ${s('♣A')}.`, `ה-${s('♣A')} של הדומם.`),
+        T(['NC5', 'ECQ', 'SC3', 'WC8'], `You lose a club, the defenders' third and last trick.`, `אתם מפסידים קלאב, הלקיחה השלישית והאחרונה של המגינים.`),
+        T(['ECK', 'SSJ', 'WC9', 'NC6'], `You ruff East's club.`, `אתם חותכים את הקלאב של מזרח.`),
+        T(['SSQ', 'WS4', 'NC7', 'EDT'], `<strong>Now</strong> draw trumps: West's last trump falls.`, `<strong>עכשיו</strong> מוציאים שליטים: השליט האחרון של מערב נופל.`),
+        T(['SSK', 'WDJ', 'NCJ', 'EHJ'], `<strong>10 tricks</strong>: ${bidHtml('4S')} made. Dummy threw a heart on the diamonds, then ruffed a heart, and trumps were drawn last.`,
+          `<strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע. הדומם השליך הארט על הדיאמונד, אחר כך חתך הארט, והשליטים יצאו בסוף.`),
+      ],
+      alt: {
+        button: L('What if you draw trumps first?', 'ומה אם מוציאים שליטים קודם?'),
+        startNote: L(`This time you draw trumps first. Press <strong>Next card</strong>.`, `הפעם אתם מוציאים שליטים קודם. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WHK', 'NH4', 'EH7', 'SHA'], `You win the ${s('♥A')}.`, `אתם זוכים ב-${s('♥A')}.`),
+          T(['SSK', 'WSA', 'NS6', 'ES2'], `You start drawing trumps. West wins the ${s('♠A')}.`, `אתם מתחילים להוציא שליטים. מערב זוכה ב-${s('♠A')}.`),
+          T(['WHQ', 'NH5', 'EH8', 'SH2'], `West cashes the ${s('♥Q')}.`, `מערב מממש את ה-${s('♥Q')}.`),
+          T(['WH9', 'NH6', 'EHT', 'SH3'], `And leads another heart: East wins the ${s('♥10')}. Dummy still had three hearts, so it couldn't ruff. You still have a club to lose: <strong>down one</strong>. Throw dummy's heart on the diamonds and ruff before you draw trumps.`,
+            `ומוביל עוד הארט: מזרח זוכה ב-${s('♥10')}. לדומם עוד היו שלושה הארט, ולכן הוא לא יכול היה לחתוך. ועוד נשאר לכם קלאב להפסיד: <strong>נפילה של לקיחה אחת</strong>. השליכו את ההארט של הדומם על הדיאמונד וחתכו לפני שמוציאים שליטים.`),
+        ],
+      },
+    };
+  },
   'ruff-53': () => {
     const s = colorSuits;
     const T = (cards, en, he) => ({ cards, note: L(en, he) });

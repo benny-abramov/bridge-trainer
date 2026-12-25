@@ -1,10 +1,10 @@
-// Declarer play: ten techniques in four groups, each with a short reminder and practice hands.
+// Declarer play: eleven techniques in four groups, each with a short reminder and practice hands.
 // The hands come from practice/declarer-play.txt (via js/practice-data.js); the puzzle player and
 // the perfect-defense solver are in js/advanced.js.
 
 const DECLARER_GROUPS = [
   { label: L('Basic suit play', 'משחק בסדרה'), topics: ['develop', 'finesse', 'holdup', 'duck'] },
-  { label: L('Trump contracts', 'חוזים בשליט'), topics: ['draw', 'ruff', 'crossruff'] },
+  { label: L('Trump contracts', 'חוזים בשליט'), topics: ['draw', 'ruff', 'discard', 'crossruff'] },
   { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety'] },
   { label: L('Expert play', 'משחק מומחים'), topics: ['squeeze', 'endplay'] },
 ];
@@ -31,6 +31,11 @@ const DECLARER_SECTIONS = {
     label: L('Ruffing in dummy', 'חיתוך בדומם'),
     summary: L(`<p>Ruff your losers in the hand with <strong>fewer trumps</strong> (usually dummy): each ruff there is an extra trick. Ruff <strong>before</strong> drawing trumps, or dummy's trumps disappear.</p>`,
       `<p>חתכו את המפסידים ביד עם <strong>פחות שליטים</strong> (בדרך כלל הדומם): כל חיתוך שם הוא לקיחה נוספת. חתכו <strong>לפני</strong> שאתם מוציאים שליטים, אחרת השליטים של הדומם ייעלמו.</p>`),
+  },
+  discard: {
+    label: L('Discarding losers', 'השלכת מפסידים'),
+    summary: L(`<p>When dummy has as many cards in a suit as you, it can't ruff yet. First <strong>discard</strong> one of dummy's cards in that suit on an extra winner in your hand, then ruff. Do both <strong>before</strong> drawing trumps.</p>`,
+      `<p>כשלדומם יש בסדרה אותו מספר קלפים כמו לכם, הוא עוד לא יכול לחתוך. קודם <strong>השליכו</strong> את אחד הקלפים שלו בסדרה הזאת על זוכה עודף ביד שלכם, ואז חתכו. עשו את שניהם <strong>לפני</strong> שאתם מוציאים שליטים.</p>`),
   },
   crossruff: {
     label: L('Cross ruff', 'חיתוך צולב'),
