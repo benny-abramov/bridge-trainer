@@ -147,6 +147,9 @@ Each line is one hand to generate. Existing hands are not repeated.
 
 ### Finesses (`finesse`), beyond the existing nine
 - Finesse into the safe hand when you can finesse either way: **tournament**
+- Repeating a finesse: A-Q-J opposite x-x-x, finesse, come back to hand with an entry in another
+  suit, and finesse again; plan the entries before the first finesse (added from section 8):
+  **advanced**
 - Deep finesse: finesse a low card first, e.g. A-10-9 opposite x-x-x: lead toward it and play the
   9, then the 10 (added from section 8): **tournament**
 - Intra-finesse: lead low to finesse one honor out of a defender's hand, then cash a high card to
@@ -235,6 +238,8 @@ Each line is one hand to generate. Existing hands are not repeated.
 ### Endplays (`endplay`), beyond the existing four
 - A throw-in that makes a defender lead from K-x into your A-Q: **tournament**
 - Morton's fork (throw a defender in with a choice of two losing plays): **expert**
+- Frozen suit: throw a defender in when neither defender can lead the suit without giving you a
+  trick, e.g. K-10-x opposite Q-x-x against A-J (added from section 8): **tournament**
 - Loser on loser to set up a throw-in: discard a loser on a defender's winner, leaving that
   defender on lead with no safe exit (added from section 8): **tournament**
 
@@ -258,7 +263,7 @@ full hands) cover the outline well. Possibly later:
   a defender's only entry to their long suit, or to make an entry you need (added from section 8):
   **expert**
 - Deception (falsecarding as declarer): win with the higher card to hide a holding, e.g. win with
-  the K from K-Q: **tournament** (only when DDS can show it
+  the K from K-Q, or with the K from A-K: **tournament** (only when DDS can show it
   matters, which it usually can't: see section 5)
 
 ---
@@ -366,9 +371,11 @@ from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the 
 
 - **Counting tricks** (תרגול לקיחות): show a contract and the two hands, ask how many sure
   winners (or losers) there are, before any play.
-- **Suit combinations** (צירופי קלפים): one suit only, e.g. A-Q-9-x opposite x-x-x-x: choose the
-  play that gives the most tricks (or the best chance of N tricks) over all layouts. The
-  all-layouts check of 5.3 is exactly what this needs.
+- **Suit combinations** (צירופי קלפים): one suit only, e.g. A-Q-9-x opposite x-x-x-x,
+  A-J-10-9 opposite x-x-x (finesse twice), or K-Q-9-x opposite A-10-x-x (cash an honor from
+  the side that keeps the 10-9 tenace, to pick up J-x-x-x either way): choose the play that gives
+  the most tricks (or the best chance of N tricks) over all layouts. The all-layouts check of 5.3
+  is exactly what this needs.
 
 - **Offline use**: a service worker could cache the app and add the COOP/COEP headers itself,
   so the whole app, solver included, works offline after the first visit (and can be installed
@@ -428,3 +435,19 @@ trump coup and added four more subjects:
 | Expert | Trump coup | `trumps` (section 3) |
 | Expert | Intra-finesse | added: `finesse` |
 | Expert | Merrimac and Deschapelles coups (declarer's versions) | added: `other` |
+
+A fourth list (2026-12-25), in three levels (Beginner, Intermediate, Advanced), mostly repeated the
+subjects above. What it added:
+
+| Level there | Subject | Where it is covered |
+|---|---|---|
+| Beginner | High cards from the short side first | `entries` (unblock, section 3) |
+| Beginner | Lead toward an honor, not away from it | `finesse`: "Lead toward the king" in the app |
+| Intermediate | Managing entries: overtaking, no "dead" dummy | `entries` (section 3) |
+| Intermediate | Setting up a side suit by ruffing | `ruff` (section 3) |
+| Intermediate | Repeating finesses | added: `finesse` |
+| Intermediate | Standard suit combinations (A-J-10-9 opposite x-x-x, K-Q-9-x opposite A-10-x-x) | added as examples to the section 7 drill |
+| Intermediate | Avoidance plays | `danger` (section 3) |
+| Advanced | Loser on loser to keep control, keep trumps, or set up an endplay | `discard`, `trumps` (4-1 line) and `endplay` (section 3) |
+| Advanced | Endplays with a frozen suit | added: `endplay` |
+| Advanced | Falsecarding: win with the K from A-K | `other` (example added) |
