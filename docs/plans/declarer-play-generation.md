@@ -239,7 +239,8 @@ Each line is one hand to generate. Existing hands are not repeated.
 - A throw-in that makes a defender lead from K-x into your A-Q: **tournament**
 - Morton's fork (throw a defender in with a choice of two losing plays): **expert**
 - Frozen suit: throw a defender in when neither defender can lead the suit without giving you a
-  trick, e.g. K-10-x opposite Q-x-x against A-J (added from section 8): **tournament**
+  trick (added from section 8; check the suit layout with the solver before writing the hand):
+  **tournament**
 - Loser on loser to set up a throw-in: discard a loser on a defender's winner, leaving that
   defender on lead with no safe exit (added from section 8): **tournament**
 
@@ -372,8 +373,8 @@ from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the 
 - **Counting tricks** (תרגול לקיחות): show a contract and the two hands, ask how many sure
   winners (or losers) there are, before any play.
 - **Suit combinations** (צירופי קלפים): one suit only, e.g. A-Q-9-x opposite x-x-x-x,
-  A-J-10-9 opposite x-x-x (finesse twice), or K-Q-9-x opposite A-10-x-x (cash an honor from
-  the side that keeps the 10-9 tenace, to pick up J-x-x-x either way): choose the play that gives
+  A-J-10-9 opposite x-x-x (finesse twice), or K-Q-9-x opposite A-10-x-x (cash the K first,
+  keeping A-10 and Q-9, so J-x-x-x can be picked up on either side): choose the play that gives
   the most tricks (or the best chance of N tricks) over all layouts. The all-layouts check of 5.3
   is exactly what this needs.
 
