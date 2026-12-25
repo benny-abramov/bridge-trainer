@@ -1,6 +1,8 @@
 # Plan: more declarer play practice hands, by technique and level
 
-Status: **plan only, not started** (written 2026-12-20).
+Status: **plan, mostly not started** (written 2026-12-20; updated 2026-12-25). Done so far: the
+`discard` section (lesson part, a 13-card example deal, one practice hand) and full 13-card double and
+triple squeeze hands. Section 8 checks the plan against a second outline of declarer play subjects.
 
 Goal: cover every declarer play technique in the list below (taken from a Hebrew course outline),
 give every practice hand a level, and produce new hands in the format of
@@ -23,7 +25,7 @@ The outline has three groups. "Section" is the key for the `Section:` line in
 | פיתוח סדרה | Developing a suit | `develop` |
 | חלוקה ידידותית | Playing for a favorable split | `split` (new) |
 | עקיפות | Finesses | `finesse` |
-| השלכת מפסידים | Discarding losers | `discard` (new) |
+| השלכת מפסידים | Discarding losers | `discard` (done 2026-12-25) |
 | היד המסוכנת | The danger hand (avoidance) | `danger` (new) |
 | עיכוב | The hold up | `holdup` |
 
@@ -77,7 +79,7 @@ The outline's other practice modes are: תרגול לקיחות (counting tricks
 | `tournament` | שחקני תחרויות | Two techniques together, timing, counting the hand, or choosing between lines by the odds. |
 | `expert` | מומחים | Squeezes beyond the simple one, endplays that need careful preparation, trump coups, restricted choice: plays most club players never find. |
 
-### Suggested levels for the existing 28 hands
+### Suggested levels for the existing 31 hands
 
 | Section | Hand | Level |
 |---|---|---|
@@ -95,6 +97,7 @@ The outline's other practice modes are: תרגול לקיחות (counting tricks
 | draw | Draw trumps first | beginner |
 | ruff | Draw trumps and then ruff 2 losers in dummy | beginner |
 | ruff | Before drawing trumps use dummy's trumps to ruff losers | beginner |
+| discard | Throw a heart, then ruff one | beginner |
 | crossruff | Ruff back and forth | advanced |
 | holdup | Hold up the ace | beginner |
 | duck | Duck to keep a link | advanced (could move to `entries`) |
@@ -109,6 +112,8 @@ The outline's other practice modes are: תרגול לקיחות (counting tricks
 | squeeze | Rectifying the count | expert |
 | squeeze | Double squeeze | expert |
 | squeeze | Triple squeeze | expert |
+| squeeze | Double squeeze: a full hand | expert |
+| squeeze | Triple squeeze: a full hand | expert |
 
 Today there is no `duck` heading in the outline: "Duck to keep a link" fits **Entries**, and
 ducking to develop a suit fits **Developing a suit**. Decide whether to keep `duck` as its own
@@ -142,6 +147,8 @@ Each line is one hand to generate. Existing hands are not repeated.
 
 ### Finesses (`finesse`), beyond the existing nine
 - Finesse into the safe hand when you can finesse either way: **tournament**
+- Deep finesse: finesse a low card first, e.g. A-10-9 opposite x-x-x: lead toward it and play the
+  9, then the 10 (added from section 8): **tournament**
 
 ### Ruffing to set up a long suit (`ruff`), added
 - Ruff dummy's side suit until its last cards are winners, using dummy's trumps as entries
@@ -151,6 +158,9 @@ Each line is one hand to generate. Existing hands are not repeated.
 
 ### Discarding losers (`discard`)
 - Discard a loser on dummy's extra winner before drawing trumps: **beginner**
+- Discard one of dummy's cards on your extra winner so dummy can ruff the suit (dummy x-x-x
+  opposite A-x-x): **beginner**. Done as the lesson example (13 cards) and a 6-card practice hand;
+  a 13-card practice hand is still to make
 - Set up a side suit for a discard before the opponents can cash their tricks (a race): **advanced**
 - Loser on loser: discard a loser instead of ruffing, to keep the danger hand off lead: **tournament**
 
@@ -172,7 +182,12 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Play the high honor from the short side first, to pick up a 4-0 split: **advanced**
 - Leave the top trump out and get on with the side suit: **advanced**
 - Keep trump control: don't let the defenders force you to ruff in the long hand: **tournament**
+- Trumps split 4-1: stop drawing trumps, leave the defender's master trump out and play the side
+  suits; or refuse to ruff (discard a loser instead) so the long-trump defender can't shorten you
+  (added from section 8): **advanced** and **tournament**
 - Trump coup (reduce your trumps to finesse without a trump): **expert**
+- Grand coup: ruff one of dummy's *winners* to shorten your trumps for the trump coup (added from
+  section 8): **expert**
 
 ### Dummy reversal (`reversal`)
 - Ruff three times in the long hand and draw trumps with dummy's: **tournament**
@@ -187,6 +202,8 @@ Each line is one hand to generate. Existing hands are not repeated.
   suit from the count (a "complete count"): **tournament**
 - Inferences from the auction: the defender who opened (or overcalled) must hold the missing
   king, so play the other defender for the queen (uses the `Auction:` field): **tournament**
+- Discovery play: play the other suits first to learn the defenders' shape and points before a
+  two-way finesse (added from section 8): **tournament**
 - Rule of 11 from the opening lead (fourth highest) tells you where the missing cards are:
   **tournament**
 - Vacant spaces: the defender with more unknown cards is more likely to hold the missing queen:
@@ -215,13 +232,22 @@ Each line is one hand to generate. Existing hands are not repeated.
 ### Endplays (`endplay`), beyond the existing four
 - A throw-in that makes a defender lead from K-x into your A-Q: **tournament**
 - Morton's fork (throw a defender in with a choice of two losing plays): **expert**
+- Loser on loser to set up a throw-in: discard a loser on a defender's winner, leaving that
+  defender on lead with no safe exit (added from section 8): **tournament**
 
-### Squeezes (`squeeze`): the existing six cover the outline well. Possibly later:
+### Squeezes (`squeeze`): the existing eight (six endings, plus the double and triple squeeze as
+full hands) cover the outline well. Possibly later:
 - The criss-cross squeeze: **expert**
+- Vienna coup: cash a high card early so it no longer blocks the threat, letting the squeeze work
+  (added from section 8): **expert**
+- Entry-shifting: keep (or unblock) the right entries so the squeeze card is led from the right
+  hand and the threat can be reached afterwards (added from section 8): **expert**
+- Turn the simple, automatic and rectifying-the-count endings into full 13-card hands: **tournament**
 
 ### Other techniques (`other`)
 - The scissors coup (cut the defenders' communications): **expert**
-- Deception: win with the higher card to hide a holding: **tournament** (only when DDS can show it
+- Deception (falsecarding as declarer): win with the higher card to hide a holding, e.g. win with
+  the K from K-Q: **tournament** (only when DDS can show it
   matters, which it usually can't: see section 5)
 
 ---
@@ -229,7 +255,7 @@ Each line is one hand to generate. Existing hands are not repeated.
 ## 4. Changes to the app (before generating)
 
 1. **`Level:` field** in `practice/declarer-play.txt` (`beginner`, `advanced`, `tournament`,
-   `expert`), checked by `tools/import_practice.py`. Add it to the 28 existing hands (table above).
+   `expert`), checked by `tools/import_practice.py`. Add it to the 31 existing hands (table above).
 2. **Show the level** in each hand's header (a small badge in English and Hebrew).
 3. **Practice by level**: a second way into the hands, like the outline's תרגול לפי רמות: pick a
    level and play all hands at that level, across topics.
@@ -313,7 +339,7 @@ from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the 
 
 ## 6. Steps
 
-1. App changes 1–3 (`Level:` field, badge, practice by level) and levels for the 28 existing hands.
+1. App changes 1–3 (`Level:` field, badge, practice by level) and levels for the 31 existing hands.
 2. New sections with their lesson texts (change 4), and the `Auction:` field (change 5).
 3. The generator for the single-layout techniques (sections with no "odds" problem): `plan`, `develop`,
    `split` (with a fixed split), `discard`, `holdup`, `ruff`, `crossruff`, `draw`, `trumps`,
@@ -343,3 +369,39 @@ from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the 
   outline comes from.
 - The defenders already play double-dummy (perfectly, with second hand low among equal cards), so
   the light (green/red) in each hand works for generated hands with no extra work.
+
+## 8. Checked against a second outline (2026-12-25)
+
+The user gave a second list of declarer play subjects in four levels: Beginner (the foundations),
+Intermediate (control and timing), Advanced (deduction and manipulation) and Expert (high-level
+endgames). Those four levels map roughly to this plan's `beginner`, `advanced`, `tournament` and
+`expert`. Each subject is listed below with where it is covered. "Added" marks the lines that were
+new to this plan and are now in section 3.
+
+| Level there | Subject | Where it is covered |
+|---|---|---|
+| Beginner | Making a plan at trick 1 | `plan` (section 3) |
+| Beginner | Promoting high cards | `develop`: in the app |
+| Beginner | Developing long suits | `develop`: in the app |
+| Beginner | Basic finessing | `finesse`: in the app |
+| Beginner | Drawing trumps | `draw`: in the app |
+| Beginner | Ruffing losers in dummy | `ruff`: in the app |
+| Beginner | Basic entry management | `entries` (section 3) |
+| Intermediate | The hold up | `holdup`: in the app |
+| Intermediate | Avoiding the danger hand | `danger` (section 3) |
+| Intermediate | Suit combinations | Section 7 drill; the high honor from the short hand is in `entries`, drop or finesse in `odds` |
+| Intermediate | Cross ruff | `crossruff`: in the app |
+| Intermediate | Dummy reversal | `reversal` (section 3) |
+| Intermediate | Ducking to keep control of a long suit | `duck`: in the app |
+| Intermediate | Trump control and 4-1 breaks | `trumps`: added the 4-1 line |
+| Advanced | Counting the hand | `counting` (section 3) |
+| Advanced | Safety plays | `safety`: in the app |
+| Advanced | Elimination and throw-in | `endplay`: in the app |
+| Advanced | Loser on loser | `discard` (to keep the danger hand off lead), and added: `endplay` (to set up a throw-in) |
+| Advanced | Double, deep, ruffing and backward finesses | `finesse`: double, ruffing and backward are in the app; added: deep finesse |
+| Advanced | Deceptive play (falsecarding) | `other` (section 3; DDS can't show why it matters) |
+| Expert | Simple squeezes (positional and automatic) | `squeeze`: in the app |
+| Expert | Double and triple squeezes | `squeeze`: in the app, as endings and as full hands |
+| Expert | Trump coups and grand coups | `trumps`: trump coup in section 3; added: grand coup |
+| Expert | Vienna coup and entry-shifting | added: `squeeze` |
+| Expert | Discovery plays | added: `counting` |
