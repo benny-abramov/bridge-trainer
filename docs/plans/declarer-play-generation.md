@@ -150,8 +150,8 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Deep finesse: finesse a low card first, e.g. A-10-9 opposite x-x-x: lead toward it and play the
   9, then the 10 (added from section 8): **tournament**
 - Intra-finesse: lead low to finesse one honor out of a defender's hand, then cash a high card to
-  drop the other honor, now bare in partner's hand, e.g. A-9-x-x opposite 8-x-x against K-J
-  and Q-10 (added from section 8): **expert**
+  drop the other honor, now bare (added from section 8; check the exact suit layout with the
+  all-layouts test of 5.3 before writing the hand): **expert**
 
 ### Ruffing to set up a long suit (`ruff`), added
 - Ruff dummy's side suit until its last cards are winners, using dummy's trumps as entries
