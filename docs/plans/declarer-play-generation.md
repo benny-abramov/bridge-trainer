@@ -149,6 +149,9 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Finesse into the safe hand when you can finesse either way: **tournament**
 - Deep finesse: finesse a low card first, e.g. A-10-9 opposite x-x-x: lead toward it and play the
   9, then the 10 (added from section 8): **tournament**
+- Intra-finesse: lead low to finesse one honor out of a defender's hand, then cash a high card to
+  drop the other honor, now bare in partner's hand, e.g. A-9-x-x opposite 8-x-x against K-J
+  and Q-10 (added from section 8): **expert**
 
 ### Ruffing to set up a long suit (`ruff`), added
 - Ruff dummy's side suit until its last cards are winners, using dummy's trumps as entries
@@ -240,12 +243,20 @@ full hands) cover the outline well. Possibly later:
 - The criss-cross squeeze: **expert**
 - Vienna coup: cash a high card early so it no longer blocks the threat, letting the squeeze work
   (added from section 8): **expert**
+- Trump squeeze: in a suit contract, a ruff in the other hand is one of the threats, so a defender
+  who guards a suit by length can be squeezed by a threat that you set up by ruffing (added from
+  section 8): **expert**
+- Strip squeeze (squeeze endplay): the squeeze card makes a defender throw away their safe exit
+  cards, then you throw them in to lead into your tenace (added from section 8): **expert**
 - Entry-shifting: keep (or unblock) the right entries so the squeeze card is led from the right
   hand and the threat can be reached afterwards (added from section 8): **expert**
 - Turn the simple, automatic and rectifying-the-count endings into full 13-card hands: **tournament**
 
 ### Other techniques (`other`)
 - The scissors coup (cut the defenders' communications): **expert**
+- Merrimac and Deschapelles coups, declarer's versions: give up a high card on purpose to knock out
+  a defender's only entry to their long suit, or to make an entry you need (added from section 8):
+  **expert**
 - Deception (falsecarding as declarer): win with the higher card to hide a holding, e.g. win with
   the K from K-Q: **tournament** (only when DDS can show it
   matters, which it usually can't: see section 5)
@@ -405,3 +416,15 @@ new to this plan and are now in section 3.
 | Expert | Trump coups and grand coups | `trumps`: trump coup in section 3; added: grand coup |
 | Expert | Vienna coup and entry-shifting | added: `squeeze` |
 | Expert | Discovery plays | added: `counting` |
+
+A third list (2026-12-25), "Expert: High-Level Tactical Execution", repeated the squeezes and the
+trump coup and added four more subjects:
+
+| Level there | Subject | Where it is covered |
+|---|---|---|
+| Expert | Simple squeezes and the double squeeze | `squeeze`: in the app |
+| Expert | Trump squeeze | added: `squeeze` |
+| Expert | Strip squeeze | added: `squeeze` |
+| Expert | Trump coup | `trumps` (section 3) |
+| Expert | Intra-finesse | added: `finesse` |
+| Expert | Merrimac and Deschapelles coups (declarer's versions) | added: `other` |
