@@ -1840,6 +1840,54 @@ const PRACTICE = {
    }
   },
   {
+   "section": "squeeze",
+   "contract": "7N",
+   "leader": 3,
+   "hands": [
+    "S:AK3 H:62 D:AKQ2 C:6543",
+    "S:T764 H:JT98 D:76 C:T98",
+    "S:52 H:AKQ4 D:543 C:AKQJ",
+    "S:QJ98 H:753 D:JT98 C:72"
+   ],
+   "need": 13,
+   "why": {
+    "en": "<p>There are three threats: dummy's fourth diamond (only West guards it), your fourth heart (only East guards it) and dummy's third spade (both guard it).</p> <ul><li>Win the lead and cash the <strong>♠K</strong>, but keep dummy's <strong>♠A</strong>: it is the entry to the ♠3 at the end.</li> <li>Cash the ♥A-K-Q and the ♦A-K-Q, then run the clubs.</li> <li>On the last club, West must keep the ♦J against dummy's ♦2, so West throws a spade. Dummy throws the ♦2, which is no longer needed. East must keep the ♥J against your ♥4, so East throws a spade too.</li> <li>Lead a spade to the ♠A: the defenders' last spades fall, and dummy's ♠3 takes the 13th trick. If a defender throws their red guard instead, your ♥4 or dummy's ♦2 wins.</li></ul> <p>If you cash both the ♠A and the ♠K early, dummy has no way back to the ♠3, and you take only 12 tricks. This is a <em>double squeeze</em>: each defender guards one suit alone, and both guard spades.</p>",
+    "he": "<p>יש שלושה איומים: הדיאמונד הרביעי של הדומם (רק מערב שומר עליו), ההארט הרביעי שלכם (רק מזרח שומר עליו) והספייד השלישי של הדומם (שניהם שומרים עליו).</p> <ul><li>זכו בהובלה וממשו את ה-<strong>♠K</strong>, אבל שמרו את ה-<strong>♠A</strong> של הדומם: זו הכניסה ל-♠3 בסוף.</li> <li>ממשו את ה-♥A-K-Q ואת ה-♦A-K-Q, ואז הריצו את הקלאב.</li> <li>על הקלאב האחרון מערב חייב לשמור את ה-♦J מול ה-♦2 של הדומם, ולכן הוא משליך ספייד. הדומם משליך את ה-♦2, שכבר לא נחוץ. מזרח חייב לשמור את ה-♥J מול ה-♥4 שלכם, ולכן גם הוא משליך ספייד.</li> <li>הובילו ספייד ל-♠A: קלפי הספייד האחרונים של המגינים נופלים, וה-♠3 של הדומם לוקח את הלקיחה ה-13. אם מגן משליך במקום זאת את השמירה האדומה שלו, ה-♥4 שלכם או ה-♦2 של הדומם זוכים.</li></ul> <p>אם תממשו מוקדם גם את ה-♠A וגם את ה-♠K, לדומם לא תהיה דרך לחזור ל-♠3, ותיקחו רק 12 לקיחות. זהו <em>לחץ כפול</em>: כל מגן שומר לבדו על סדרה אחת, ושניהם שומרים על הספייד.</p>"
+   },
+   "note": {
+    "en": "You have 12 top tricks: two spades, three hearts, three diamonds and four clubs. West has four diamonds, East has four hearts, and both have four spades. Where can the 13th trick come from?",
+    "he": "יש לכם 12 לקיחות בטוחות: שתיים בספייד, שלוש בהארט, שלוש בדיאמונד וארבע בקלאב. למערב יש ארבעה קלפי דיאמונד, למזרח ארבעה קלפי הארט, ולשניהם ארבעה קלפי ספייד. מאיפה תבוא הלקיחה ה-13?"
+   },
+   "title": {
+    "en": "Double squeeze: a full hand",
+    "he": "לחץ כפול: יד מלאה"
+   }
+  },
+  {
+   "section": "squeeze",
+   "contract": "7N",
+   "leader": 3,
+   "hands": [
+    "S:AK9 H:432 D:AK9 C:6543",
+    "S:8764 H:876 D:876 C:T98",
+    "S:32 H:AK9 D:432 C:AKQJ7",
+    "S:QJT5 H:QJT5 D:QJT5 C:2"
+   ],
+   "need": 13,
+   "why": {
+    "en": "<p><strong>Run the five clubs first.</strong> West can throw the three small fives, but on the last club West has no spare card left and must give up one of the three guards. Dummy throws the ♥2.</p> <ul><li>Cash the suit West gave up. For example, if West throws a spade, lead a spade to the ♠K and ♠A, dropping the ♠Q-J, and dummy's ♠9 is now a winner.</li> <li>That 9 is a second squeeze card. West must keep Q-J-10 in both of the other suits and can't, so West gives up one more guard. Cash that suit, and its 9 takes the 13th trick.</li></ul> <p>Keep the <strong>♥A-K</strong> until after the clubs. The ♥9 is in your own hand, with the clubs, and it stays a threat only while the ♥A-K are beside it. If you cash them early, you take only 12 tricks. This is a <em>triple squeeze</em>: one defender guards three suits, and each squeeze card wins one extra trick.</p>",
+    "he": "<p><strong>הריצו קודם את חמשת קלפי הקלאב.</strong> מערב יכול להשליך את שלושת החמישיות הקטנות, אבל על הקלאב האחרון כבר אין לו קלף מיותר, והוא חייב לוותר על אחת משלוש השמירות. הדומם משליך את ה-♥2.</p> <ul><li>ממשו את הסדרה שמערב ויתר עליה. לדוגמה, אם מערב משליך ספייד, הובילו ספייד ל-♠K ול-♠A, ה-♠Q-J נופלים, וה-♠9 של הדומם הופך לזוכה.</li> <li>ה-9 הזה הוא קלף לחץ שני. מערב צריך לשמור Q-J-10 בשתי הסדרות האחרות ולא יכול, ולכן הוא מוותר על שמירה נוספת. ממשו את הסדרה הזו, וה-9 שלה לוקח את הלקיחה ה-13.</li></ul> <p>שמרו את ה-<strong>♥A-K</strong> עד אחרי הקלאב. ה-♥9 נמצא ביד שלכם, יחד עם הקלאב, והוא נשאר איום רק כל עוד ה-♥A-K לידו. אם תממשו אותם מוקדם, תיקחו רק 12 לקיחות. זהו <em>לחץ משולש</em>: מגן אחד שומר על שלוש סדרות, וכל קלף לחץ זוכה בלקיחה נוספת אחת.</p>"
+   },
+   "note": {
+    "en": "You have 11 top tricks: the A-K in spades, hearts and diamonds, and five clubs. West holds Q-J-10 in all three of those suits, so West guards each of your 9s. You need two more tricks.",
+    "he": "יש לכם 11 לקיחות בטוחות: ה-A-K בספייד, בהארט ובדיאמונד, וחמש לקיחות בקלאב. למערב יש Q-J-10 בכל שלוש הסדרות האלה, ולכן הוא שומר על כל אחד מה-9 שלכם. אתם צריכים עוד שתי לקיחות."
+   },
+   "title": {
+    "en": "Triple squeeze: a full hand",
+    "he": "לחץ משולש: יד מלאה"
+   }
+  },
+  {
    "section": "endplay",
    "contract": "4S",
    "leader": 2,
