@@ -879,8 +879,6 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .ts-legend .ts-mark { width: 13px; height: 13px; font-size: .55rem; border-width: 1.5px; margin-inline-end: 2px; }
 .ts-legend .ts-mark.theirs { font-size: .9rem; }
 
-.defend-cta { margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.defend-cta p { margin: 0; max-width: 560px; }
 .card.wrong-pick { box-shadow: 0 0 0 3px var(--bad), 0 6px 12px rgba(0, 0, 0, .3); transform: translateY(-10px); }
 
 .play-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: .9rem 1.25rem; }

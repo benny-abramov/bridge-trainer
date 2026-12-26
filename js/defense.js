@@ -162,7 +162,7 @@ const LeadTrainer = (() => {
         item = null;
         $('lead-context').innerHTML = `<p class="muted">${L('No practice hands for this topic yet.', 'עדיין אין ידיים לתרגול בנושא הזה.')}</p>`;
         $('lead-hand').innerHTML = $('lead-feedback').innerHTML = $('lead-deal').innerHTML = '';
-        $('lead-next').hidden = true;
+        $('lead-nav').hidden = true;
         return;
       }
       const i = index % list.length;
@@ -190,7 +190,7 @@ const LeadTrainer = (() => {
     $('lead-feedback').innerHTML = '';
     $('lead-deal').innerHTML = '';
     // You can skip a hand without answering it; the button stays outlined until you answer.
-    $('lead-next').hidden = last;
+    navButtons();
     $('lead-next').classList.add('secondary');
     renderHand();
   }
@@ -379,9 +379,18 @@ const LeadTrainer = (() => {
     $('lead-feedback').innerHTML = `<strong>${verdict}</strong>${answer.why ? `<div>${answer.why}</div>` : ''}`;
     $('lead-stats').textContent = statsText(stats);
     if (item) renderDeal();
-    $('lead-next').hidden = last;
+    navButtons();
     $('lead-next').classList.remove('secondary');
     $('lead-next').focus({ preventScroll: true });
+  }
+
+  // Previous and Next: the selected hands don't start over, so Previous is off on the first hand and
+  // Next on the last. Random deals have only Next.
+  function navButtons() {
+    $('lead-nav').hidden = false;
+    $('lead-prev').hidden = topic === 'random';
+    $('lead-prev').disabled = index === 0;
+    $('lead-next').disabled = last;
   }
 
   function showTopic(key) {
@@ -405,8 +414,8 @@ const LeadTrainer = (() => {
     document.querySelectorAll('#lead-topic button').forEach(b => b.addEventListener('click', () => showTopic(b.dataset.topic)));
     $('lead-read').textContent = L('📖 Read the lesson', '📖 לקריאת השיעור');
     $('lead-next').addEventListener('click', () => { index++; next(); });
+    $('lead-prev').addEventListener('click', () => { index--; next(); });
     $('lead-stats').textContent = statsText(stats);
-    $('defend-hand').addEventListener('click', () => { Play.setMode('defend'); showTab('play'); });
     showTopic(Saved.get('lead-topic'));
   }
 
