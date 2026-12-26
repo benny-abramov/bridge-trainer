@@ -750,6 +750,9 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 #lead-deal:not(:empty) { margin-bottom: 1rem; }
 .lead-deal-title { font-weight: 600; margin-bottom: .4rem; }
 .card.key-card { box-shadow: 0 0 0 3px #e0a800, 0 4px 10px rgba(0, 0, 0, .3); }
+.card.played-card { background: #d6d6d6; box-shadow: none; }
+.card.played-card > * { opacity: .45; text-decoration: line-through; text-decoration-thickness: 2px; }
+#lead-context .ex-auction { margin: .5rem 0; }
 .lead-title { margin: .2rem 0 .4rem; }
 .lead-trick { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .6rem; margin-top: .5rem; font-weight: 600; }
 .lead-trick .muted { color: inherit; opacity: .75; font-weight: 400; }

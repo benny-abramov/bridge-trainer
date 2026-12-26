@@ -150,7 +150,6 @@ const LeadTrainer = (() => {
   let topic = LEAD_TOPICS[0].key, index = 0;
   let po = null; // the play-out after the lead: { hands, trick, turn, tricks, first, busy, error }
   const $ = id => document.getElementById(id);
-  const AUCTION_COLUMNS = [3, 0, 1, 2]; // West, North, East, South
   const PAUSE = 450;
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -196,17 +195,15 @@ const LeadTrainer = (() => {
     renderHand();
   }
 
-  // One of your hands from practice/opening-leads.txt: the note, the auction and the contract.
+  // One of your hands from practice/opening-leads.txt: the note, the auction (drawn like the
+  // lessons' example hands) and the contract.
   function practiceContext(it) {
-    const cells = [...Array(AUCTION_COLUMNS.indexOf(it.dealer)).fill(''), ...it.auction];
-    const rows = [];
-    for (let i = 0; i < cells.length; i += 4) rows.push([...cells.slice(i, i + 4), '', '', ''].slice(0, 4));
     const bid = bidHtml(it.contract) + [L('', ''), L(' doubled', ' בדאבל'), L(' redoubled', ' ברידאבל')][it.doubled];
     const declarer = SEAT_NAMES[it.declarer], you = SEAT_NAMES[it.leader];
     const note = practiceText(it.note);
-    return (note ? `<div>${note}</div>` : '') + auctionHtml(AUCTION_COLUMNS.map(s => SEAT_NAMES[s]), rows, L(
+    return (note ? `<div>${note}</div>` : '') + exampleAuction(it.dealer, it.auction) + `<p>${L(
       `${declarer} is declarer in <strong>${bid}</strong> (${trumpText(it.contract[1])}). You are ${you}, on declarer's left, so you make the opening lead. Click the card you would lead.`,
-      `${declarer} הוא הכרוז בחוזה <strong>${bid}</strong> (${trumpText(it.contract[1])}). אתם ב${you}, משמאל לכרוז, ולכן אתם מבצעים את הובלת הפתיחה. לחצו על הקלף שהייתם מובילים.`));
+      `${declarer} הוא הכרוז בחוזה <strong>${bid}</strong> (${trumpText(it.contract[1])}). אתם ב${you}, משמאל לכרוז, ולכן אתם מבצעים את הובלת הפתיחה. לחצו על הקלף שהייתם מובילים.`)}</p>`;
   }
 
   // ---------- The play-out: from the lead on, every card is the solver's best (double dummy) ----------
@@ -303,13 +300,18 @@ const LeadTrainer = (() => {
           ${po ? trickHtml() + scoreHtml() : ''}</div>
       </div>
       <div class="lead-play"></div>`;
-    const hands = po ? po.hands : item.hands.map(parseHand);
+    // During the play-out every card stays in its hand: the ones already played are grayed out.
+    const hands = item.hands.map(parseHand);
+    const played = (s, card) => po && !po.hands[s].some(c => same(c, card));
     hands.forEach((cards, s) => {
       const el = box.querySelector(`[data-seat="${s}"]`);
       const role = s === item.declarer ? L(' (declarer)', ' (כרוז)') : s === item.leader ? L(' (you)', ' (אתם)')
         : s === (item.declarer + 2) % 4 ? L(' (dummy)', ' (דומם)') : L(' (partner)', ' (השותף)');
       el.innerHTML = `<div class="seat-label"><strong>${SEAT_NAMES[s]}</strong>${role}</div>`;
-      if (cards.length) renderSuitRows(el, cards, (c, card) => { if (isKey(s, card)) c.classList.add('key-card'); });
+      renderSuitRows(el, cards, (c, card) => {
+        if (played(s, card)) c.classList.add('played-card');
+        else if (isKey(s, card)) c.classList.add('key-card');
+      });
     });
     const bar = box.querySelector('.lead-play');
     const button = (label, fn, primary) => {
