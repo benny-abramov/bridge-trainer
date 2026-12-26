@@ -214,6 +214,7 @@ const LeadTrainer = (() => {
   const same = (a, b) => a.suit === b.suit && a.rank === b.rank;
 
   function play(seat, card) {
+    Sound.cardPlayed();
     po.hands[seat] = po.hands[seat].filter(c => !same(c, card));
     po.trick.push({ seat, card });
     po.turn = (seat + 1) % 4;
@@ -237,17 +238,14 @@ const LeadTrainer = (() => {
     return defenderChoice(options, po.trick, seat, trumpOf());
   }
 
-  // Plays on to the end of the current trick (or the next one, if this one is complete).
-  async function playTrick() {
+  // Plays the next card (the first of a new trick, if this one is complete).
+  async function playCard() {
     if (po.trick.length === 4) po.trick = [];
-    while (po.trick.length < 4 && po.hands[po.turn].length) {
-      const card = await bestCard(po.turn);
-      play(po.turn, card);
-      renderDeal();
-      if (po.trick.length < 4) await wait(PAUSE);
-    }
+    play(po.turn, await bestCard(po.turn));
+    renderDeal();
   }
 
+  // One card, or (`all`) every card to the end, with a pause between cards and a longer one between tricks.
   async function run(all) {
     if (!po || po.busy) return;
     po.busy = true;
@@ -255,9 +253,9 @@ const LeadTrainer = (() => {
     renderDeal();
     try {
       do {
-        await playTrick();
+        await playCard();
         if (po !== me) return;
-        if (all && po.hands.some(h => h.length)) await wait(PAUSE * 2);
+        if (all && po.hands.some(h => h.length)) await wait(po.trick.length === 4 ? PAUSE * 2 : PAUSE);
       } while (all && po.hands.some(h => h.length) && po === me);
     } catch (e) {
       me.error = e.code === 'isolation'
@@ -268,9 +266,10 @@ const LeadTrainer = (() => {
     if (po === me) renderDeal();
   }
 
+  // The current trick in a fixed 2 by 2 grid, so the table doesn't change size as the cards come.
   function trickHtml() {
-    if (!po.trick.length) return '';
-    return `<div class="lead-trick">${po.trick.map(({ seat, card }) => `<span><span class="muted">${SEAT_NAMES[seat]}</span> ${cardHtml(card)}</span>`).join(' ')}</div>`;
+    const slots = [0, 1, 2, 3].map(i => po.trick[i]);
+    return `<div class="lead-trick">${slots.map(t => (t ? `<span><span class="muted">${SEAT_NAMES[t.seat]}</span> ${cardHtml(t.card)}</span>` : '<span></span>')).join('')}</div>`;
   }
 
   function scoreHtml() {
@@ -324,8 +323,8 @@ const LeadTrainer = (() => {
       bar.appendChild(b);
     };
     if (!po) {
-      button(L('Play the hand on from your lead', 'שחקו את היד מההובלה שלכם'), () => { startPlay(chosen); run(false); }, true);
-      if (!same(chosen, answer.card)) button(L('Play it with the right lead', 'שחקו אותה עם ההובלה הנכונה'), () => { startPlay(answer.card); run(false); });
+      button(L('Play the hand on from your lead', 'שחקו את היד מההובלה שלכם'), () => startPlay(chosen), true);
+      if (!same(chosen, answer.card)) button(L('Play it with the right lead', 'שחקו אותה עם ההובלה הנכונה'), () => startPlay(answer.card));
       return;
     }
     if (po.error) bar.insertAdjacentHTML('beforeend', `<p class="muted">${po.error}</p>`);
@@ -333,12 +332,12 @@ const LeadTrainer = (() => {
     const which = same(po.first, answer.card) ? L('Playing on with the right lead.', 'ממשיכים לשחק עם ההובלה הנכונה.') : L('Playing on with your lead.', 'ממשיכים לשחק עם ההובלה שלכם.');
     bar.insertAdjacentHTML('beforeend', `<p class="muted small">${which} ${L('Every card is the best play for its side.', 'כל קלף הוא המשחק הטוב ביותר עבור הצד שלו.')}</p>`);
     if (more) {
-      button(L('Next trick', 'הלקיחה הבאה'), () => run(false), true);
+      button(L('Next card ▶', 'הקלף הבא ◀'), () => run(false), true);
       button(L('Play to the end', 'שחקו עד הסוף'), () => run(true));
     }
-    if (!same(po.first, answer.card)) button(L('Play it with the right lead', 'שחקו אותה עם ההובלה הנכונה'), () => { startPlay(answer.card); run(false); });
-    else if (!same(po.first, chosen)) button(L('Play it with your lead', 'שחקו אותה עם ההובלה שלכם'), () => { startPlay(chosen); run(false); });
-    if (!more || po.tricks[0] + po.tricks[1] > 0) button(L('Start again', 'התחילו מחדש'), () => { startPlay(po.first); run(false); });
+    if (!same(po.first, answer.card)) button(L('Play it with the right lead', 'שחקו אותה עם ההובלה הנכונה'), () => startPlay(answer.card));
+    else if (!same(po.first, chosen)) button(L('Play it with your lead', 'שחקו אותה עם ההובלה שלכם'), () => startPlay(chosen));
+    if (!more || po.tricks[0] + po.tricks[1] > 0 || po.trick.length > 1) button(L('Start again', 'התחילו מחדש'), () => startPlay(po.first));
   }
 
   function renderHand(pick) {
