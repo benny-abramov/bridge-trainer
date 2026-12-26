@@ -410,6 +410,14 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .part-arrow { width: 1.7rem; height: 1.7rem; font-size: 1.2rem; }
 }
 .lesson-part > h3:first-child { margin-top: 1.1rem; }
+.level-dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-inline-end: .4em; vertical-align: .08em; flex: none; }
+.level-dot.basic { background: #3b82f6; }
+.level-dot.intermediate { background: #10b981; }
+.level-dot.tournament { background: #f59e0b; }
+.level-dot.expert { background: #8b5cf6; }
+.lesson-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; }
+.level-legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .85rem; color: var(--muted); }
+.topic-groups .level-legend { margin-top: .2rem; }
 .part-list ol { margin-top: .2rem; }
 .part-link { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; cursor: pointer; }
 .part-next { margin-top: 1.25rem; }

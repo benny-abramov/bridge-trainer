@@ -10,6 +10,24 @@ const SPLIT_ODDS = [[7, [['4-2', '48%'], ['3-3', '36%'], ['5-1', '15%'], ['6-0',
 const splitTable = head => `<table class="tbl split-odds"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${SPLIT_ODDS.map(([ours, rows]) =>
   rows.map(([split, pct], i) => `<tr${i ? '' : ' class="group"'}>${i ? '' : `<td rowspan="${rows.length}">${ours}</td><td rowspan="${rows.length}">${13 - ours}</td>`}<td><bdi dir="ltr">${split}</bdi></td><td>${pct}</td></tr>`).join('')).join('')}</table>`;
 const B = bidHtml;
+
+// The level of each declarer play technique: shown as a colored dot on the lesson's part buttons
+// (lessons 14 and 17) and on the topic buttons in the Declarer Play tab. Keyed by the part's
+// data-key, which is also the Declarer Play section key.
+const LEVELS = {
+  basic: L('Basic', 'בסיסי'),
+  intermediate: L('Intermediate', 'ביניים'),
+  tournament: L('Tournament', 'שחקני תחרויות'),
+  expert: L('Expert', 'מומחים'),
+};
+const PART_LEVELS = {
+  develop: 'basic', finesse: 'basic', entries: 'basic', holdup: 'basic', duck: 'intermediate',
+  draw: 'basic', ruff: 'basic', discard: 'intermediate', crossruff: 'intermediate',
+  safety: 'intermediate', reversal: 'tournament', danger: 'tournament', trumps: 'intermediate',
+  timing: 'tournament', entryplays: 'basic', loseronloser: 'tournament', squeeze: 'expert', endplay: 'expert',
+};
+const levelDot = level => (level ? `<span class="level-dot ${level}" role="img" aria-label="${LEVELS[level]}" title="${LEVELS[level]}"></span>` : '');
+const levelLegend = () => `<div class="level-legend">${Object.keys(LEVELS).map(k => `<span>${levelDot(k)}${LEVELS[k]}</span>`).join('')}</div>`;
 const cardText = (rank, suit) => ltr(rank + suit);
 
 // The strain ranking in the auction lesson: a rising ladder of five tiles. Pointing at (or tapping)
@@ -6395,9 +6413,19 @@ const Learn = (() => {
     const outro = nodes.filter(n => n.classList.contains('lesson-outro'));
     const parts = [{ name: L('Overview', 'סקירה'), nodes: [] }];
     nodes.filter(n => !outro.includes(n)).forEach(n => {
-      if (n.tagName === 'H3') parts.push({ name: n.textContent, nodes: [] });
+      if (n.tagName === 'H3') parts.push({ name: n.textContent, level: PART_LEVELS[n.dataset.key], nodes: [] });
       parts[parts.length - 1].nodes.push(n);
     });
+    // Lessons whose parts have levels: the Overview counts as basic, and a legend sits beside the heading.
+    if (parts.some(p => p.level)) {
+      parts[0].level = 'basic';
+      const head = document.createElement('div');
+      head.className = 'lesson-head';
+      const eyebrow = body.querySelector('.eyebrow');
+      eyebrow.before(head);
+      head.append(eyebrow);
+      head.insertAdjacentHTML('beforeend', levelLegend());
+    }
     const key = 'lesson-part-' + index;
     let current = Math.min(Number(Saved.get(key)) || 0, parts.length - 1);
 
@@ -6409,7 +6437,7 @@ const Learn = (() => {
     const rtl = document.documentElement.dir === 'rtl';
     bar.innerHTML = `
       <button class="part-arrow start" type="button" tabindex="-1" aria-hidden="true">${chevron(rtl)}</button>
-      <div class="part-pills">${parts.map((p, i) => `<button class="part-pill" type="button" data-part="${i}">${p.name}</button>`).join('')}</div>
+      <div class="part-pills">${parts.map((p, i) => `<button class="part-pill" type="button" data-part="${i}">${levelDot(p.level)}${p.name}</button>`).join('')}</div>
       <button class="part-arrow end" type="button" tabindex="-1" aria-hidden="true">${chevron(!rtl)}</button>
       <span class="part-count" aria-hidden="true"></span>`;
     h2.after(bar);
@@ -6423,7 +6451,7 @@ const Learn = (() => {
         const list = document.createElement('div');
         list.className = 'part-list';
         list.innerHTML = `<p><strong>${L('In this lesson:', 'בשיעור הזה:')}</strong></p>
-          <ol>${parts.slice(1).map((q, j) => `<li><button class="part-link" type="button" data-part-go="${j + 1}">${q.name}</button></li>`).join('')}</ol>`;
+          <ol>${parts.slice(1).map((q, j) => `<li><button class="part-link" type="button" data-part-go="${j + 1}">${levelDot(q.level)}${q.name}</button></li>`).join('')}</ol>`;
         sec.append(list);
       }
       if (i < parts.length - 1) {

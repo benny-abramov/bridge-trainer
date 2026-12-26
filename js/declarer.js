@@ -107,6 +107,7 @@ const DECLARER_TOPICS = (() => {
   for (const [key, s] of Object.entries(DECLARER_SECTIONS)) {
     topics[key] = {
       label: s.label,
+      level: PART_LEVELS[key],
       intro: `${s.summary}<p><button class="btn secondary" type="button" data-lesson-part="${key}">${L('📖 Read the lesson', '📖 לקריאת השיעור')}</button></p>`,
       puzzles: hands.filter(h => h.section === key).map((h, i) => ({
         title: text(h.title) || L(`Hand ${i + 1}`, `יד ${i + 1}`),

@@ -485,9 +485,9 @@ function makePuzzleSection(prefix, topics, groups) {
       <div class="topic-group">
         <span class="topic-group-label">${g.label}</span>
         <div class="segmented" role="group" aria-label="${g.label}">
-          ${g.topics.map(k => `<button type="button" data-topic="${k}">${topics[k].label}</button>`).join('')}
+          ${g.topics.map(k => `<button type="button" data-topic="${k}">${levelDot(topics[k].level)}${topics[k].label}</button>`).join('')}
         </div>
-      </div>`).join('');
+      </div>`).join('') + (Object.values(topics).some(t => t.level) ? levelLegend() : '');
     document.querySelectorAll(`#${prefix}-topic button`).forEach(b =>
       b.addEventListener('click', () => showTopic(b.dataset.topic)));
     $('practice').addEventListener('click', () => {
