@@ -11,8 +11,8 @@ const splitTable = head => `<table class="tbl split-odds"><tr>${head.map(h => `<
   rows.map(([split, pct], i) => `<tr${i ? '' : ' class="group"'}>${i ? '' : `<td rowspan="${rows.length}">${ours}</td><td rowspan="${rows.length}">${13 - ours}</td>`}<td><bdi dir="ltr">${split}</bdi></td><td>${pct}</td></tr>`).join('')).join('')}</table>`;
 const B = bidHtml;
 
-// The level of each declarer play technique: shown as a colored dot on the lesson's part buttons
-// (lessons 14 and 17) and on the topic buttons in the Declarer Play tab. Keyed by the part's
+// The level of each declarer play technique and defense topic: shown as a colored dot on the lesson's
+// part buttons (lessons 14, 15 and 17) and on the topic buttons in the Declarer Play tab. Keyed by the part's
 // data-key, which is also the Declarer Play section key.
 const LEVELS = {
   basic: L('Basic', 'בסיסי'),
@@ -25,6 +25,11 @@ const PART_LEVELS = {
   draw: 'basic', ruff: 'basic', discard: 'intermediate', crossruff: 'intermediate',
   safety: 'intermediate', reversal: 'tournament', danger: 'tournament', trumps: 'intermediate',
   timing: 'tournament', entryplays: 'basic', loseronloser: 'tournament', squeeze: 'expert', endplay: 'expert',
+  // Defense (lesson 15)
+  'lead-nt': 'basic', 'lead-suit': 'basic', 'lead-auction': 'intermediate', 'lead-card': 'basic',
+  second: 'basic', third: 'basic', cover: 'intermediate', 'def-holdup': 'intermediate', unblock: 'intermediate',
+  signals: 'basic', attitude: 'basic', count: 'intermediate', preference: 'intermediate', discards: 'intermediate',
+  'count-hcp': 'tournament', 'count-tricks': 'tournament', 'def-trumps': 'tournament',
 };
 const levelDot = level => (level ? `<span class="level-dot ${level}" role="img" aria-label="${LEVELS[level]}" title="${LEVELS[level]}"></span>` : '');
 const levelLegend = () => `<div class="level-legend">${Object.keys(LEVELS).map(k => `<span>${levelDot(k)}${LEVELS[k]}</span>`).join('')}</div>`;
