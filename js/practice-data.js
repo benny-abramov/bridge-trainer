@@ -1984,6 +1984,54 @@ const PRACTICE = {
    }
   },
   {
+   "section": "loseronloser",
+   "contract": "4S",
+   "leader": 3,
+   "hands": [
+    "S:432 D:653",
+    "S:87 D:QJT7",
+    "S:AK H:3 D:AK4",
+    "H:AJT9 D:98"
+   ],
+   "need": 5,
+   "why": {
+    "en": "<p>Don't ruff: East would overruff. Throw a diamond from dummy on the ♥A (<strong>loser on loser</strong>): you were going to lose your ♥3 anyway. Now dummy has only two diamonds. Cash the ♦A-K, ruff your ♦4 in dummy, and draw trumps with the ♠A-K.</p> <p>If dummy ruffs, East overruffs, and dummy still has three diamonds: your ♦4 is a loser.</p>",
+    "he": "<p>אל תחתכו: מזרח יחתוך מעל. השליכו דיאמונד מהדומם על ה-♥A (<strong>מפסיד על מפסיד</strong>): ה-♥3 שלכם היה מפסיד בכל מקרה. עכשיו לדומם יש רק שני דיאמונד. ממשו את ה-♦A-K, חתכו את ה-♦4 שלכם בדומם, והוציאו שליטים עם ה-♠A-K.</p> <p>אם הדומם יחתוך, מזרח יחתוך מעל, ולדומם עדיין יהיו שלושה דיאמונד: ה-♦4 שלכם מפסיד.</p>"
+   },
+   "note": {
+    "en": "Spades are trumps, and you need five of the last six tricks. If West leads the ♥A, dummy has no hearts, but East has none either, and East's trumps are higher than dummy's. What should dummy play?",
+    "he": "ספייד שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. אם מערב מוביל את ה-♥A, לדומם אין הארט, אבל גם למזרח אין, והשליטים של מזרח גבוהים מאלה של הדומם. מה הדומם צריך לשחק?"
+   },
+   "title": {
+    "en": "Don't ruff, throw a loser",
+    "he": "אל תחתכו, השליכו מפסיד"
+   }
+  },
+  {
+   "section": "loseronloser",
+   "contract": "4H",
+   "leader": 3,
+   "hands": [
+    "S:98 H:5432 D:AJ43 C:764",
+    "S:J2 H:J76 D:QT95 C:T832",
+    "S:763 H:AKQT8 D:K2 C:AK5",
+    "S:AKQT54 H:9 D:876 C:QJ9"
+   ],
+   "need": 10,
+   "why": {
+    "en": "<p>Don't ruff the third spade: East would overruff. Throw a club from dummy instead (<strong>loser on loser</strong>): your third spade was a loser anyway, and now dummy has only two clubs. Later cash the ♣A-K and ruff your ♣5 in dummy, while East still has to follow to clubs.</p> <p>If dummy ruffs, East overruffs, and your third club is still a loser: down one.</p>",
+    "he": "<p>אל תחתכו את הספייד השלישי: מזרח יחתוך מעל. במקום זה השליכו קלאב מהדומם (<strong>מפסיד על מפסיד</strong>): הספייד השלישי שלכם היה מפסיד בכל מקרה, ועכשיו לדומם יש רק שני קלאב. אחר כך ממשו את ה-♣A-K וחתכו את ה-♣5 שלכם בדומם, כשמזרח עדיין חייב לשרת בקלאב.</p> <p>אם הדומם יחתוך, מזרח יחתוך מעל, והקלאב השלישי שלכם עדיין מפסיד: נפילה של לקיחה אחת.</p>"
+   },
+   "note": {
+    "en": "Hearts are trumps, and West overcalled 1♠. If West cashes the ♠A-K and leads the ♠Q, East is out of spades too, and dummy's trumps are low. What should dummy do?",
+    "he": "הארט שליט, ומערב התערב 1♠. אם מערב מממש את ה-♠A-K ומוביל את ה-♠Q, גם למזרח כבר אין ספייד, והשליטים של הדומם נמוכים. מה הדומם צריך לעשות?"
+   },
+   "title": {
+    "en": "Loser on loser: a full hand",
+    "he": "מפסיד על מפסיד: יד מלאה"
+   }
+  },
+  {
    "section": "squeeze",
    "contract": "3N",
    "leader": 2,

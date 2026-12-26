@@ -417,6 +417,7 @@ DECLARER_SECTIONS = {
     'trumps': 'trumps', 'trumpcontrol': 'trumps',
     'timing': 'timing',
     'entryplays': 'entryplays', 'creatingentries': 'entryplays', 'entries': 'entryplays', 'jettison': 'entryplays',
+    'loseronloser': 'loseronloser',
     'squeeze': 'squeeze', 'squeezes': 'squeeze',
     'endplay': 'endplay', 'endplays': 'endplay', 'elimination': 'endplay', 'eliminationandendplays': 'endplay',
 }
@@ -429,7 +430,7 @@ def convert_ending(block):
         raise Problem('; '.join(block['errors']))
     key = re.sub(r'[^a-z]', '', block.get('section', '').lower())
     if key not in DECLARER_SECTIONS:
-        raise Problem('"Section:" must be one of develop, finesse, draw, ruff, discard, crossruff, holdup, duck, safety, reversal, danger, trumps, timing, entryplays, squeeze, endplay')
+        raise Problem('"Section:" must be one of develop, finesse, draw, ruff, discard, crossruff, holdup, duck, safety, reversal, danger, trumps, timing, entryplays, loseronloser, squeeze, endplay')
     raw = clean(block.get('contract', '')).upper().replace(' ', '')
     m = re.fullmatch(r'([1-7])(NT|N|C|D|H|S)', raw)
     if not m:

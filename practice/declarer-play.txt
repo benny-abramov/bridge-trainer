@@ -1,6 +1,6 @@
 # Declarer play practice hands
 #
-# The Declarer Play tab has sixteen subsections. Each one shows its explanation and a "Practice hands"
+# The Declarer Play tab has seventeen subsections. Each one shows its explanation and a "Practice hands"
 # button that plays the hands below for that subsection, in this order. You are South (declarer)
 # and play both your cards and dummy's (North); the computer plays East and West perfectly.
 # Lines starting with # are ignored. After editing, run from the project folder:
@@ -22,6 +22,7 @@
 #                   trumps    (Advanced play: trump control)
 #                   timing    (Advanced play: timing)
 #                   entryplays (Advanced play: creating entries)
+#                   loseronloser (Advanced play: loser on loser)
 #                   squeeze   (Expert play: squeeze)
 #                   endplay   (Expert play: elimination and endplays)
 #   Title:        a short name for the hand, in English            (optional)
@@ -492,6 +493,36 @@ Note: Dummy's diamonds can give four tricks once the ♦A is gone, but East may 
 הערה: הדיאמונד של הדומם יכולים לתת ארבע לקיחות אחרי שה-♦A יוצא, אבל מזרח עלול להשהות את ה-♦A. אם מערב מוביל ספייד, איזו יד צריכה לזכות בלקיחה הראשונה?
 Explanation: <p>Win the spade lead <strong>in your hand</strong>, and keep dummy's ♠K as an entry. Then lead diamonds until East takes the ♦A. Even if East holds it up until the third round, you can cross to the ♠K and cash the rest of dummy's diamonds.</p> <p>If you win with dummy's ♠K, East holds up the ♦A, and dummy's last diamonds can never be reached.</p>
 הסבר: <p>זכו בהובלת הספייד <strong>ביד שלכם</strong>, ושמרו את ה-♠K של הדומם ככניסה. אחר כך הובילו דיאמונד עד שמזרח לוקח את ה-♦A. גם אם מזרח משהה אותו עד הסיבוב השלישי, תוכלו לעבור ל-♠K ולממש את שאר הדיאמונד של הדומם.</p> <p>אם תזכו עם ה-♠K של הדומם, מזרח ישהה את ה-♦A, ולדיאמונד האחרונים של הדומם לא תוכלו להגיע אף פעם.</p>
+
+Section: loseronloser
+Title: Don't ruff, throw a loser
+כותרת: אל תחתכו, השליכו מפסיד
+Contract: 4S
+Leader: W
+Need: 5
+North: S 432  D 653
+East:  S 87  D QJ107
+South: S AK  H 3  D AK4
+West:  H AJ109  D 98
+Note: Spades are trumps, and you need five of the last six tricks. If West leads the ♥A, dummy has no hearts, but East has none either, and East's trumps are higher than dummy's. What should dummy play?
+הערה: ספייד שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. אם מערב מוביל את ה-♥A, לדומם אין הארט, אבל גם למזרח אין, והשליטים של מזרח גבוהים מאלה של הדומם. מה הדומם צריך לשחק?
+Explanation: <p>Don't ruff: East would overruff. Throw a diamond from dummy on the ♥A (<strong>loser on loser</strong>): you were going to lose your ♥3 anyway. Now dummy has only two diamonds. Cash the ♦A-K, ruff your ♦4 in dummy, and draw trumps with the ♠A-K.</p> <p>If dummy ruffs, East overruffs, and dummy still has three diamonds: your ♦4 is a loser.</p>
+הסבר: <p>אל תחתכו: מזרח יחתוך מעל. השליכו דיאמונד מהדומם על ה-♥A (<strong>מפסיד על מפסיד</strong>): ה-♥3 שלכם היה מפסיד בכל מקרה. עכשיו לדומם יש רק שני דיאמונד. ממשו את ה-♦A-K, חתכו את ה-♦4 שלכם בדומם, והוציאו שליטים עם ה-♠A-K.</p> <p>אם הדומם יחתוך, מזרח יחתוך מעל, ולדומם עדיין יהיו שלושה דיאמונד: ה-♦4 שלכם מפסיד.</p>
+
+Section: loseronloser
+Title: Loser on loser: a full hand
+כותרת: מפסיד על מפסיד: יד מלאה
+Contract: 4H
+Leader: W
+Need: 10
+North: S 98  H 5432  D AJ43  C 764
+East:  S J2  H J76  D Q1095  C 10832
+South: S 763  H AKQ108  D K2  C AK5
+West:  S AKQ1054  H 9  D 876  C QJ9
+Note: Hearts are trumps, and West overcalled 1♠. If West cashes the ♠A-K and leads the ♠Q, East is out of spades too, and dummy's trumps are low. What should dummy do?
+הערה: הארט שליט, ומערב התערב 1♠. אם מערב מממש את ה-♠A-K ומוביל את ה-♠Q, גם למזרח כבר אין ספייד, והשליטים של הדומם נמוכים. מה הדומם צריך לעשות?
+Explanation: <p>Don't ruff the third spade: East would overruff. Throw a club from dummy instead (<strong>loser on loser</strong>): your third spade was a loser anyway, and now dummy has only two clubs. Later cash the ♣A-K and ruff your ♣5 in dummy, while East still has to follow to clubs.</p> <p>If dummy ruffs, East overruffs, and your third club is still a loser: down one.</p>
+הסבר: <p>אל תחתכו את הספייד השלישי: מזרח יחתוך מעל. במקום זה השליכו קלאב מהדומם (<strong>מפסיד על מפסיד</strong>): הספייד השלישי שלכם היה מפסיד בכל מקרה, ועכשיו לדומם יש רק שני קלאב. אחר כך ממשו את ה-♣A-K וחתכו את ה-♣5 שלכם בדומם, כשמזרח עדיין חייב לשרת בקלאב.</p> <p>אם הדומם יחתוך, מזרח יחתוך מעל, והקלאב השלישי שלכם עדיין מפסיד: נפילה של לקיחה אחת.</p>
 
 Section: squeeze
 Title: The simple squeeze

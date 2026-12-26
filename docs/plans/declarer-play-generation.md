@@ -179,7 +179,9 @@ Each line is one hand to generate. Existing hands are not repeated.
   opposite A-x-x): **beginner**. Done as the lesson example (13 cards) and a 6-card practice hand;
   a 13-card practice hand is still to make
 - Set up a side suit for a discard before the opponents can cash their tricks (a race): **advanced**
-- Loser on loser: discard a loser instead of ruffing, to keep the danger hand off lead: **tournament**
+- Loser on loser: discard a loser instead of ruffing, to keep the danger hand off lead: **tournament**.
+  Done as its own section, `loseronloser`: dummy discards a loser instead of ruffing into an
+  overruff, then ruffs that suit later (lesson example, an ending and a full deal)
 
 ### The danger hand (`danger`)
 - 3NT: take the finesse so that, if it loses, it loses to the hand with no long suit to cash: **advanced**.

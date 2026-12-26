@@ -1295,6 +1295,15 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="entryplays"></div>
       <p class="part-practice" data-topic="entryplays"></p>
+      <h3 data-key="loseronloser">Loser on loser</h3>
+      <p>Sometimes the best answer to a defender's winner is <strong>not to ruff it</strong>. Instead, throw a loser from another suit on it: you lose a trick you were going to lose anyway, and you get rid of a loser. This is called <strong>loser on loser</strong>.</p>
+      <ul>
+        <li>Don't ruff in dummy when the next defender can <strong>overruff</strong>: the defenders win the trick anyway, and dummy's trump is wasted.</li>
+        <li>Throw a loser you can take care of later, for example from x-x-x opposite A-K-x: once dummy has only two cards in the suit, it can ruff your third one.</li>
+        <li>Loser on loser also keeps your trump length when a defender is trying to shorten you, and it can keep the danger hand off lead.</li>
+      </ul>
+      <div class="deal-example" data-deal="loseronloser"></div>
+      <p class="part-practice" data-topic="loseronloser"></p>
       <h3 data-key="squeeze">Squeeze</h3>
       <p>A <strong>squeeze</strong> wins a trick from nothing. You cash a winner, and a defender who is guarding two suits has to discard. Whichever guard they throw away, one of your cards becomes a winner.</p>
       <p>A squeeze needs four things:</p>
@@ -2497,6 +2506,15 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="entryplays"></div>
       <p class="part-practice" data-topic="entryplays"></p>
+      <h3 data-key="loseronloser">מפסיד על מפסיד</h3>
+      <p>לפעמים התשובה הטובה ביותר לזוכה של מגן היא <strong>לא לחתוך אותו</strong>. במקום זה, השליכו עליו מפסיד מסדרה אחרת: אתם מפסידים לקיחה שהייתם מפסידים בכל מקרה, ונפטרים ממפסיד. זה נקרא <strong>מפסיד על מפסיד</strong>.</p>
+      <ul>
+        <li>אל תחתכו בדומם כשהמגן הבא יכול <strong>לחתוך מעל</strong>: המגינים זוכים בלקיחה בכל מקרה, והשליט של הדומם מתבזבז.</li>
+        <li>השליכו מפסיד שתוכלו לטפל בו אחר כך, למשל מ-x-x-x מול A-K-x: כשלדומם נשארים רק שני קלפים בסדרה, הוא יכול לחתוך את הקלף השלישי שלכם.</li>
+        <li>מפסיד על מפסיד גם שומר על אורך השליטים שלכם כשמגן מנסה לקצר אתכם, ויכול להרחיק את היד המסוכנת מההובלה.</li>
+      </ul>
+      <div class="deal-example" data-deal="loseronloser"></div>
+      <p class="part-practice" data-topic="loseronloser"></p>
       <h3 data-key="squeeze">לחץ</h3>
       <p><strong>לחץ</strong> (סקוויז) מייצר לקיחה יש מאין. אתם מממשים זוכה, ומגן ששומר על שתי סדרות נאלץ להשליך. על איזו שמירה שלא יוותר, אחד הקלפים שלכם הופך לזוכה.</p>
       <p>לחץ צריך ארבעה דברים:</p>
@@ -5819,6 +5837,61 @@ const DEAL_EXAMPLES = {
           T(['SHK', 'WH4', 'NH5', 'EH2'], `The ${s('♥K')}...`, `ה-${s('♥K')}...`),
           T(['SHQ', 'WH7', 'NH6', 'EH3'], `...and the ${s('♥Q')}, with dummy playing low. Dummy's ${s('♥A-J-10-9')} are winners, but you have no way to reach them: dummy has no other entry. Without them you can take at most <strong>nine tricks: down three</strong>.`,
             `...וה-${s('♥Q')}, והדומם משחק נמוך. ה-${s('♥A-J-10-9')} של הדומם זוכים, אבל אין לכם איך להגיע אליהם: לדומם אין כניסה אחרת. בלעדיהם תוכלו לקחת לכל היותר <strong>תשע לקיחות: נפילה של שלוש</strong>.`),
+        ],
+      },
+    };
+  },
+  'loseronloser': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '5432', H: '98', D: '765', C: 'AK43' },
+        W: { S: 'T', H: 'AKQJ54', D: 'QJ9', C: '986' },
+        E: { S: '876', H: 'T2', D: 'T832', C: 'QJT5' },
+        S: { S: 'AKQJ9', H: '763', D: 'AK4', C: '72' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', '2H', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      count: { seats: ['N'], suit: 'D', label: L("Dummy's diamonds left", 'דיאמונד שנשארו לדומם') },
+      intro: L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. West overcalled ${bidHtml('2H')}, and you have three heart losers. You also have a diamond loser: dummy has three diamonds, like your ${s('♦A-K-4')}, so it can't ruff your ${s('♦4')} yet. West cashes the ${s('♥A-K')} and leads a third heart. If dummy ruffs, East, who is out of hearts, <strong>overruffs</strong>, and you still have the diamond loser. Instead, <strong>throw a diamond from dummy</strong>: you lose the heart trick you were going to lose anyway, and now dummy can ruff your ${s('♦4')}.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. מערב התערב ${bidHtml('2H')}, ויש לכם שלושה מפסידים בהארט. יש לכם גם מפסיד בדיאמונד: לדומם יש שלושה דיאמונד, כמו ה-${s('♦A-K-4')} שלכם, ולכן הוא עוד לא יכול לחתוך את ה-${s('♦4')}. מערב מממש את ה-${s('♥A-K')} ומוביל הארט שלישי. אם הדומם יחתוך, מזרח, שאין לו יותר הארט, <strong>יחתוך מעל</strong>, ומפסיד הדיאמונד יישאר. במקום זה, <strong>השליכו דיאמונד מהדומם</strong>: אתם מפסידים את לקיחת ההארט שהייתם מפסידים בכל מקרה, ועכשיו הדומם יכול לחתוך את ה-${s('♦4')} שלכם.`),
+      legend: [['loser', '3', L('a heart loser', 'מפסיד בהארט')], ['potential', '4', L('a diamond to ruff in dummy', 'דיאמונד לחיתוך בדומם')], ['danger', '8', L("East's trumps", 'השליטים של מזרח')]],
+      mark: (seat, suit, r) => {
+        if (seat === 'S' && suit === 'H') return 'loser';
+        if (seat === 'S' && suit === 'D' && r === '4') return 'potential';
+        if (seat === 'E' && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if dummy ruffs the third heart.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם הדומם חותך את ההארט השלישי.`),
+      tricks: [
+        T(['WHA', 'NH8', 'EH2', 'SH3'], `West cashes the ${s('♥A')}...`, `מערב מממש את ה-${s('♥A')}...`),
+        T(['WHK', 'NH9', 'EHT', 'SH6'], `...and the ${s('♥K')}. Now dummy and East are both out of hearts.`, `...ואת ה-${s('♥K')}. עכשיו גם לדומם וגם למזרח אין הארט.`),
+        T(['WHQ', 'ND5', 'ED2', 'SH7'], `West leads the ${s('♥Q')}. If dummy ruffs, East overruffs. <strong>Loser on loser</strong>: dummy throws a diamond instead.`, `מערב מוביל את ה-${s('♥Q')}. אם הדומם יחתוך, מזרח יחתוך מעל. <strong>מפסיד על מפסיד</strong>: במקום זה הדומם משליך דיאמונד.`),
+        T(['WC6', 'NCK', 'EC5', 'SC2'], `West switches to a club, and dummy's ${s('♣K')} wins.`, `מערב עובר לקלאב, וה-${s('♣K')} של הדומם זוכה.`),
+        T(['NS2', 'ES6', 'SSJ', 'WST'], `Draw trumps: West's ${s('♠10')} falls...`, `הוציאו שליטים: ה-${s('♠10')} של מערב נופל...`),
+        T(['SSQ', 'WC8', 'NS3', 'ES7'], `...and a second round. East still has the ${s('♠8')}, and dummy keeps two trumps.`, `...ועוד סיבוב. למזרח עוד נשאר ה-${s('♠8')}, ולדומם נשארים שני שליטים.`),
+        T(['SDK', 'WD9', 'ND6', 'ED3'], `Now the diamonds: the ${s('♦K')}...`, `עכשיו הדיאמונד: ה-${s('♦K')}...`),
+        T(['SDA', 'WDJ', 'ND7', 'ED8'], `...the ${s('♦A')}...`, `...ה-${s('♦A')}...`),
+        T(['SD4', 'WDQ', 'NS4', 'EDT'], `...and <strong>ruff your ${s('♦4')} in dummy</strong>. East has to follow suit, so East can't overruff.`, `...ו<strong>חתכו את ה-${s('♦4')} שלכם בדומם</strong>. מזרח חייב לשרת, ולכן הוא לא יכול לחתוך מעל.`),
+        T(['NCA', 'ECT', 'SC7', 'WC9'], `Dummy's ${s('♣A')}...`, `ה-${s('♣A')} של הדומם...`),
+        T(['NC3', 'ECJ', 'SS9', 'WH4'], `...a club ruff in your hand...`, `...חיתוך קלאב ביד שלכם...`),
+        T(['SSA', 'WH5', 'NS5', 'ES8'], `...and the ${s('♠A')} draws East's last trump.`, `...וה-${s('♠A')} מוציא את השליט האחרון של מזרח.`),
+        T(['SSK', 'WHJ', 'NC4', 'ECQ'], `<strong>10 tricks</strong>: ${bidHtml('4S')} made. You lost three hearts and nothing else: dummy's diamond went on a heart that was a loser anyway.`,
+          `<strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע. הפסדתם שלושה הארט ולא יותר: הדיאמונד של הדומם הלך על הארט שהיה מפסיד בכל מקרה.`),
+      ],
+      alt: {
+        button: L('What if dummy ruffs the third heart?', 'ומה אם הדומם חותך את ההארט השלישי?'),
+        startNote: L(`This time dummy ruffs. Press <strong>Next card</strong>.`, `הפעם הדומם חותך. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WHA', 'NH8', 'EH2', 'SH3'], `West cashes the ${s('♥A')}...`, `מערב מממש את ה-${s('♥A')}...`),
+          T(['WHK', 'NH9', 'EHT', 'SH6'], `...and the ${s('♥K')}.`, `...ואת ה-${s('♥K')}.`),
+          T(['WHQ', 'NS2', 'ES6', 'SH7'], `Dummy ruffs the ${s('♥Q')} with the ${s('♠2')}, and East overruffs with the ${s('♠6')}.`, `הדומם חותך את ה-${s('♥Q')} עם ה-${s('♠2')}, ומזרח חותך מעל עם ה-${s('♠6')}.`),
+          T(['ED2', 'SDK', 'WD9', 'ND5'], `East leads a diamond.`, `מזרח מוביל דיאמונד.`),
+          T(['SSJ', 'WST', 'NS3', 'ES7'], `You draw trumps...`, `אתם מוציאים שליטים...`),
+          T(['SDA', 'WDJ', 'ND6', 'ED3'], `...cash the ${s('♦A')}...`, `...מממשים את ה-${s('♦A')}...`),
+          T(['SSQ', 'WH4', 'NS4', 'ES8'], `...and draw East's last trump.`, `...ומוציאים את השליט האחרון של מזרח.`),
+          T(['SD4', 'WDQ', 'ND7', 'EDT'], `But dummy still has a diamond, so your ${s('♦4')} is a loser: three hearts and a diamond, <strong>down one</strong>. Dummy's ruff won nothing, because East overruffed.`,
+            `אבל לדומם עוד יש דיאמונד, ולכן ה-${s('♦4')} שלכם מפסיד: שלושה הארט ודיאמונד, <strong>נפילה של לקיחה אחת</strong>. החיתוך של הדומם לא הרוויח כלום, כי מזרח חתך מעל.`),
         ],
       },
     };

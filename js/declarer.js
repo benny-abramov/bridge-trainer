@@ -1,11 +1,11 @@
-// Declarer play: sixteen techniques in four groups, each with a short reminder and practice hands.
+// Declarer play: seventeen techniques in four groups, each with a short reminder and practice hands.
 // The hands come from practice/declarer-play.txt (via js/practice-data.js); the puzzle player and
 // the perfect-defense solver are in js/advanced.js.
 
 const DECLARER_GROUPS = [
   { label: L('Basic suit play', 'משחק בסדרה'), topics: ['develop', 'finesse', 'holdup', 'duck'] },
   { label: L('Trump contracts', 'חוזים בשליט'), topics: ['draw', 'ruff', 'discard', 'crossruff'] },
-  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety', 'reversal', 'danger', 'trumps', 'timing', 'entryplays'] },
+  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety', 'reversal', 'danger', 'trumps', 'timing', 'entryplays', 'loseronloser'] },
   { label: L('Expert play', 'משחק מומחים'), topics: ['squeeze', 'endplay'] },
 ];
 
@@ -81,6 +81,11 @@ const DECLARER_SECTIONS = {
     label: L('Creating entries', 'יצירת כניסות'),
     summary: L(`<p>When dummy's long suit has no entry, <strong>create</strong> one: overtake an honor, win the first trick in your hand to keep dummy's high card, or throw away a blocking high card (a <em>jettison</em>).</p>`,
       `<p>כשלסדרה הארוכה של הדומם אין כניסה, <strong>צרו</strong> אחת: עלו על הונור, זכו בלקיחה הראשונה ביד שלכם כדי לשמור את הקלף הגבוה של הדומם, או השליכו קלף גבוה שחוסם.</p>`),
+  },
+  loseronloser: {
+    label: L('Loser on loser', 'מפסיד על מפסיד'),
+    summary: L(`<p>When a defender cashes a winner and ruffing it would be overruffed, or would cost a trump you need, <strong>throw a loser</strong> from another suit instead. You lose a trick you were going to lose anyway, and get rid of a loser.</p>`,
+      `<p>כשמגן מממש זוכה, וחיתוך שלו ייחתך מעל או יעלה לכם שליט שאתם צריכים, <strong>השליכו מפסיד</strong> מסדרה אחרת במקום. אתם מפסידים לקיחה שהייתם מפסידים בכל מקרה, ונפטרים ממפסיד.</p>`),
   },
   squeeze: {
     label: L('Squeeze', 'לחץ'),
