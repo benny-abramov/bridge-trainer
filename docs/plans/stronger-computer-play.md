@@ -2,6 +2,8 @@
 
 **Status:** proposed, not started (2026-10-16). Updated 2026-10-18 with the license check and the official WebAssembly build; the user wants to do this later.
 
+**First piece done (2026-12-26):** the Defense practice play-out (js/defense.js) uses sampling only to choose among cards DDS rates equally good, for declarer's side: it deals the defenders' cards at random (keeping voids), at most 24 deals or 0.9 s, and plays the card with the best average. The result of the hand never changes. Auction constraints are not used yet.
+
 **Update 2026-12-19:** DDS is now in the project, for **Tools › Hand Analyzer** (`js/dds.js`, `js/dds/`, LICENSE included, credit shown under the analyzer table). It is the official multi-threaded WebAssembly build, which needs cross-origin isolation headers. The site is now hosted on Vercel, not GitHub Pages, and `vercel.json` sends those headers. The Hand Analyzer doesn't work when opened from `index.html` on disk. So step 1 and part of step 2 below are done. Still to do for Strong play: check whether that build exposes per-card solving (DDS `SolveBoard`, needed for sampling) as well as the full trick table it gives now, and test memory use on phones.
 
 ## Goal

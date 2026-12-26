@@ -220,6 +220,7 @@ const LeadTrainer = (() => {
     Sound.cardPlayed();
     po.setNow = false;
     po.hands[seat] = po.hands[seat].filter(c => !same(c, card));
+    if (po.trick.length && po.trick.length < 4 && card.suit !== po.trick[0].card.suit) po.voids[seat].add(po.trick[0].card.suit); // showed out
     po.trick.push({ seat, card });
     po.turn = (seat + 1) % 4;
     if (po.trick.length === 4) {
@@ -234,22 +235,86 @@ const LeadTrainer = (() => {
   }
 
   function startPlay(first) {
-    po = { hands: item.hands.map(parseHand), trick: [], turn: item.leader, tricks: [0, 0], first, busy: false, error: null, set: false, setNow: false, setShown: false };
+    po = { hands: item.hands.map(parseHand), trick: [], turn: item.leader, tricks: [0, 0], first, busy: false, error: null, voids: [0, 1, 2, 3].map(() => new Set()), set: false, setNow: false, setShown: false };
     play(item.leader, first);
     renderDeal();
   }
 
+  // The solver's best card. When several cards are equally good, declarer (who also plays dummy's
+  // cards) picks the one that works best without seeing the defenders' hands: see naturalChoice.
   async function bestCard(seat) {
     const scores = await DDS.plays(po.hands, po.trick, seat, item.contract[1]);
     const top = Math.max(...scores.map(r => r.score));
     const options = po.hands[seat].filter(c => scores.some(r => r.score === top && r.suit === c.suit && r.value === c.value));
+    if (seat % 2 === declarerSide() && options.length > 1 && !equivalent(options)) {
+      const picks = await naturalChoice(seat, options);
+      if (picks.length === 1) return picks[0];
+      return defenderChoice(picks, po.trick, seat, trumpOf());
+    }
     return defenderChoice(options, po.trick, seat, trumpOf());
+  }
+
+  // Cards that are truly the same: one suit, with no card still held by anyone between them (the 7 and 6 of a suit).
+  function equivalent(options) {
+    if (options.some(c => c.suit !== options[0].suit)) return false;
+    const vals = options.map(c => c.value).sort((a, b) => a - b);
+    const held = po.hands.flat().filter(c => c.suit === options[0].suit).map(c => c.value);
+    return held.every(v => v <= vals[0] || v >= vals[vals.length - 1] || vals.includes(v));
+  }
+
+  // Declarer sees only dummy and their own hand. Deal the defenders' cards at random many times (a
+  // player who showed out of a suit gets none of it), ask the solver about each deal, and keep the
+  // equally good cards that take the most tricks on average. The result of the hand doesn't change:
+  // only which of the equally good cards is played.
+  const SAMPLES = 24, SAMPLE_TIME = 900; // at most 24 deals, and stop after 0.9 s
+  async function naturalChoice(seat, options) {
+    const hidden = [0, 1, 2, 3].filter(s => s % 2 !== declarerSide());
+    const pool = hidden.flatMap(s => po.hands[s]);
+    const totals = options.map(() => 0);
+    const start = performance.now();
+    let n = 0;
+    while (n < SAMPLES && performance.now() - start < SAMPLE_TIME) {
+      const deal = sampleHands(hidden, pool);
+      if (!deal) break;
+      const scores = await DDS.plays(deal, po.trick, seat, item.contract[1]);
+      options.forEach((c, i) => { totals[i] += scores.find(r => r.suit === c.suit && r.value === c.value)?.score ?? 0; });
+      n++;
+      await wait(0); // let the page breathe between solves
+    }
+    if (!n) return options;
+    const most = Math.max(...totals);
+    return options.filter((_, i) => totals[i] === most);
+  }
+
+  // One random layout of the defenders' cards, each keeping their number of cards and their voids.
+  function sampleHands(hidden, pool) {
+    for (let tries = 0; tries < 50; tries++) {
+      const deal = po.hands.map(h => [...h]);
+      hidden.forEach(s => { deal[s] = []; });
+      const room = hidden.map(s => po.hands[s].length);
+      const cards = [...pool].sort(() => Math.random() - 0.5);
+      // The cards only one of them can hold go first.
+      cards.sort((a, b) => hidden.filter(s => po.voids[s].has(b.suit)).length - hidden.filter(s => po.voids[s].has(a.suit)).length);
+      let ok = true;
+      for (const c of cards) {
+        const can = [0, 1].filter(i => room[i] > 0 && !po.voids[hidden[i]].has(c.suit));
+        if (!can.length) { ok = false; break; }
+        const i = can.length === 1 ? can[0] : (Math.random() * (room[0] + room[1]) < room[0] ? 0 : 1);
+        deal[hidden[i]].push(c);
+        room[i]--;
+      }
+      if (ok) return deal;
+    }
+    return null;
   }
 
   // Plays the next card (the first of a new trick, if this one is complete).
   async function playCard() {
     if (po.trick.length === 4) po.trick = [];
-    play(po.turn, await bestCard(po.turn));
+    const me = po, seat = po.turn;
+    const card = await bestCard(seat);
+    if (po !== me) return; // another hand, or Start again, while the solver was thinking
+    play(seat, card);
     renderDeal();
   }
 
@@ -356,7 +421,7 @@ const LeadTrainer = (() => {
     if (po.error) bar.insertAdjacentHTML('beforeend', `<p class="muted">${po.error}</p>`);
     const more = po.hands.some(h => h.length);
     const which = same(po.first, answer.card) ? L('Playing on with the right lead.', 'ממשיכים לשחק עם ההובלה הנכונה.') : L('Playing on with your lead.', 'ממשיכים לשחק עם ההובלה שלכם.');
-    bar.insertAdjacentHTML('beforeend', `<p class="muted small">${which} ${L('Every card is the best play for its side.', 'כל קלף הוא המשחק הטוב ביותר עבור הצד שלו.')}</p>`);
+    bar.insertAdjacentHTML('beforeend', `<p class="muted small">${which} ${L("Every card is the best play for its side. When several cards are equally good, declarer plays the one that works best without seeing the defenders' cards.", 'כל קלף הוא המשחק הטוב ביותר עבור הצד שלו. כשכמה קלפים טובים באותה מידה, הכרוז משחק את זה שעובד הכי טוב בלי לראות את הקלפים של המגינים.')}</p>`);
     if (more) {
       button(L('Next card ▶', 'הקלף הבא ◀'), () => run(false), true);
       button(L('Play to the end', 'שחקו עד הסוף'), () => run(true));
