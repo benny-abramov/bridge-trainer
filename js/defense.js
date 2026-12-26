@@ -266,10 +266,14 @@ const LeadTrainer = (() => {
     if (po === me) renderDeal();
   }
 
-  // The current trick in a fixed 2 by 2 grid, so the table doesn't change size as the cards come.
+  // The current trick in the middle of the table, each card on its player's side, as in the lessons' examples.
   function trickHtml() {
-    const slots = [0, 1, 2, 3].map(i => po.trick[i]);
-    return `<div class="lead-trick">${slots.map(t => (t ? `<span><span class="muted">${SEAT_NAMES[t.seat]}</span> ${cardHtml(t.card)}</span>` : '<span></span>')).join('')}</div>`;
+    const win = po.trick.length === 4 ? trickWinnerOf(po.trick, trumpOf()) : -1;
+    const slot = s => {
+      const t = po.trick.find(x => x.seat === s);
+      return `<span class="tr-slot tr-${'NESW'[s]}${s === win ? ' win' : ''}">${t ? cardHtml(t.card) : ''}</span>`;
+    };
+    return `<div class="tr-trick lead-trick">${[0, 3, 1, 2].map(slot).join('')}</div>`;
   }
 
   function scoreHtml() {
