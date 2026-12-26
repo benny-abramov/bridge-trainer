@@ -31,12 +31,12 @@ DRILLS = [
     ('opening-leads.txt', 'openingLeads', 'lead'),
 ]
 
-FIELD = re.compile(r'^\s*(hand|dealer|north|east|south|west|auction|answer|lesson|trump|leader|contract|vulnerable|result|section|title|need|explanation|note|הסבר|הערה|כותרת)\s*:\s*(.*)$', re.I)
+FIELD = re.compile(r'^\s*(hand|dealer|north|east|south|west|auction|answer|lesson|trump|leader|contract|vulnerable|result|section|title|need|key|explanation|note|הסבר|הערה|כותרת)\s*:\s*(.*)$', re.I)
 FIELD_KEY = {'hand': 'hand', 'dealer': 'dealer', 'auction': 'auction', 'answer': 'answer',
              'north': 'north', 'east': 'east', 'south': 'south', 'west': 'west',
              'lesson': 'lesson', 'trump': 'trump', 'leader': 'leader',
              'contract': 'contract', 'vulnerable': 'vulnerable', 'result': 'result',
-             'section': 'section', 'need': 'need', 'title': 'title_en', 'כותרת': 'title_he',
+             'section': 'section', 'need': 'need', 'key': 'key', 'title': 'title_en', 'כותרת': 'title_he',
              'explanation': 'why_en', 'הסבר': 'why_he', 'note': 'note_en', 'הערה': 'note_he'}
 SEATS = ['north', 'east', 'south', 'west']
 SUIT_SYMBOLS = {'♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C'}
@@ -317,6 +317,43 @@ def convert_lead(block):
     if card[1] not in holding.get(card[0], ''):
         raise Problem(f'{block["answer"].strip()} is not in {SEATS[leader].title()}\'s hand, and {SEATS[leader].title()} is on lead')
     out['answer'] = card
+    section = block.get('section', '').strip().lower()
+    if section not in LEAD_SECTIONS:
+        raise Problem(f'"Section:" must be one of {", ".join(LEAD_SECTIONS)} (the opening-lead topics of the Defense tab)')
+    out['section'] = section
+    en, he = block.get('title_en', ''), block.get('title_he', '')
+    if en or he:
+        out['title'] = {'en': en, 'he': he}
+    if block.get('key'):
+        out['key'] = parse_key_cards(block['key'], out['hands'])
+    return out
+
+
+LEAD_SECTIONS = ('lead-nt', 'lead-suit', 'lead-card', 'lead-auction')
+
+
+def parse_key_cards(text, hands):
+    """'N H 72 D Q, S C A5' -> [{'seat': 0, 'card': 'H7'}, ...]: the cards marked after the lead.
+    Each group (comma-separated) starts with a seat letter and lists that seat's cards by suit."""
+    out = []
+    for group in text.split(','):
+        group = group.strip()
+        if not group:
+            continue
+        seat = group[0].upper()
+        if seat not in 'NESW' or (len(group) > 1 and group[1] not in ' :'):
+            raise Problem(f'"Key:" group "{group}" must start with a seat letter (N, E, S or W) and a space')
+        s = 'NESW'.index(seat)
+        holding = dict(part.split(':') for part in hands[s].split())
+        try:
+            suits = parse_suits(group[1:], full=False)
+        except Problem as e:
+            raise Problem(f'"Key:" {e}')
+        for suit, ranks in suits.items():
+            for r in ranks:
+                if r not in holding.get(suit, ''):
+                    raise Problem(f'"Key:" {suit}{r} is not in {SEATS[s].title()}\'s hand')
+                out.append({'seat': s, 'card': suit + r})
     return out
 
 

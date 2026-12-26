@@ -132,16 +132,41 @@ function openingLead(hand, trump) {
     `אין הובלה אטרקטיבית, ולכן הובילו נמוך מהסדרה הצדדית הארוכה שלכם: ${lbl(c)}.`) };
 }
 
+// The opening-lead topics of the Defense tab: one for each lead part of the Defense lesson (the same
+// keys, so the lesson's practice buttons open them), and random deals. The selected hands come
+// from practice/opening-leads.txt, where each hand names its topic in a "Section:" line.
+const LEAD_TOPICS = [
+  { key: 'lead-nt', label: L('Leading against no-trump', 'הובלה נגד ללא שליט') },
+  { key: 'lead-suit', label: L('Leading against a suit contract', 'הובלה נגד חוזה בשליט') },
+  { key: 'lead-card', label: L('Which card to lead', 'איזה קלף להוביל') },
+  { key: 'lead-auction', label: L('Listening to the auction', 'הקשבה למכרז') },
+  { key: 'random', label: L('Random deals', 'חלוקות אקראיות') },
+];
+const leadTopicHands = key => practiceHands('openingLeads').filter(h => h.section === key);
+
 const LeadTrainer = (() => {
   const stats = makeStats();
-  let hand, contract, answer, answered, item = null, practiceIndex = 0, last = false;
+  let hand, contract, answer, answered, item = null, last = false, chosen = null;
+  let topic = LEAD_TOPICS[0].key, index = 0;
+  let po = null; // the play-out after the lead: { hands, trick, turn, tricks, first, busy, error }
   const $ = id => document.getElementById(id);
   const AUCTION_COLUMNS = [3, 0, 1, 2]; // West, North, East, South
+  const PAUSE = 450;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
 
   function next() {
-    const list = practiceHands('openingLeads');
-    if (list.length) {
-      const i = practiceIndex++ % list.length;
+    const list = topic === 'random' ? [] : leadTopicHands(topic);
+    po = null;
+    chosen = null;
+    if (topic !== 'random') {
+      if (!list.length) {
+        item = null;
+        $('lead-context').innerHTML = `<p class="muted">${L('No practice hands for this topic yet.', 'עדיין אין ידיים לתרגול בנושא הזה.')}</p>`;
+        $('lead-hand').innerHTML = $('lead-feedback').innerHTML = $('lead-deal').innerHTML = '';
+        $('lead-next').hidden = true;
+        return;
+      }
+      const i = index % list.length;
       item = list[i];
       last = i === list.length - 1; // no Next hand after your last hand: the hands don't start over
       hand = parseHand(item.hands[item.leader]);
@@ -149,7 +174,8 @@ const LeadTrainer = (() => {
       const card = hand.find(c => c.suit === item.answer[0] && c.rank === item.answer[1]);
       const textbook = openingLead(hand, strain === 'N' ? null : strain);
       answer = { card, why: practiceText(item.why) || (textbook.card === card ? textbook.why : '') };
-      $('lead-context').innerHTML = practiceCounter(i + 1, list.length) + practiceContext(item);
+      const title = practiceText(item.title);
+      $('lead-context').innerHTML = practiceCounter(i + 1, list.length) + (title ? `<h3 class="lead-title">${title}</h3>` : '') + practiceContext(item);
     } else {
       item = null;
       last = false;
@@ -183,30 +209,143 @@ const LeadTrainer = (() => {
       `${declarer} הוא הכרוז בחוזה <strong>${bid}</strong> (${trumpText(it.contract[1])}). אתם ב${you}, משמאל לכרוז, ולכן אתם מבצעים את הובלת הפתיחה. לחצו על הקלף שהייתם מובילים.`));
   }
 
-  // After the lead: all four hands of one of your deals.
-  function renderDeal() {
-    const box = $('lead-deal');
-    box.innerHTML = `
-      <div class="lead-deal-title">${L('The full deal', 'החלוקה המלאה')}</div>
-      <div class="table puzzle-table deal-table">
-        ${[0, 3, 1, 2].map(s => `<div class="seat ${['north', 'east', 'south', 'west'][s]}" data-seat="${s}"></div>`).join('')}
-        <div class="deal-center">${bidHtml(item.contract)}<br>${L(`by ${SEAT_NAMES[item.declarer]}`, `הכרוז: ${SEAT_NAMES[item.declarer]}`)}</div>
-      </div>`;
-    item.hands.forEach((spec, s) => {
-      const el = box.querySelector(`[data-seat="${s}"]`);
-      const role = s === item.declarer ? L(' (declarer)', ' (כרוז)') : s === item.leader ? L(' (you)', ' (אתם)') : '';
-      el.innerHTML = `<div class="seat-label"><strong>${SEAT_NAMES[s]}</strong>${role}</div>`;
-      renderSuitRows(el, parseHand(spec));
-    });
+  // ---------- The play-out: from the lead on, every card is the solver's best (double dummy) ----------
+
+  const trumpOf = () => (item.contract[1] === 'N' ? null : item.contract[1]);
+  const declarerSide = () => item.declarer % 2;
+  const needed = () => 6 + Number(item.contract[0]);
+  const same = (a, b) => a.suit === b.suit && a.rank === b.rank;
+
+  function play(seat, card) {
+    po.hands[seat] = po.hands[seat].filter(c => !same(c, card));
+    po.trick.push({ seat, card });
+    po.turn = (seat + 1) % 4;
+    if (po.trick.length === 4) {
+      const w = trickWinnerOf(po.trick, trumpOf());
+      po.tricks[w % 2 === declarerSide() ? 1 : 0]++;
+      po.turn = w;
+    }
   }
 
-  function renderHand(chosen) {
+  function startPlay(first) {
+    po = { hands: item.hands.map(parseHand), trick: [], turn: item.leader, tricks: [0, 0], first, busy: false, error: null };
+    play(item.leader, first);
+    renderDeal();
+  }
+
+  async function bestCard(seat) {
+    const scores = await DDS.plays(po.hands, po.trick, seat, item.contract[1]);
+    const top = Math.max(...scores.map(r => r.score));
+    const options = po.hands[seat].filter(c => scores.some(r => r.score === top && r.suit === c.suit && r.value === c.value));
+    return defenderChoice(options, po.trick, seat, trumpOf());
+  }
+
+  // Plays on to the end of the current trick (or the next one, if this one is complete).
+  async function playTrick() {
+    if (po.trick.length === 4) po.trick = [];
+    while (po.trick.length < 4 && po.hands[po.turn].length) {
+      const card = await bestCard(po.turn);
+      play(po.turn, card);
+      renderDeal();
+      if (po.trick.length < 4) await wait(PAUSE);
+    }
+  }
+
+  async function run(all) {
+    if (!po || po.busy) return;
+    po.busy = true;
+    const me = po;
+    renderDeal();
+    try {
+      do {
+        await playTrick();
+        if (po !== me) return;
+        if (all && po.hands.some(h => h.length)) await wait(PAUSE * 2);
+      } while (all && po.hands.some(h => h.length) && po === me);
+    } catch (e) {
+      me.error = e.code === 'isolation'
+        ? L('Playing the hand on needs the solver, which runs only on the website.', 'כדי להמשיך לשחק את היד צריך את הפותר, שפועל רק באתר.')
+        : L('The solver could not play this hand on.', 'הפותר לא הצליח להמשיך לשחק את היד.');
+    }
+    me.busy = false;
+    if (po === me) renderDeal();
+  }
+
+  function trickHtml() {
+    if (!po.trick.length) return '';
+    return `<div class="lead-trick">${po.trick.map(({ seat, card }) => `<span><span class="muted">${SEAT_NAMES[seat]}</span> ${cardHtml(card)}</span>`).join(' ')}</div>`;
+  }
+
+  function scoreHtml() {
+    const [def, decl] = po.tricks;
+    const done = !po.hands.some(h => h.length);
+    let text = L(`Tricks: defenders ${def}, declarer ${decl} (needs ${needed()})`, `לקיחות: המגינים ${def}, הכרוז ${decl} (צריך ${needed()})`);
+    if (done) {
+      const over = decl - needed();
+      text = over >= 0
+        ? L(`Declarer takes ${decl} tricks: <strong>${bidHtml(item.contract)} made</strong>.`, `הכרוז לוקח ${decl} לקיחות: <strong>${bidHtml(item.contract)} בוצע</strong>.`)
+        : L(`Declarer takes ${decl} tricks: <strong>down ${-over}</strong>.`, `הכרוז לוקח ${decl} לקיחות: <strong>נפילה של ${-over}</strong>.`);
+    }
+    return `<div class="lead-score">${text}</div>`;
+  }
+
+  // After the lead: all four hands, with the key cards marked, and the play-out.
+  function renderDeal() {
+    const box = $('lead-deal');
+    const keys = item.key || [];
+    const isKey = (seat, card) => keys.some(k => k.seat === seat && k.card === card.suit + card.rank);
+    box.innerHTML = `
+      <div class="lead-deal-title">${L('The full deal', 'החלוקה המלאה')}</div>
+      ${keys.length ? `<p class="muted small">${L('The cards with a gold ring are the ones that show why the lead is right.', 'הקלפים עם הטבעת הזהובה הם אלה שמראים למה ההובלה נכונה.')}</p>` : ''}
+      <div class="table puzzle-table deal-table">
+        ${[0, 3, 1, 2].map(s => `<div class="seat ${['north', 'east', 'south', 'west'][s]}" data-seat="${s}"></div>`).join('')}
+        <div class="deal-center">${bidHtml(item.contract)}<br>${L(`by ${SEAT_NAMES[item.declarer]}`, `הכרוז: ${SEAT_NAMES[item.declarer]}`)}
+          ${po ? trickHtml() + scoreHtml() : ''}</div>
+      </div>
+      <div class="lead-play"></div>`;
+    const hands = po ? po.hands : item.hands.map(parseHand);
+    hands.forEach((cards, s) => {
+      const el = box.querySelector(`[data-seat="${s}"]`);
+      const role = s === item.declarer ? L(' (declarer)', ' (כרוז)') : s === item.leader ? L(' (you)', ' (אתם)')
+        : s === (item.declarer + 2) % 4 ? L(' (dummy)', ' (דומם)') : L(' (partner)', ' (השותף)');
+      el.innerHTML = `<div class="seat-label"><strong>${SEAT_NAMES[s]}</strong>${role}</div>`;
+      if (cards.length) renderSuitRows(el, cards, (c, card) => { if (isKey(s, card)) c.classList.add('key-card'); });
+    });
+    const bar = box.querySelector('.lead-play');
+    const button = (label, fn, primary) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = primary ? 'btn' : 'btn secondary';
+      b.textContent = label;
+      b.disabled = !!(po && po.busy);
+      b.addEventListener('click', fn);
+      bar.appendChild(b);
+    };
+    if (!po) {
+      button(L('Play the hand on from your lead', 'שחקו את היד מההובלה שלכם'), () => { startPlay(chosen); run(false); }, true);
+      if (!same(chosen, answer.card)) button(L('Play it with the right lead', 'שחקו אותה עם ההובלה הנכונה'), () => { startPlay(answer.card); run(false); });
+      return;
+    }
+    if (po.error) bar.insertAdjacentHTML('beforeend', `<p class="muted">${po.error}</p>`);
+    const more = po.hands.some(h => h.length);
+    const which = same(po.first, answer.card) ? L('Playing on with the right lead.', 'ממשיכים לשחק עם ההובלה הנכונה.') : L('Playing on with your lead.', 'ממשיכים לשחק עם ההובלה שלכם.');
+    bar.insertAdjacentHTML('beforeend', `<p class="muted small">${which} ${L('Every card is the best play for its side.', 'כל קלף הוא המשחק הטוב ביותר עבור הצד שלו.')}</p>`);
+    if (more) {
+      button(L('Next trick', 'הלקיחה הבאה'), () => run(false), true);
+      button(L('Play to the end', 'שחקו עד הסוף'), () => run(true));
+    }
+    if (!same(po.first, answer.card)) button(L('Play it with the right lead', 'שחקו אותה עם ההובלה הנכונה'), () => { startPlay(answer.card); run(false); });
+    else if (!same(po.first, chosen)) button(L('Play it with your lead', 'שחקו אותה עם ההובלה שלכם'), () => { startPlay(chosen); run(false); });
+    if (!more || po.tricks[0] + po.tricks[1] > 0) button(L('Start again', 'התחילו מחדש'), () => { startPlay(po.first); run(false); });
+  }
+
+  function renderHand(pick) {
     const area = $('lead-hand');
     area.innerHTML = '';
     renderFan(area, hand, (el, card) => {
       if (answered) {
         if (card === answer.card) el.classList.add('hint');
-        else if (card === chosen) el.classList.add('wrong-pick');
+        else if (card === pick) el.classList.add('wrong-pick');
         return;
       }
       el.classList.add('playable');
@@ -222,6 +361,7 @@ const LeadTrainer = (() => {
   function choose(card) {
     if (answered) return;
     answered = true;
+    chosen = card;
     const correct = card === answer.card;
     record(stats, correct);
     if (correct) Sound.correct();
@@ -242,12 +382,36 @@ const LeadTrainer = (() => {
     $('lead-next').focus({ preventScroll: true });
   }
 
-  function init() {
-    $('lead-next').addEventListener('click', next);
-    $('lead-stats').textContent = statsText(stats);
-    $('defend-hand').addEventListener('click', () => { Play.setMode('defend'); showTab('play'); });
+  function showTopic(key) {
+    topic = LEAD_TOPICS.some(t => t.key === key) ? key : LEAD_TOPICS[0].key;
+    index = 0;
+    Saved.set('lead-topic', topic);
+    document.querySelectorAll('#lead-topic button').forEach(b => b.classList.toggle('active', b.dataset.topic === topic));
+    const part = topic !== 'random';
+    $('lead-read').hidden = !part;
+    if (part) $('lead-read').dataset.lessonPart = topic;
     next();
   }
 
-  return { init };
+  function init() {
+    $('lead-topic').innerHTML = `
+      <div class="topic-group">
+        <div class="segmented" role="group" aria-label="${L('Opening leads', 'הובלות פתיחה')}">
+          ${LEAD_TOPICS.map(t => `<button type="button" data-topic="${t.key}">${levelDot(PART_LEVELS[t.key])}${t.label}${t.key === 'random' ? '' : ` (${leadTopicHands(t.key).length})`}</button>`).join('')}
+        </div>
+      </div>${levelLegend()}`;
+    document.querySelectorAll('#lead-topic button').forEach(b => b.addEventListener('click', () => showTopic(b.dataset.topic)));
+    $('lead-read').textContent = L('📖 Read the lesson', '📖 לקריאת השיעור');
+    $('lead-next').addEventListener('click', () => { index++; next(); });
+    $('lead-stats').textContent = statsText(stats);
+    $('defend-hand').addEventListener('click', () => { Play.setMode('defend'); showTab('play'); });
+    showTopic(Saved.get('lead-topic'));
+  }
+
+  // From a lesson part's practice button.
+  const open = key => showTopic(key);
+  const count = key => leadTopicHands(key).length;
+  const label = key => (LEAD_TOPICS.find(t => t.key === key) || {}).label;
+
+  return { init, open, count, label };
 })();

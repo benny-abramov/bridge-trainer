@@ -1,8 +1,11 @@
 # Your practice hands for the opening-lead drill (Defense tab)
 #
-# When this file has at least one hand, the opening-lead drill shows these hands, in this order,
-# instead of random ones. You see the auction and the hand of the player on lead, and choose the
-# card to lead; then all four hands are shown. Lines starting with # are ignored.
+# The selected hands of the Defense tab, by topic (one topic for each opening-lead part of the
+# Defense lesson). You see the auction and the hand of the player on lead, and choose the card to
+# lead; then all four hands are shown, and the solver can play the hand on from the lead.
+# Random deals are a separate topic. Lines starting with # are ignored.
+# Check every new hand with the double-dummy solver: the answer should be the best lead, and
+# preferably the only one that defeats the contract.
 # After editing, run from the project folder:   python tools/import_practice.py
 #
 # Each hand starts with a "Dealer:" line. The fields:
@@ -16,6 +19,13 @@
 #                 the last bid). Bids like 1S or 2NT, P for pass, X for double, XX for redouble.
 #                 The contract, the declarer and the player on lead (declarer's left) come from it.
 #   Answer:       the card to lead, e.g.  KH  or  ♥K  or  10S   (it must be in the leader's hand)
+#   Section:      the topic in the Defense tab, the same as the Defense lesson part:
+#                 lead-nt, lead-suit, lead-card or lead-auction
+#   Title:        the hand's title, in English                   (optional)
+#   כותרת:         the hand's title, in Hebrew                    (optional)
+#   Key:          cards marked with a gold ring when the deal is shown: the ones that explain the
+#                 lead. Groups separated by commas, each a seat letter and its cards, e.g.
+#                 N H 82, S S AQ10                               (optional)
 #   Note:         shown above the hand, in English                (optional)
 #   הערה:          shown above the hand, in Hebrew                 (optional)
 #   Explanation:  shown with the answer, in English
@@ -52,3 +62,170 @@
 #   הספייד הקטנים שלכם יוכלו לזכות בלקיחות.
 === Opening leads ===
 
+Dealer: S
+Section: lead-nt
+Title: Top of a sequence
+כותרת: העליון ברצף
+North: S 762  H A62  D A64  C QJ85
+East:  S 83  H Q1095  D QJ83  C 1093
+South: S A105  H KJ74  D K109  C A74
+West:  S KQJ94  H 83  D 752  C K62
+Auction: 1NT P 3NT P P P
+Answer: KS
+Key: S S A10, W C K
+Explanation: Lead your long suit, and from three touching honors lead the top: the ♠K. It drives out the ♠A, and when you get in with the ♣K your ♠Q-J-9 are winners: five tricks, down one. Lead the ♠4 and declarer wins the first trick cheaply with the ♠5 and still has the ♠A-10.
+הסבר: הובילו את הסדרה הארוכה שלכם, ומשלושה הונורים צמודים הובילו את העליון: ה-♠K. הוא מוציא את ה-♠A, וכשתיכנסו עם ה-♣K, ה-♠Q-J-9 שלכם יהיו זוכים: חמש לקיחות, נפילה של אחת. אם תובילו את ה-♠4, הכרוז יזכה בזול בלקיחה הראשונה עם ה-♠5 ועדיין יישארו לו ה-♠A-10.
+
+Dealer: S
+Section: lead-nt
+Title: Fourth best from your longest suit
+כותרת: הרביעי מלמעלה מהסדרה הארוכה
+North: S 102  H 1085  D A1084  C KQJ5
+East:  S J7653  H A6  D 762  C 1097
+South: S AK94  H Q93  D KJ9  C A42
+West:  S Q8  H KJ742  D Q53  C 863
+Auction: 1NT P 3NT P P P
+Answer: 4H
+Key: E H A6, S H Q93
+Explanation: With no sequence, lead fourth best from your longest suit: the ♥4. Partner wins the ♥A and returns a heart through declarer's ♥Q, and your hearts run: five tricks. Leading the ♥K blocks the suit: after the ♥K and a heart to partner's ♥A, partner has no heart left to lead back, and declarer's ♥Q still stops the suit.
+הסבר: בלי רצף, הובילו את הרביעי מלמעלה מהסדרה הארוכה שלכם: ה-♥4. השותף זוכה ב-♥A ומחזיר הארט דרך ה-♥Q של הכרוז, וההארט שלכם רצים: חמש לקיחות. הובלת ה-♥K חוסמת את הסדרה: אחרי ה-♥K והארט ל-♥A של השותף, לשותף לא נשאר הארט להחזיר, וה-♥Q של הכרוז עדיין עוצרת את הסדרה.
+
+Dealer: S
+Section: lead-nt
+Title: An interior sequence
+כותרת: רצף פנימי
+North: S A64  H Q82  D K10732  C Q9
+East:  S Q10732  H A64  D J9  C 1084
+South: S KJ9  H 75  D A85  C AK653
+West:  S 85  H KJ1093  D Q64  C J72
+Auction: 1NT P 3NT P P P
+Answer: JH
+Key: N H Q82, E H A64
+Explanation: From K-J-10, lead the ♥J, the top of the interior sequence. It keeps your ♥K over dummy's ♥Q: partner wins the ♥A on the next round and leads a heart through dummy, and your hearts take five tricks. Lead the ♥K and dummy's ♥Q becomes a stopper: the defense takes only three tricks.
+הסבר: מ-K-J-10, הובילו את ה-♥J, העליון ברצף הפנימי. כך ה-♥K שלכם נשאר מעל ה-♥Q של הדומם: השותף זוכה ב-♥A בסיבוב הבא ומוביל הארט דרך הדומם, וההארט שלכם לוקחים חמש לקיחות. אם תובילו את ה-♥K, ה-♥Q של הדומם הופכת לעוצר: ההגנה לוקחת רק שלוש לקיחות.
+
+Dealer: S
+Section: lead-suit
+Title: Ace from ace-king
+כותרת: אס מאס-מלך
+North: S AK104  H 82  D Q42  C K1072
+East:  S J5  H 109653  D A83  C J85
+South: S Q9863  H QJ  D K1076  C A4
+West:  S 72  H AK74  D J95  C Q963
+Auction: 1S P 3S P 4S P P P
+Answer: AH
+Key: N H 82
+Explanation: Against a suit contract, lead the ♥A from A-K. It wins the trick, you see dummy, and partner signals. Dummy has only two hearts, so cash the ♥K at once, before dummy can ruff. With partner's ♦A that's the start of four tricks. On this deal any other lead lets declarer make 10 tricks.
+הסבר: נגד חוזה בשליט, הובילו את ה-♥A מתוך A-K. הוא זוכה בלקיחה, אתם רואים את הדומם, והשותף מאותת. לדומם יש רק שני הארטים, ולכן ממשו מיד את ה-♥K, לפני שהדומם יוכל לחתוך. עם ה-♦A של השותף זו התחלה של ארבע לקיחות. ביד הזו כל הובלה אחרת מאפשרת לכרוז לעשות 10 לקיחות.
+
+Dealer: S
+Section: lead-suit
+Title: A singleton, with the trump ace
+כותרת: סינגלטון, עם אס השליט
+North: S J10  H J87  D AK64  C J1065
+East:  S Q75  H 94  D 1075  C AK943
+South: S AK93  H KQ1052  D 8  C Q82
+West:  S 8642  H A63  D QJ932  C 7
+Auction: 1H P 3H P 4H P P P
+Answer: 7C
+Key: E C AK, W H A
+Explanation: Lead your singleton ♣7. Partner wins the ♣K and ♣A and leads a third club, which you ruff. Your ♥A is the fourth trick: down one. The ♥A also keeps you in control: declarer can't draw your trumps before you ruff. Lead the ♦Q and declarer wins and starts trumps, and the ruff never happens.
+הסבר: הובילו את הסינגלטון ♣7. השותף זוכה ב-♣K וב-♣A ומוביל קלאב שלישי, ואתם חותכים. ה-♥A שלכם הוא הלקיחה הרביעית: נפילה של אחת. ה-♥A גם שומר לכם שליטה: הכרוז לא יכול למשוך את השליטים שלכם לפני שתחתכו. אם תובילו את ה-♦Q, הכרוז זוכה ומתחיל למשוך שליטים, והחיתוך לא קורה.
+
+Dealer: S
+Section: lead-suit
+Title: Don't lead away from an ace
+כותרת: אל תובילו נמוך מאס
+North: S A52  H 7642  D KJ10  C KJ9
+East:  S K76  H 83  D Q8763  C 652
+South: S QJ1094  H AJ9  D A2  C Q103
+West:  S 83  H KQ105  D 954  C A874
+Auction: 1S P 3S P 4S P P P
+Answer: KH
+Key: N C KJ9, S C Q103
+Explanation: Lead the ♥K, the top of touching honors: it can't cost a trick, and once the ♥A is gone your ♥Q is a winner. Don't lead a low club from your ♣A: dummy's ♣9 wins the first trick cheaply. And don't lead the ♣A either: it sets up declarer's ♣K, ♣Q and ♣J.
+הסבר: הובילו את ה-♥K, העליון מבין הונורים צמודים: הוא לא יכול לעלות לקיחה, ואחרי שה-♥A ייצא ה-♥Q שלכם יהיה זוכה. אל תובילו קלאב נמוך מה-♣A שלכם: ה-♣9 של הדומם זוכה בזול בלקיחה הראשונה. וגם אל תובילו את ה-♣A: הוא מפתח לכרוז את ה-♣K, ה-♣Q וה-♣J.
+
+Dealer: S
+Section: lead-card
+Title: Low from three to an honor in partner's suit
+כותרת: נמוך משלושה עם הונור בסדרה של השותף
+North: S 86  H AK765  D Q103  C KJ8
+East:  S AJ1095  H QJ8  D 74  C Q95
+South: S Q42  H 103  D AK96  C A742
+West:  S K73  H 942  D J852  C 1063
+Auction: 1D P 1H 1S 1NT P 3NT P P P
+Answer: 3S
+Key: S S Q42, E S AJ1095
+Explanation: Partner overcalled 1♠, so lead a spade. From three cards with an honor, lead low: the ♠3. Partner wins the ♠A and returns the ♠9, and your ♠K captures declarer's ♠Q: five spade tricks, down one. Lead the ♠K and declarer's ♠Q becomes a stopper: the contract makes.
+הסבר: השותף הכריז 1♠, ולכן הובילו ספייד. משלושה קלפים עם הונור, הובילו נמוך: את ה-♠3. השותף זוכה ב-♠A ומחזיר את ה-♠9, וה-♠K שלכם לוכד את ה-♠Q של הכרוז: חמש לקיחות ספייד, נפילה של אחת. אם תובילו את ה-♠K, ה-♠Q של הכרוז הופכת לעוצר והחוזה מבוצע.
+
+Dealer: S
+Section: lead-card
+Title: Top of a doubleton in partner's suit
+כותרת: העליון מדאבלטון בסדרה של השותף
+North: S 632  H QJ10  D 106  C AK1053
+East:  S J9  H AK9854  D 73  C 872
+South: S KQ1075  H 62  D AK84  C Q9
+West:  S A84  H 73  D QJ952  C J64
+Auction: 1S P 2S 3H 4S P P P
+Answer: 7H
+Key: E H AK, W S A
+Explanation: Partner bid hearts: lead them. From a doubleton lead the top, the ♥7; when you play the ♥3 next, partner knows you had two. Partner takes the ♥K and ♥A, and you later score the ♠A and the ♦Q: down one. Lead your own ♦Q instead, and declarer sets up the diamonds and ruffs one in dummy.
+הסבר: השותף הכריז הארט: הובילו אותו. מדאבלטון הובילו את העליון, ה-♥7; כשתשחקו אחר כך את ה-♥3, השותף יידע שהיו לכם שניים. השותף לוקח את ה-♥K ואת ה-♥A, ואחר כך אתם זוכים ב-♠A וב-♦Q: נפילה של אחת. אם תובילו במקום זה את ה-♦Q שלכם, הכרוז מפתח את הדיאמונד וחותך אחד בדומם.
+
+Dealer: S
+Section: lead-card
+Title: The top of Q-J-10
+כותרת: העליון מתוך Q-J-10
+North: S AQ97  H J1074  D A32  C 73
+East:  S K1083  H K9  D 876  C A1094
+South: S 52  H AQ652  D K95  C QJ6
+West:  S J64  H 83  D QJ104  C K852
+Auction: 1H P 3H P 4H P P P
+Answer: QD
+Key: S D K95, N D A32
+Explanation: Lead the ♦Q from ♦Q-J-10: it tells partner you have the ♦J, and it can't give declarer a cheap trick. After the ♦A and ♦K are gone, your ♦10 wins. Lead the ♦4 and declarer wins the first trick with the ♦9.
+הסבר: הובילו את ה-♦Q מתוך ♦Q-J-10: היא מספרת לשותף שיש לכם את ה-♦J, והיא לא יכולה לתת לכרוז לקיחה זולה. אחרי שה-♦A וה-♦K ייצאו, ה-♦10 שלכם זוכה. אם תובילו את ה-♦4, הכרוז זוכה בלקיחה הראשונה עם ה-♦9.
+
+Dealer: S
+Section: lead-auction
+Title: Lead partner's suit
+כותרת: הובילו את הסדרה של השותף
+North: S J65  H AJ108  D 93  C AQJ6
+East:  S AQ1084  H K942  D 765  C 8
+South: S K73  H 65  D AQ10  C K10932
+West:  S 92  H Q73  D KJ842  C 754
+Auction: 1C P 1H 1S 1NT P 3NT P P P
+Answer: 9S
+Key: E S AQ1084, S D AQ10
+Explanation: Partner overcalled 1♠: lead a spade, the ♠9 from your doubleton, even though your own diamonds are longer. Partner has the length and the high cards in spades, and the hearts give partner entries. Your diamonds lead straight into declarer's ♦A-Q-10: a diamond lead lets 3NT make with an overtrick.
+הסבר: השותף הכריז 1♠: הובילו ספייד, את ה-♠9 מהדאבלטון שלכם, אף על פי שהדיאמונד שלכם ארוך יותר. לשותף יש האורך והקלפים הגבוהים בספייד, וההארט נותנים לו כניסות. הדיאמונד שלכם מובילים ישר לתוך ה-♦A-Q-10 של הכרוז: הובלת דיאמונד מאפשרת ל-3NT להתבצע עם לקיחה עודפת.
+
+Dealer: N
+Section: lead-auction
+Title: The unbid suit
+כותרת: הסדרה שלא הוכרזה
+North: S 10853  H K64  D 104  C AKQ6
+East:  S 962  H A105  D KJ852  C 93
+South: S AQ  H J972  D AQ7  C J1074
+West:  S KJ74  H Q83  D 963  C 852
+Auction: 1C P 1H P 1S P 3NT P P P
+Answer: 9D
+Key: E D KJ852
+Explanation: The opponents bid clubs, hearts and spades. Diamonds is the unbid suit, so partner is likely to be long there. Lead the ♦9, the top of nothing, and the diamonds bring the defense five tricks. A spade lead goes into a suit the opponents bid, and 3NT makes.
+הסבר: היריבים הכריזו קלאב, הארט וספייד. דיאמונד היא הסדרה שלא הוכרזה, ולכן לשותף כנראה יש בה אורך. הובילו את ה-♦9, העליון מכלום, והדיאמונד מביאים להגנה חמש לקיחות. הובלת ספייד הולכת לתוך סדרה שהיריבים הכריזו, ו-3NT מתבצע.
+
+Dealer: S
+Section: lead-auction
+Title: A trump lead
+כותרת: הובלת שליט
+North: S -  H QJ62  D J9853  C KJ72
+East:  S AJ52  H 104  D 1076  C AQ65
+South: S 87643  H AK95  D AQ  C 84
+West:  S KQ109  H 873  D K42  C 1093
+Auction: 1S P 1NT P 2H P 3H P 4H P P P
+Answer: 3H
+Key: N H QJ62, W S KQ109
+Explanation: Declarer bid spades and hearts, and dummy chose hearts: dummy is probably short in spades, ready to ruff declarer's spade losers. You hold the spades, so declarer's tricks must come from ruffs. Lead a trump, the ♥3, and lead another each time you get in: that cuts down the ruffs, and the contract goes down. A diamond lead lets declarer ruff spades in dummy and make 4♥.
+הסבר: הכרוז הכריז ספייד והארט, והדומם בחר בהארט: לדומם כנראה מעט ספייד, והוא מוכן לחתוך את המפסידים של הכרוז בספייד. הספייד אצלכם, ולכן הלקיחות של הכרוז חייבות לבוא מחיתוכים. הובילו שליט, את ה-♥3, והובילו עוד שליט בכל פעם שאתם נכנסים: כך החיתוכים מצטמצמים והחוזה נופל. הובלת דיאמונד מאפשרת לכרוז לחתוך ספייד בדומם ולבצע 4♥.

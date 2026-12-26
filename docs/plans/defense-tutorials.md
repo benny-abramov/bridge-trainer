@@ -1,6 +1,10 @@
 # Plan: Defense tutorials by topic, like Declarer play
 
-Status: **plan only, not started** (written 2026-12-23).
+Status: **started 2026-12-26**: the Defense tab has opening-lead topics (one per lead part of the
+Defense lesson, with level dots) and 12 selected hands in practice/opening-leads.txt, three per
+topic, each checked with the solver. After the lead, all four hands are shown with the key cards
+marked, and the solver can play the hand on from your lead or from the right lead. Each lead part
+of the lesson ends with a practice button. The rest of the plan is not started.
 
 Goal: turn the Defense lesson and the Defense tab into what Declarer play already is: a lesson in
 parts (one part per technique, each with an explanation, a played-out deal example and a "Practice

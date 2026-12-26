@@ -1014,6 +1014,7 @@ const LESSONS_EN = [
       </table>
       <p>Keep an <strong>entry</strong> (an ace or king in another suit) so you can get back to the long suit once it is set up.</p>
       <div class="deal-example" data-deal="def-lead-nt"></div>
+      <p class="part-practice" data-tab="defense" data-topic="lead-nt"></p>
       <h3 data-key="lead-suit">Leading against a suit contract</h3>
       <p><strong>Against a suit contract</strong>, length matters less, because declarer can ruff your long suit. Take your tricks quickly and look for ruffs. In order of preference:</p>
       <table class="tbl">
@@ -1029,6 +1030,7 @@ const LESSONS_EN = [
       <p><strong>Avoid</strong> leading low from a suit headed by the ace against a suit contract, because declarer may win a cheap king and then ruff your ace. Also avoid leading from a doubleton honor such as K-x.
       When every lead looks dangerous, a small trump is often safe.</p>
       <div class="deal-example" data-deal="def-lead-suit"></div>
+      <p class="part-practice" data-tab="defense" data-topic="lead-suit"></p>
       <h3 data-key="lead-card">Which card to lead</h3>
       <p>Once you have chosen the suit, the card you lead from it is a message to partner. Partner can't see your hand, but knows the rules, and works out what you hold from the card you led.
       Follow the same rules every time, so the message is clear.</p>
@@ -1047,6 +1049,7 @@ const LESSONS_EN = [
         <tr><td><span class="holding"><strong>7</strong>-3</span></td><td>The top, then the low one</td><td>A doubleton: you can ruff the third round</td></tr>
       </table>
       <p>Two leads to avoid: against a suit contract, <strong>don't lead low from an ace</strong> (declarer may win the K and later ruff your A), and an ace without the K is usually a poor lead unless partner bid the suit. Against no-trump, leading low from an ace is fine.</p>
+      <p class="part-practice" data-tab="defense" data-topic="lead-card"></p>
       <h3 data-key="second">Second hand low</h3>
       <p>When declarer leads a small card toward dummy (or dummy toward declarer), and you are the <strong>second</strong> to play, usually play <strong>low</strong>: save your high cards for capturing declarer's honors,
       and let partner, who plays last, take care of the trick. <button class="finesse-link" type="button" data-finesse="second">Tap for the layouts</button>.</p>
@@ -1099,6 +1102,7 @@ const LESSONS_EN = [
         <li><strong>Partner doubled an artificial bid</strong> (such as Stayman or a transfer)? That double asks you to lead the suit.</li>
       </ul>
       <div class="deal-example" data-deal="def-lead-auction"></div>
+      <p class="part-practice" data-tab="defense" data-topic="lead-auction"></p>
       <h3 data-key="cover">Covering an honor</h3>
       <p>If declarer leads an honor (say the queen) and you hold a higher one, <strong>cover it</strong>: declarer has to spend a second honor to win the trick, and that can promote a lower card of yours or partner's. <button class="finesse-link" type="button" data-finesse="cover">Tap for the layouts</button>.</p>
       <p>Don't cover when declarer leads from <strong>touching honors</strong> (Q-J-10): you can't promote anything yet. Cover the last of them instead.</p>
@@ -1143,7 +1147,6 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="def-trumps"></div>
 `,
-    tryIt: 'defense',
   },
   {
     title: 'Slam bidding',
@@ -2256,6 +2259,7 @@ const LESSONS_HE = [
       </table>
       <p>שמרו <strong>כניסה</strong> (אס או מלך בסדרה אחרת) כדי לחזור לסדרה הארוכה כשהיא מפותחת.</p>
       <div class="deal-example" data-deal="def-lead-nt"></div>
+      <p class="part-practice" data-tab="defense" data-topic="lead-nt"></p>
       <h3 data-key="lead-suit">הובלה נגד חוזה בשליט</h3>
       <p><strong>נגד חוזה בשליט</strong> האורך חשוב פחות, כי הכרוז יכול לחתוך את הסדרה הארוכה שלכם. קחו את הלקיחות שלכם מהר וחפשו חיתוכים. לפי סדר עדיפות:</p>
       <table class="tbl">
@@ -2271,6 +2275,7 @@ const LESSONS_HE = [
       <p><strong>הימנעו</strong> מהובלה נמוכה מסדרה שבראשה אס נגד חוזה בשליט: הכרוז עשוי לזכות במלך בזול ואחר כך לחתוך את האס שלכם. הימנעו גם מהובלה מדאבלטון עם הונור, כמו K-x.
       כשכל הובלה נראית מסוכנת, שליט קטן הוא לעיתים קרובות הובלה בטוחה.</p>
       <div class="deal-example" data-deal="def-lead-suit"></div>
+      <p class="part-practice" data-tab="defense" data-topic="lead-suit"></p>
       <h3 data-key="lead-card">איזה קלף להוביל</h3>
       <p>אחרי שבחרתם את הסדרה, הקלף שאתם מובילים ממנה הוא הודעה לשותף. השותף לא רואה את היד שלכם, אבל הוא מכיר את הכללים, ומבין מהקלף שהובלתם מה יש לכם.
       הקפידו על אותם כללים בכל פעם, כדי שההודעה תהיה ברורה.</p>
@@ -2289,6 +2294,7 @@ const LESSONS_HE = [
         <tr><td><bdi dir="ltr" class="holding"><strong>7</strong>-3</bdi></td><td>העליון, ואחר כך הנמוך</td><td>דאבלטון: תוכלו לחתוך בסיבוב השלישי</td></tr>
       </table>
       <p>שתי הובלות שכדאי להימנע מהן: נגד חוזה בשליט, <strong>אל תובילו נמוך מסדרה עם אס</strong> (הכרוז עשוי לזכות ב-K ואחר כך לחתוך את ה-A שלכם), ואס בלי ה-K הוא בדרך כלל הובלה גרועה, אלא אם השותף הכריז את הסדרה. נגד ללא שליט, הובלה נמוכה מסדרה עם אס היא בסדר.</p>
+      <p class="part-practice" data-tab="defense" data-topic="lead-card"></p>
       <h3 data-key="second">יד שנייה נמוך</h3>
       <p>כשהכרוז מוביל קלף קטן לעבר הדומם (או הדומם לעבר הכרוז), ואתם <strong>השניים</strong> לשחק, בדרך כלל שחקו <strong>נמוך</strong>: שמרו את הקלפים הגבוהים כדי ללכוד את ההונורים של הכרוז,
       ותנו לשותף, שמשחק אחרון, לטפל בלקיחה. <button class="finesse-link" type="button" data-finesse="second">לחצו לראות את החלוקות</button>.</p>
@@ -2341,6 +2347,7 @@ const LESSONS_HE = [
         <li><strong>השותף הכפיל הכרזה מלאכותית</strong> (כמו סטיימן או טרנספר)? הכפל הזה מבקש שתובילו את הסדרה.</li>
       </ul>
       <div class="deal-example" data-deal="def-lead-auction"></div>
+      <p class="part-practice" data-tab="defense" data-topic="lead-auction"></p>
       <h3 data-key="cover">כיסוי הונור בהונור</h3>
       <p>אם הכרוז מוביל הונור (נניח מלכה) ויש לכם הונור גבוה ממנו, <strong>כסו אותו</strong>: הכרוז צריך להוציא הונור שני כדי לזכות בלקיחה, וזה עשוי לקדם קלף נמוך יותר שלכם או של השותף. <button class="finesse-link" type="button" data-finesse="cover">לחצו לראות את החלוקות</button>.</p>
       <p>אל תכסו כשהכרוז מוביל מתוך <strong>הונורים צמודים</strong> (Q-J-10): עדיין אין מה לקדם. כסו את האחרון שבהם.</p>
@@ -2385,7 +2392,6 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="def-trumps"></div>
 `,
-    tryIt: 'defense',
   },
   {
     title: 'הכרזת סלאם',
@@ -6396,6 +6402,13 @@ const Learn = (() => {
       </div>`;
     // Each technique's part ends with a button to its practice hands in the Declarer Play tab.
     document.querySelectorAll('#lesson-body .part-practice').forEach(p => {
+      if (p.dataset.tab === 'defense') { // the selected opening-lead hands in the Defense tab
+        const n = typeof LeadTrainer !== 'undefined' ? LeadTrainer.count(p.dataset.topic) : 0;
+        if (!n) return p.remove();
+        const label = LeadTrainer.label(p.dataset.topic);
+        p.innerHTML = `<button class="btn" type="button" data-goto="defense" data-topic="${p.dataset.topic}" data-lesson="${index}">${L(`Practice hands: ${label} (${n}) →`, `ידיים לתרגול: ${label} (${n}) ←`)}</button>`;
+        return;
+      }
       const t = typeof DECLARER_TOPICS !== 'undefined' && DECLARER_TOPICS[p.dataset.topic];
       if (!t || !t.puzzles.length) return p.remove();
       p.innerHTML = `<button class="btn" type="button" data-goto="declarer" data-topic="${p.dataset.topic}" data-lesson="${index}">${L(`Practice hands: ${t.label} (${t.puzzles.length}) →`, `ידיים לתרגול: ${t.label} (${t.puzzles.length}) ←`)}</button>`;

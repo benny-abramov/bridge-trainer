@@ -749,6 +749,14 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .deal-table .fan { padding-top: 0; }
 #lead-deal:not(:empty) { margin-bottom: 1rem; }
 .lead-deal-title { font-weight: 600; margin-bottom: .4rem; }
+.card.key-card { box-shadow: 0 0 0 3px #e0a800, 0 4px 10px rgba(0, 0, 0, .3); }
+.lead-title { margin: .2rem 0 .4rem; }
+.lead-trick { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .6rem; margin-top: .5rem; font-weight: 600; }
+.lead-trick .muted { color: inherit; opacity: .75; font-weight: 400; }
+.lead-score { margin-top: .4rem; font-size: .85rem; }
+.lead-play { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .4rem; }
+.lead-play p { flex-basis: 100%; margin: 0; }
+#lead-topic { margin-bottom: .6rem; }
 .deal-center { grid-area: c; max-width: 240px; text-align: center; font-size: .9rem; line-height: 1.4; }
 [dir="rtl"] .deal-center { direction: rtl; }
 .table.trick-demo-table {

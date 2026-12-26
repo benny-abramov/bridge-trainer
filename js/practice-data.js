@@ -2367,5 +2367,683 @@ const PRACTICE = {
     "he": "הכנסה עם שליט"
    }
   }
+ ],
+ "openingLeads": [
+  {
+   "dealer": 2,
+   "hands": [
+    "S:762 H:A62 D:A64 C:QJ85",
+    "S:83 H:QT95 D:QJ83 C:T93",
+    "S:AT5 H:KJ74 D:KT9 C:A74",
+    "S:KQJ94 H:83 D:752 C:K62"
+   ],
+   "auction": [
+    "1N",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Lead your long suit, and from three touching honors lead the top: the ♠K. It drives out the ♠A, and when you get in with the ♣K your ♠Q-J-9 are winners: five tricks, down one. Lead the ♠4 and declarer wins the first trick cheaply with the ♠5 and still has the ♠A-10.",
+    "he": "הובילו את הסדרה הארוכה שלכם, ומשלושה הונורים צמודים הובילו את העליון: ה-♠K. הוא מוציא את ה-♠A, וכשתיכנסו עם ה-♣K, ה-♠Q-J-9 שלכם יהיו זוכים: חמש לקיחות, נפילה של אחת. אם תובילו את ה-♠4, הכרוז יזכה בזול בלקיחה הראשונה עם ה-♠5 ועדיין יישארו לו ה-♠A-10."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "SK",
+   "section": "lead-nt",
+   "title": {
+    "en": "Top of a sequence",
+    "he": "העליון ברצף"
+   },
+   "key": [
+    {
+     "seat": 2,
+     "card": "SA"
+    },
+    {
+     "seat": 2,
+     "card": "ST"
+    },
+    {
+     "seat": 3,
+     "card": "CK"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:T2 H:T85 D:AT84 C:KQJ5",
+    "S:J7653 H:A6 D:762 C:T97",
+    "S:AK94 H:Q93 D:KJ9 C:A42",
+    "S:Q8 H:KJ742 D:Q53 C:863"
+   ],
+   "auction": [
+    "1N",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "With no sequence, lead fourth best from your longest suit: the ♥4. Partner wins the ♥A and returns a heart through declarer's ♥Q, and your hearts run: five tricks. Leading the ♥K blocks the suit: after the ♥K and a heart to partner's ♥A, partner has no heart left to lead back, and declarer's ♥Q still stops the suit.",
+    "he": "בלי רצף, הובילו את הרביעי מלמעלה מהסדרה הארוכה שלכם: ה-♥4. השותף זוכה ב-♥A ומחזיר הארט דרך ה-♥Q של הכרוז, וההארט שלכם רצים: חמש לקיחות. הובלת ה-♥K חוסמת את הסדרה: אחרי ה-♥K והארט ל-♥A של השותף, לשותף לא נשאר הארט להחזיר, וה-♥Q של הכרוז עדיין עוצרת את הסדרה."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "H4",
+   "section": "lead-nt",
+   "title": {
+    "en": "Fourth best from your longest suit",
+    "he": "הרביעי מלמעלה מהסדרה הארוכה"
+   },
+   "key": [
+    {
+     "seat": 1,
+     "card": "HA"
+    },
+    {
+     "seat": 1,
+     "card": "H6"
+    },
+    {
+     "seat": 2,
+     "card": "HQ"
+    },
+    {
+     "seat": 2,
+     "card": "H9"
+    },
+    {
+     "seat": 2,
+     "card": "H3"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:A64 H:Q82 D:KT732 C:Q9",
+    "S:QT732 H:A64 D:J9 C:T84",
+    "S:KJ9 H:75 D:A85 C:AK653",
+    "S:85 H:KJT93 D:Q64 C:J72"
+   ],
+   "auction": [
+    "1N",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "From K-J-10, lead the ♥J, the top of the interior sequence. It keeps your ♥K over dummy's ♥Q: partner wins the ♥A on the next round and leads a heart through dummy, and your hearts take five tricks. Lead the ♥K and dummy's ♥Q becomes a stopper: the defense takes only three tricks.",
+    "he": "מ-K-J-10, הובילו את ה-♥J, העליון ברצף הפנימי. כך ה-♥K שלכם נשאר מעל ה-♥Q של הדומם: השותף זוכה ב-♥A בסיבוב הבא ומוביל הארט דרך הדומם, וההארט שלכם לוקחים חמש לקיחות. אם תובילו את ה-♥K, ה-♥Q של הדומם הופכת לעוצר: ההגנה לוקחת רק שלוש לקיחות."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "HJ",
+   "section": "lead-nt",
+   "title": {
+    "en": "An interior sequence",
+    "he": "רצף פנימי"
+   },
+   "key": [
+    {
+     "seat": 0,
+     "card": "HQ"
+    },
+    {
+     "seat": 0,
+     "card": "H8"
+    },
+    {
+     "seat": 0,
+     "card": "H2"
+    },
+    {
+     "seat": 1,
+     "card": "HA"
+    },
+    {
+     "seat": 1,
+     "card": "H6"
+    },
+    {
+     "seat": 1,
+     "card": "H4"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:AKT4 H:82 D:Q42 C:KT72",
+    "S:J5 H:T9653 D:A83 C:J85",
+    "S:Q9863 H:QJ D:KT76 C:A4",
+    "S:72 H:AK74 D:J95 C:Q963"
+   ],
+   "auction": [
+    "1S",
+    "P",
+    "3S",
+    "P",
+    "4S",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Against a suit contract, lead the ♥A from A-K. It wins the trick, you see dummy, and partner signals. Dummy has only two hearts, so cash the ♥K at once, before dummy can ruff. With partner's ♦A that's the start of four tricks. On this deal any other lead lets declarer make 10 tricks.",
+    "he": "נגד חוזה בשליט, הובילו את ה-♥A מתוך A-K. הוא זוכה בלקיחה, אתם רואים את הדומם, והשותף מאותת. לדומם יש רק שני הארטים, ולכן ממשו מיד את ה-♥K, לפני שהדומם יוכל לחתוך. עם ה-♦A של השותף זו התחלה של ארבע לקיחות. ביד הזו כל הובלה אחרת מאפשרת לכרוז לעשות 10 לקיחות."
+   },
+   "contract": "4S",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "HA",
+   "section": "lead-suit",
+   "title": {
+    "en": "Ace from ace-king",
+    "he": "אס מאס-מלך"
+   },
+   "key": [
+    {
+     "seat": 0,
+     "card": "H8"
+    },
+    {
+     "seat": 0,
+     "card": "H2"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:JT H:J87 D:AK64 C:JT65",
+    "S:Q75 H:94 D:T75 C:AK943",
+    "S:AK93 H:KQT52 D:8 C:Q82",
+    "S:8642 H:A63 D:QJ932 C:7"
+   ],
+   "auction": [
+    "1H",
+    "P",
+    "3H",
+    "P",
+    "4H",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Lead your singleton ♣7. Partner wins the ♣K and ♣A and leads a third club, which you ruff. Your ♥A is the fourth trick: down one. The ♥A also keeps you in control: declarer can't draw your trumps before you ruff. Lead the ♦Q and declarer wins and starts trumps, and the ruff never happens.",
+    "he": "הובילו את הסינגלטון ♣7. השותף זוכה ב-♣K וב-♣A ומוביל קלאב שלישי, ואתם חותכים. ה-♥A שלכם הוא הלקיחה הרביעית: נפילה של אחת. ה-♥A גם שומר לכם שליטה: הכרוז לא יכול למשוך את השליטים שלכם לפני שתחתכו. אם תובילו את ה-♦Q, הכרוז זוכה ומתחיל למשוך שליטים, והחיתוך לא קורה."
+   },
+   "contract": "4H",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "C7",
+   "section": "lead-suit",
+   "title": {
+    "en": "A singleton, with the trump ace",
+    "he": "סינגלטון, עם אס השליט"
+   },
+   "key": [
+    {
+     "seat": 1,
+     "card": "CA"
+    },
+    {
+     "seat": 1,
+     "card": "CK"
+    },
+    {
+     "seat": 3,
+     "card": "HA"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:A52 H:7642 D:KJT C:KJ9",
+    "S:K76 H:83 D:Q8763 C:652",
+    "S:QJT94 H:AJ9 D:A2 C:QT3",
+    "S:83 H:KQT5 D:954 C:A874"
+   ],
+   "auction": [
+    "1S",
+    "P",
+    "3S",
+    "P",
+    "4S",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Lead the ♥K, the top of touching honors: it can't cost a trick, and once the ♥A is gone your ♥Q is a winner. Don't lead a low club from your ♣A: dummy's ♣9 wins the first trick cheaply. And don't lead the ♣A either: it sets up declarer's ♣K, ♣Q and ♣J.",
+    "he": "הובילו את ה-♥K, העליון מבין הונורים צמודים: הוא לא יכול לעלות לקיחה, ואחרי שה-♥A ייצא ה-♥Q שלכם יהיה זוכה. אל תובילו קלאב נמוך מה-♣A שלכם: ה-♣9 של הדומם זוכה בזול בלקיחה הראשונה. וגם אל תובילו את ה-♣A: הוא מפתח לכרוז את ה-♣K, ה-♣Q וה-♣J."
+   },
+   "contract": "4S",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "HK",
+   "section": "lead-suit",
+   "title": {
+    "en": "Don't lead away from an ace",
+    "he": "אל תובילו נמוך מאס"
+   },
+   "key": [
+    {
+     "seat": 0,
+     "card": "CK"
+    },
+    {
+     "seat": 0,
+     "card": "CJ"
+    },
+    {
+     "seat": 0,
+     "card": "C9"
+    },
+    {
+     "seat": 2,
+     "card": "CQ"
+    },
+    {
+     "seat": 2,
+     "card": "CT"
+    },
+    {
+     "seat": 2,
+     "card": "C3"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:86 H:AK765 D:QT3 C:KJ8",
+    "S:AJT95 H:QJ8 D:74 C:Q95",
+    "S:Q42 H:T3 D:AK96 C:A742",
+    "S:K73 H:942 D:J852 C:T63"
+   ],
+   "auction": [
+    "1D",
+    "P",
+    "1H",
+    "1S",
+    "1N",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Partner overcalled 1♠, so lead a spade. From three cards with an honor, lead low: the ♠3. Partner wins the ♠A and returns the ♠9, and your ♠K captures declarer's ♠Q: five spade tricks, down one. Lead the ♠K and declarer's ♠Q becomes a stopper: the contract makes.",
+    "he": "השותף הכריז 1♠, ולכן הובילו ספייד. משלושה קלפים עם הונור, הובילו נמוך: את ה-♠3. השותף זוכה ב-♠A ומחזיר את ה-♠9, וה-♠K שלכם לוכד את ה-♠Q של הכרוז: חמש לקיחות ספייד, נפילה של אחת. אם תובילו את ה-♠K, ה-♠Q של הכרוז הופכת לעוצר והחוזה מבוצע."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "S3",
+   "section": "lead-card",
+   "title": {
+    "en": "Low from three to an honor in partner's suit",
+    "he": "נמוך משלושה עם הונור בסדרה של השותף"
+   },
+   "key": [
+    {
+     "seat": 2,
+     "card": "SQ"
+    },
+    {
+     "seat": 2,
+     "card": "S4"
+    },
+    {
+     "seat": 2,
+     "card": "S2"
+    },
+    {
+     "seat": 1,
+     "card": "SA"
+    },
+    {
+     "seat": 1,
+     "card": "SJ"
+    },
+    {
+     "seat": 1,
+     "card": "ST"
+    },
+    {
+     "seat": 1,
+     "card": "S9"
+    },
+    {
+     "seat": 1,
+     "card": "S5"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:632 H:QJT D:T6 C:AKT53",
+    "S:J9 H:AK9854 D:73 C:872",
+    "S:KQT75 H:62 D:AK84 C:Q9",
+    "S:A84 H:73 D:QJ952 C:J64"
+   ],
+   "auction": [
+    "1S",
+    "P",
+    "2S",
+    "3H",
+    "4S",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Partner bid hearts: lead them. From a doubleton lead the top, the ♥7; when you play the ♥3 next, partner knows you had two. Partner takes the ♥K and ♥A, and you later score the ♠A and the ♦Q: down one. Lead your own ♦Q instead, and declarer sets up the diamonds and ruffs one in dummy.",
+    "he": "השותף הכריז הארט: הובילו אותו. מדאבלטון הובילו את העליון, ה-♥7; כשתשחקו אחר כך את ה-♥3, השותף יידע שהיו לכם שניים. השותף לוקח את ה-♥K ואת ה-♥A, ואחר כך אתם זוכים ב-♠A וב-♦Q: נפילה של אחת. אם תובילו במקום זה את ה-♦Q שלכם, הכרוז מפתח את הדיאמונד וחותך אחד בדומם."
+   },
+   "contract": "4S",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "H7",
+   "section": "lead-card",
+   "title": {
+    "en": "Top of a doubleton in partner's suit",
+    "he": "העליון מדאבלטון בסדרה של השותף"
+   },
+   "key": [
+    {
+     "seat": 1,
+     "card": "HA"
+    },
+    {
+     "seat": 1,
+     "card": "HK"
+    },
+    {
+     "seat": 3,
+     "card": "SA"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:AQ97 H:JT74 D:A32 C:73",
+    "S:KT83 H:K9 D:876 C:AT94",
+    "S:52 H:AQ652 D:K95 C:QJ6",
+    "S:J64 H:83 D:QJT4 C:K852"
+   ],
+   "auction": [
+    "1H",
+    "P",
+    "3H",
+    "P",
+    "4H",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Lead the ♦Q from ♦Q-J-10: it tells partner you have the ♦J, and it can't give declarer a cheap trick. After the ♦A and ♦K are gone, your ♦10 wins. Lead the ♦4 and declarer wins the first trick with the ♦9.",
+    "he": "הובילו את ה-♦Q מתוך ♦Q-J-10: היא מספרת לשותף שיש לכם את ה-♦J, והיא לא יכולה לתת לכרוז לקיחה זולה. אחרי שה-♦A וה-♦K ייצאו, ה-♦10 שלכם זוכה. אם תובילו את ה-♦4, הכרוז זוכה בלקיחה הראשונה עם ה-♦9."
+   },
+   "contract": "4H",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "DQ",
+   "section": "lead-card",
+   "title": {
+    "en": "The top of Q-J-10",
+    "he": "העליון מתוך Q-J-10"
+   },
+   "key": [
+    {
+     "seat": 2,
+     "card": "DK"
+    },
+    {
+     "seat": 2,
+     "card": "D9"
+    },
+    {
+     "seat": 2,
+     "card": "D5"
+    },
+    {
+     "seat": 0,
+     "card": "DA"
+    },
+    {
+     "seat": 0,
+     "card": "D3"
+    },
+    {
+     "seat": 0,
+     "card": "D2"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:J65 H:AJT8 D:93 C:AQJ6",
+    "S:AQT84 H:K942 D:765 C:8",
+    "S:K73 H:65 D:AQT C:KT932",
+    "S:92 H:Q73 D:KJ842 C:754"
+   ],
+   "auction": [
+    "1C",
+    "P",
+    "1H",
+    "1S",
+    "1N",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Partner overcalled 1♠: lead a spade, the ♠9 from your doubleton, even though your own diamonds are longer. Partner has the length and the high cards in spades, and the hearts give partner entries. Your diamonds lead straight into declarer's ♦A-Q-10: a diamond lead lets 3NT make with an overtrick.",
+    "he": "השותף הכריז 1♠: הובילו ספייד, את ה-♠9 מהדאבלטון שלכם, אף על פי שהדיאמונד שלכם ארוך יותר. לשותף יש האורך והקלפים הגבוהים בספייד, וההארט נותנים לו כניסות. הדיאמונד שלכם מובילים ישר לתוך ה-♦A-Q-10 של הכרוז: הובלת דיאמונד מאפשרת ל-3NT להתבצע עם לקיחה עודפת."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "S9",
+   "section": "lead-auction",
+   "title": {
+    "en": "Lead partner's suit",
+    "he": "הובילו את הסדרה של השותף"
+   },
+   "key": [
+    {
+     "seat": 1,
+     "card": "SA"
+    },
+    {
+     "seat": 1,
+     "card": "SQ"
+    },
+    {
+     "seat": 1,
+     "card": "ST"
+    },
+    {
+     "seat": 1,
+     "card": "S8"
+    },
+    {
+     "seat": 1,
+     "card": "S4"
+    },
+    {
+     "seat": 2,
+     "card": "DA"
+    },
+    {
+     "seat": 2,
+     "card": "DQ"
+    },
+    {
+     "seat": 2,
+     "card": "DT"
+    }
+   ]
+  },
+  {
+   "dealer": 0,
+   "hands": [
+    "S:T853 H:K64 D:T4 C:AKQ6",
+    "S:962 H:AT5 D:KJ852 C:93",
+    "S:AQ H:J972 D:AQ7 C:JT74",
+    "S:KJ74 H:Q83 D:963 C:852"
+   ],
+   "auction": [
+    "1C",
+    "P",
+    "1H",
+    "P",
+    "1S",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "The opponents bid clubs, hearts and spades. Diamonds is the unbid suit, so partner is likely to be long there. Lead the ♦9, the top of nothing, and the diamonds bring the defense five tricks. A spade lead goes into a suit the opponents bid, and 3NT makes.",
+    "he": "היריבים הכריזו קלאב, הארט וספייד. דיאמונד היא הסדרה שלא הוכרזה, ולכן לשותף כנראה יש בה אורך. הובילו את ה-♦9, העליון מכלום, והדיאמונד מביאים להגנה חמש לקיחות. הובלת ספייד הולכת לתוך סדרה שהיריבים הכריזו, ו-3NT מתבצע."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "D9",
+   "section": "lead-auction",
+   "title": {
+    "en": "The unbid suit",
+    "he": "הסדרה שלא הוכרזה"
+   },
+   "key": [
+    {
+     "seat": 1,
+     "card": "DK"
+    },
+    {
+     "seat": 1,
+     "card": "DJ"
+    },
+    {
+     "seat": 1,
+     "card": "D8"
+    },
+    {
+     "seat": 1,
+     "card": "D5"
+    },
+    {
+     "seat": 1,
+     "card": "D2"
+    }
+   ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "H:QJ62 D:J9853 C:KJ72",
+    "S:AJ52 H:T4 D:T76 C:AQ65",
+    "S:87643 H:AK95 D:AQ C:84",
+    "S:KQT9 H:873 D:K42 C:T93"
+   ],
+   "auction": [
+    "1S",
+    "P",
+    "1N",
+    "P",
+    "2H",
+    "P",
+    "3H",
+    "P",
+    "4H",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "Declarer bid spades and hearts, and dummy chose hearts: dummy is probably short in spades, ready to ruff declarer's spade losers. You hold the spades, so declarer's tricks must come from ruffs. Lead a trump, the ♥3, and lead another each time you get in: that cuts down the ruffs, and the contract goes down. A diamond lead lets declarer ruff spades in dummy and make 4♥.",
+    "he": "הכרוז הכריז ספייד והארט, והדומם בחר בהארט: לדומם כנראה מעט ספייד, והוא מוכן לחתוך את המפסידים של הכרוז בספייד. הספייד אצלכם, ולכן הלקיחות של הכרוז חייבות לבוא מחיתוכים. הובילו שליט, את ה-♥3, והובילו עוד שליט בכל פעם שאתם נכנסים: כך החיתוכים מצטמצמים והחוזה נופל. הובלת דיאמונד מאפשרת לכרוז לחתוך ספייד בדומם ולבצע 4♥."
+   },
+   "contract": "4H",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "H3",
+   "section": "lead-auction",
+   "title": {
+    "en": "A trump lead",
+    "he": "הובלת שליט"
+   },
+   "key": [
+    {
+     "seat": 0,
+     "card": "HQ"
+    },
+    {
+     "seat": 0,
+     "card": "HJ"
+    },
+    {
+     "seat": 0,
+     "card": "H6"
+    },
+    {
+     "seat": 0,
+     "card": "H2"
+    },
+    {
+     "seat": 3,
+     "card": "SK"
+    },
+    {
+     "seat": 3,
+     "card": "SQ"
+    },
+    {
+     "seat": 3,
+     "card": "ST"
+    },
+    {
+     "seat": 3,
+     "card": "S9"
+    }
+   ]
+  }
  ]
 };
