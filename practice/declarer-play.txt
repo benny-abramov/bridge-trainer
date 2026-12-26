@@ -632,9 +632,9 @@ Explanation: <p>There are three threats: dummy's fourth diamond (only West guard
 Section: squeeze
 Title: Triple squeeze: a full hand
 כותרת: לחץ משולש: יד מלאה
-Contract: 6NT
+Contract: 7NT
 Leader: W
-Need: 12
+Need: 13
 North: S AK9  H 432  D AK9  C 6543
 East:  S 8764  H 876  D 876  C 1098
 South: S 32  H AK9  D 432  C AKQJ7
