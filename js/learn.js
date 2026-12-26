@@ -982,13 +982,21 @@ const LESSONS_EN = [
     body: `
       <p>When the other side wins the auction, you and partner are the <strong>defenders</strong>. You need the tricks declarer can't afford to lose:
       against ${B('4S')} declarer needs 10, so you need <strong>4</strong>; against ${B('3N')} you need <strong>5</strong>.</p>
+      <p><strong>Choose which suit to lead.</strong> The opening lead is made before dummy comes down, so use your hand and the auction. Consider:</p>
+      <ul>
+        <li><strong>A suit partner bid:</strong> partner has length and strength there.</li>
+        <li><strong>Your best suit:</strong> a long suit against no-trump, or a strong sequence such as K-Q-J against a suit contract.</li>
+        <li><strong>A suit the opponents didn't bid:</strong> the suits they bid are where their length and strength are.</li>
+        <li><strong>A short suit</strong> against a suit contract, hoping to ruff later.</li>
+        <li><strong>A trump</strong>, when dummy is likely to ruff declarer's losers.</li>
+      </ul>
+      <p><strong>Then choose the card.</strong> The card tells partner what you hold: the top of touching honors (K from K-Q), fourth best from a suit with an honor, and a high card from small cards only.</p>
       <p><strong>Make a plan when dummy comes down</strong>, just as declarer does:</p>
       <ol>
         <li><strong>How many tricks do we need?</strong></li>
         <li><strong>Where can they come from?</strong> Count your sure winners, then look for the rest: a long suit to set up, a ruff, an honor sitting over one of declarer's.</li>
         <li><strong>Attack or wait?</strong> If dummy has a long suit that will take care of declarer's losers, take your tricks now. If dummy has nothing to offer, defend safely and avoid taking risks by opening new suits.</li>
       </ol>
-      <p><strong>The opening lead:</strong> choose the suit first, then the card. The card tells partner what you hold: the top of touching honors (K from K-Q), fourth best from a suit with an honor, and a high card from small cards only.</p>
       <p><strong>Count the points.</strong> The deck has 40 HCP. Add yours and dummy's, take away what the auction showed for declarer, and you know about how many partner has.
       And count declarer's hand as the cards are played, the way declarer counts yours.</p>
       <p>Declarer sees both of the partnership's hands; you see only yours and dummy. <strong>Signals</strong> are how you and partner tell each other what you hold.</p>
@@ -2216,13 +2224,21 @@ const LESSONS_HE = [
     body: `
       <p>כשהצד השני זוכה במכרז, אתם והשותף הם <strong>המגינים</strong>. אתם צריכים את הלקיחות שהכרוז לא יכול להרשות לעצמו להפסיד:
       נגד ${B('4S')} הכרוז צריך 10, ולכן אתם צריכים <strong>4</strong>; נגד ${B('3N')} אתם צריכים <strong>5</strong>.</p>
+      <p><strong>בחרו איזו סדרה להוביל.</strong> הובלת הפתיחה נעשית לפני שהדומם נחשף, ולכן השתמשו ביד שלכם ובמכרז. שקלו:</p>
+      <ul>
+        <li><strong>סדרה שהשותף הכריז:</strong> לשותף יש בה אורך וכוח.</li>
+        <li><strong>הסדרה הטובה ביותר שלכם:</strong> סדרה ארוכה נגד ללא שליט, או רצף חזק כמו K-Q-J נגד חוזה בשליט.</li>
+        <li><strong>סדרה שהיריבים לא הכריזו:</strong> בסדרות שהם הכריזו נמצאים האורך והכוח שלהם.</li>
+        <li><strong>סדרה קצרה</strong> נגד חוזה בשליט, בתקווה לחתוך אחר כך.</li>
+        <li><strong>שליט</strong>, כשהדומם צפוי לחתוך את המפסידים של הכרוז.</li>
+      </ul>
+      <p><strong>אחר כך בחרו את הקלף.</strong> הקלף מספר לשותף מה יש לכם: העליון מבין הונורים צמודים (K מתוך K-Q), הרביעי מלמעלה מסדרה עם הונור, וקלף גבוה מסדרה של קלפים קטנים בלבד.</p>
       <p><strong>תכננו כשהדומם נחשף</strong>, בדיוק כמו הכרוז:</p>
       <ol>
         <li><strong>כמה לקיחות אנחנו צריכים?</strong></li>
         <li><strong>מאיפה הן יבואו?</strong> ספרו את הזוכים הבטוחים שלכם, ואז חפשו את השאר: סדרה ארוכה לפתח, חיתוך, הונור שיושב מעל הונור של הכרוז.</li>
         <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שאפשר להשליך עליה את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות והימנעו מסיכונים של פתיחת סדרות חדשות.</li>
       </ol>
-      <p><strong>הובלת הפתיחה:</strong> בחרו קודם את הסדרה, ואז את הקלף. הקלף מספר לשותף מה יש לכם: העליון מבין הונורים צמודים (K מתוך K-Q), הרביעי מלמעלה מסדרה עם הונור, וקלף גבוה מסדרה של קלפים קטנים בלבד.</p>
       <p><strong>ספרו נקודות.</strong> בחפיסה יש 40 נק'. חברו את שלכם ושל הדומם, הורידו את מה שהמכרז הראה אצל הכרוז, ותדעו בערך כמה יש לשותף.
       וספרו את היד של הכרוז כשהקלפים משוחקים, כמו שהכרוז סופר את שלכם.</p>
       <p>הכרוז רואה את שתי הידיים של הצד שלו; אתם רואים רק את שלכם ואת הדומם. <strong>איתותים</strong> הם הדרך שבה אתם והשותף מספרים זה לזה מה יש לכם.</p>
