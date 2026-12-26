@@ -2201,7 +2201,7 @@ const PRACTICE = {
   },
   {
    "section": "squeeze",
-   "contract": "7N",
+   "contract": "6N",
    "leader": 3,
    "hands": [
     "S:AK9 H:432 D:AK9 C:6543",
@@ -2209,7 +2209,7 @@ const PRACTICE = {
     "S:32 H:AK9 D:432 C:AKQJ7",
     "S:QJT5 H:QJT5 D:QJT5 C:2"
    ],
-   "need": 13,
+   "need": 12,
    "why": {
     "en": "<p><strong>Run the five clubs first.</strong> West can throw the three small fives, but on the last club West has no spare card left and must give up one of the three guards. Dummy throws the ♥2.</p> <ul><li>Cash the suit West gave up. For example, if West throws a spade, lead a spade to the ♠K and ♠A, dropping the ♠Q-J, and dummy's ♠9 is now a winner.</li> <li>That 9 is a second squeeze card. West must keep Q-J-10 in both of the other suits and can't, so West gives up one more guard. Cash that suit, and its 9 takes the 13th trick.</li></ul> <p>Keep the <strong>♥A-K</strong> until after the clubs. The ♥9 is in your own hand, with the clubs, and it stays a threat only while the ♥A-K are beside it. If you cash them early, you take only 12 tricks. This is a <em>triple squeeze</em>: one defender guards three suits, and each squeeze card wins one extra trick.</p>",
     "he": "<p><strong>הריצו קודם את חמשת קלפי הקלאב.</strong> מערב יכול להשליך את שלושת החמישיות הקטנות, אבל על הקלאב האחרון כבר אין לו קלף מיותר, והוא חייב לוותר על אחת משלוש השמירות. הדומם משליך את ה-♥2.</p> <ul><li>ממשו את הסדרה שמערב ויתר עליה. לדוגמה, אם מערב משליך ספייד, הובילו ספייד ל-♠K ול-♠A, ה-♠Q-J נופלים, וה-♠9 של הדומם הופך לזוכה.</li> <li>ה-9 הזה הוא קלף לחץ שני. מערב צריך לשמור Q-J-10 בשתי הסדרות האחרות ולא יכול, ולכן הוא מוותר על שמירה נוספת. ממשו את הסדרה הזו, וה-9 שלה לוקח את הלקיחה ה-13.</li></ul> <p>שמרו את ה-<strong>♥A-K</strong> עד אחרי הקלאב. ה-♥9 נמצא ביד שלכם, יחד עם הקלאב, והוא נשאר איום רק כל עוד ה-♥A-K לידו. אם תממשו אותם מוקדם, תיקחו רק 12 לקיחות. זהו <em>לחץ משולש</em>: מגן אחד שומר על שלוש סדרות, וכל קלף לחץ זוכה בלקיחה נוספת אחת.</p>"
