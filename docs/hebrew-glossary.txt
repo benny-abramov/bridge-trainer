@@ -150,6 +150,12 @@ suit preference = העדפת סדרה
 Italian (odd-even) discards = השלכות איטלקיות (זוגי / אי-זוגי)
 
 # ---- Advanced ----
+dummy reversal = היפוך דומם          # ruff in the long trump hand, draw trumps with dummy's
+danger hand / safe hand = היד המסוכנת / היד הבטוחה
+avoidance play = משחק הימנעות
+trump control = שליטה בשליטים
+master trump = השליט הגבוה          # the highest trump left
+force (make declarer ruff) = לאלץ לחתוך
 squeeze = לחץ
 squeezes (as a topic heading) = משחקי לחץ
 threat (card) = איום

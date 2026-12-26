@@ -1720,6 +1720,174 @@ const PRACTICE = {
    }
   },
   {
+   "section": "reversal",
+   "contract": "4S",
+   "leader": 2,
+   "hands": [
+    "S:AKQ H:32 D:A",
+    "H:JT D:KQ C:QJ",
+    "S:7654 D:3 C:2",
+    "S:JT9 H:KQ D:J"
+   ],
+   "need": 6,
+   "why": {
+    "en": "<p>This is a <strong>dummy reversal</strong>: ruff dummy's two hearts in your hand, and draw trumps with dummy's ♠A-K-Q.</p> <ul><li>Lead a trump to the ♠A, and ruff a heart.</li> <li>Cross to the ♦A, and ruff dummy's last heart.</li> <li>Lead your last trump to the ♠K, and dummy's ♠Q draws West's last trump. You throw your club on it.</li></ul> <p>If you draw trumps first, you use three of your trumps under dummy's honors, and you can ruff only one heart: the other heart or your club loses.</p>",
+    "he": "<p>זה <strong>היפוך דומם</strong>: חתכו את שני ההארט של הדומם ביד שלכם, והוציאו שליטים עם ה-♠A-K-Q של הדומם.</p> <ul><li>הובילו שליט ל-♠A, וחתכו הארט.</li> <li>עברו ל-♦A, וחתכו את ההארט האחרון של הדומם.</li> <li>הובילו את השליט האחרון שלכם ל-♠K, וה-♠Q של הדומם מוציא את השליט האחרון של מערב. אתם משליכים עליו את הקלאב.</li></ul> <p>אם תוציאו שליטים קודם, תשתמשו בשלושה מהשליטים שלכם מתחת להונורים של הדומם, ותוכלו לחתוך רק הארט אחד: ההארט השני או הקלאב שלכם מפסיד.</p>"
+   },
+   "note": {
+    "en": "Spades are trumps, and you need all six tricks. West has three trumps. If you simply draw them, you lose a trick at the end. How can you take all six?",
+    "he": "ספייד שליט, ואתם צריכים את כל שש הלקיחות. למערב יש שלושה שליטים. אם פשוט תוציאו אותם, תפסידו לקיחה בסוף. איך תיקחו את כולן?"
+   },
+   "title": {
+    "en": "Ruff in your own hand",
+    "he": "חתכו ביד שלכם"
+   }
+  },
+  {
+   "section": "reversal",
+   "contract": "4H",
+   "leader": 3,
+   "hands": [
+    "S:964 H:KQJ D:A753 C:A64",
+    "S:732 H:32 D:9864 C:JT95",
+    "S:AK5 H:A8765 D:2 C:8732",
+    "S:QJT8 H:T94 D:KQJT C:KQ"
+   ],
+   "need": 10,
+   "why": {
+    "en": "<p>Make it a <strong>dummy reversal</strong>: ruff three of dummy's diamonds in your hand, and draw trumps with dummy's ♥K-Q-J.</p> <ul><li>Win the ♦A and ruff a diamond.</li> <li>Lead a trump to the ♥K and ruff another diamond. Lead a trump to the ♥Q and ruff the last diamond with the ♥A.</li> <li>Cross to dummy's ♣A, and the ♥J draws the defenders' last trump.</li></ul> <p>That's six trump tricks, plus the ♠A-K, ♦A and ♣A: ten. If you draw trumps first, dummy's trumps are gone, and so are your entries to dummy: you take only nine tricks.</p>",
+    "he": "<p>שחקו <strong>היפוך דומם</strong>: חתכו שלושה מהדיאמונד של הדומם ביד שלכם, והוציאו שליטים עם ה-♥K-Q-J של הדומם.</p> <ul><li>זכו ב-♦A וחתכו דיאמונד.</li> <li>הובילו שליט ל-♥K וחתכו עוד דיאמונד. הובילו שליט ל-♥Q וחתכו את הדיאמונד האחרון עם ה-♥A.</li> <li>עברו ל-♣A של הדומם, וה-♥J מוציא את השליט האחרון של המגינים.</li></ul> <p>אלה שש לקיחות בשליט, ועוד ה-♠A-K, ה-♦A וה-♣A: עשר. אם תוציאו שליטים קודם, השליטים של הדומם ייגמרו, ואיתם הכניסות שלכם לדומם: תיקחו רק תשע לקיחות.</p>"
+   },
+   "note": {
+    "en": "Hearts are trumps. Counting from your hand, you have five trump tricks and four more: nine. Dummy has no short suit, but you have a singleton diamond. Where is the tenth trick?",
+    "he": "הארט שליט. אם סופרים מהיד שלכם, יש לכם חמש לקיחות בשליט ועוד ארבע: תשע. לדומם אין סדרה קצרה, אבל לכם יש דיאמונד בודד. מאיפה תבוא הלקיחה העשירית?"
+   },
+   "title": {
+    "en": "Dummy reversal: a full hand",
+    "he": "היפוך דומם: יד מלאה"
+   }
+  },
+  {
+   "section": "danger",
+   "contract": "3N",
+   "leader": 2,
+   "hands": [
+    "H:A D:AKT9 C:2",
+    "H:QJ D:J6 C:KQ",
+    "H:2 D:43 C:A43",
+    "S:87 H:K D:Q87"
+   ],
+   "need": 5,
+   "why": {
+    "en": "<p>West is the <strong>danger hand</strong>: if West gets in, the two spades are cashed. Lead a diamond and, when West plays low, <strong>finesse dummy's ♦10</strong> (or ♦9). If it loses, it loses to East, the <strong>safe hand</strong>, who has no spade to lead. Then the ♦A-K drop West's ♦Q, and dummy's last diamond is a winner.</p> <p>If you cash the ♦A-K and then give up a diamond, West wins the ♦Q and cashes two spades.</p>",
+    "he": "<p>מערב הוא <strong>היד המסוכנת</strong>: אם מערב יקבל את ההובלה, הוא יממש את שני הספיידים. הובילו דיאמונד, וכשמערב משחק נמוך, <strong>עקפו עם ה-♦10</strong> של הדומם (או ה-♦9). אם העקיפה מפסידה, היא מפסידה למזרח, <strong>היד הבטוחה</strong>, שאין לו ספייד להוביל. אחר כך ה-♦A-K מפילים את ה-♦Q של מערב, והדיאמונד האחרון של הדומם זוכה.</p> <p>אם תממשו את ה-♦A-K ואז תמסרו דיאמונד, מערב יזכה ב-♦Q ויממש שני ספיידים.</p>"
+   },
+   "note": {
+    "en": "No-trump, and you need five of the last six tricks. West has two spade winners, and East has no spades. You will lose one diamond trick: who should win it?",
+    "he": "ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש שני זוכים בספייד, ולמזרח אין ספיידים. תפסידו לקיחה אחת בדיאמונד: מי צריך לזכות בה?"
+   },
+   "title": {
+    "en": "Lose the trick to the safe hand",
+    "he": "הפסידו את הלקיחה ליד הבטוחה"
+   }
+  },
+  {
+   "section": "danger",
+   "contract": "3N",
+   "leader": 2,
+   "hands": [
+    "H:A D:AJ4 C:32",
+    "H:KQ D:87 C:QJ",
+    "H:2 D:KT5 C:AK",
+    "S:87 D:Q96 C:4"
+   ],
+   "need": 6,
+   "why": {
+    "en": "<p>West is the danger hand, so finesse so that, if you lose, you lose to East. Cash the ♦K, then lead toward dummy's ♦A-J and, when West plays low, finesse the ♦J. Here it wins, and the ♦A drops West's ♦Q. If East had the ♦Q, you would lose only that trick, and East has no spade to lead.</p> <p>If you finesse the other way (the ♦A, then the ♦10 through East), West wins the ♦Q and cashes two spades.</p>",
+    "he": "<p>מערב הוא היד המסוכנת, ולכן עקפו כך שאם תפסידו, תפסידו למזרח. ממשו את ה-♦K, ואז הובילו לעבר ה-♦A-J של הדומם, וכשמערב משחק נמוך, עקפו עם ה-♦J. כאן העקיפה מצליחה, וה-♦A מפיל את ה-♦Q של מערב. אילו ה-♦Q היה אצל מזרח, הייתם מפסידים רק את הלקיחה הזאת, ולמזרח אין ספייד להוביל.</p> <p>אם תעקפו לכיוון השני (ה-♦A, ואחר כך ה-♦10 דרך מזרח), מערב יזכה ב-♦Q ויממש שני ספיידים.</p>"
+   },
+   "note": {
+    "en": "No-trump, and you need all six tricks. West has two spade winners. You can finesse for the ♦Q either way. Which way?",
+    "he": "ללא שליט, ואתם צריכים את כל שש הלקיחות. למערב יש שני זוכים בספייד. אפשר לעקוף את ה-♦Q לשני הכיוונים. לאיזה כיוון?"
+   },
+   "title": {
+    "en": "Which way to finesse?",
+    "he": "לאיזה כיוון לעקוף?"
+   }
+  },
+  {
+   "section": "danger",
+   "contract": "3N",
+   "leader": 3,
+   "hands": [
+    "S:84 H:A652 D:AJ43 C:654",
+    "S:T52 H:QJT7 D:65 C:QJT9",
+    "S:A73 H:K43 D:KT92 C:AK2",
+    "S:KQJ96 H:98 D:Q87 C:873"
+   ],
+   "need": 9,
+   "why": {
+    "en": "<p>Hold up the ♠A until the third round, so East has no spades left. Now West is the <strong>danger hand</strong>. In diamonds you can finesse either way for the queen: play the ♦K, then lead toward dummy and finesse the ♦J. If it lost, it would lose to East, the safe hand. Here it wins, and you take four diamond tricks.</p> <p>If you play the ♦A and finesse the ♦10 the other way, West wins the ♦Q and cashes the spades.</p>",
+    "he": "<p>השהו את ה-♠A עד הסיבוב השלישי, כך שלמזרח לא נשארים ספיידים. עכשיו מערב הוא <strong>היד המסוכנת</strong>. בדיאמונד אפשר לעקוף את המלכה לשני הכיוונים: שחקו את ה-♦K, ואז הובילו לעבר הדומם ועקפו עם ה-♦J. אילו העקיפה הייתה מפסידה, היא הייתה מפסידה למזרח, היד הבטוחה. כאן היא מצליחה, ואתם לוקחים ארבע לקיחות בדיאמונד.</p> <p>אם תשחקו את ה-♦A ותעקפו עם ה-♦10 לכיוון השני, מערב יזכה ב-♦Q ויממש את הספיידים.</p>"
+   },
+   "note": {
+    "en": "You have five top tricks: the ♠A, ♥A-K and ♣A-K. The diamonds can give four more. If West leads spades, which defender is dangerous, and how should you play the diamonds?",
+    "he": "יש לכם חמש לקיחות בטוחות: ה-♠A, ה-♥A-K וה-♣A-K. הדיאמונד יכולים לתת עוד ארבע. אם מערב מוביל ספייד, איזה מגן מסוכן, ואיך כדאי לשחק את הדיאמונד?"
+   },
+   "title": {
+    "en": "Hold up, then keep West off lead",
+    "he": "השהו, ואז הרחיקו את מערב מההובלה"
+   }
+  },
+  {
+   "section": "trumps",
+   "contract": "4S",
+   "leader": 2,
+   "hands": [
+    "H:98 C:7654",
+    "H:76 D:9872",
+    "S:AK6 D:KQJ",
+    "S:Q87 H:QJ D:T"
+   ],
+   "need": 5,
+   "why": {
+    "en": "<p>Cash the ♠A-K. West still has the ♠Q, the <strong>master trump</strong>. <strong>Stop drawing trumps</strong> and play your diamonds. West can ruff one with the ♠Q, and that is the only trick you lose: when West leads a heart, you ruff it with the ♠6.</p> <p>If you lead the ♠6 to draw the ♠Q, West wins and cashes two hearts, and you have no trump left to stop them.</p>",
+    "he": "<p>ממשו את ה-♠A-K. למערב עוד יש את ה-♠Q, <strong>השליט הגבוה</strong>. <strong>הפסיקו להוציא שליטים</strong> ושחקו את הדיאמונד שלכם. מערב יכול לחתוך אחד מהם עם ה-♠Q, וזו הלקיחה היחידה שאתם מפסידים: כשמערב מוביל הארט, אתם חותכים אותו עם ה-♠6.</p> <p>אם תובילו את ה-♠6 כדי להוציא את ה-♠Q, מערב יזכה ויממש שני הארט, ולא יישאר לכם שליט לעצור אותו.</p>"
+   },
+   "note": {
+    "en": "Spades are trumps, and you need five of the last six tricks. West has three trumps and two good hearts, and you have no hearts.",
+    "he": "ספייד שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש שלושה שליטים ושני הארט זוכים, ולכם אין הארט."
+   },
+   "title": {
+    "en": "Leave the master trump out",
+    "he": "השאירו את השליט הגבוה בחוץ"
+   }
+  },
+  {
+   "section": "trumps",
+   "contract": "4H",
+   "leader": 3,
+   "hands": [
+    "S:A654 H:543 D:654 C:432",
+    "S:832 H:2 D:KQJT73 C:876",
+    "S:7 H:AKQ76 D:A2 C:KQJT9",
+    "S:KQJT9 H:JT98 D:98 C:A5"
+   ],
+   "need": 10,
+   "why": {
+    "en": "<p>Draw three rounds of trumps. When East shows out, West is left with the ♥J, the <strong>master trump</strong>. <strong>Stop drawing trumps</strong> and knock out the ♣A. When West leads a spade to make you ruff, you still have a trump. You lose only the ♣A, the ♥J and a diamond.</p> <p>If you draw West's last trump, West wins the ♥J and leads a spade, and you ruff with your last trump. When West wins the ♣A, the spades run.</p>",
+    "he": "<p>הוציאו שלושה סיבובי שליט. כשלמזרח אין שליט, למערב נשאר ה-♥J, <strong>השליט הגבוה</strong>. <strong>הפסיקו להוציא שליטים</strong> והוציאו את ה-♣A. כשמערב מוביל ספייד כדי לאלץ אתכם לחתוך, עוד נשאר לכם שליט. אתם מפסידים רק את ה-♣A, את ה-♥J ודיאמונד.</p> <p>אם תוציאו את השליט האחרון של מערב, מערב יזכה ב-♥J ויוביל ספייד, ואתם תחתכו עם השליט האחרון שלכם. כשמערב יזכה ב-♣A, הספיידים ירוצו.</p>"
+   },
+   "note": {
+    "en": "Hearts are trumps. You must lose the ♣A and a diamond. If trumps split 4-1, how do you keep control of the hand?",
+    "he": "הארט שליט. אתם חייבים להפסיד את ה-♣A ודיאמונד. אם השליטים מתחלקים 4-1, איך תשמרו על השליטה ביד?"
+   },
+   "title": {
+    "en": "Trump control: a full hand",
+    "he": "שליטה בשליטים: יד מלאה"
+   }
+  },
+  {
    "section": "squeeze",
    "contract": "3N",
    "leader": 2,

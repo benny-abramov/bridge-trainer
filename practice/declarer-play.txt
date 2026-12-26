@@ -1,6 +1,6 @@
 # Declarer play practice hands
 #
-# The Declarer Play tab has eleven subsections. Each one shows its explanation and a "Practice hands"
+# The Declarer Play tab has fourteen subsections. Each one shows its explanation and a "Practice hands"
 # button that plays the hands below for that subsection, in this order. You are South (declarer)
 # and play both your cards and dummy's (North); the computer plays East and West perfectly.
 # Lines starting with # are ignored. After editing, run from the project folder:
@@ -17,6 +17,9 @@
 #                   holdup    (Advanced play: hold up)
 #                   duck      (Advanced play: ducking)
 #                   safety    (Advanced play: safety plays)
+#                   reversal  (Advanced play: dummy reversal)
+#                   danger    (Advanced play: the danger hand)
+#                   trumps    (Advanced play: trump control)
 #                   squeeze   (Expert play: squeeze)
 #                   endplay   (Expert play: elimination and endplays)
 #   Title:        a short name for the hand, in English            (optional)
@@ -322,6 +325,111 @@ Note: You have seven hearts missing the queen, and you need all five tricks.
 הערה: יש לכם שבעה קלפי הארט, וחסרה המלכה. אתם צריכים את כל חמש הלקיחות.
 Explanation: <p>Lead a heart and <strong>play dummy's ace first</strong>. It costs nothing, and it wins whenever the queen is singleton: here East's ♥Q drops, and dummy's hearts run.</p> <p>If you finesse the jack straight away, East wins the bare queen. At the table you can't see the queen, so cashing one top honor before finessing is a <em>safety play</em>: it guards against the one layout that would cost a trick.</p>
 הסבר: <p>הובילו הארט ו<strong>שחקו קודם את האס של הדומם</strong>. זה לא עולה כלום, וזה זוכה בכל פעם שהמלכה בודדת: כאן ה-♥Q של מזרח נופלת, וההארט של הדומם רץ.</p> <p>אם תעקפו מיד עם הנסיך, מזרח יזכה במלכה הבודדת. ליד השולחן אי אפשר לראות את המלכה, ולכן מימוש הונור עליון אחד לפני העקיפה הוא <em>משחק ביטחון</em>: הוא מגן מפני החלוקה היחידה שהייתה עולה לקיחה.</p>
+
+Section: reversal
+Title: Ruff in your own hand
+כותרת: חתכו ביד שלכם
+Contract: 4S
+Leader: S
+Need: 6
+North: S AKQ  H 32  D A
+East:  H J10  D KQ  C QJ
+South: S 7654  D 3  C 2
+West:  S J109  H KQ  D J
+Note: Spades are trumps, and you need all six tricks. West has three trumps. If you simply draw them, you lose a trick at the end. How can you take all six?
+הערה: ספייד שליט, ואתם צריכים את כל שש הלקיחות. למערב יש שלושה שליטים. אם פשוט תוציאו אותם, תפסידו לקיחה בסוף. איך תיקחו את כולן?
+Explanation: <p>This is a <strong>dummy reversal</strong>: ruff dummy's two hearts in your hand, and draw trumps with dummy's ♠A-K-Q.</p> <ul><li>Lead a trump to the ♠A, and ruff a heart.</li> <li>Cross to the ♦A, and ruff dummy's last heart.</li> <li>Lead your last trump to the ♠K, and dummy's ♠Q draws West's last trump. You throw your club on it.</li></ul> <p>If you draw trumps first, you use three of your trumps under dummy's honors, and you can ruff only one heart: the other heart or your club loses.</p>
+הסבר: <p>זה <strong>היפוך דומם</strong>: חתכו את שני ההארט של הדומם ביד שלכם, והוציאו שליטים עם ה-♠A-K-Q של הדומם.</p> <ul><li>הובילו שליט ל-♠A, וחתכו הארט.</li> <li>עברו ל-♦A, וחתכו את ההארט האחרון של הדומם.</li> <li>הובילו את השליט האחרון שלכם ל-♠K, וה-♠Q של הדומם מוציא את השליט האחרון של מערב. אתם משליכים עליו את הקלאב.</li></ul> <p>אם תוציאו שליטים קודם, תשתמשו בשלושה מהשליטים שלכם מתחת להונורים של הדומם, ותוכלו לחתוך רק הארט אחד: ההארט השני או הקלאב שלכם מפסיד.</p>
+
+Section: reversal
+Title: Dummy reversal: a full hand
+כותרת: היפוך דומם: יד מלאה
+Contract: 4H
+Leader: W
+Need: 10
+North: S 964  H KQJ  D A753  C A64
+East:  S 732  H 32  D 9864  C J1095
+South: S AK5  H A8765  D 2  C 8732
+West:  S QJ108  H 1094  D KQJ10  C KQ
+Note: Hearts are trumps. Counting from your hand, you have five trump tricks and four more: nine. Dummy has no short suit, but you have a singleton diamond. Where is the tenth trick?
+הערה: הארט שליט. אם סופרים מהיד שלכם, יש לכם חמש לקיחות בשליט ועוד ארבע: תשע. לדומם אין סדרה קצרה, אבל לכם יש דיאמונד בודד. מאיפה תבוא הלקיחה העשירית?
+Explanation: <p>Make it a <strong>dummy reversal</strong>: ruff three of dummy's diamonds in your hand, and draw trumps with dummy's ♥K-Q-J.</p> <ul><li>Win the ♦A and ruff a diamond.</li> <li>Lead a trump to the ♥K and ruff another diamond. Lead a trump to the ♥Q and ruff the last diamond with the ♥A.</li> <li>Cross to dummy's ♣A, and the ♥J draws the defenders' last trump.</li></ul> <p>That's six trump tricks, plus the ♠A-K, ♦A and ♣A: ten. If you draw trumps first, dummy's trumps are gone, and so are your entries to dummy: you take only nine tricks.</p>
+הסבר: <p>שחקו <strong>היפוך דומם</strong>: חתכו שלושה מהדיאמונד של הדומם ביד שלכם, והוציאו שליטים עם ה-♥K-Q-J של הדומם.</p> <ul><li>זכו ב-♦A וחתכו דיאמונד.</li> <li>הובילו שליט ל-♥K וחתכו עוד דיאמונד. הובילו שליט ל-♥Q וחתכו את הדיאמונד האחרון עם ה-♥A.</li> <li>עברו ל-♣A של הדומם, וה-♥J מוציא את השליט האחרון של המגינים.</li></ul> <p>אלה שש לקיחות בשליט, ועוד ה-♠A-K, ה-♦A וה-♣A: עשר. אם תוציאו שליטים קודם, השליטים של הדומם ייגמרו, ואיתם הכניסות שלכם לדומם: תיקחו רק תשע לקיחות.</p>
+
+Section: danger
+Title: Lose the trick to the safe hand
+כותרת: הפסידו את הלקיחה ליד הבטוחה
+Contract: 3NT
+Leader: S
+Need: 5
+North: H A  D AK109  C 2
+East:  H QJ  D J6  C KQ
+South: H 2  D 43  C A43
+West:  S 87  H K  D Q87
+Note: No-trump, and you need five of the last six tricks. West has two spade winners, and East has no spades. You will lose one diamond trick: who should win it?
+הערה: ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש שני זוכים בספייד, ולמזרח אין ספיידים. תפסידו לקיחה אחת בדיאמונד: מי צריך לזכות בה?
+Explanation: <p>West is the <strong>danger hand</strong>: if West gets in, the two spades are cashed. Lead a diamond and, when West plays low, <strong>finesse dummy's ♦10</strong> (or ♦9). If it loses, it loses to East, the <strong>safe hand</strong>, who has no spade to lead. Then the ♦A-K drop West's ♦Q, and dummy's last diamond is a winner.</p> <p>If you cash the ♦A-K and then give up a diamond, West wins the ♦Q and cashes two spades.</p>
+הסבר: <p>מערב הוא <strong>היד המסוכנת</strong>: אם מערב יקבל את ההובלה, הוא יממש את שני הספיידים. הובילו דיאמונד, וכשמערב משחק נמוך, <strong>עקפו עם ה-♦10</strong> של הדומם (או ה-♦9). אם העקיפה מפסידה, היא מפסידה למזרח, <strong>היד הבטוחה</strong>, שאין לו ספייד להוביל. אחר כך ה-♦A-K מפילים את ה-♦Q של מערב, והדיאמונד האחרון של הדומם זוכה.</p> <p>אם תממשו את ה-♦A-K ואז תמסרו דיאמונד, מערב יזכה ב-♦Q ויממש שני ספיידים.</p>
+
+Section: danger
+Title: Which way to finesse?
+כותרת: לאיזה כיוון לעקוף?
+Contract: 3NT
+Leader: S
+Need: 6
+North: H A  D AJ4  C 32
+East:  H KQ  D 87  C QJ
+South: H 2  D K105  C AK
+West:  S 87  D Q96  C 4
+Note: No-trump, and you need all six tricks. West has two spade winners. You can finesse for the ♦Q either way. Which way?
+הערה: ללא שליט, ואתם צריכים את כל שש הלקיחות. למערב יש שני זוכים בספייד. אפשר לעקוף את ה-♦Q לשני הכיוונים. לאיזה כיוון?
+Explanation: <p>West is the danger hand, so finesse so that, if you lose, you lose to East. Cash the ♦K, then lead toward dummy's ♦A-J and, when West plays low, finesse the ♦J. Here it wins, and the ♦A drops West's ♦Q. If East had the ♦Q, you would lose only that trick, and East has no spade to lead.</p> <p>If you finesse the other way (the ♦A, then the ♦10 through East), West wins the ♦Q and cashes two spades.</p>
+הסבר: <p>מערב הוא היד המסוכנת, ולכן עקפו כך שאם תפסידו, תפסידו למזרח. ממשו את ה-♦K, ואז הובילו לעבר ה-♦A-J של הדומם, וכשמערב משחק נמוך, עקפו עם ה-♦J. כאן העקיפה מצליחה, וה-♦A מפיל את ה-♦Q של מערב. אילו ה-♦Q היה אצל מזרח, הייתם מפסידים רק את הלקיחה הזאת, ולמזרח אין ספייד להוביל.</p> <p>אם תעקפו לכיוון השני (ה-♦A, ואחר כך ה-♦10 דרך מזרח), מערב יזכה ב-♦Q ויממש שני ספיידים.</p>
+
+Section: danger
+Title: Hold up, then keep West off lead
+כותרת: השהו, ואז הרחיקו את מערב מההובלה
+Contract: 3NT
+Leader: W
+Need: 9
+North: S 84  H A652  D AJ43  C 654
+East:  S 1052  H QJ107  D 65  C QJ109
+South: S A73  H K43  D K1092  C AK2
+West:  S KQJ96  H 98  D Q87  C 873
+Note: You have five top tricks: the ♠A, ♥A-K and ♣A-K. The diamonds can give four more. If West leads spades, which defender is dangerous, and how should you play the diamonds?
+הערה: יש לכם חמש לקיחות בטוחות: ה-♠A, ה-♥A-K וה-♣A-K. הדיאמונד יכולים לתת עוד ארבע. אם מערב מוביל ספייד, איזה מגן מסוכן, ואיך כדאי לשחק את הדיאמונד?
+Explanation: <p>Hold up the ♠A until the third round, so East has no spades left. Now West is the <strong>danger hand</strong>. In diamonds you can finesse either way for the queen: play the ♦K, then lead toward dummy and finesse the ♦J. If it lost, it would lose to East, the safe hand. Here it wins, and you take four diamond tricks.</p> <p>If you play the ♦A and finesse the ♦10 the other way, West wins the ♦Q and cashes the spades.</p>
+הסבר: <p>השהו את ה-♠A עד הסיבוב השלישי, כך שלמזרח לא נשארים ספיידים. עכשיו מערב הוא <strong>היד המסוכנת</strong>. בדיאמונד אפשר לעקוף את המלכה לשני הכיוונים: שחקו את ה-♦K, ואז הובילו לעבר הדומם ועקפו עם ה-♦J. אילו העקיפה הייתה מפסידה, היא הייתה מפסידה למזרח, היד הבטוחה. כאן היא מצליחה, ואתם לוקחים ארבע לקיחות בדיאמונד.</p> <p>אם תשחקו את ה-♦A ותעקפו עם ה-♦10 לכיוון השני, מערב יזכה ב-♦Q ויממש את הספיידים.</p>
+
+Section: trumps
+Title: Leave the master trump out
+כותרת: השאירו את השליט הגבוה בחוץ
+Contract: 4S
+Leader: S
+Need: 5
+North: H 98  C 7654
+East:  H 76  D 9872
+South: S AK6  D KQJ
+West:  S Q87  H QJ  D 10
+Note: Spades are trumps, and you need five of the last six tricks. West has three trumps and two good hearts, and you have no hearts.
+הערה: ספייד שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש שלושה שליטים ושני הארט זוכים, ולכם אין הארט.
+Explanation: <p>Cash the ♠A-K. West still has the ♠Q, the <strong>master trump</strong>. <strong>Stop drawing trumps</strong> and play your diamonds. West can ruff one with the ♠Q, and that is the only trick you lose: when West leads a heart, you ruff it with the ♠6.</p> <p>If you lead the ♠6 to draw the ♠Q, West wins and cashes two hearts, and you have no trump left to stop them.</p>
+הסבר: <p>ממשו את ה-♠A-K. למערב עוד יש את ה-♠Q, <strong>השליט הגבוה</strong>. <strong>הפסיקו להוציא שליטים</strong> ושחקו את הדיאמונד שלכם. מערב יכול לחתוך אחד מהם עם ה-♠Q, וזו הלקיחה היחידה שאתם מפסידים: כשמערב מוביל הארט, אתם חותכים אותו עם ה-♠6.</p> <p>אם תובילו את ה-♠6 כדי להוציא את ה-♠Q, מערב יזכה ויממש שני הארט, ולא יישאר לכם שליט לעצור אותו.</p>
+
+Section: trumps
+Title: Trump control: a full hand
+כותרת: שליטה בשליטים: יד מלאה
+Contract: 4H
+Leader: W
+Need: 10
+North: S A654  H 543  D 654  C 432
+East:  S 832  H 2  D KQJ1073  C 876
+South: S 7  H AKQ76  D A2  C KQJ109
+West:  S KQJ109  H J1098  D 98  C A5
+Note: Hearts are trumps. You must lose the ♣A and a diamond. If trumps split 4-1, how do you keep control of the hand?
+הערה: הארט שליט. אתם חייבים להפסיד את ה-♣A ודיאמונד. אם השליטים מתחלקים 4-1, איך תשמרו על השליטה ביד?
+Explanation: <p>Draw three rounds of trumps. When East shows out, West is left with the ♥J, the <strong>master trump</strong>. <strong>Stop drawing trumps</strong> and knock out the ♣A. When West leads a spade to make you ruff, you still have a trump. You lose only the ♣A, the ♥J and a diamond.</p> <p>If you draw West's last trump, West wins the ♥J and leads a spade, and you ruff with your last trump. When West wins the ♣A, the spades run.</p>
+הסבר: <p>הוציאו שלושה סיבובי שליט. כשלמזרח אין שליט, למערב נשאר ה-♥J, <strong>השליט הגבוה</strong>. <strong>הפסיקו להוציא שליטים</strong> והוציאו את ה-♣A. כשמערב מוביל ספייד כדי לאלץ אתכם לחתוך, עוד נשאר לכם שליט. אתם מפסידים רק את ה-♣A, את ה-♥J ודיאמונד.</p> <p>אם תוציאו את השליט האחרון של מערב, מערב יזכה ב-♥J ויוביל ספייד, ואתם תחתכו עם השליט האחרון שלכם. כשמערב יזכה ב-♣A, הספיידים ירוצו.</p>
 
 Section: squeeze
 Title: The simple squeeze

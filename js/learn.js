@@ -1244,6 +1244,36 @@ const LESSONS_EN = [
       <p>In the practice hands you can see every card, so the safe line is also the one that works.</p>
       <div class="deal-example" data-deal="safety"></div>
       <p class="part-practice" data-topic="safety"></p>
+      <h3 data-key="reversal">Dummy reversal</h3>
+      <p>Usually you ruff in dummy, the hand with fewer trumps. Ruffs in the long trump hand don't add tricks, because those trumps would win anyway. A <strong>dummy reversal</strong> turns this around: you ruff several times in <em>your</em> hand, until it has fewer trumps than dummy, and then draw trumps with <strong>dummy's</strong> trumps.</p>
+      <ul>
+        <li>Look for it when dummy has no short suit to ruff in, but <strong>you</strong> are short in a suit where dummy is long.</li>
+        <li>Dummy's trumps must be <strong>strong enough to draw the defenders' trumps</strong>, such as K-Q-J.</li>
+        <li>Count your entries to dummy: you lead the suit from dummy each time you ruff. Dummy's trumps are often the entries.</li>
+        <li>Count your trump tricks: with five trumps in your hand and three in dummy, three ruffs in your hand plus dummy's three trumps make <strong>six</strong> trump tricks instead of five.</li>
+      </ul>
+      <div class="deal-example" data-deal="reversal"></div>
+      <p class="part-practice" data-topic="reversal"></p>
+      <h3 data-key="danger">The danger hand</h3>
+      <p>Often only one defender can hurt you: the one who can cash winners, or lead through your honor. That defender is the <strong>danger hand</strong>, and the other is the <strong>safe hand</strong>. Plan the play so that, if you must lose the lead, you lose it to the safe hand. This is called an <em>avoidance play</em>.</p>
+      <ul>
+        <li>In no-trump, after a hold up, the defender who still has cards in the long suit is the danger hand.</li>
+        <li>If you can finesse either way, choose the finesse that, if it loses, <strong>loses to the safe hand</strong>.</li>
+        <li>If you must give up a trick in a suit, give it to the safe hand: finesse into it, or duck when it has to win the trick.</li>
+        <li>Lead toward an honor such as K-x, so the danger hand can't lead through it.</li>
+      </ul>
+      <div class="deal-example" data-deal="danger"></div>
+      <p class="part-practice" data-topic="danger"></p>
+      <h3 data-key="trumps">Trump control</h3>
+      <p>Your trumps stop the defenders from cashing their long suit. <strong>Trump control</strong> means keeping a trump for that job. You can lose it when a defender has <strong>more trumps than you expected</strong> (a 4-1 split), or when the defenders keep leading their long suit to make you ruff (a <em>force</em>), until one of them has more trumps than you.</p>
+      <ul>
+        <li>When trumps split badly, <strong>stop drawing trumps</strong> once only the defenders' highest trump, the <em>master trump</em>, is left. It takes a trick anyway, and drawing it would use up one of your own trumps too.</li>
+        <li>Knock out the defenders' side ace while you still have a trump to ruff their suit.</li>
+        <li>When you can, ruff the defenders' suit in the hand with fewer trumps, and keep the long trump hand intact.</li>
+        <li>Sometimes it's better not to ruff at all: discard a loser instead, and keep your trump length.</li>
+      </ul>
+      <div class="deal-example" data-deal="trumps"></div>
+      <p class="part-practice" data-topic="trumps"></p>
       <h3 data-key="squeeze">Squeeze</h3>
       <p>A <strong>squeeze</strong> wins a trick from nothing. You cash a winner, and a defender who is guarding two suits has to discard. Whichever guard they throw away, one of your cards becomes a winner.</p>
       <p>A squeeze needs four things:</p>
@@ -2395,6 +2425,36 @@ const LESSONS_HE = [
       <p>בידיים לתרגול רואים את כל הקלפים, כך שהדרך הבטוחה היא גם הדרך שעובדת.</p>
       <div class="deal-example" data-deal="safety"></div>
       <p class="part-practice" data-topic="safety"></p>
+      <h3 data-key="reversal">היפוך דומם</h3>
+      <p>בדרך כלל חותכים בדומם, ביד עם פחות שליטים. חיתוך ביד הארוכה בשליט לא מוסיף לקיחות, כי השליטים האלה היו זוכים בכל מקרה. <strong>היפוך דומם</strong> הופך את זה: חותכים כמה פעמים ביד <em>שלכם</em>, עד שנשארים בה פחות שליטים מאשר בדומם, ואז מוציאים שליטים עם השליטים של <strong>הדומם</strong>.</p>
+      <ul>
+        <li>חפשו את זה כשלדומם אין סדרה קצרה לחתוך בה, אבל ל<strong>כם</strong> יש סדרה קצרה שבה הדומם ארוך.</li>
+        <li>השליטים של הדומם צריכים להיות <strong>חזקים מספיק כדי להוציא את השליטים של המגינים</strong>, כמו K-Q-J.</li>
+        <li>ספרו את הכניסות לדומם: בכל חיתוך מובילים את הסדרה מהדומם. השליטים של הדומם הם לעתים קרובות הכניסות.</li>
+        <li>ספרו את הלקיחות בשליט: עם חמישה שליטים ביד שלכם ושלושה בדומם, שלושה חיתוכים ביד שלכם ועוד שלושת השליטים של הדומם הם <strong>שש</strong> לקיחות בשליט במקום חמש.</li>
+      </ul>
+      <div class="deal-example" data-deal="reversal"></div>
+      <p class="part-practice" data-topic="reversal"></p>
+      <h3 data-key="danger">היד המסוכנת</h3>
+      <p>לעתים קרובות רק מגן אחד יכול להזיק לכם: זה שיכול לממש זוכים, או להוביל דרך ההונור שלכם. המגן הזה הוא <strong>היד המסוכנת</strong>, והשני הוא <strong>היד הבטוחה</strong>. תכננו את המשחק כך שאם אתם חייבים למסור את ההובלה, תמסרו אותה ליד הבטוחה. זה נקרא <em>משחק הימנעות</em>.</p>
+      <ul>
+        <li>בללא שליט, אחרי השהיה, המגן שעוד נשארו לו קלפים בסדרה הארוכה הוא היד המסוכנת.</li>
+        <li>אם אפשר לעקוף לשני הכיוונים, בחרו בעקיפה שאם היא מפסידה, היא <strong>מפסידה ליד הבטוחה</strong>.</li>
+        <li>אם אתם חייבים למסור לקיחה בסדרה, מסרו אותה ליד הבטוחה: עקפו לכיוונה, או ותרו כשהיא חייבת לזכות בלקיחה.</li>
+        <li>הובילו לעבר הונור כמו K-x, כדי שהיד המסוכנת לא תוכל להוביל דרכו.</li>
+      </ul>
+      <div class="deal-example" data-deal="danger"></div>
+      <p class="part-practice" data-topic="danger"></p>
+      <h3 data-key="trumps">שליטה בשליטים</h3>
+      <p>השליטים שלכם מונעים מהמגינים לממש את הסדרה הארוכה שלהם. <strong>שליטה בשליטים</strong> פירושה לשמור שליט לתפקיד הזה. אפשר לאבד אותה כשלמגן יש <strong>יותר שליטים ממה שציפיתם</strong> (חלוקה 4-1), או כשהמגינים ממשיכים להוביל את הסדרה הארוכה שלהם כדי לאלץ אתכם לחתוך, עד שלאחד מהם יש יותר שליטים מאשר לכם.</p>
+      <ul>
+        <li>כשהשליטים מתחלקים רע, <strong>הפסיקו להוציא שליטים</strong> כשלמגינים נשאר רק <em>השליט הגבוה</em>, הגבוה מכל השליטים שנשארו. הוא ייקח לקיחה בכל מקרה, וכדי להוציא אותו תצטרכו להשתמש גם באחד מהשליטים שלכם.</li>
+        <li>הוציאו את האס הצדדי של המגינים כל עוד יש לכם שליט לחתוך את הסדרה שלהם.</li>
+        <li>כשאפשר, חתכו את הסדרה של המגינים ביד עם פחות שליטים, ושמרו על היד הארוכה בשליט.</li>
+        <li>לפעמים עדיף לא לחתוך בכלל: השליכו מפסיד במקום, ושמרו על אורך השליטים שלכם.</li>
+      </ul>
+      <div class="deal-example" data-deal="trumps"></div>
+      <p class="part-practice" data-topic="trumps"></p>
       <h3 data-key="squeeze">לחץ</h3>
       <p><strong>לחץ</strong> (סקוויז) מייצר לקיחה יש מאין. אתם מממשים זוכה, ומגן ששומר על שתי סדרות נאלץ להשליך. על איזו שמירה שלא יוותר, אחד הקלפים שלכם הופך לזוכה.</p>
       <p>לחץ צריך ארבעה דברים:</p>
@@ -5452,6 +5512,172 @@ const DEAL_EXAMPLES = {
   // Elimination and endplay: 4♠ with ♠A-K-8-7-6-5 opposite ♠J-4-3-2 and West's ♠Q-10-9 (3-0).
   // West cashes the ♣A-K and you ruff the ♣J; after the ♠A-K and the ♥A-K-Q, a trump throws West in:
   // a diamond into your ♦A-Q, or the last heart, a ruff-sluff (the "what if").
+  'reversal': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: 'KQJ', H: 'A432', D: '432', C: 'KQ3' },
+        W: { S: 'T9', H: 'KQJT', D: 'QJT', C: 'JT98' },
+        E: { S: '432', H: '9875', D: '9876', C: '76' },
+        S: { S: 'A8765', H: '6', D: 'AK5', C: 'A542' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', 'P', '2C', 'P', '3C', 'P', '3S', 'P', '4N', 'P', '5S', 'P', '6S', 'P', 'P', 'P'], contract: '6S',
+      count: { suit: 'S', label: L("Defenders' trumps left", 'שליטים שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('6S')}: you need <strong>12 tricks</strong>. Count winners the usual way, from your hand: five trumps, the ${s('♥A')}, ${s('♦A-K')} and ${s('♣A-K-Q')}: <strong>11</strong>. Dummy can't ruff anything, because it has no short suit. But <em>you</em> have a singleton heart, and dummy has four. Ruff three hearts in your hand, and draw trumps with dummy's ${s('♠K-Q-J')}: that makes <strong>six</strong> trump tricks instead of five. This is a <strong>dummy reversal</strong>.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('6S')}: אתם צריכים <strong>12 לקיחות</strong>. ספרו זוכים כרגיל, מהיד שלכם: חמישה שליטים, ה-${s('♥A')}, ${s('♦A-K')} ו-${s('♣A-K-Q')}: <strong>11</strong>. הדומם לא יכול לחתוך כלום, כי אין לו סדרה קצרה. אבל ל<em>כם</em> יש הארט בודד, ולדומם ארבעה. חתכו שלושה הארט ביד שלכם, והוציאו שליטים עם ה-${s('♠K-Q-J')} של הדומם: כך יש <strong>שש</strong> לקיחות בשליט במקום חמש. זה <strong>היפוך דומם</strong>.`),
+      legend: [['potential', '3', L('a heart to ruff in your hand', 'הארט לחיתוך ביד שלכם')], ['entry', 'K', L("dummy's trumps: entries, and they draw trumps", 'השליטים של הדומם: כניסות, והם גם מוציאים שליטים')], ['danger', 'T', L("defenders' trumps", 'שליטים של המגינים')]],
+      mark: (seat, suit, r) => {
+        if (seat === 'N' && suit === 'H' && r !== 'A') return 'potential';
+        if (seat === 'N' && suit === 'S') return 'entry';
+        if ((seat === 'W' || seat === 'E') && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the dummy reversal, or see what happens if you draw trumps first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היפוך הדומם, או ראו מה קורה אם מוציאים שליטים קודם.`),
+      tricks: [
+        T(['WHK', 'NHA', 'EH5', 'SH6'], `West leads the ${s('♥K')}, and dummy's ${s('♥A')} wins.`, `מערב מוביל את ה-${s('♥K')}, וה-${s('♥A')} של הדומם זוכה.`),
+        T(['NH2', 'EH7', 'SS8', 'WHT'], `<strong>Ruff a heart in your hand.</strong>`, `<strong>חתכו הארט ביד שלכם.</strong>`),
+        T(['SS5', 'WS9', 'NSK', 'ES2'], `Lead a trump to dummy's ${s('♠K')}. Dummy's trumps are your entries.`, `הובילו שליט ל-${s('♠K')} של הדומם. השליטים של הדומם הם הכניסות שלכם.`),
+        T(['NH3', 'EH8', 'SS7', 'WHJ'], `Ruff another heart.`, `חתכו עוד הארט.`),
+        T(['SS6', 'WST', 'NSQ', 'ES3'], `A trump to the ${s('♠Q')}. West has no trumps left, and East has one.`, `שליט ל-${s('♠Q')}. למערב לא נשארו שליטים, ולמזרח נשאר אחד.`),
+        T(['NH4', 'EH9', 'SSA', 'WHQ'], `Ruff dummy's last heart with the ${s('♠A')}. That's three ruffs in your hand, and you have no trumps left.`, `חתכו את ההארט האחרון של הדומם עם ה-${s('♠A')}. אלה שלושה חיתוכים ביד שלכם, ולא נשארו לכם שליטים.`),
+        T(['SC2', 'WC8', 'NCK', 'EC6'], `A club to dummy's ${s('♣K')}...`, `קלאב ל-${s('♣K')} של הדומם...`),
+        T(['NSJ', 'ES4', 'SC4', 'WC9'], `...and dummy's ${s('♠J')} draws East's last trump. You throw your fourth club on it.`, `...וה-${s('♠J')} של הדומם מוציא את השליט האחרון של מזרח. אתם משליכים עליו את הקלאב הרביעי שלכם.`),
+        T(['NC3', 'EC7', 'SCA', 'WCT'], `Now cash the clubs: the ${s('♣A')}...`, `עכשיו ממשו את הקלאבים: ה-${s('♣A')}...`),
+        T(['SC5', 'WCJ', 'NCQ', 'ED6'], `...and the ${s('♣Q')}...`, `...וה-${s('♣Q')}...`),
+        T(['ND2', 'ED7', 'SDK', 'WDT'], `...then the diamonds: the ${s('♦K')}...`, `...ואחר כך הדיאמונד: ה-${s('♦K')}...`),
+        T(['SDA', 'WDJ', 'ND3', 'ED8'], `...and the ${s('♦A')}.`, `...וה-${s('♦A')}.`),
+        T(['SD5', 'WDQ', 'ND4', 'ED9'], `Only the last diamond is lost: <strong>12 tricks</strong>, ${bidHtml('6S')} made. Your hand ruffed three hearts, and dummy's three trumps drew the defenders' trumps: six trump tricks.`,
+          `רק הדיאמונד האחרון הולך: <strong>12 לקיחות</strong>, ${bidHtml('6S')} בוצע. היד שלכם חתכה שלושה הארט, ושלושת השליטים של הדומם הוציאו את השליטים של המגינים: שש לקיחות בשליט.`),
+      ],
+      alt: {
+        button: L('What if you draw trumps first?', 'ומה אם מוציאים שליטים קודם?'),
+        startNote: L(`This time you draw trumps first. Press <strong>Next card</strong>.`, `הפעם אתם מוציאים שליטים קודם. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WHK', 'NHA', 'EH5', 'SH6'], `Dummy's ${s('♥A')} wins.`, `ה-${s('♥A')} של הדומם זוכה.`),
+          T(['NSK', 'ES2', 'SS5', 'WS9'], `You draw trumps: the ${s('♠K')}...`, `אתם מוציאים שליטים: ה-${s('♠K')}...`),
+          T(['NSQ', 'ES3', 'SS6', 'WST'], `...the ${s('♠Q')}...`, `...ה-${s('♠Q')}...`),
+          T(['NSJ', 'ES4', 'SS7', 'WDT'], `...and the ${s('♠J')}. Trumps are drawn, but dummy's trumps are gone, and so are your entries to dummy. Now you can take only five trump tricks (these three and your ${s('♠A-8')}), the ${s('♥A')}, ${s('♦A-K')} and ${s('♣A-K-Q')}: <strong>11 tricks, down one</strong>. You lose a diamond and a club.`,
+            `...וה-${s('♠J')}. השליטים יצאו, אבל השליטים של הדומם נגמרו, ואיתם הכניסות שלכם לדומם. עכשיו אתם יכולים לקחת רק חמש לקיחות בשליט (שלוש אלה וה-${s('♠A-8')} שלכם), ה-${s('♥A')}, ${s('♦A-K')} ו-${s('♣A-K-Q')}: <strong>11 לקיחות, נפילה של לקיחה אחת</strong>. אתם מפסידים דיאמונד וקלאב.`),
+        ],
+      },
+    };
+  },
+  'danger': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '94', H: 'A432', D: 'AKT95', C: '32' },
+        W: { S: 'KQJT8', H: '98', D: 'Q87', C: '976' },
+        E: { S: '652', H: 'QJT7', D: 'J2', C: 'QJT8' },
+        S: { S: 'A73', H: 'K65', D: '643', C: 'AK54' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1C', 'P', '1D', 'P', '1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
+      count: { seats: ['E'], suit: 'S', label: L("East's spades left", 'ספיידים שנשארו למזרח') },
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. You have the ${s('♠A')}, ${s('♥A-K')} and ${s('♣A-K')}: <strong>5</strong>. The diamonds can give four more, but you will probably lose one diamond trick on the way. West leads the ${s('♠K')} from a long suit. Hold up the ${s('♠A')} until the third round, and then East has no spades left. Now West is the <strong>danger hand</strong>: if West gets in, the spades beat you. East is the <strong>safe hand</strong>. So play the diamonds so that, if you lose a trick, you lose it to <strong>East</strong>.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. יש לכם את ה-${s('♠A')}, ${s('♥A-K')} ו-${s('♣A-K')}: <strong>5</strong>. הדיאמונד יכולים לתת עוד ארבע, אבל כנראה תפסידו בדרך לקיחה אחת בדיאמונד. מערב מוביל את ה-${s('♠K')} מסדרה ארוכה. השהו את ה-${s('♠A')} עד הסיבוב השלישי, ואז למזרח לא נשארים ספיידים. עכשיו מערב הוא <strong>היד המסוכנת</strong>: אם מערב יקבל את ההובלה, הספיידים יפילו אתכם. מזרח הוא <strong>היד הבטוחה</strong>. לכן שחקו את הדיאמונד כך שאם תפסידו לקיחה, תפסידו אותה ל<strong>מזרח</strong>.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'K', L('diamond tricks', 'לקיחות בדיאמונד')], ['danger', 'Q', L("West's long spades", 'הספיידים הארוכים של מערב')]],
+      mark: (seat, suit, r) => {
+        if ((seat === 'S' && ((suit === 'S' && r === 'A') || (suit === 'H' && r === 'K') || (suit === 'C' && 'AK'.includes(r))))
+          || (seat === 'N' && suit === 'H' && r === 'A')) return 'sure';
+        if (seat === 'N' && suit === 'D') return 'potential';
+        if (seat === 'W' && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you cash the ${s('♦A-K')} first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מממשים קודם את ה-${s('♦A-K')}.`),
+      tricks: [
+        T(['WSK', 'NS4', 'ES2', 'SS3'], `West leads the ${s('♠K')}. <strong>Hold up</strong>: play low.`, `מערב מוביל את ה-${s('♠K')}. <strong>השהו</strong>: שחקו נמוך.`),
+        T(['WSQ', 'NS9', 'ES5', 'SS7'], `Hold up again.`, `השהו שוב.`),
+        T(['WSJ', 'NC2', 'ES6', 'SSA'], `Win the third spade. East has no spades left.`, `זכו בספייד השלישי. למזרח לא נשארו ספיידים.`),
+        T(['SD3', 'WD7', 'NDT', 'EDJ'], `Lead a diamond toward dummy and, when West plays low, <strong>finesse the ${s('♦10')}</strong>. East wins the ${s('♦J')}, but East is the safe hand: no spade to lead.`,
+          `הובילו דיאמונד לעבר הדומם, וכשמערב משחק נמוך, <strong>עקפו עם ה-${s('♦10')}</strong>. מזרח זוכה ב-${s('♦J')}, אבל מזרח הוא היד הבטוחה: אין לו ספייד להוביל.`),
+        T(['EHQ', 'SHK', 'WH8', 'NH2'], `East switches to a heart, and you win the ${s('♥K')}.`, `מזרח עובר להארט, ואתם זוכים ב-${s('♥K')}.`),
+        T(['SD4', 'WD8', 'NDA', 'ED2'], `Now the diamonds: the ${s('♦A')}...`, `עכשיו הדיאמונד: ה-${s('♦A')}...`),
+        T(['NDK', 'EC8', 'SD6', 'WDQ'], `...the ${s('♦K')}, and West's ${s('♦Q')} falls...`, `...ה-${s('♦K')}, וה-${s('♦Q')} של מערב נופלת...`),
+        T(['ND9', 'EH7', 'SH5', 'WH9'], `...so dummy's last two diamonds are winners.`, `...ולכן שני הדיאמונד האחרונים של הדומם זוכים.`),
+        T(['ND5', 'ECT', 'SH6', 'WS8'], `The ${s('♦5')}.`, `ה-${s('♦5')}.`),
+        T(['NHA', 'EHT', 'SC4', 'WST'], `The ${s('♥A')}...`, `ה-${s('♥A')}...`),
+        T(['NC3', 'ECJ', 'SCK', 'WC6'], `...your ${s('♣K')}...`, `...ה-${s('♣K')} שלכם...`),
+        T(['SCA', 'WC7', 'NH3', 'ECQ'], `...and the ${s('♣A')}.`, `...וה-${s('♣A')}.`),
+        T(['SC5', 'WC9', 'NH4', 'EHJ'], `The last trick goes to the defenders. <strong>9 tricks</strong>: ${bidHtml('3N')} made. You lost a diamond trick, but to the safe hand.`,
+          `הלקיחה האחרונה הולכת למגינים. <strong>9 לקיחות</strong>: ${bidHtml('3N')} בוצע. הפסדתם לקיחה בדיאמונד, אבל ליד הבטוחה.`),
+      ],
+      alt: {
+        button: L(`What if you cash the ♦A-K first?`, `ומה אם מממשים קודם את ה-♦A-K?`),
+        startNote: L(`This time you cash the ${s('♦A-K')} and then give up a diamond. Press <strong>Next card</strong>.`, `הפעם אתם מממשים את ה-${s('♦A-K')} ואז מוסרים דיאמונד. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WSK', 'NS4', 'ES2', 'SS3'], `You hold up...`, `אתם משהים...`),
+          T(['WSQ', 'NS9', 'ES5', 'SS7'], `...twice...`, `...פעמיים...`),
+          T(['WSJ', 'NC2', 'ES6', 'SSA'], `...and win the third spade.`, `...וזוכים בספייד השלישי.`),
+          T(['SD3', 'WD7', 'NDA', 'ED2'], `The ${s('♦A')}...`, `ה-${s('♦A')}...`),
+          T(['NDK', 'EDJ', 'SD4', 'WD8'], `...and the ${s('♦K')}. East's ${s('♦J')} falls, but West still has the ${s('♦Q')}.`, `...וה-${s('♦K')}. ה-${s('♦J')} של מזרח נופל, אבל למערב עוד יש את ה-${s('♦Q')}.`),
+          T(['ND5', 'EH7', 'SD6', 'WDQ'], `Another diamond, and West wins the ${s('♦Q')}: the danger hand is on lead.`, `עוד דיאמונד, ומערב זוכה ב-${s('♦Q')}: היד המסוכנת בהובלה.`),
+          T(['WST', 'NC3', 'EC8', 'SC4'], `West cashes the ${s('♠10')}...`, `מערב מממש את ה-${s('♠10')}...`),
+          T(['WS8', 'NH2', 'ECT', 'SH5'], `...and the ${s('♠8')}. Four spades and a diamond: <strong>down one</strong>. Losing the diamond to East was safe; losing it to West is not.`,
+            `...ואת ה-${s('♠8')}. ארבעה ספיידים ודיאמונד: <strong>נפילה של לקיחה אחת</strong>. להפסיד את הדיאמונד למזרח היה בטוח; להפסיד אותו למערב לא.`),
+        ],
+      },
+    };
+  },
+  'trumps': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '432', H: 'A765', D: '543', C: 'K54' },
+        W: { S: 'JT98', H: 'KQJT9', D: 'A9', C: 'QJ' },
+        E: { S: '7', H: '843', D: '8762', C: 'T9876' },
+        S: { S: 'AKQ65', H: '2', D: 'KQJT', C: 'A32' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', 'P', '2S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      count: { suit: 'S', label: L("Defenders' trumps left", 'שליטים שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You must lose the ${s('♦A')}. The plan is to draw trumps and knock out the ${s('♦A')}. But here West has four trumps and a long heart suit, and you have a singleton heart. If you use all your trumps to draw West's, West wins the ${s('♦A')} and cashes hearts, and you have no trump left to stop them. Keep <strong>trump control</strong>: when only West's master trump is left, <strong>stop drawing trumps</strong> and play diamonds. West can take the master trump whenever they like, but you keep a trump to ruff the hearts.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. אתם חייבים להפסיד את ה-${s('♦A')}. התוכנית היא להוציא שליטים ולהוציא את ה-${s('♦A')}. אבל כאן למערב יש ארבעה שליטים וסדרת הארט ארוכה, ולכם יש הארט בודד. אם תשתמשו בכל השליטים שלכם כדי להוציא את השליטים של מערב, מערב יזכה ב-${s('♦A')} ויממש הארט, ולא יישאר לכם שליט לעצור אותו. שמרו על <strong>שליטה בשליטים</strong>: כשלמערב נשאר רק השליט הגבוה, <strong>הפסיקו להוציא שליטים</strong> ושחקו דיאמונד. מערב יכול לקחת את השליט הגבוה מתי שירצה, אבל לכם נשאר שליט לחתוך את ההארט.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'K', L('a winner once the ♦A is gone', 'זוכה אחרי שה-♦A יוצא')], ['danger', 'J', L("West's trumps", 'השליטים של מערב')]],
+      mark: (seat, suit, r) => {
+        if ((seat === 'S' && ((suit === 'S' && 'AKQ'.includes(r)) || (suit === 'C' && r === 'A')))
+          || (seat === 'N' && ((suit === 'H' && r === 'A') || (suit === 'C' && r === 'K')))) return 'sure';
+        if (seat === 'S' && suit === 'D') return 'potential';
+        if (seat === 'W' && suit === 'S') return 'danger';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you draw all the trumps.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מוציאים את כל השליטים.`),
+      tricks: [
+        T(['WHK', 'NHA', 'EH3', 'SH2'], `West leads the ${s('♥K')}, and dummy's ${s('♥A')} wins.`, `מערב מוביל את ה-${s('♥K')}, וה-${s('♥A')} של הדומם זוכה.`),
+        T(['NS2', 'ES7', 'SSA', 'WS8'], `Draw trumps: the ${s('♠A')}...`, `הוציאו שליטים: ה-${s('♠A')}...`),
+        T(['SSK', 'WS9', 'NS3', 'ED2'], `...the ${s('♠K')}, and East shows out: West started with four trumps.`, `...ה-${s('♠K')}, ולמזרח אין שליט: למערב היו ארבעה שליטים.`),
+        T(['SSQ', 'WST', 'NS4', 'EC6'], `...and the ${s('♠Q')}. Now only West's ${s('♠J')} is left, and it is the master trump. <strong>Stop here.</strong>`, `...וה-${s('♠Q')}. עכשיו נשאר רק ה-${s('♠J')} של מערב, והוא השליט הגבוה. <strong>עצרו כאן.</strong>`),
+        T(['SDT', 'WDA', 'ND3', 'ED6'], `Knock out the ${s('♦A')}.`, `הוציאו את ה-${s('♦A')}.`),
+        T(['WHQ', 'NH5', 'EH4', 'SS5'], `West leads a heart to make you ruff. You ruff, and you still have a trump.`, `מערב מוביל הארט כדי לאלץ אתכם לחתוך. אתם חותכים, ועוד נשאר לכם שליט.`),
+        T(['SDK', 'WD9', 'ND4', 'ED7'], `Your diamonds are winners now: the ${s('♦K')}...`, `עכשיו הדיאמונד שלכם זוכים: ה-${s('♦K')}...`),
+        T(['SDQ', 'WSJ', 'ND5', 'ED8'], `...and West ruffs the ${s('♦Q')} with the master trump. That's the defenders' second trick.`, `...ומערב חותך את ה-${s('♦Q')} עם השליט הגבוה. זו הלקיחה השנייה של המגינים.`),
+        T(['WHJ', 'NH6', 'EH8', 'SS6'], `Another heart: you ruff with your last trump.`, `עוד הארט: אתם חותכים עם השליט האחרון שלכם.`),
+        T(['SDJ', 'WHT', 'NC5', 'EC7'], `The ${s('♦J')}...`, `ה-${s('♦J')}...`),
+        T(['SCA', 'WCJ', 'NC4', 'EC8'], `...the ${s('♣A')}...`, `...ה-${s('♣A')}...`),
+        T(['SC2', 'WCQ', 'NCK', 'EC9'], `...and dummy's ${s('♣K')}.`, `...וה-${s('♣K')} של הדומם.`),
+        T(['NH7', 'ECT', 'SC3', 'WH9'], `West takes the last trick with a heart. <strong>10 tricks</strong>: ${bidHtml('4S')} made. You lost the ${s('♦A')}, the ${s('♠J')} and one heart.`,
+          `מערב לוקח את הלקיחה האחרונה בהארט. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע. הפסדתם את ה-${s('♦A')}, את ה-${s('♠J')} והארט אחד.`),
+      ],
+      alt: {
+        button: L('What if you draw all the trumps?', 'ומה אם מוציאים את כל השליטים?'),
+        startNote: L(`This time you draw West's last trump too. Press <strong>Next card</strong>.`, `הפעם אתם מוציאים גם את השליט האחרון של מערב. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WHK', 'NHA', 'EH3', 'SH2'], `Dummy's ${s('♥A')} wins.`, `ה-${s('♥A')} של הדומם זוכה.`),
+          T(['NS2', 'ES7', 'SSA', 'WS8'], `The ${s('♠A')}...`, `ה-${s('♠A')}...`),
+          T(['SSK', 'WS9', 'NS3', 'ED2'], `...the ${s('♠K')}...`, `...ה-${s('♠K')}...`),
+          T(['SSQ', 'WST', 'NS4', 'EC6'], `...the ${s('♠Q')}...`, `...ה-${s('♠Q')}...`),
+          T(['SS6', 'WSJ', 'ND3', 'EH4'], `...and you lead the ${s('♠6')} to draw West's last trump. West wins the ${s('♠J')}...`, `...ואתם מובילים את ה-${s('♠6')} כדי להוציא את השליט האחרון של מערב. מערב זוכה ב-${s('♠J')}...`),
+          T(['WHQ', 'NH5', 'EH8', 'SS5'], `...and leads a heart. You ruff with your last trump.`, `...ומוביל הארט. אתם חותכים עם השליט האחרון שלכם.`),
+          T(['SDT', 'WDA', 'ND4', 'ED6'], `Now you knock out the ${s('♦A')}...`, `עכשיו אתם מוציאים את ה-${s('♦A')}...`),
+          T(['WHJ', 'NH6', 'ED7', 'SC2'], `...but West cashes the hearts, and you have no trump left.`, `...אבל מערב מממש את ההארט, ולא נשאר לכם שליט.`),
+          T(['WHT', 'NH7', 'ED8', 'SC3'], `Another heart...`, `עוד הארט...`),
+          T(['WH9', 'NC4', 'EC7', 'SDJ'], `...and another. <strong>Down two</strong>: you lost the ${s('♠J')}, the ${s('♦A')} and three hearts. Stop drawing trumps when only the master trump is left.`,
+            `...ועוד אחד. <strong>נפילה של שתי לקיחות</strong>: הפסדתם את ה-${s('♠J')}, את ה-${s('♦A')} ושלושה הארט. הפסיקו להוציא שליטים כשנשאר רק השליט הגבוה.`),
+        ],
+      },
+    };
+  },
   'endplay': () => {
     const s = colorSuits;
     const T = (cards, en, he) => ({ cards, note: L(en, he) });

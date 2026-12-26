@@ -1,11 +1,11 @@
-// Declarer play: eleven techniques in four groups, each with a short reminder and practice hands.
+// Declarer play: fourteen techniques in four groups, each with a short reminder and practice hands.
 // The hands come from practice/declarer-play.txt (via js/practice-data.js); the puzzle player and
 // the perfect-defense solver are in js/advanced.js.
 
 const DECLARER_GROUPS = [
   { label: L('Basic suit play', 'משחק בסדרה'), topics: ['develop', 'finesse', 'holdup', 'duck'] },
   { label: L('Trump contracts', 'חוזים בשליט'), topics: ['draw', 'ruff', 'discard', 'crossruff'] },
-  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety'] },
+  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety', 'reversal', 'danger', 'trumps'] },
   { label: L('Expert play', 'משחק מומחים'), topics: ['squeeze', 'endplay'] },
 ];
 
@@ -56,6 +56,21 @@ const DECLARER_SECTIONS = {
     label: L('Safety plays', 'משחקי ביטחון'),
     summary: L(`<p>A <strong>safety play</strong> gives up the chance of an extra trick to make sure of the tricks you <strong>need</strong>, even against a bad split.</p>`,
       `<p><strong>משחק ביטחון</strong> מוותר על סיכוי ללקיחה נוספת כדי להבטיח את הלקיחות שאתם <strong>צריכים</strong>, גם מול חלוקה רעה.</p>`),
+  },
+  reversal: {
+    label: L('Dummy reversal', 'היפוך דומם'),
+    summary: L(`<p>In a <strong>dummy reversal</strong> you ruff several times in your own hand, the long trump hand, and then draw trumps with dummy's. Look for it when you are short in a suit where dummy is long, and dummy's trumps are strong enough to draw the defenders'.</p>`,
+      `<p>ב<strong>היפוך דומם</strong> חותכים כמה פעמים ביד שלכם, היד הארוכה בשליט, ואז מוציאים שליטים עם השליטים של הדומם. חפשו את זה כשאתם קצרים בסדרה שבה הדומם ארוך, והשליטים של הדומם חזקים מספיק כדי להוציא את השליטים של המגינים.</p>`),
+  },
+  danger: {
+    label: L('The danger hand', 'היד המסוכנת'),
+    summary: L(`<p>When only one defender can hurt you, that defender is the <strong>danger hand</strong>. If you must lose a trick, lose it to the other defender, the <strong>safe hand</strong>: choose which way to finesse, or which defender to give the trick to.</p>`,
+      `<p>כשרק מגן אחד יכול להזיק לכם, המגן הזה הוא <strong>היד המסוכנת</strong>. אם אתם חייבים להפסיד לקיחה, הפסידו אותה למגן השני, <strong>היד הבטוחה</strong>: בחרו לאיזה כיוון לעקוף, או לאיזה מגן למסור את הלקיחה.</p>`),
+  },
+  trumps: {
+    label: L('Trump control', 'שליטה בשליטים'),
+    summary: L(`<p>Keep a trump to stop the defenders' long suit. When trumps split badly, <strong>stop drawing trumps</strong> once only the master trump is left, and knock out the defenders' side ace while you can still ruff.</p>`,
+      `<p>שמרו שליט כדי לעצור את הסדרה הארוכה של המגינים. כשהשליטים מתחלקים רע, <strong>הפסיקו להוציא שליטים</strong> כשנשאר רק השליט הגבוה, והוציאו את האס הצדדי של המגינים כל עוד אתם יכולים לחתוך.</p>`),
   },
   squeeze: {
     label: L('Squeeze', 'לחץ'),

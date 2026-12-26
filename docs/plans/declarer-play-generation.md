@@ -2,7 +2,10 @@
 
 Status: **plan, mostly not started** (written 2026-12-20; updated 2026-12-25). Done so far: the
 `discard` section (lesson part, a 13-card example deal, one practice hand) and full 13-card double and
-triple squeeze hands. Section 8 checks the plan against a second outline of declarer play subjects.
+triple squeeze hands. Since 2026-12-26 also the `reversal`, `danger` and `trumps` sections (lesson parts
+in Advanced techniques, each with a 13-card example deal, and seven practice hands: three short
+endings and four full deals). Section 8 checks the plan against a second outline of declarer play
+subjects.
 
 Goal: cover every declarer play technique in the list below (taken from a Hebrew course outline),
 give every practice hand a level, and produce new hands in the format of
@@ -179,7 +182,8 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Loser on loser: discard a loser instead of ruffing, to keep the danger hand off lead: **tournament**
 
 ### The danger hand (`danger`)
-- 3NT: take the finesse so that, if it loses, it loses to the hand with no long suit to cash: **advanced**
+- 3NT: take the finesse so that, if it loses, it loses to the hand with no long suit to cash: **advanced**.
+  Done: the lesson example, two endings and a full deal (one of them a two-way finesse)
 - Lead toward K-x so the danger hand can't lead through it: **tournament**
 - Avoidance: duck a trick into the safe hand while the danger hand has the long suit: **tournament**
 
@@ -196,7 +200,8 @@ Each line is one hand to generate. Existing hands are not repeated.
 
 ### Handling the trump suit (`trumps`)
 - Play the high honor from the short side first, to pick up a 4-0 split: **advanced**
-- Leave the top trump out and get on with the side suit: **advanced**
+- Leave the top trump out and get on with the side suit: **advanced**. Done: the lesson example (4-1
+  split), an ending and a full deal
 - Keep trump control: don't let the defenders force you to ruff in the long hand: **tournament**
 - Trumps split 4-1: stop drawing trumps, leave the defender's master trump out and play the side
   suits; or refuse to ruff (discard a loser instead) so the long-trump defender can't shorten you
@@ -208,8 +213,9 @@ Each line is one hand to generate. Existing hands are not repeated.
   section 8): **expert**
 
 ### Dummy reversal (`reversal`)
-- Ruff three times in the long hand and draw trumps with dummy's: **tournament**
-- A simple dummy reversal with obvious entries: **advanced**
+- Ruff three times in the long hand and draw trumps with dummy's: **tournament**. Done: the lesson
+  example (6♠), and a full deal (4♥)
+- A simple dummy reversal with obvious entries: **advanced**. Done: an ending
 
 ### When to draw trumps (`draw`)
 - Stop drawing trumps once only the master trump is out: **advanced**
