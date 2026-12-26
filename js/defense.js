@@ -213,8 +213,12 @@ const LeadTrainer = (() => {
   const needed = () => 6 + Number(item.contract[0]);
   const same = (a, b) => a.suit === b.suit && a.rank === b.rank;
 
+  // The trick that defeats the contract: the defenders' (14 - needed)th.
+  const settingTrick = () => 14 - needed();
+
   function play(seat, card) {
     Sound.cardPlayed();
+    po.setNow = false;
     po.hands[seat] = po.hands[seat].filter(c => !same(c, card));
     po.trick.push({ seat, card });
     po.turn = (seat + 1) % 4;
@@ -222,11 +226,15 @@ const LeadTrainer = (() => {
       const w = trickWinnerOf(po.trick, trumpOf());
       po.tricks[w % 2 === declarerSide() ? 1 : 0]++;
       po.turn = w;
+      if (!po.set && po.tricks[0] === settingTrick()) {
+        po.set = po.setNow = true;
+        setTimeout(() => Sound.correct(), 150); // after the card's own sound
+      }
     }
   }
 
   function startPlay(first) {
-    po = { hands: item.hands.map(parseHand), trick: [], turn: item.leader, tricks: [0, 0], first, busy: false, error: null };
+    po = { hands: item.hands.map(parseHand), trick: [], turn: item.leader, tricks: [0, 0], first, busy: false, error: null, set: false, setNow: false, setShown: false };
     play(item.leader, first);
     renderDeal();
   }
@@ -255,7 +263,8 @@ const LeadTrainer = (() => {
       do {
         await playCard();
         if (po !== me) return;
-        if (all && po.hands.some(h => h.length)) await wait(po.trick.length === 4 ? PAUSE * 2 : PAUSE);
+        if (po.setNow) await wait(all ? PAUSE * 4 : 700); // a moment on the card that defeats the contract
+        else if (all && po.hands.some(h => h.length)) await wait(po.trick.length === 4 ? PAUSE * 2 : PAUSE);
       } while (all && po.hands.some(h => h.length) && po === me);
     } catch (e) {
       me.error = e.code === 'isolation'
@@ -267,11 +276,17 @@ const LeadTrainer = (() => {
   }
 
   // The current trick in the middle of the table, each card on its player's side, as in the lessons' examples.
+  // The card that defeats the contract glows, with a note beside it; the burst plays only once.
   function trickHtml() {
     const win = po.trick.length === 4 ? trickWinnerOf(po.trick, trumpOf()) : -1;
+    const burst = po.setNow && !po.setShown;
+    if (burst) po.setShown = true;
     const slot = s => {
       const t = po.trick.find(x => x.seat === s);
-      return `<span class="tr-slot tr-${'NESW'[s]}${s === win ? ' win' : ''}">${t ? cardHtml(t.card) : ''}</span>`;
+      const setting = s === win && po.setNow;
+      const cls = (s === win ? ' win' : '') + (setting ? ' setting' + (burst ? ' burst' : '') : '');
+      const note = setting ? `<span class="set-callout">✨ ${L('Setting trick!', 'לקיחת ההפלה!')}</span>` : '';
+      return `<span class="tr-slot tr-${'NESW'[s]}${cls}">${t ? cardHtml(t.card) : ''}${note}</span>`;
     };
     return `<div class="tr-trick lead-trick">${[0, 3, 1, 2].map(slot).join('')}</div>`;
   }
@@ -286,6 +301,9 @@ const LeadTrainer = (() => {
         ? L(`Declarer takes ${decl} tricks: <strong>${bidHtml(item.contract)} made</strong>.`, `הכרוז לוקח ${decl} לקיחות: <strong>${bidHtml(item.contract)} בוצע</strong>.`)
         : L(`Declarer takes ${decl} tricks: <strong>down ${-over}</strong>.`, `הכרוז לוקח ${decl} לקיחות: <strong>נפילה של ${-over}</strong>.`);
     }
+    if (po.set && !done) {
+      text = `<span class="set-pill">✓ ${L(`Tricks: defenders ${def}, declarer ${decl}`, `לקיחות: המגינים ${def}, הכרוז ${decl}`)} · <strong>${L('Contract defeated', 'החוזה נפל')}</strong></span>`;
+    } else if (po.set) text = `<span class="set-pill">✓ ${text}</span>`;
     return `<div class="lead-score">${text}</div>`;
   }
 
@@ -314,7 +332,10 @@ const LeadTrainer = (() => {
       el.innerHTML = `<div class="seat-label"><strong>${SEAT_NAMES[s]}</strong>${role}</div>`;
       renderSuitRows(el, cards, (c, card) => {
         if (played(s, card)) c.classList.add('played-card');
-        else if (isKey(s, card)) c.classList.add('key-card');
+        else {
+          if (isKey(s, card)) c.classList.add('key-card');
+          if (po && po.set) c.classList.add('after-set'); // the contract is already down: the rest is dimmed
+        }
       });
     });
     const bar = box.querySelector('.lead-play');
