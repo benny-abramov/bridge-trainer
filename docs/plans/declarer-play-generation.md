@@ -2,9 +2,9 @@
 
 Status: **plan, mostly not started** (written 2026-12-20; updated 2026-12-25). Done so far: the
 `discard` section (lesson part, a 13-card example deal, one practice hand) and full 13-card double and
-triple squeeze hands. Since 2026-12-26 also the `reversal`, `danger` and `trumps` sections (lesson parts
-in Advanced techniques, each with a 13-card example deal, and seven practice hands: three short
-endings and four full deals). Section 8 checks the plan against a second outline of declarer play
+triple squeeze hands. Since 2026-12-26 also the `reversal`, `danger`, `trumps`, `timing` and `entryplays`
+(creating entries) sections: lesson parts in Advanced techniques, each with a 13-card example
+deal, and eleven practice hands (five short endings and six full deals). Section 8 checks the plan against a second outline of declarer play
 subjects.
 
 Goal: cover every declarer play technique in the list below (taken from a Hebrew course outline),
@@ -243,16 +243,18 @@ Each line is one hand to generate. Existing hands are not repeated.
 - Restricted choice: after an honor falls, finesse on the second round: **expert**
 
 ### Timing (`timing`)
-- Knock out the entry to the opponents' long suit before developing your own: **advanced**
+- Knock out the entry to the opponents' long suit before developing your own: **advanced**. Done:
+  the lesson example, an ending and a full deal
 - Count your tricks and theirs: which suit to set up first in a race: **tournament**
 
 ### Entries (`entries`)
 - Unblock: play the high card from the short hand first: **beginner**
-- Overtake an honor to get to dummy's long suit: **tournament**
+- Overtake an honor to get to dummy's long suit: **tournament**. Done: the lesson example, in the
+  `entryplays` section (the basic lesson part already uses the key `entries`)
 - Take a finesse for an entry rather than for a trick: **tournament**
-- Win the opening lead in the right hand: choose which card wins trick one so you keep the entry
+- Done as a full practice deal: win the opening lead in the right hand: choose which card wins trick one so you keep the entry
   you need later (added): **beginner** (an obvious version) and **advanced**
-- Jettison: discard (or play) a high card from the short hand on a winner, so it no longer blocks
+- Done as an ending: jettison: discard (or play) a high card from the short hand on a winner, so it no longer blocks
   the long suit (added from the fifth source, section 8): **advanced**
 - Keep a low trump in dummy as an entry: draw trumps with the high ones so the last trump can be
   overtaken or ruffed to reach dummy (added from the fifth source, section 8): **advanced**

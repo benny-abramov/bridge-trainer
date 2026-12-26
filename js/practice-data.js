@@ -1888,6 +1888,102 @@ const PRACTICE = {
    }
   },
   {
+   "section": "timing",
+   "contract": "3N",
+   "leader": 2,
+   "hands": [
+    "H:AKQ D:32 C:2",
+    "S:7 H:JT C:AJT",
+    "S:A H:2 D:KQ C:KQ",
+    "S:KQ H:98 D:A4"
+   ],
+   "need": 5,
+   "why": {
+    "en": "<p>Knock out the ♦A <strong>now</strong>, while your ♠A still stops West's spades. If West wins and leads a spade, your ♠A wins, and West has no way back to cash the ♠K. Then the ♥A-K-Q and the ♦Q give you five tricks.</p> <p>If you play clubs first, East wins the ♣A and leads a spade. Your ♠A is gone, and when you knock out the ♦A, West cashes the ♠K-Q.</p>",
+    "he": "<p>הוציאו את ה-♦A <strong>עכשיו</strong>, כל עוד ה-♠A שלכם עוד עוצר את הספיידים של מערב. אם מערב זוכה ומוביל ספייד, ה-♠A שלכם זוכה, ולמערב אין דרך לחזור ולממש את ה-♠K. אחר כך ה-♥A-K-Q וה-♦Q נותנים לכם חמש לקיחות.</p> <p>אם תשחקו קלאב קודם, מזרח יזכה ב-♣A ויוביל ספייד. ה-♠A שלכם ילך, וכשתוציאו את ה-♦A, מערב יממש את ה-♠K-Q.</p>"
+   },
+   "note": {
+    "en": "No-trump, and you need five of the last six tricks. West has the ♠K-Q and the ♦A; East has the ♣A. You need a diamond trick. What do you play first?",
+    "he": "ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש את ה-♠K-Q ואת ה-♦A; למזרח יש את ה-♣A. אתם צריכים לקיחה בדיאמונד. מה תשחקו קודם?"
+   },
+   "title": {
+    "en": "Which ace first?",
+    "he": "איזה אס קודם?"
+   }
+  },
+  {
+   "section": "timing",
+   "contract": "3N",
+   "leader": 3,
+   "hands": [
+    "S:K65 H:764 D:432 C:KQJT",
+    "S:87 H:QJT985 D:65 C:A65",
+    "S:A432 H:AK D:KQJT C:432",
+    "S:QJT9 H:32 D:A987 C:987"
+   ],
+   "need": 9,
+   "why": {
+    "en": "<p>Knock out the entry of the defender with the long suit: <strong>East's ♣A</strong>. If West leads a heart, win it and play clubs. East wins and leads another heart, which takes your second stopper, and West plays the last heart. East's hearts are set up now, but East has no entry. West wins the ♦A later, but has no heart to lead.</p> <p>If you play diamonds first, West wins the ♦A and leads a heart, and when East wins the ♣A, the hearts run.</p>",
+    "he": "<p>הוציאו את הכניסה של המגן עם הסדרה הארוכה: <strong>ה-♣A של מזרח</strong>. אם מערב מוביל הארט, זכו ושחקו קלאב. מזרח זוכה ומוביל עוד הארט, שלוקח את העוצר השני שלכם, ומערב משחק את ההארט האחרון שלו. עכשיו ההארט של מזרח פתוחים, אבל למזרח אין כניסה. מערב זוכה ב-♦A מאוחר יותר, אבל אין לו הארט להוביל.</p> <p>אם תשחקו דיאמונד קודם, מערב יזכה ב-♦A ויוביל הארט, וכשמזרח יזכה ב-♣A, ההארט ירוצו.</p>"
+   },
+   "note": {
+    "en": "East has six hearts and the ♣A; West has the ♦A. You have two heart stoppers, and you must give up the lead to both aces. Which ace do you knock out first?",
+    "he": "למזרח יש שישה הארט ואת ה-♣A; למערב יש את ה-♦A. יש לכם שני עוצרים בהארט, ואתם חייבים למסור את ההובלה לשני האסים. איזה אס תוציאו קודם?"
+   },
+   "title": {
+    "en": "Knock out East's entry first",
+    "he": "הוציאו קודם את הכניסה של מזרח"
+   }
+  },
+  {
+   "section": "entryplays",
+   "contract": "3N",
+   "leader": 0,
+   "hands": [
+    "S:A H:3 D:KQJT",
+    "S:T9 H:QJ C:AK",
+    "H:2 D:A C:5432",
+    "S:KQJ H:AK D:9"
+   ],
+   "need": 5,
+   "why": {
+    "en": "<p>Lead dummy's ♠A, and <strong>throw your ♦A on it</strong>. This is a <em>jettison</em>. Now dummy's ♦K-Q-J-10 are all winners, and dummy is still on lead to cash them.</p> <p>If you lead a diamond, you have to win it with your ♦A, and you can't get back to dummy: dummy's diamonds are stranded.</p>",
+    "he": "<p>הובילו את ה-♠A של הדומם, ו<strong>השליכו עליו את ה-♦A שלכם</strong>. זו <em>השלכת קלף חוסם</em>. עכשיו ה-♦K-Q-J-10 של הדומם כולם זוכים, והדומם עדיין בהובלה כדי לממש אותם.</p> <p>אם תובילו דיאמונד, תצטרכו לזכות בו עם ה-♦A שלכם, ולא תוכלו לחזור לדומם: הדיאמונד של הדומם נתקעים.</p>"
+   },
+   "note": {
+    "en": "No-trump, and dummy is on lead: you need five of the last six tricks. Your ♦A blocks dummy's diamonds. How do you get it out of the way?",
+    "he": "ללא שליט, והדומם בהובלה: אתם צריכים חמש מתוך שש הלקיחות האחרונות. ה-♦A שלכם חוסם את הדיאמונד של הדומם. איך תפנו אותו מהדרך?"
+   },
+   "title": {
+    "en": "Throw away the blocking ace",
+    "he": "השליכו את האס החוסם"
+   }
+  },
+  {
+   "section": "entryplays",
+   "contract": "3N",
+   "leader": 3,
+   "hands": [
+    "S:K4 H:765 D:KQJT9 C:654",
+    "S:652 H:T983 D:A87 C:T97",
+    "S:AQ3 H:AK42 D:32 C:A832",
+    "S:JT987 H:QJ D:654 C:KQJ"
+   ],
+   "need": 9,
+   "why": {
+    "en": "<p>Win the spade lead <strong>in your hand</strong>, and keep dummy's ♠K as an entry. Then lead diamonds until East takes the ♦A. Even if East holds it up until the third round, you can cross to the ♠K and cash the rest of dummy's diamonds.</p> <p>If you win with dummy's ♠K, East holds up the ♦A, and dummy's last diamonds can never be reached.</p>",
+    "he": "<p>זכו בהובלת הספייד <strong>ביד שלכם</strong>, ושמרו את ה-♠K של הדומם ככניסה. אחר כך הובילו דיאמונד עד שמזרח לוקח את ה-♦A. גם אם מזרח משהה אותו עד הסיבוב השלישי, תוכלו לעבור ל-♠K ולממש את שאר הדיאמונד של הדומם.</p> <p>אם תזכו עם ה-♠K של הדומם, מזרח ישהה את ה-♦A, ולדיאמונד האחרונים של הדומם לא תוכלו להגיע אף פעם.</p>"
+   },
+   "note": {
+    "en": "Dummy's diamonds can give four tricks once the ♦A is gone, but East may hold up the ♦A. If West leads a spade, which hand should win the first trick?",
+    "he": "הדיאמונד של הדומם יכולים לתת ארבע לקיחות אחרי שה-♦A יוצא, אבל מזרח עלול להשהות את ה-♦A. אם מערב מוביל ספייד, איזו יד צריכה לזכות בלקיחה הראשונה?"
+   },
+   "title": {
+    "en": "Win the first trick in the right hand",
+    "he": "זכו בלקיחה הראשונה ביד הנכונה"
+   }
+  },
+  {
    "section": "squeeze",
    "contract": "3N",
    "leader": 2,

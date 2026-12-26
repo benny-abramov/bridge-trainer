@@ -1274,6 +1274,26 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="trumps"></div>
       <p class="part-practice" data-topic="trumps"></p>
+      <h3 data-key="timing">Timing</h3>
+      <p>In no-trump, declarer and the defenders often <strong>race</strong> to set up their long suits. <strong>Timing</strong> is choosing the order of your plays so that you win the race.</p>
+      <ul>
+        <li>Count your stoppers in the defenders' long suit: each time they get in, they can knock one out.</li>
+        <li>When you must give up the lead twice, <strong>first knock out the entry of the defender with the long suit</strong>, while you still have a stopper. The long suit gets set up, but that defender can't get in to cash it.</li>
+        <li>When the other defender gets in later, they have no cards left in the long suit to lead.</li>
+        <li>Before you play to the first trick, count how many times you must give up the lead, and how many times the defenders need it.</li>
+      </ul>
+      <div class="deal-example" data-deal="timing"></div>
+      <p class="part-practice" data-topic="timing"></p>
+      <h3 data-key="entryplays">Creating entries</h3>
+      <p>A long suit in dummy is worth nothing if you can't reach it. When dummy is short of entries, you can <strong>create</strong> them.</p>
+      <ul>
+        <li><strong>Overtake</strong>: with K-Q opposite A-J-10-9-x-x, cash the king, then overtake the queen with the ace. Dummy wins the second round and runs the suit.</li>
+        <li><strong>Win the first trick in the right hand</strong>: if you can win in either hand, win in your hand and keep dummy's high card as an entry for later.</li>
+        <li><strong>Jettison</strong>: throw a blocking high card from your hand on a winner in another suit, so it no longer blocks dummy's suit.</li>
+        <li><strong>Finesse for an entry</strong>: sometimes a finesse is worth taking not for the trick it wins, but because it gets you to the hand you need.</li>
+      </ul>
+      <div class="deal-example" data-deal="entryplays"></div>
+      <p class="part-practice" data-topic="entryplays"></p>
       <h3 data-key="squeeze">Squeeze</h3>
       <p>A <strong>squeeze</strong> wins a trick from nothing. You cash a winner, and a defender who is guarding two suits has to discard. Whichever guard they throw away, one of your cards becomes a winner.</p>
       <p>A squeeze needs four things:</p>
@@ -2455,6 +2475,26 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="trumps"></div>
       <p class="part-practice" data-topic="trumps"></p>
+      <h3 data-key="timing">תזמון</h3>
+      <p>בללא שליט, הכרוז והמגינים מתחרים לעתים קרובות מי יפתח קודם את הסדרה הארוכה שלו. <strong>תזמון</strong> הוא בחירת סדר המשחק כך שתנצחו במרוץ.</p>
+      <ul>
+        <li>ספרו את העוצרים שלכם בסדרה הארוכה של המגינים: בכל פעם שהם מקבלים את ההובלה, הם יכולים להוציא אחד מהם.</li>
+        <li>כשאתם חייבים למסור את ההובלה פעמיים, <strong>הוציאו קודם את הכניסה של המגן עם הסדרה הארוכה</strong>, כל עוד יש לכם עוצר. הסדרה הארוכה נפתחת, אבל למגן הזה אין איך לקבל את ההובלה ולממש אותה.</li>
+        <li>כשהמגן השני מקבל את ההובלה מאוחר יותר, לא נשארו לו קלפים בסדרה הארוכה להוביל.</li>
+        <li>לפני שאתם משחקים ללקיחה הראשונה, ספרו כמה פעמים אתם חייבים למסור את ההובלה, וכמה פעמים המגינים צריכים אותה.</li>
+      </ul>
+      <div class="deal-example" data-deal="timing"></div>
+      <p class="part-practice" data-topic="timing"></p>
+      <h3 data-key="entryplays">יצירת כניסות</h3>
+      <p>סדרה ארוכה בדומם לא שווה כלום אם אי אפשר להגיע אליה. כשחסרות לדומם כניסות, אפשר <strong>ליצור</strong> אותן.</p>
+      <ul>
+        <li><strong>עלייה על הקלף שלכם</strong>: עם K-Q מול A-J-10-9-x-x, ממשו את המלך, ואז עלו על המלכה עם האס. הדומם זוכה בסיבוב השני ומריץ את הסדרה.</li>
+        <li><strong>זכו בלקיחה הראשונה ביד הנכונה</strong>: אם אפשר לזכות בשתי הידיים, זכו ביד שלכם ושמרו את הקלף הגבוה של הדומם ככניסה למאוחר יותר.</li>
+        <li><strong>השלכת קלף חוסם</strong>: השליכו קלף גבוה שחוסם מהיד שלכם על זוכה בסדרה אחרת, כך שהוא כבר לא חוסם את הסדרה של הדומם.</li>
+        <li><strong>עקיפה בשביל כניסה</strong>: לפעמים כדאי לעקוף לא בשביל הלקיחה שהעקיפה זוכה בה, אלא כי היא מביאה אתכם ליד שאתם צריכים.</li>
+      </ul>
+      <div class="deal-example" data-deal="entryplays"></div>
+      <p class="part-practice" data-topic="entryplays"></p>
       <h3 data-key="squeeze">לחץ</h3>
       <p><strong>לחץ</strong> (סקוויז) מייצר לקיחה יש מאין. אתם מממשים זוכה, ומגן ששומר על שתי סדרות נאלץ להשליך. על איזו שמירה שלא יוותר, אחד הקלפים שלכם הופך לזוכה.</p>
       <p>לחץ צריך ארבעה דברים:</p>
@@ -5674,6 +5714,110 @@ const DEAL_EXAMPLES = {
           T(['WHT', 'NH7', 'ED8', 'SC3'], `Another heart...`, `עוד הארט...`),
           T(['WH9', 'NC4', 'EC7', 'SDJ'], `...and another. <strong>Down two</strong>: you lost the ${s('♠J')}, the ${s('♦A')} and three hearts. Stop drawing trumps when only the master trump is left.`,
             `...ועוד אחד. <strong>נפילה של שתי לקיחות</strong>: הפסדתם את ה-${s('♠J')}, את ה-${s('♦A')} ושלושה הארט. הפסיקו להוציא שליטים כשנשאר רק השליט הגבוה.`),
+        ],
+      },
+    };
+  },
+  'timing': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '764', H: 'A54', D: 'KQJT', C: '987' },
+        W: { S: 'QJT985', H: 'JT', D: 'A65', C: '32' },
+        E: { S: '32', H: 'Q987', D: '987', C: 'A654' },
+        S: { S: 'AK', H: 'K632', D: '432', C: 'KQJT' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
+      count: { seats: ['E'], suit: 'S', label: L("East's spades left", 'ספיידים שנשארו למזרח') },
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. You have the ${s('♠A-K')} and ${s('♥A-K')}: 4. The diamonds and clubs give six more, but you must give up the lead <strong>twice</strong>, to the ${s('♦A')} and the ${s('♣A')}. West leads the ${s('♠Q')} from a long suit, and you have two spade stoppers: each time the defenders get in, they lead another spade. West's ${s('♦A')} is the only entry to West's spades. <strong>Knock it out first</strong>, while you still have a spade stopper.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. יש לכם את ה-${s('♠A-K')} ואת ה-${s('♥A-K')}: 4. הדיאמונד והקלאב נותנים עוד שש, אבל אתם חייבים למסור את ההובלה <strong>פעמיים</strong>, ל-${s('♦A')} ול-${s('♣A')}. מערב מוביל את ה-${s('♠Q')} מסדרה ארוכה, ויש לכם שני עוצרים בספייד: בכל פעם שהמגינים מקבלים את ההובלה, הם מובילים עוד ספייד. ה-${s('♦A')} של מערב הוא הכניסה היחידה לספיידים של מערב. <strong>הוציאו אותו קודם</strong>, כל עוד יש לכם עוצר בספייד.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'K', L('a winner once the ace is gone', 'זוכה אחרי שהאס יוצא')], ['danger', 'Q', L("West's long spades", 'הספיידים הארוכים של מערב')], ['entry', 'A', L("West's entry", 'הכניסה של מערב')]],
+      mark: (seat, suit, r) => {
+        if ((seat === 'S' && ((suit === 'S') || (suit === 'H' && r === 'K'))) || (seat === 'N' && suit === 'H' && r === 'A')) return 'sure';
+        if ((seat === 'N' && suit === 'D') || (seat === 'S' && suit === 'C')) return 'potential';
+        if (seat === 'W' && suit === 'S') return 'danger';
+        if (seat === 'W' && suit === 'D' && r === 'A') return 'entry';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you knock out the ${s('♣A')} first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מוציאים קודם את ה-${s('♣A')}.`),
+      tricks: [
+        T(['WSQ', 'NS4', 'ES2', 'SSA'], `West leads the ${s('♠Q')}, and you win the ${s('♠A')}. One spade stopper is left.`, `מערב מוביל את ה-${s('♠Q')}, ואתם זוכים ב-${s('♠A')}. נשאר לכם עוצר אחד בספייד.`),
+        T(['SD2', 'WDA', 'NDK', 'ED7'], `<strong>Knock out West's entry first</strong>: lead a diamond. West wins the ${s('♦A')}...`, `<strong>הוציאו קודם את הכניסה של מערב</strong>: הובילו דיאמונד. מערב זוכה ב-${s('♦A')}...`),
+        T(['WSJ', 'NS6', 'ES3', 'SSK'], `...and leads another spade, and you win the ${s('♠K')}. West's spades are set up, but West has no way to get in.`, `...ומוביל עוד ספייד, ואתם זוכים ב-${s('♠K')}. הספיידים של מערב פתוחים, אבל למערב אין איך לקבל את ההובלה.`),
+        T(['SCK', 'WC2', 'NC7', 'ECA'], `Now the clubs: East wins the ${s('♣A')}...`, `עכשיו הקלאב: מזרח זוכה ב-${s('♣A')}...`),
+        T(['EC4', 'SCT', 'WC3', 'NC8'], `...but East has no spades left. East leads a club, and you win.`, `...אבל למזרח לא נשארו ספיידים. מזרח מוביל קלאב, ואתם זוכים.`),
+        T(['SD3', 'WD5', 'NDT', 'ED8'], `Cash the diamonds...`, `ממשו את הדיאמונד...`),
+        T(['NDJ', 'ED9', 'SD4', 'WD6'], `...`, `...`),
+        T(['NH4', 'EH7', 'SHK', 'WHT'], `...the ${s('♥K')}...`, `...ה-${s('♥K')}...`),
+        T(['SH2', 'WHJ', 'NHA', 'EH8'], `...the ${s('♥A')}...`, `...ה-${s('♥A')}...`),
+        T(['NDQ', 'EC5', 'SH3', 'WS5'], `...dummy's last diamond...`, `...הדיאמונד האחרון של הדומם...`),
+        T(['NC9', 'EC6', 'SCJ', 'WS8'], `...and the clubs.`, `...והקלאב.`),
+        T(['SCQ', 'WS9', 'NH5', 'EH9'], `West's spades are still there, but West never gets in.`, `הספיידים של מערב עדיין שם, אבל מערב לא מקבל את ההובלה אף פעם.`),
+        T(['SH6', 'WST', 'NS7', 'EHQ'], `East takes the last trick. <strong>10 tricks</strong>: ${bidHtml('3N')} made with an overtrick. You gave West the lead while you still had a spade stopper, and East got in only when East had no spades left.`,
+          `מזרח לוקח את הלקיחה האחרונה. <strong>10 לקיחות</strong>: ${bidHtml('3N')} בוצע עם לקיחה עודפת. נתתם למערב את ההובלה כשעוד היה לכם עוצר בספייד, ומזרח קיבל את ההובלה רק כשלא נשארו לו ספיידים.`),
+      ],
+      alt: {
+        button: L(`What if you knock out the ♣A first?`, `ומה אם מוציאים קודם את ה-♣A?`),
+        startNote: L(`This time you play clubs first. Press <strong>Next card</strong>.`, `הפעם אתם משחקים קלאב קודם. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WSQ', 'NS4', 'ES2', 'SSA'], `You win the ${s('♠A')}.`, `אתם זוכים ב-${s('♠A')}.`),
+          T(['SCK', 'WC2', 'NC7', 'ECA'], `You knock out the ${s('♣A')} first. East wins...`, `אתם מוציאים קודם את ה-${s('♣A')}. מזרח זוכה...`),
+          T(['ES3', 'SSK', 'WS5', 'NS6'], `...and leads a spade: your last stopper is gone.`, `...ומוביל ספייד: העוצר האחרון שלכם הלך.`),
+          T(['SD2', 'WDA', 'NDT', 'ED7'], `Now you lead a diamond, and West wins the ${s('♦A')}...`, `עכשיו אתם מובילים דיאמונד, ומערב זוכה ב-${s('♦A')}...`),
+          T(['WST', 'NS7', 'EC4', 'SH2'], `...and cashes the spades...`, `...ומממש את הספיידים...`),
+          T(['WS9', 'NH4', 'EH7', 'SH3'], `...`, `...`),
+          T(['WS8', 'NH5', 'EH8', 'SD3'], `...`, `...`),
+          T(['WSJ', 'NC8', 'EC5', 'SD4'], `Four spades and two aces: <strong>down two</strong>. Knock out the entry of the defender with the long suit first.`, `ארבעה ספיידים ושני אסים: <strong>נפילה של שתי לקיחות</strong>. הוציאו קודם את הכניסה של המגן עם הסדרה הארוכה.`),
+        ],
+      },
+    };
+  },
+  'entryplays': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: L(en, he) });
+    return {
+      hands: {
+        N: { S: '765', H: 'AJT965', D: '87', C: '65' },
+        W: { S: 'QJT9', H: '874', D: 'QJ9', C: 'T92' },
+        E: { S: '832', H: '32', D: 'T432', C: 'QJ87' },
+        S: { S: 'AK4', H: 'KQ', D: 'AK65', C: 'AK43' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['2C', 'P', '2D', 'P', '3N', 'P', '6N', 'P', 'P', 'P'], contract: '6N',
+      count: { seats: ['W', 'E'], suit: 'H', label: L("Defenders' hearts left", 'הארט שנשארו למגינים') },
+      intro: L(`You are South, declarer in ${bidHtml('6N')}: you need <strong>12 tricks</strong>. Outside hearts you have six top tricks: the ${s('♠A-K')}, ${s('♦A-K')} and ${s('♣A-K')}. Dummy's hearts can give six more, but dummy has no other entry, and your ${s('♥K-Q')} block the suit: if you win both rounds in your hand, you can never reach dummy. Cash the ${s('♥K')}, then <strong>overtake the ${s('♥Q')} with dummy's ${s('♥A')}</strong>. Dummy is now on lead, and the hearts run.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('6N')}: אתם צריכים <strong>12 לקיחות</strong>. מחוץ להארט יש לכם שש לקיחות בטוחות: ה-${s('♠A-K')}, ה-${s('♦A-K')} וה-${s('♣A-K')}. ההארט של הדומם יכולים לתת עוד שש, אבל לדומם אין כניסה אחרת, וה-${s('♥K-Q')} שלכם חוסמים את הסדרה: אם תזכו בשני הסיבובים ביד שלכם, לא תוכלו להגיע לדומם אף פעם. ממשו את ה-${s('♥K')}, ואז <strong>עלו על ה-${s('♥Q')} עם ה-${s('♥A')} של הדומם</strong>. עכשיו הדומם בהובלה, וההארט רצים.`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'J', L("dummy's long hearts", 'ההארט הארוכים של הדומם')], ['entry', 'A', L('the entry you create', 'הכניסה שאתם יוצרים')]],
+      mark: (seat, suit, r) => {
+        if (seat === 'S' && suit !== 'H' && 'AK'.includes(r)) return 'sure';
+        if (seat === 'N' && suit === 'H') return r === 'A' ? 'entry' : 'potential';
+      },
+      startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if dummy doesn't overtake.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם הדומם לא עולה.`),
+      tricks: [
+        T(['WSQ', 'NS5', 'ES2', 'SSA'], `West leads the ${s('♠Q')}, and you win the ${s('♠A')}.`, `מערב מוביל את ה-${s('♠Q')}, ואתם זוכים ב-${s('♠A')}.`),
+        T(['SHK', 'WH4', 'NH5', 'EH2'], `Cash the ${s('♥K')}.`, `ממשו את ה-${s('♥K')}.`),
+        T(['SHQ', 'WH7', 'NHA', 'EH3'], `Now lead the ${s('♥Q')} and <strong>overtake it with dummy's ${s('♥A')}</strong>. It costs a high card, but dummy is now on lead.`, `עכשיו הובילו את ה-${s('♥Q')} ו<strong>עלו עליה עם ה-${s('♥A')} של הדומם</strong>. זה עולה קלף גבוה, אבל עכשיו הדומם בהובלה.`),
+        T(['NHJ', 'ED2', 'SS4', 'WH8'], `The ${s('♥J')} draws West's last heart...`, `ה-${s('♥J')} מוציא את ההארט האחרון של מערב...`),
+        T(['NHT', 'ED3', 'SD5', 'WC2'], `...and the rest of dummy's hearts are winners: the ${s('♥10')}...`, `...ושאר ההארט של הדומם זוכים: ה-${s('♥10')}...`),
+        T(['NH9', 'ES3', 'SD6', 'WD9'], `...the ${s('♥9')}...`, `...ה-${s('♥9')}...`),
+        T(['NH6', 'ED4', 'SC3', 'WS9'], `...and the ${s('♥6')}. Six heart tricks.`, `...וה-${s('♥6')}. שש לקיחות בהארט.`),
+        T(['ND7', 'EDT', 'SDK', 'WDJ'], `Back to your hand...`, `חזרה ליד שלכם...`),
+        T(['SDA', 'WDQ', 'ND8', 'EC7'], `...and cash your winners: the ${s('♦A')}...`, `...וממשו את הזוכים שלכם: ה-${s('♦A')}...`),
+        T(['SSK', 'WST', 'NS6', 'ES8'], `...the ${s('♠K')}...`, `...ה-${s('♠K')}...`),
+        T(['SCA', 'WC9', 'NC5', 'EC8'], `...the ${s('♣A')}...`, `...ה-${s('♣A')}...`),
+        T(['SCK', 'WCT', 'NC6', 'ECJ'], `...and the ${s('♣K')}.`, `...וה-${s('♣K')}.`),
+        T(['SC4', 'WSJ', 'NS7', 'ECQ'], `East takes the last trick. <strong>12 tricks</strong>: ${bidHtml('6N')} made. Overtaking the ${s('♥Q')} turned dummy's ${s('♥A')} into the entry dummy needed.`,
+          `מזרח לוקח את הלקיחה האחרונה. <strong>12 לקיחות</strong>: ${bidHtml('6N')} בוצע. העלייה על ה-${s('♥Q')} הפכה את ה-${s('♥A')} של הדומם לכניסה שהדומם היה צריך.`),
+      ],
+      alt: {
+        button: L(`What if dummy doesn't overtake?`, `ומה אם הדומם לא עולה?`),
+        startNote: L(`This time you win both hearts in your hand. Press <strong>Next card</strong>.`, `הפעם אתם זוכים בשני ההארט ביד שלכם. לחצו על <strong>הקלף הבא</strong>.`),
+        tricks: [
+          T(['WSQ', 'NS5', 'ES2', 'SSA'], `You win the ${s('♠A')}.`, `אתם זוכים ב-${s('♠A')}.`),
+          T(['SHK', 'WH4', 'NH5', 'EH2'], `The ${s('♥K')}...`, `ה-${s('♥K')}...`),
+          T(['SHQ', 'WH7', 'NH6', 'EH3'], `...and the ${s('♥Q')}, with dummy playing low. Dummy's ${s('♥A-J-10-9')} are winners, but you have no way to reach them: dummy has no other entry. Without them you can take at most <strong>nine tricks: down three</strong>.`,
+            `...וה-${s('♥Q')}, והדומם משחק נמוך. ה-${s('♥A-J-10-9')} של הדומם זוכים, אבל אין לכם איך להגיע אליהם: לדומם אין כניסה אחרת. בלעדיהם תוכלו לקחת לכל היותר <strong>תשע לקיחות: נפילה של שלוש</strong>.`),
         ],
       },
     };

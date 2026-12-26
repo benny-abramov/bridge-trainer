@@ -1,11 +1,11 @@
-// Declarer play: fourteen techniques in four groups, each with a short reminder and practice hands.
+// Declarer play: sixteen techniques in four groups, each with a short reminder and practice hands.
 // The hands come from practice/declarer-play.txt (via js/practice-data.js); the puzzle player and
 // the perfect-defense solver are in js/advanced.js.
 
 const DECLARER_GROUPS = [
   { label: L('Basic suit play', 'משחק בסדרה'), topics: ['develop', 'finesse', 'holdup', 'duck'] },
   { label: L('Trump contracts', 'חוזים בשליט'), topics: ['draw', 'ruff', 'discard', 'crossruff'] },
-  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety', 'reversal', 'danger', 'trumps'] },
+  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety', 'reversal', 'danger', 'trumps', 'timing', 'entryplays'] },
   { label: L('Expert play', 'משחק מומחים'), topics: ['squeeze', 'endplay'] },
 ];
 
@@ -71,6 +71,16 @@ const DECLARER_SECTIONS = {
     label: L('Trump control', 'שליטה בשליטים'),
     summary: L(`<p>Keep a trump to stop the defenders' long suit. When trumps split badly, <strong>stop drawing trumps</strong> once only the master trump is left, and knock out the defenders' side ace while you can still ruff.</p>`,
       `<p>שמרו שליט כדי לעצור את הסדרה הארוכה של המגינים. כשהשליטים מתחלקים רע, <strong>הפסיקו להוציא שליטים</strong> כשנשאר רק השליט הגבוה, והוציאו את האס הצדדי של המגינים כל עוד אתם יכולים לחתוך.</p>`),
+  },
+  timing: {
+    label: L('Timing', 'תזמון'),
+    summary: L(`<p>When you must give up the lead more than once, choose the order. <strong>Knock out the entry of the defender with the long suit first</strong>, while you still have a stopper in that suit.</p>`,
+      `<p>כשאתם חייבים למסור את ההובלה יותר מפעם אחת, בחרו את הסדר. <strong>הוציאו קודם את הכניסה של המגן עם הסדרה הארוכה</strong>, כל עוד יש לכם עוצר בסדרה הזאת.</p>`),
+  },
+  entryplays: {
+    label: L('Creating entries', 'יצירת כניסות'),
+    summary: L(`<p>When dummy's long suit has no entry, <strong>create</strong> one: overtake an honor, win the first trick in your hand to keep dummy's high card, or throw away a blocking high card (a <em>jettison</em>).</p>`,
+      `<p>כשלסדרה הארוכה של הדומם אין כניסה, <strong>צרו</strong> אחת: עלו על הונור, זכו בלקיחה הראשונה ביד שלכם כדי לשמור את הקלף הגבוה של הדומם, או השליכו קלף גבוה שחוסם.</p>`),
   },
   squeeze: {
     label: L('Squeeze', 'לחץ'),
