@@ -312,6 +312,19 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 /* Card-by-card examples: the trick on the table, in the middle of the four hands. */
 .tr-center { gap: .35rem; }
 .tr-contract { font-size: 1.3rem; }
+/* The contract and the tricks taken: the contract with declarer on top, each side's tricks below. */
+.score-box { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; direction: ltr; width: 6.4rem; padding: 2px; border-radius: 9px; background: var(--felt); font-weight: 700; line-height: 1.1; }
+.score-box > div { border-radius: 6px; }
+.score-box .sb-contract { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; padding: .25rem .3rem .2rem; background: var(--surface); color: var(--text); font-size: 1.35rem; }
+.score-box .sb-contract .suit { color: var(--text); }
+.score-box .sb-contract .suit.red { color: #c62828; }
+.score-box .sb-contract .suit.s-D { color: #d35400; }
+.score-box .sb-contract .suit.s-C { color: #0f6a2c; }
+.score-box small { font-size: .62rem; font-weight: 600; opacity: .8; }
+.score-box .sb-contract small { font-size: .72rem; }
+.score-box .sb-side { display: flex; flex-direction: column; align-items: center; padding: .15rem 0 .2rem; background: rgba(0, 0, 0, .28); color: var(--felt-text); }
+.score-box .sb-side b { font-size: 1.15rem; }
+.te-center .score-box span, .te-tally .score-box span { direction: ltr; }
 .tr-trick { display: grid; grid-template-columns: repeat(3, 2.6rem); grid-template-rows: repeat(3, 1.7rem); grid-template-areas: ". n ." "w . e" ". s ."; gap: .15rem; direction: ltr; }
 .tr-slot { display: grid; place-items: center; border-radius: 5px; font-size: .95rem; font-weight: 700; }
 .tr-slot:not(:empty) { background: var(--surface); color: var(--text); --red-suit: #c62828; --diamond-suit: #d35400; --club-suit: #0f6a2c; }
@@ -346,6 +359,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   [dir="rtl"] .te-table > .te-tally { direction: rtl; }
   .te-tally > bdi:first-child { font-size: 1rem; font-weight: 700; color: var(--text); }
   .te-tally strong { color: var(--text); }
+  .te-tally .score-box { width: 5.4rem; }
+  .te-tally .score-box .sb-contract { font-size: 1.1rem; }
   .te-table > .pe-action { display: contents; }
   .te-table > .pe-action .btn { width: auto; font-size: .85rem; padding: .45rem .5rem; line-height: 1.2; }
   .te-table .te-card, .te-table .te-next { grid-area: b; align-self: start; }

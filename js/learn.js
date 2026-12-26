@@ -4326,7 +4326,12 @@ function dealExample(cfg) {
     };
     const note = t >= 0 ? `<strong>${L(`Trick ${t + 1}`, `לקיחה ${t + 1}`)}:</strong> ${tricks[t].note}` : (alt || cfg).startNote;
     const bad = alt && n === order.length && !alt.good; // a wrong line ends in red
-    const tally = `${L('Tricks', 'לקיחות')}: ${L('N-S', 'צפון-דרום')} <strong>${won.ns}</strong> · ${L('E-W', 'מזרח-מערב')} <strong>${won.ew}</strong>`;
+    // The contract with declarer, and each side's tricks below it.
+    const scoreBox = `<div class="score-box" role="img" aria-label="${L(`${cfg.contract} by South. Tricks: North-South ${won.ns}, East-West ${won.ew}`, `${cfg.contract}, הכרוז: דרום. לקיחות: צפון-דרום ${won.ns}, מזרח-מערב ${won.ew}`)}">
+      <div class="sb-contract">${bidHtml(cfg.contract)}<small>${L('South', 'דרום')}</small></div>
+      <div class="sb-side"><small>${L('N-S', 'צ-ד')}</small><b>${won.ns}</b></div>
+      <div class="sb-side"><small>${L('E-W', 'מז-מע')}</small><b>${won.ew}</b></div>
+    </div>`;
     const counter = `${cfg.count.label}: <strong>${left}</strong>`;
     box.innerHTML = `
       <p class="pe-title"><strong>${L('Example', 'דוגמה')}:</strong> ${cfg.intro}</p>
@@ -4335,13 +4340,12 @@ function dealExample(cfg) {
         ${exampleAuction(cfg.dealer, cfg.auction)}${bidToggle(box)}
         ${hand('N')}${hand('W')}
         <div class="te-center tr-center">
-          <span class="tr-contract">${bidHtml(cfg.contract)}</span>
+          ${scoreBox}
           <div class="tr-trick">${['N', 'W', 'E', 'S'].map(slot).join('')}</div>
-          <span>${tally}</span>
           <span>${counter}</span>
         </div>
         ${hand('E')}${hand('S')}
-        <p class="te-tally">${bidHtml(cfg.contract)} <span>${L('N-S', 'צ-ד')} <strong>${won.ns}</strong> · ${L('E-W', 'מז-מע')} <strong>${won.ew}</strong></span> <span>${counter}</span></p>
+        <div class="te-tally">${scoreBox} <span>${counter}</span></div>
         <div class="pe-action">
           ${n < order.length ? `<button class="btn te-card" type="button">${L('Next card', 'הקלף הבא')} ${L('▶', '◀')}</button>` : ''}
           ${!alt && n === 0 && cfg.alt ? `<button class="btn secondary te-alt" type="button">${cfg.alt.button}</button>` : ''}
