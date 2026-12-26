@@ -983,6 +983,7 @@ const LESSONS_EN = [
         <li><strong>Where can they come from?</strong> Count your sure winners, then look for the rest: a long suit to set up, a ruff, an honor sitting over one of declarer's.</li>
         <li><strong>Attack or wait?</strong> If dummy has a long suit that will take care of declarer's losers, take your tricks now. If dummy has nothing to offer, defend safely and avoid taking risks by opening new suits.</li>
       </ol>
+      <p><strong>The opening lead:</strong> choose the suit first, then the card. The card tells partner what you hold: the top of touching honors (K from K-Q), fourth best from a suit with an honor, and a high card from small cards only.</p>
       <p><strong>Count the points.</strong> The deck has 40 HCP. Add yours and dummy's, take away what the auction showed for declarer, and you know about how many partner has.
       And count declarer's hand as the cards are played, the way declarer counts yours.</p>
       <p>Declarer sees both of the partnership's hands; you see only yours and dummy. <strong>Signals</strong> are how you and partner tell each other what you hold.</p>
@@ -2216,6 +2217,7 @@ const LESSONS_HE = [
         <li><strong>מאיפה הן יבואו?</strong> ספרו את הזוכים הבטוחים שלכם, ואז חפשו את השאר: סדרה ארוכה לפתח, חיתוך, הונור שיושב מעל הונור של הכרוז.</li>
         <li><strong>לתקוף או לחכות?</strong> אם לדומם יש סדרה ארוכה שאפשר להשליך עליה את המפסידים של הכרוז, קחו את הלקיחות שלכם עכשיו. אם לדומם אין מה להציע, הגנו בזהירות והימנעו מסיכונים של פתיחת סדרות חדשות.</li>
       </ol>
+      <p><strong>הובלת הפתיחה:</strong> בחרו קודם את הסדרה, ואז את הקלף. הקלף מספר לשותף מה יש לכם: העליון מבין הונורים צמודים (K מתוך K-Q), הרביעי מלמעלה מסדרה עם הונור, וקלף גבוה מסדרה של קלפים קטנים בלבד.</p>
       <p><strong>ספרו נקודות.</strong> בחפיסה יש 40 נק'. חברו את שלכם ושל הדומם, הורידו את מה שהמכרז הראה אצל הכרוז, ותדעו בערך כמה יש לשותף.
       וספרו את היד של הכרוז כשהקלפים משוחקים, כמו שהכרוז סופר את שלכם.</p>
       <p>הכרוז רואה את שתי הידיים של הצד שלו; אתם רואים רק את שלכם ואת הדומם. <strong>איתותים</strong> הם הדרך שבה אתם והשותף מספרים זה לזה מה יש לכם.</p>
