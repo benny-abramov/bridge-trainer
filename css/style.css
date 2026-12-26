@@ -753,6 +753,9 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .card.played-card { background: #d6d6d6; box-shadow: none; }
 .card.played-card > * { opacity: .45; text-decoration: line-through; text-decoration-thickness: 2px; }
 #lead-context .ex-auction { margin: .5rem 0; }
+/* The auction in the corner of the full deal, as in the lessons' examples. */
+.table.deal-table.lead-table { grid-template-areas: "a n ." "w c e" ". s ."; }
+.lead-table .ex-auction { grid-area: a; justify-self: start; background: rgba(0, 0, 0, .22); }
 .lead-title { margin: .2rem 0 .4rem; }
 .lead-trick { width: max-content; margin: .5rem auto 0; }
 .lead-score { margin-top: .4rem; font-size: .85rem; line-height: 1.4; height: 2.8em; overflow: hidden; }
@@ -944,6 +947,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   }
   .table.deal-table { --cw: 34px; grid-template-columns: 1fr 1fr; grid-template-areas: "n n" "w e" "s s" "c c"; }
   .deal-table .seat { min-height: 8.2rem; }
+  .table.deal-table.lead-table { grid-template-areas: "a a" "n n" "w e" "s s" "c c"; }
+  .lead-table .ex-auction { justify-self: center; }
   /* The card-play puzzles keep the table layout (South below the trick, West and East beside it). */
   .table.puzzle-table:not(.deal-table) { grid-template-areas: "k n i" "w c e" ". s ."; grid-template-columns: 1fr auto 1fr; }
   /* Puzzles longer than an ending: as in Play a Hand, North and South span the table. */

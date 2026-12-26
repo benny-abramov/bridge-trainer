@@ -297,7 +297,8 @@ const LeadTrainer = (() => {
     box.innerHTML = `
       <div class="lead-deal-title">${L('The full deal', 'החלוקה המלאה')}</div>
       ${keys.length ? `<p class="muted small">${L('The cards with a gold ring are the ones that show why the lead is right.', 'הקלפים עם הטבעת הזהובה הם אלה שמראים למה ההובלה נכונה.')}</p>` : ''}
-      <div class="table puzzle-table deal-table">
+      <div class="table puzzle-table deal-table lead-table">
+        ${exampleAuction(item.dealer, item.auction)}
         ${[0, 3, 1, 2].map(s => `<div class="seat ${['north', 'east', 'south', 'west'][s]}" data-seat="${s}"></div>`).join('')}
         <div class="deal-center">${bidHtml(item.contract)}<br>${L(`by ${SEAT_NAMES[item.declarer]}`, `הכרוז: ${SEAT_NAMES[item.declarer]}`)}
           ${po ? trickHtml() + scoreHtml() : ''}</div>
