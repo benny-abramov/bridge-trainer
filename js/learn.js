@@ -1003,7 +1003,7 @@ const LESSONS_EN = [
       <div class="deal-example" data-deal="def-overview"></div>
       <h3 data-key="lead-nt">Leading against no-trump</h3>
       <p>The player on declarer's left leads before dummy is shown, so it's the one card you choose without seeing dummy. Pick the suit first, then the card.</p>
-      <p><strong>Against no-trump</strong>, set up your long suit, even if you have to give up a trick or two first: once its high cards are gone, your small cards win. A suit with a sequence comes first:</p>
+      <p><strong>Against no-trump</strong>, set up your long suit, even if you have to give up a trick or two first: once its high cards are gone, your small cards win. The longest suit with a sequence comes first:</p>
       <table class="tbl">
         <tr><th>Holding</th><th>Lead</th></tr>
         <tr><td>Three touching honors: <span class="holding"><strong>K</strong>-Q-J</span>, <span class="holding"><strong>Q</strong>-J-10</span>, <span class="holding"><strong>J</strong>-10-9</span></td><td>The top one</td></tr>
@@ -2245,7 +2245,7 @@ const LESSONS_HE = [
       <div class="deal-example" data-deal="def-overview"></div>
       <h3 data-key="lead-nt">הובלה נגד ללא שליט</h3>
       <p>השחקן משמאל לכרוז מוביל לפני שהדומם נחשף, כך שזה הקלף היחיד שבוחרים בלי לראות את הדומם. בחרו קודם את הסדרה, ואז את הקלף.</p>
-      <p><strong>נגד ללא שליט</strong>, פתחו את הסדרה הארוכה שלכם, גם אם צריך למסור קודם לקיחה או שתיים: כשהקלפים הגבוהים בה יוצאים, הקלפים הקטנים שלכם זוכים. סדרה עם רצף קודמת:</p>
+      <p><strong>נגד ללא שליט</strong>, פתחו את הסדרה הארוכה שלכם, גם אם צריך למסור קודם לקיחה או שתיים: כשהקלפים הגבוהים בה יוצאים, הקלפים הקטנים שלכם זוכים. הסדרה הארוכה ביותר עם רצף קודמת:</p>
       <table class="tbl">
         <tr><th>החזקה</th><th>הובלה</th></tr>
         <tr><td>שלושה הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-J</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-10</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-9</bdi></td><td>העליון</td></tr>
