@@ -1331,7 +1331,7 @@ const LESSONS_EN = [
       <h4>Trump squeeze</h4>
       <p>In a suit contract, a guard that would be safe in no-trump can fail, because you can <strong>ruff</strong> it out. In a <strong>trump squeeze</strong>, one of the two threats is such a suit: you need to ruff it once or twice to set up a winner.</p>
       <p>The squeeze card is often a trump. The defender must keep every card in the long suit, or you ruff it out, and must also keep their guard in the other suit. Keep a trump to ruff with, and an entry to reach the established card.</p>
-      <p><button class="btn secondary" type="button" data-squeeze-diagram="trump">Example</button></p>
+      <div class="deal-example" data-deal="trumpsqueeze"></div>
       <p class="part-practice" data-topic="squeeze"></p>
       <h3 data-key="endplay">Elimination and endplays</h3>
       <p>An <strong>endplay</strong> (or <em>throw-in</em>) puts a defender on lead when every card they can lead helps you. It's the answer when a finesse is likely to lose.</p>
@@ -2546,7 +2546,7 @@ const LESSONS_HE = [
       <h4>לחץ שליט</h4>
       <p>בחוזה שליט, שמירה שהייתה בטוחה בלי שליט יכולה להיכשל, כי אתם יכולים <strong>לחתוך</strong> אותה החוצה. ב<strong>לחץ שליט</strong> אחד משני האיומים הוא סדרה כזו: צריך לחתוך בה פעם או פעמיים כדי לפתח זוכה.</p>
       <p>קלף הלחץ הוא לרוב שליט. המגן חייב לשמור את כל הקלפים בסדרה הארוכה, אחרת תחתכו אותה החוצה, וגם את השמירה שלו בסדרה השנייה. שמרו שליט לחיתוך, וכניסה כדי להגיע לקלף שפיתחתם.</p>
-      <p><button class="btn secondary" type="button" data-squeeze-diagram="trump">דוגמה</button></p>
+      <div class="deal-example" data-deal="trumpsqueeze"></div>
       <p class="part-practice" data-topic="squeeze"></p>
       <h3 data-key="endplay">ניקוי ומשחקי סיום</h3>
       <p><strong>משחק סיום</strong> (אנדפליי, או <em>הכנסה</em>) מכניס מגן להובלה כשכל קלף שהוא יכול להוביל עוזר לכם. זה הפתרון כשעקיפה צפויה להיכשל.</p>
@@ -5845,6 +5845,72 @@ const DEAL_EXAMPLES = {
           T(['SHK', 'WH4', 'NH5', 'EH2'], `The ${s('♥K')}...`, `ה-${s('♥K')}...`),
           T(['SHQ', 'WH7', 'NH6', 'EH3'], `...and the ${s('♥Q')}, with dummy playing low. Dummy's ${s('♥A-J-10-9')} are winners, but you have no way to reach them: dummy has no other entry. Without them you can take at most <strong>nine tricks: down three</strong>.`,
             `...וה-${s('♥Q')}, והדומם משחק נמוך. ה-${s('♥A-J-10-9')} של הדומם זוכים, אבל אין לכם איך להגיע אליהם: לדומם אין כניסה אחרת. בלעדיהם תוכלו לקחת לכל היותר <strong>תשע לקיחות: נפילה של שלוש</strong>.`),
+        ],
+      },
+    };
+  },
+  // Trump squeeze: 6♠ after West's weak jump to 3♥. Eleven top tricks; on the ♠9, with two trumps
+  // left, East can't keep both the ♦K-8 and four clubs. A club discard lets you ruff the clubs out;
+  // cashing the ♠2 as well leaves you no trump to ruff with: down one. Checked with the double-dummy solver.
+  'trumpsqueeze': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const start = [
+      T(['WHK', 'NH4', 'EH3', 'SH2'], `West leads the ♥K. You have one heart loser anyway, so <strong>duck</strong> it now. Losing your loser early leaves you, later, with all the remaining tricks but one: the count a squeeze needs.`,
+        `מערב מוביל את ה-♥K. ממילא יש לכם מפסיד אחד בהארט, ולכן <strong>ותרו</strong> עליו עכשיו. כשמפסידים את המפסיד מוקדם, בהמשך תוכלו לזכות בכל הלקיחות שנשארו פרט לאחת: הספירה שלחץ צריך.`),
+      T(['WHQ', 'NH5', 'EH7', 'SHA'], `West continues with the ♥Q, and you win the ♥A.`, `מערב ממשיך עם ה-♥Q, ואתם זוכים ב-♥A.`),
+      T(['SSA', 'WD4', 'NS4', 'ES6'], `Draw trumps: the ♠A. West shows out...`, `משכו שליטים: ה-♠A. למערב אין ספייד...`),
+      T(['SSK', 'WC2', 'NS5', 'ES7'], `...the ♠K...`, `...ה-♠K...`),
+      T(['SSQ', 'WH8', 'NST', 'ES8'], `...and the ♠Q takes East's last trump.`, `...וה-♠Q לוקח את השליט האחרון של מזרח.`),
+      T(['SSJ', 'WC7', 'NH6', 'ED5'], `Keep cashing trumps: the ♠J. Dummy throws its last heart...`, `המשיכו לממש שליטים: ה-♠J. הדומם משליך את ההארט האחרון שלו...`),
+      T(['SS3', 'WH9', 'ND2', 'ED6'], `...and the ♠3, dummy throwing a diamond. East has thrown two small diamonds and now holds only the ♦K-8 and the ♣Q-J-10-9.`,
+        `...וה-♠3, והדומם משליך דיאמונד. מזרח השליך שני דיאמונדים קטנים, ועכשיו נשארו לו רק ה-♦K-8 וה-♣Q-J-10-9.`),
+    ];
+    return {
+      hands: {
+        N: { S: 'T54', H: '654', D: 'A32', C: 'AK65' },
+        W: { S: '', H: 'KQJT98', D: 'JT94', C: '872' },
+        E: { S: '876', H: '73', D: 'K865', C: 'QJT9' },
+        S: { S: 'AKQJ932', H: 'A2', D: 'Q7', C: '43' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', '3H', '4H', 'P', '4N', 'P', '5H', 'P', '6S', 'P', 'P', 'P'], contract: '6S',
+      count: { seats: ['E'], suit: 'C', label: L("East's clubs left", 'הקלאבים שנשארו למזרח') },
+      intro: s(L(`You are South, declarer in ${bidHtml('6S')} after West's weak jump to ${bidHtml('3H')}: you need <strong>12 tricks</strong>. Sure tricks: seven spades, the ♥A, the ♦A and the ♣A-K: <strong>11</strong>.
+        East has the ♦K over your ♦Q, and four clubs against dummy's ♣A-K-6-5. With only two top clubs, even three of East's clubs would stop dummy's suit. But you have trumps: if East keeps only three clubs, you can <strong>ruff</strong> the third round and dummy's last club is good. That is a <strong>trump squeeze</strong>.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('6S')} אחרי קפיצה חלשה של מערב ל-${bidHtml('3H')}: אתם צריכים <strong>12 לקיחות</strong>. לקיחות בטוחות: שבעה ספיידים, ה-♥A, ה-♦A וה-♣A-K: <strong>11</strong>.
+        למזרח יש את ה-♦K מעל ה-♦Q שלכם, וארבעה קלאבים מול ה-♣A-K-6-5 של הדומם. עם שני קלאבים גבוהים בלבד, גם שלושה קלאבים של מזרח היו עוצרים את הסדרה של הדומם. אבל יש לכם שליטים: אם למזרח יישארו רק שלושה קלאבים, תוכלו <strong>לחתוך</strong> את הסיבוב השלישי, והקלאב האחרון של הדומם יזכה. זה <strong>לחץ שליט</strong>.`)),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', '6', L('threat', 'איום')], ['danger', 'K', L("East's guards", 'השמירות של מזרח')]],
+      mark: (seat, suit, r) => {
+        if ((seat === 'S' && (suit === 'S' || (suit === 'H' && r === 'A')))
+          || (seat === 'N' && ((suit === 'D' && r === 'A') || (suit === 'C' && 'AK'.includes(r))))) return 'sure';
+        if ((seat === 'N' && suit === 'C' && '65'.includes(r)) || (seat === 'S' && suit === 'D' && r === 'Q')) return 'potential';
+        if (seat === 'E' && ((suit === 'D' && 'K8'.includes(r)) || suit === 'C')) return 'danger';
+      },
+      startNote: s(L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you cash every trump.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מממשים את כל השליטים.`)),
+      tricks: [
+        ...start,
+        T(['SS9', 'WD9', 'ND3', 'EC9'], `Now the ♠9, the <strong>squeeze card</strong>. Keep the ♠2 to ruff with. Dummy throws its small diamond, keeping the ♦A as an entry. East has no spare card: throwing a diamond would leave the ♦K to fall under the ♦A, so East throws a club.`,
+          `עכשיו ה-♠9, <strong>קלף הלחץ</strong>. שמרו את ה-♠2 לחיתוך. הדומם משליך את הדיאמונד הקטן שלו, ושומר את ה-♦A ככניסה. למזרח אין קלף מיותר: אם ישליך דיאמונד, ה-♦K ייפול מתחת ל-♦A, ולכן מזרח משליך קלאב.`),
+        T(['SC3', 'WC8', 'NCK', 'ECT'], `East has only three clubs now. The ♣K...`, `למזרח נשארו רק שלושה קלאבים. ה-♣K...`),
+        T(['NCA', 'ECJ', 'SC4', 'WDT'], `...the ♣A...`, `...ה-♣A...`),
+        T(['NC5', 'ECQ', 'SS2', 'WHT'], `...and <strong>ruff</strong> the third club with the ♠2. East's last club, the ♣Q, falls.`, `...ו<strong>חתכו</strong> את הקלאב השלישי עם ה-♠2. הקלאב האחרון של מזרח, ה-♣Q, נופל.`),
+        T(['SD7', 'WDJ', 'NDA', 'ED8'], `Cross to dummy with the ♦A...`, `עברו לדומם עם ה-♦A...`),
+        T(['NC6', 'EDK', 'SDQ', 'WHJ'], `...and dummy's ♣6 is the 12th trick: ${bidHtml('6S')} made. If East had thrown a diamond instead, the ♦A would have dropped the ♦K, and a club ruff would have brought you back to your ♦Q.`,
+          `...וה-♣6 של הדומם הוא הלקיחה ה-12: ${bidHtml('6S')} בוצע. אילו מזרח היה משליך דיאמונד, ה-♦A היה מפיל את ה-♦K, וחיתוך קלאב היה מחזיר אתכם ל-♦Q שלכם.`),
+      ],
+      alt: {
+        button: L('What if you cash every trump?', 'ומה אם מממשים את כל השליטים?'),
+        startNote: s(L(`This time you cash all seven trumps before touching the clubs. Press <strong>Next card</strong>.`, `הפעם אתם מממשים את כל שבעת השליטים לפני שנוגעים בקלאב. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          ...start,
+          T(['SS9', 'WD9', 'ND3', 'EC9'], `The ♠9: East throws a club, as before...`, `ה-♠9: מזרח משליך קלאב, כמו קודם...`),
+          T(['SS2', 'WC8', 'NC5', 'ED8'], `...but now you cash the ♠2 too. Dummy must throw a club, and East can safely throw the ♦8.`, `...אבל עכשיו אתם מממשים גם את ה-♠2. הדומם חייב להשליך קלאב, ומזרח יכול להשליך בבטחה את ה-♦8.`),
+          T(['SD7', 'WDT', 'NDA', 'EDK'], `The ♦A drops the ♦K, but your ♦Q is in your hand and you have no way back to it.`, `ה-♦A מפיל את ה-♦K, אבל ה-♦Q שלכם ביד שלכם ואין לכם דרך לחזור אליה.`),
+          T(['NCK', 'ECT', 'SC3', 'WDJ'], `The ♣K...`, `ה-♣K...`),
+          T(['NCA', 'ECJ', 'SC4', 'WHT'], `...the ♣A...`, `...ה-♣A...`),
+          T(['NC6', 'ECQ', 'SDQ', 'WHJ'], `...and East's ♣Q wins the last trick: 11 tricks, <strong>down one</strong>. Keep a trump: it is both the ruff that sets up the clubs and the way back to your hand.`,
+            `...וה-♣Q של מזרח זוכה בלקיחה האחרונה: 11 לקיחות, <strong>נפילה של לקיחה אחת</strong>. שמרו שליט: הוא גם החיתוך שמפתח את הקלאב וגם הדרך חזרה לידכם.`),
         ],
       },
     };

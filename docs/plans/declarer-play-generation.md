@@ -288,8 +288,9 @@ full hands) cover the outline well. Possibly later:
   defender's length guard that would hold in no-trump is not enough. The squeeze card (often a
   trump) makes the defender give up either that length or their guard in the other suit. You keep a
   trump to ruff with and an entry to the established card (added from section 8): **expert**.
-  Done 2026-12-26: a "Trump squeeze" part of the Squeeze lesson with an Example diagram, and a
-  6-card practice ending in 4H (East squeezed in the minors).
+  Done 2026-12-26: a "Trump squeeze" part of the Squeeze lesson with a full 52-card example in 6S
+  (played trick by trick, with the wrong line of cashing the last trump), a 6-card practice ending in
+  4H and the same 6S deal as a full practice hand (East squeezed in the minors).
 - Strip squeeze (squeeze endplay): the squeeze card makes a defender throw away their safe exit
   cards, then you throw them in to lead into your tenace (added from section 8): **expert**
 - Entry-shifting: keep (or unblock) the right entries so the squeeze card is led from the right

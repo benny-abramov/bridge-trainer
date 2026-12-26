@@ -2248,6 +2248,30 @@ const PRACTICE = {
    }
   },
   {
+   "section": "squeeze",
+   "contract": "6S",
+   "leader": 3,
+   "hands": [
+    "S:T54 H:654 D:A32 C:AK65",
+    "S:876 H:73 D:K865 C:QJT9",
+    "S:AKQJ932 H:A2 D:Q7 C:43",
+    "H:KQJT98 D:JT94 C:872"
+   ],
+   "need": 12,
+   "why": {
+    "en": "<p>East guards the diamonds with the ♦K-8 (behind dummy's ♦A, over your ♦Q) and the clubs with four cards against dummy's ♣A-K-6-5. <strong>Draw trumps, but keep the ♠2.</strong> Lose your heart loser early, then cash trumps until only the ♠9 and ♠2 are left, keeping dummy's ♦A and four clubs.</p> <ul><li>On the ♠9, the squeeze card, East has no spare card. If East throws a club, cash the ♣K-A, ruff a club with the ♠2, and cross to the ♦A for dummy's last club.</li> <li>If East throws the ♦8, the ♦A drops the ♦K; then cash the clubs, ruff the third round back to hand, and win the ♦Q.</li></ul> <p>This is a <em>trump squeeze</em>: the last trump is both the ruff that sets up the clubs and the way back to your hand. Cash the ♠2 as well and you go down one.</p>",
+    "he": "<p>מזרח שומר על הדיאמונד עם ה-♦K-8 (מאחורי ה-♦A של הדומם, מעל ה-♦Q שלכם) ועל הקלאב עם ארבעה קלפים מול ה-♣A-K-6-5 של הדומם. <strong>משכו שליטים, אבל שמרו את ה-♠2.</strong> הפסידו מוקדם את המפסיד בהארט, ואחר כך ממשו שליטים עד שנשארים רק ה-♠9 וה-♠2, ושמרו בדומם את ה-♦A ואת ארבעת הקלאבים.</p> <ul><li>על ה-♠9, קלף הלחץ, אין למזרח קלף מיותר. אם מזרח משליך קלאב, ממשו את ה-♣K-A, חתכו קלאב עם ה-♠2, ועברו ל-♦A בשביל הקלאב האחרון של הדומם.</li> <li>אם מזרח משליך את ה-♦8, ה-♦A מפיל את ה-♦K; אחר כך ממשו את הקלאב, חתכו את הסיבוב השלישי בחזרה לידכם, וזכו ב-♦Q.</li></ul> <p>זהו <em>לחץ שליט</em>: השליט האחרון הוא גם החיתוך שמפתח את הקלאב וגם הדרך חזרה לידכם. אם תממשו גם את ה-♠2, תיפלו בלקיחה אחת.</p>"
+   },
+   "note": {
+    "en": "You opened 1♠, West jumped to 3♥, and you bid 6♠ after checking for aces. You have 11 top tricks: seven spades, the ♥A, the ♦A and the ♣A-K. Where can the 12th come from?",
+    "he": "פתחתם 1♠, מערב קפץ ל-3♥, והכרזתם 6♠ אחרי שבדקתם אסים. יש לכם 11 לקיחות בטוחות: שבעה ספיידים, ה-♥A, ה-♦A וה-♣A-K. מאיפה תבוא הלקיחה ה-12?"
+   },
+   "title": {
+    "en": "Trump squeeze: a full hand",
+    "he": "לחץ שליט: יד מלאה"
+   }
+  },
+  {
    "section": "endplay",
    "contract": "4S",
    "leader": 2,
