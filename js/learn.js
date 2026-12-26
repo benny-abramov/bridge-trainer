@@ -1026,6 +1026,24 @@ const LESSONS_EN = [
         <li><strong>Partner doubled an artificial bid</strong> (such as Stayman or a transfer)? That double asks you to lead the suit.</li>
       </ul>
       <div class="deal-example" data-deal="def-lead-auction"></div>
+      <h3 data-key="lead-card">Which card to lead</h3>
+      <p>Once you have chosen the suit, the card you lead from it is a message to partner. Partner can't see your hand, but knows the rules, and works out what you hold from the card you led.
+      Follow the same rules every time, so the message is clear.</p>
+      <ul>
+        <li><strong>An honor promises the card below it.</strong> Lead the top of touching honors: the K from <span class="holding"><strong>K</strong>-Q-x</span>, the Q from <span class="holding"><strong>Q</strong>-J-x</span>. So a K lead shows the Q and a Q lead denies the K. (Leading the A from <span class="holding"><strong>A</strong>-K</span> against a suit contract shows the K.)</li>
+        <li><strong>A low card shows an honor.</strong> From a suit with an honor and no sequence, lead the <strong>fourth best</strong>: the 4 from <span class="holding">K-J-7-<strong>4</strong>-2</span>. Partner can use the Rule of 11 (see <em>Third hand high</em>).</li>
+        <li><strong>A high spot card denies an honor.</strong> From small cards only, lead the top of three (<span class="holding"><strong>8</strong>-6-2</span>: "top of nothing") or the second highest of four or more (<span class="holding">9-<strong>7</strong>-5-2</span>). Partner shouldn't hope that you hold anything there.</li>
+        <li><strong>From a doubleton, lead the top</strong>: the 7 from <span class="holding"><strong>7</strong>-3</span>, then the 3. When partner sees a higher card followed by a lower one, partner knows you have no more.</li>
+      </ul>
+      <p><strong>Partner's suit:</strong> lead the top of a doubleton or of touching honors. From three cards with one honor, such as <span class="holding">K-7-<strong>3</strong></span>, lead <strong>low</strong>, keeping the honor to capture declarer's card. From three small cards, lead the top. Against a suit contract, with the ace, lead the ace: <span class="holding"><strong>A</strong>-6-3</span>.</p>
+      <table class="tbl">
+        <tr><th>Holding</th><th>Lead</th><th>What partner learns</th></tr>
+        <tr><td><span class="holding"><strong>K</strong>-Q-J-5</span>, <span class="holding"><strong>Q</strong>-J-10-2</span></td><td>The top</td><td>The next card down, and no higher one</td></tr>
+        <tr><td><span class="holding">K-J-7-<strong>4</strong>-2</span>, <span class="holding">Q-9-6-<strong>3</strong></span></td><td>Fourth best</td><td>An honor in the suit; how many cards with the Rule of 11</td></tr>
+        <tr><td><span class="holding"><strong>8</strong>-6-2</span>, <span class="holding">9-<strong>7</strong>-5-2</span></td><td>A high spot card</td><td>No honor</td></tr>
+        <tr><td><span class="holding"><strong>7</strong>-3</span></td><td>The top, then the low one</td><td>A doubleton: you can ruff the third round</td></tr>
+      </table>
+      <p>Two leads to avoid: against a suit contract, <strong>don't lead low from an ace</strong> (declarer may win the K and later ruff your A), and an ace without the K is usually a poor lead unless partner bid the suit. Against no-trump, leading low from an ace is fine.</p>
       <h3 data-key="second">Second hand low</h3>
       <p>When declarer leads a small card toward dummy (or dummy toward declarer), and you are the <strong>second</strong> to play, usually play <strong>low</strong>: save your high cards for capturing declarer's honors,
       and let partner, who plays last, take care of the trick. <button class="finesse-link" type="button" data-finesse="second">Tap for the layouts</button>.</p>
@@ -2241,6 +2259,24 @@ const LESSONS_HE = [
         <li><strong>השותף הכפיל הכרזה מלאכותית</strong> (כמו סטיימן או טרנספר)? הכפל הזה מבקש שתובילו את הסדרה.</li>
       </ul>
       <div class="deal-example" data-deal="def-lead-auction"></div>
+      <h3 data-key="lead-card">איזה קלף להוביל</h3>
+      <p>אחרי שבחרתם את הסדרה, הקלף שאתם מובילים ממנה הוא הודעה לשותף. השותף לא רואה את היד שלכם, אבל הוא מכיר את הכללים, ומבין מהקלף שהובלתם מה יש לכם.
+      הקפידו על אותם כללים בכל פעם, כדי שההודעה תהיה ברורה.</p>
+      <ul>
+        <li><strong>הונור מבטיח את הקלף שמתחתיו.</strong> הובילו את העליון מבין הונורים צמודים: את ה-K מתוך <bdi dir="ltr" class="holding"><strong>K</strong>-Q-x</bdi>, את ה-Q מתוך <bdi dir="ltr" class="holding"><strong>Q</strong>-J-x</bdi>. לכן הובלת K מראה את ה-Q, והובלת Q שוללת את ה-K. (הובלת ה-A מתוך <bdi dir="ltr" class="holding"><strong>A</strong>-K</bdi> נגד חוזה בשליט מראה את ה-K.)</li>
+        <li><strong>קלף נמוך מראה הונור.</strong> מסדרה עם הונור ובלי רצף, הובילו את <strong>הרביעי מלמעלה</strong>: את ה-4 מתוך <bdi dir="ltr" class="holding">K-J-7-<strong>4</strong>-2</bdi>. השותף יכול להשתמש בכלל ה-11 (ראו <em>יד שלישית גבוה</em>).</li>
+        <li><strong>קלף ביניים גבוה שולל הונור.</strong> מקלפים קטנים בלבד, הובילו את העליון מתוך שלושה (<bdi dir="ltr" class="holding"><strong>8</strong>-6-2</bdi>: "עליון מכלום") או את השני מלמעלה מתוך ארבעה ומעלה (<bdi dir="ltr" class="holding">9-<strong>7</strong>-5-2</bdi>). השותף לא צריך לקוות שיש לכם משהו בסדרה.</li>
+        <li><strong>מדאבלטון, הובילו את העליון</strong>: את ה-7 מתוך <bdi dir="ltr" class="holding"><strong>7</strong>-3</bdi>, ואחר כך את ה-3. כשהשותף רואה קלף גבוה ואחריו נמוך, הוא יודע שלא נשארו לכם קלפים בסדרה.</li>
+      </ul>
+      <p><strong>הסדרה של השותף:</strong> הובילו את העליון מדאבלטון או מהונורים צמודים. משלושה קלפים עם הונור אחד, כמו <bdi dir="ltr" class="holding">K-7-<strong>3</strong></bdi>, הובילו <strong>נמוך</strong>, ושמרו את ההונור כדי ללכוד את הקלף של הכרוז. משלושה קלפים קטנים, הובילו את העליון. נגד חוזה בשליט, כשיש לכם את האס, הובילו את האס: <bdi dir="ltr" class="holding"><strong>A</strong>-6-3</bdi>.</p>
+      <table class="tbl">
+        <tr><th>החזקה</th><th>הובלה</th><th>מה השותף לומד</th></tr>
+        <tr><td><bdi dir="ltr" class="holding"><strong>K</strong>-Q-J-5</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-10-2</bdi></td><td>העליון</td><td>את הקלף שמתחתיו, ושאין לכם קלף גבוה יותר</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">K-J-7-<strong>4</strong>-2</bdi>, <bdi dir="ltr" class="holding">Q-9-6-<strong>3</strong></bdi></td><td>הרביעי מלמעלה</td><td>שיש לכם הונור בסדרה; כמה קלפים, בעזרת כלל ה-11</td></tr>
+        <tr><td><bdi dir="ltr" class="holding"><strong>8</strong>-6-2</bdi>, <bdi dir="ltr" class="holding">9-<strong>7</strong>-5-2</bdi></td><td>קלף ביניים גבוה</td><td>שאין לכם הונור</td></tr>
+        <tr><td><bdi dir="ltr" class="holding"><strong>7</strong>-3</bdi></td><td>העליון, ואחר כך הנמוך</td><td>דאבלטון: תוכלו לחתוך בסיבוב השלישי</td></tr>
+      </table>
+      <p>שתי הובלות שכדאי להימנע מהן: נגד חוזה בשליט, <strong>אל תובילו נמוך מסדרה עם אס</strong> (הכרוז עשוי לזכות ב-K ואחר כך לחתוך את ה-A שלכם), ואס בלי ה-K הוא בדרך כלל הובלה גרועה, אלא אם השותף הכריז את הסדרה. נגד ללא שליט, הובלה נמוכה מסדרה עם אס היא בסדר.</p>
       <h3 data-key="second">יד שנייה נמוך</h3>
       <p>כשהכרוז מוביל קלף קטן לעבר הדומם (או הדומם לעבר הכרוז), ואתם <strong>השניים</strong> לשחק, בדרך כלל שחקו <strong>נמוך</strong>: שמרו את הקלפים הגבוהים כדי ללכוד את ההונורים של הכרוז,
       ותנו לשותף, שמשחק אחרון, לטפל בלקיחה. <button class="finesse-link" type="button" data-finesse="second">לחצו לראות את החלוקות</button>.</p>
