@@ -5,7 +5,7 @@
 const DECLARER_GROUPS = [
   { label: L('Basic suit play', 'משחק בסדרה'), topics: ['develop', 'finesse', 'holdup', 'duck'] },
   { label: L('Trump contracts', 'חוזים בשליט'), topics: ['draw', 'ruff', 'discard', 'crossruff'] },
-  { label: L('Advanced play', 'משחק מתקדם'), topics: ['safety', 'reversal', 'danger', 'trumps', 'timing', 'entryplays', 'loseronloser'] },
+  { label: L('Advanced play', 'משחק מתקדם'), topics: ['entryplays', 'safety', 'trumps', 'reversal', 'danger', 'timing', 'loseronloser'] },
   { label: L('Expert play', 'משחק מומחים'), topics: ['squeeze', 'endplay'] },
 ];
 

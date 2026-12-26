@@ -896,15 +896,6 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="holdup"></div>
       <p class="part-practice" data-topic="holdup"></p>
-      <h3 data-key="duck">Ducking</h3>
-      <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
-      <ul>
-        <li><strong>Keep your communications.</strong> With a long suit in a hand with no other entry (A-K-x-x-x opposite x-x-x), duck the first round while the short hand still has a card to lead to the long one.</li>
-        <li><strong>Cut the defenders' link.</strong> Ducking can leave one defender with no cards in a suit, so they can't reach their partner's winners (as in the hold-up).</li>
-        <li><strong>Lose the trick you have to lose early</strong>, while you still control the other suits.</li>
-      </ul>
-      <div class="deal-example" data-deal="duck"></div>
-      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="draw">Drawing trumps</h3>
       <ul>
         <li>In a trump contract the defenders' trumps are a danger: they can <strong>ruff your winners</strong>. <em>Drawing trumps</em> means leading trumps until the defenders have none left, so your winners in the other suits are safe.</li>
@@ -954,6 +945,15 @@ const LESSONS_EN = [
       <p>With a <strong>5-3 fit</strong>, three rounds of trumps take all of dummy's trumps. Ruff first:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="duck">Ducking</h3>
+      <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
+      <ul>
+        <li><strong>Keep your communications.</strong> With a long suit in a hand with no other entry (A-K-x-x-x opposite x-x-x), duck the first round while the short hand still has a card to lead to the long one.</li>
+        <li><strong>Cut the defenders' link.</strong> Ducking can leave one defender with no cards in a suit, so they can't reach their partner's winners (as in the hold-up).</li>
+        <li><strong>Lose the trick you have to lose early</strong>, while you still control the other suits.</li>
+      </ul>
+      <div class="deal-example" data-deal="duck"></div>
+      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="discard">Discarding losers</h3>
       <p>Sometimes dummy can't ruff your loser yet, because it has as many cards in the suit as you do. First make dummy short: <strong>discard</strong> one of dummy's cards in that suit on a winner in another suit. Then dummy can ruff.</p>
       <ul>
@@ -1021,17 +1021,6 @@ const LESSONS_EN = [
       <p><strong>Avoid</strong> leading low from a suit headed by the ace against a suit contract, because declarer may win a cheap king and then ruff your ace. Also avoid leading from a doubleton honor such as K-x.
       When every lead looks dangerous, a small trump is often safe.</p>
       <div class="deal-example" data-deal="def-lead-suit"></div>
-      <h3 data-key="lead-auction">Listening to the auction</h3>
-      <p>The auction tells you a lot about the hands you can't see. Use it before you choose the lead:</p>
-      <ul>
-        <li><strong>Partner bid a suit?</strong> Lead it, usually even ahead of your own suit: partner has length and strength there.</li>
-        <li><strong>The opponents bid three suits?</strong> The fourth, unbid suit is often the best lead.</li>
-        <li><strong>${B('1N')} – ${B('3N')}?</strong> Nobody showed a long suit: lead your own long suit.</li>
-        <li><strong>Declarer bid two suits and dummy supported the second?</strong> Dummy is probably short in declarer's first suit, ready to ruff losers there: lead a trump to cut down the ruffs.</li>
-        <li><strong>Don't lead declarer's second suit</strong>: declarer wants to set it up.</li>
-        <li><strong>Partner doubled an artificial bid</strong> (such as Stayman or a transfer)? That double asks you to lead the suit.</li>
-      </ul>
-      <div class="deal-example" data-deal="def-lead-auction"></div>
       <h3 data-key="lead-card">Which card to lead</h3>
       <p>Once you have chosen the suit, the card you lead from it is a message to partner. Partner can't see your hand, but knows the rules, and works out what you hold from the card you led.
       Follow the same rules every time, so the message is clear.</p>
@@ -1059,18 +1048,6 @@ const LESSONS_EN = [
       <p><strong>The Rule of 11:</strong> when partner leads fourth best, take the card's number away from 11. The answer is how many higher cards are in the other three hands. Take away the ones you see in dummy and in your hand, and you know how many declarer has.</p>
       <p>When you win a trick, <button class="finesse-link" type="button" data-finesse="return">return partner's suit</button> unless you have something clearly better.</p>
       <div class="deal-example" data-deal="def-third"></div>
-      <h3 data-key="cover">Covering an honor</h3>
-      <p>If declarer leads an honor (say the queen) and you hold a higher one, <strong>cover it</strong>: declarer has to spend a second honor to win the trick, and that can promote a lower card of yours or partner's. <button class="finesse-link" type="button" data-finesse="cover">Tap for the layouts</button>.</p>
-      <p>Don't cover when declarer leads from <strong>touching honors</strong> (Q-J-10): you can't promote anything yet. Cover the last of them instead.</p>
-      <div class="deal-example" data-deal="def-cover"></div>
-      <h3 data-key="def-holdup">Holding up as a defender</h3>
-      <p>Defenders can hold up too. When dummy has a long suit and <strong>no other entry</strong>, don't take your ace at once: wait until declarer has no card of the suit left to reach dummy with.
-      Then dummy's winners are stranded.</p>
-      <div class="deal-example" data-deal="def-holdup"></div>
-      <h3 data-key="unblock">Unblocking</h3>
-      <p>When partner leads a long suit and you have a <strong>short honor</strong> in it (A-x, K-x), it can block the suit: you win a trick in it and have none left to lead back.
-      <strong>Unblock</strong>: play the honor early, even overtaking partner's card, and return the suit while partner can still run it.</p>
-      <div class="deal-example" data-deal="def-unblock"></div>
       <h3 data-key="signals">Signals: overview</h3>
       <p>Declarer sees dummy, so declarer knows exactly what the two hands hold together. Defenders can't see each other's hands. Each of you sees only your own hand and dummy,
       so you have to tell each other what you hold. The cards you play are how you do it: when a card doesn't matter for winning the trick, its size is a message to partner.</p>
@@ -1103,6 +1080,29 @@ const LESSONS_EN = [
       <p>When partner leads a suit and you can't win the trick, the card you play tells partner whether you like it. <strong>A high spot card encourages</strong> (continue the suit); <strong>a low one discourages</strong> (switch).</p>
       <p>With touching honors, play the top of them when you can't win: the K from K-Q tells partner you have the queen too.</p>
       <div class="deal-example" data-deal="def-attitude"></div>
+      <h3 data-key="lead-auction">Listening to the auction</h3>
+      <p>The auction tells you a lot about the hands you can't see. Use it before you choose the lead:</p>
+      <ul>
+        <li><strong>Partner bid a suit?</strong> Lead it, usually even ahead of your own suit: partner has length and strength there.</li>
+        <li><strong>The opponents bid three suits?</strong> The fourth, unbid suit is often the best lead.</li>
+        <li><strong>${B('1N')} – ${B('3N')}?</strong> Nobody showed a long suit: lead your own long suit.</li>
+        <li><strong>Declarer bid two suits and dummy supported the second?</strong> Dummy is probably short in declarer's first suit, ready to ruff losers there: lead a trump to cut down the ruffs.</li>
+        <li><strong>Don't lead declarer's second suit</strong>: declarer wants to set it up.</li>
+        <li><strong>Partner doubled an artificial bid</strong> (such as Stayman or a transfer)? That double asks you to lead the suit.</li>
+      </ul>
+      <div class="deal-example" data-deal="def-lead-auction"></div>
+      <h3 data-key="cover">Covering an honor</h3>
+      <p>If declarer leads an honor (say the queen) and you hold a higher one, <strong>cover it</strong>: declarer has to spend a second honor to win the trick, and that can promote a lower card of yours or partner's. <button class="finesse-link" type="button" data-finesse="cover">Tap for the layouts</button>.</p>
+      <p>Don't cover when declarer leads from <strong>touching honors</strong> (Q-J-10): you can't promote anything yet. Cover the last of them instead.</p>
+      <div class="deal-example" data-deal="def-cover"></div>
+      <h3 data-key="def-holdup">Holding up as a defender</h3>
+      <p>Defenders can hold up too. When dummy has a long suit and <strong>no other entry</strong>, don't take your ace at once: wait until declarer has no card of the suit left to reach dummy with.
+      Then dummy's winners are stranded.</p>
+      <div class="deal-example" data-deal="def-holdup"></div>
+      <h3 data-key="unblock">Unblocking</h3>
+      <p>When partner leads a long suit and you have a <strong>short honor</strong> in it (A-x, K-x), it can block the suit: you win a trick in it and have none left to lead back.
+      <strong>Unblock</strong>: play the honor early, even overtaking partner's card, and return the suit while partner can still run it.</p>
+      <div class="deal-example" data-deal="def-unblock"></div>
       <h3 data-key="count">Count signals</h3>
       <p>When declarer plays a suit, you can tell partner how many cards you hold in it: <strong>high then low shows an even number</strong> (two or four), <strong>low then high an odd number</strong> (three).</p>
       <p>The main use: dummy has a long suit and no other entry, and partner has to choose when to take the ace. Your count tells partner how many cards declarer started with.</p>
@@ -1276,6 +1276,16 @@ const LESSONS_EN = [
     parts: true,
     body: `
       <p>Once the basics feel comfortable, these techniques win tricks in harder hands. The last two, squeezes and endplays, win tricks that look impossible.</p>
+      <h3 data-key="entryplays">Creating entries</h3>
+      <p>A long suit in dummy is worth nothing if you can't reach it. When dummy is short of entries, you can <strong>create</strong> them.</p>
+      <ul>
+        <li><strong>Overtake</strong>: with K-Q opposite A-J-10-9-x-x, cash the king, then overtake the queen with the ace. Dummy wins the second round and runs the suit.</li>
+        <li><strong>Win the first trick in the right hand</strong>: if you can win in either hand, win in your hand and keep dummy's high card as an entry for later.</li>
+        <li><strong>Jettison</strong>: throw a blocking high card from your hand on a winner in another suit, so it no longer blocks dummy's suit.</li>
+        <li><strong>Finesse for an entry</strong>: sometimes a finesse is worth taking not for the trick it wins, but because it gets you to the hand you need.</li>
+      </ul>
+      <div class="deal-example" data-deal="entryplays"></div>
+      <p class="part-practice" data-topic="entryplays"></p>
       <h3 data-key="safety">Safety plays</h3>
       <p>A <strong>safety play</strong> gives up the chance of an extra trick to protect the contract against a bad split.</p>
       <ul>
@@ -1286,6 +1296,16 @@ const LESSONS_EN = [
       <p>In the practice hands you can see every card, so the safe line is also the one that works.</p>
       <div class="deal-example" data-deal="safety"></div>
       <p class="part-practice" data-topic="safety"></p>
+      <h3 data-key="trumps">Trump control</h3>
+      <p>Your trumps stop the defenders from cashing their long suit. <strong>Trump control</strong> means keeping a trump for that job. You can lose it when a defender has <strong>more trumps than you expected</strong> (a 4-1 split), or when the defenders keep leading their long suit to make you ruff (a <em>force</em>), until one of them has more trumps than you.</p>
+      <ul>
+        <li>When trumps split badly, <strong>stop drawing trumps</strong> once only the defenders' highest trump, the <em>master trump</em>, is left. It takes a trick anyway, and drawing it would use up one of your own trumps too.</li>
+        <li>Knock out the defenders' side ace while you still have a trump to ruff their suit.</li>
+        <li>When you can, ruff the defenders' suit in the hand with fewer trumps, and keep the long trump hand intact.</li>
+        <li>Sometimes it's better not to ruff at all: discard a loser instead, and keep your trump length.</li>
+      </ul>
+      <div class="deal-example" data-deal="trumps"></div>
+      <p class="part-practice" data-topic="trumps"></p>
       <h3 data-key="reversal">Dummy reversal</h3>
       <p>Usually you ruff in dummy, the hand with fewer trumps. Ruffs in the long trump hand don't add tricks, because those trumps would win anyway. A <strong>dummy reversal</strong> turns this around: you ruff several times in <em>your</em> hand, until it has fewer trumps than dummy, and then draw trumps with <strong>dummy's</strong> trumps.</p>
       <ul>
@@ -1306,16 +1326,6 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="danger"></div>
       <p class="part-practice" data-topic="danger"></p>
-      <h3 data-key="trumps">Trump control</h3>
-      <p>Your trumps stop the defenders from cashing their long suit. <strong>Trump control</strong> means keeping a trump for that job. You can lose it when a defender has <strong>more trumps than you expected</strong> (a 4-1 split), or when the defenders keep leading their long suit to make you ruff (a <em>force</em>), until one of them has more trumps than you.</p>
-      <ul>
-        <li>When trumps split badly, <strong>stop drawing trumps</strong> once only the defenders' highest trump, the <em>master trump</em>, is left. It takes a trick anyway, and drawing it would use up one of your own trumps too.</li>
-        <li>Knock out the defenders' side ace while you still have a trump to ruff their suit.</li>
-        <li>When you can, ruff the defenders' suit in the hand with fewer trumps, and keep the long trump hand intact.</li>
-        <li>Sometimes it's better not to ruff at all: discard a loser instead, and keep your trump length.</li>
-      </ul>
-      <div class="deal-example" data-deal="trumps"></div>
-      <p class="part-practice" data-topic="trumps"></p>
       <h3 data-key="timing">Timing</h3>
       <p>In no-trump, declarer and the defenders often <strong>race</strong> to set up their long suits. <strong>Timing</strong> is choosing the order of your plays so that you win the race.</p>
       <ul>
@@ -1327,16 +1337,6 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="timing"></div>
       <p class="part-practice" data-topic="timing"></p>
-      <h3 data-key="entryplays">Creating entries</h3>
-      <p>A long suit in dummy is worth nothing if you can't reach it. When dummy is short of entries, you can <strong>create</strong> them.</p>
-      <ul>
-        <li><strong>Overtake</strong>: with K-Q opposite A-J-10-9-x-x, cash the king, then overtake the queen with the ace. Dummy wins the second round and runs the suit.</li>
-        <li><strong>Win the first trick in the right hand</strong>: if you can win in either hand, win in your hand and keep dummy's high card as an entry for later.</li>
-        <li><strong>Jettison</strong>: throw a blocking high card from your hand on a winner in another suit, so it no longer blocks dummy's suit.</li>
-        <li><strong>Finesse for an entry</strong>: sometimes a finesse is worth taking not for the trick it wins, but because it gets you to the hand you need.</li>
-      </ul>
-      <div class="deal-example" data-deal="entryplays"></div>
-      <p class="part-practice" data-topic="entryplays"></p>
       <h3 data-key="loseronloser">Loser on loser</h3>
       <p>Sometimes the best answer to a defender's winner is <strong>not to ruff it</strong>. Instead, throw a loser from another suit on it: you lose a trick you were going to lose anyway, and you get rid of a loser. This is called <strong>loser on loser</strong>.</p>
       <ul>
@@ -2130,15 +2130,6 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="holdup"></div>
       <p class="part-practice" data-topic="holdup"></p>
-      <h3 data-key="duck">ויתור (דאק)</h3>
-      <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
-      <ul>
-        <li><strong>שמירה על הקשר.</strong> עם סדרה ארוכה ביד שאין לה כניסה אחרת (A-K-x-x-x מול x-x-x), ותרו על הסיבוב הראשון כל עוד ליד הקצרה יש קלף להוביל אל היד הארוכה.</li>
-        <li><strong>ניתוק הקשר של המגינים.</strong> ויתור יכול להשאיר מגן אחד בלי קלפים בסדרה, כך שהוא לא יוכל להגיע לזוכים של השותף (כמו בהשהיה).</li>
-        <li><strong>מסרו מוקדם את הלקיחה שאתם חייבים למסור</strong>, כל עוד אתם שולטים בסדרות האחרות.</li>
-      </ul>
-      <div class="deal-example" data-deal="duck"></div>
-      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="draw">הוצאת שליטים</h3>
       <ul>
         <li>בחוזה שליט, השליטים של המגינים מסוכנים: הם יכולים <strong>לחתוך את הזוכים שלכם</strong>. <em>הוצאת שליטים</em> פירושה להוביל שליטים עד שלמגינים לא נשאר אף שליט, וכך הזוכים שלכם בסדרות האחרות בטוחים.</li>
@@ -2188,6 +2179,15 @@ const LESSONS_HE = [
       <p>ב<strong>התאמה 5-3</strong>, שלושה סיבובי שליטים לוקחים את כל השליטים של הדומם. חתכו קודם:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="duck">ויתור (דאק)</h3>
+      <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
+      <ul>
+        <li><strong>שמירה על הקשר.</strong> עם סדרה ארוכה ביד שאין לה כניסה אחרת (A-K-x-x-x מול x-x-x), ותרו על הסיבוב הראשון כל עוד ליד הקצרה יש קלף להוביל אל היד הארוכה.</li>
+        <li><strong>ניתוק הקשר של המגינים.</strong> ויתור יכול להשאיר מגן אחד בלי קלפים בסדרה, כך שהוא לא יוכל להגיע לזוכים של השותף (כמו בהשהיה).</li>
+        <li><strong>מסרו מוקדם את הלקיחה שאתם חייבים למסור</strong>, כל עוד אתם שולטים בסדרות האחרות.</li>
+      </ul>
+      <div class="deal-example" data-deal="duck"></div>
+      <p class="part-practice" data-topic="duck"></p>
       <h3 data-key="discard">השלכת מפסידים</h3>
       <p>לפעמים הדומם עוד לא יכול לחתוך את המפסיד שלכם, כי יש לו באותה סדרה אותו מספר קלפים כמו לכם. קודם קצרו את הדומם: <strong>השליכו</strong> את אחד הקלפים שלו בסדרה הזאת על זוכה בסדרה אחרת. אחר כך הדומם יכול לחתוך.</p>
       <ul>
@@ -2255,17 +2255,6 @@ const LESSONS_HE = [
       <p><strong>הימנעו</strong> מהובלה נמוכה מסדרה שבראשה אס נגד חוזה בשליט: הכרוז עשוי לזכות במלך בזול ואחר כך לחתוך את האס שלכם. הימנעו גם מהובלה מדאבלטון עם הונור, כמו K-x.
       כשכל הובלה נראית מסוכנת, שליט קטן הוא לעיתים קרובות הובלה בטוחה.</p>
       <div class="deal-example" data-deal="def-lead-suit"></div>
-      <h3 data-key="lead-auction">הקשבה למכרז</h3>
-      <p>המכרז מספר הרבה על הידיים שאתם לא רואים. השתמשו בו לפני שאתם בוחרים הובלה:</p>
-      <ul>
-        <li><strong>השותף הכריז סדרה?</strong> הובילו אותה, בדרך כלל אפילו לפני הסדרה שלכם: לשותף יש בה אורך וכוח.</li>
-        <li><strong>היריבים הכריזו שלוש סדרות?</strong> הסדרה הרביעית, שלא הוכרזה, היא לעיתים קרובות ההובלה הטובה ביותר.</li>
-        <li><strong>${B('1N')} – ${B('3N')}?</strong> אף אחד לא הראה סדרה ארוכה: הובילו את הסדרה הארוכה שלכם.</li>
-        <li><strong>הכרוז הכריז שתי סדרות והדומם תמך בשנייה?</strong> לדומם כנראה מעט קלפים בסדרה הראשונה של הכרוז, והוא מוכן לחתוך בה מפסידים: הובילו שליט כדי לצמצם את החיתוכים.</li>
-        <li><strong>אל תובילו את הסדרה השנייה של הכרוז</strong>: הכרוז רוצה לפתח אותה.</li>
-        <li><strong>השותף הכפיל הכרזה מלאכותית</strong> (כמו סטיימן או טרנספר)? הכפל הזה מבקש שתובילו את הסדרה.</li>
-      </ul>
-      <div class="deal-example" data-deal="def-lead-auction"></div>
       <h3 data-key="lead-card">איזה קלף להוביל</h3>
       <p>אחרי שבחרתם את הסדרה, הקלף שאתם מובילים ממנה הוא הודעה לשותף. השותף לא רואה את היד שלכם, אבל הוא מכיר את הכללים, ומבין מהקלף שהובלתם מה יש לכם.
       הקפידו על אותם כללים בכל פעם, כדי שההודעה תהיה ברורה.</p>
@@ -2293,18 +2282,6 @@ const LESSONS_HE = [
       <p><strong>כלל ה-11:</strong> כשהשותף מוביל את הרביעי מלמעלה, הורידו את המספר של הקלף מ-11. התוצאה היא כמה קלפים גבוהים ממנו יש בשלוש הידיים האחרות. הורידו את אלה שאתם רואים בדומם וביד שלכם, ותדעו כמה יש לכרוז.</p>
       <p>כשאתם זוכים בלקיחה, <button class="finesse-link" type="button" data-finesse="return">החזירו את הסדרה של השותף</button>, אלא אם יש לכם משהו טוב יותר בבירור.</p>
       <div class="deal-example" data-deal="def-third"></div>
-      <h3 data-key="cover">כיסוי הונור בהונור</h3>
-      <p>אם הכרוז מוביל הונור (נניח מלכה) ויש לכם הונור גבוה ממנו, <strong>כסו אותו</strong>: הכרוז צריך להוציא הונור שני כדי לזכות בלקיחה, וזה עשוי לקדם קלף נמוך יותר שלכם או של השותף. <button class="finesse-link" type="button" data-finesse="cover">לחצו לראות את החלוקות</button>.</p>
-      <p>אל תכסו כשהכרוז מוביל מתוך <strong>הונורים צמודים</strong> (Q-J-10): עדיין אין מה לקדם. כסו את האחרון שבהם.</p>
-      <div class="deal-example" data-deal="def-cover"></div>
-      <h3 data-key="def-holdup">השהיה של המגינים</h3>
-      <p>גם המגינים יכולים להשהות. כשלדומם יש סדרה ארוכה ו<strong>אין לו כניסה אחרת</strong>, אל תיקחו את האס מיד: חכו עד שלכרוז לא נשאר קלף בסדרה כדי להגיע לדומם.
-      אז הזוכים של הדומם תקועים.</p>
-      <div class="deal-example" data-deal="def-holdup"></div>
-      <h3 data-key="unblock">שחרור חסימה</h3>
-      <p>כשהשותף מוביל סדרה ארוכה ויש לכם בה <strong>הונור קצר</strong> (A-x, K-x), הוא עלול לחסום את הסדרה: אתם זוכים בה בלקיחה ולא נשאר לכם קלף להחזיר.
-      <strong>שחררו את החסימה</strong>: שחקו את ההונור מוקדם, אפילו מעל הקלף של השותף, והחזירו את הסדרה כל עוד השותף יכול להריץ אותה.</p>
-      <div class="deal-example" data-deal="def-unblock"></div>
       <h3 data-key="signals">איתותים: סקירה</h3>
       <p>הכרוז רואה את הדומם, ולכן הוא יודע בדיוק מה יש לשתי הידיים יחד. המגינים לא רואים זה את היד של זה. כל אחד מכם רואה רק את היד שלו ואת הדומם,
       ולכן אתם צריכים לספר זה לזה מה יש לכם. הקלפים שאתם משחקים הם הדרך: כשקלף לא משנה לזכייה בלקיחה, הגודל שלו הוא הודעה לשותף.</p>
@@ -2337,6 +2314,29 @@ const LESSONS_HE = [
       <p>כשהשותף מוביל סדרה ואתם לא יכולים לזכות בלקיחה, הקלף שאתם משחקים אומר לשותף אם אתם אוהבים אותה. <strong>קלף גבוה אומר "רוצה"</strong> (המשיכו בסדרה); <strong>קלף נמוך אומר "לא רוצה"</strong> (עברו לסדרה אחרת).</p>
       <p>עם הונורים צמודים, שחקו את העליון שבהם כשאתם לא יכולים לזכות: ה-K מתוך K-Q אומר לשותף שיש לכם גם את המלכה.</p>
       <div class="deal-example" data-deal="def-attitude"></div>
+      <h3 data-key="lead-auction">הקשבה למכרז</h3>
+      <p>המכרז מספר הרבה על הידיים שאתם לא רואים. השתמשו בו לפני שאתם בוחרים הובלה:</p>
+      <ul>
+        <li><strong>השותף הכריז סדרה?</strong> הובילו אותה, בדרך כלל אפילו לפני הסדרה שלכם: לשותף יש בה אורך וכוח.</li>
+        <li><strong>היריבים הכריזו שלוש סדרות?</strong> הסדרה הרביעית, שלא הוכרזה, היא לעיתים קרובות ההובלה הטובה ביותר.</li>
+        <li><strong>${B('1N')} – ${B('3N')}?</strong> אף אחד לא הראה סדרה ארוכה: הובילו את הסדרה הארוכה שלכם.</li>
+        <li><strong>הכרוז הכריז שתי סדרות והדומם תמך בשנייה?</strong> לדומם כנראה מעט קלפים בסדרה הראשונה של הכרוז, והוא מוכן לחתוך בה מפסידים: הובילו שליט כדי לצמצם את החיתוכים.</li>
+        <li><strong>אל תובילו את הסדרה השנייה של הכרוז</strong>: הכרוז רוצה לפתח אותה.</li>
+        <li><strong>השותף הכפיל הכרזה מלאכותית</strong> (כמו סטיימן או טרנספר)? הכפל הזה מבקש שתובילו את הסדרה.</li>
+      </ul>
+      <div class="deal-example" data-deal="def-lead-auction"></div>
+      <h3 data-key="cover">כיסוי הונור בהונור</h3>
+      <p>אם הכרוז מוביל הונור (נניח מלכה) ויש לכם הונור גבוה ממנו, <strong>כסו אותו</strong>: הכרוז צריך להוציא הונור שני כדי לזכות בלקיחה, וזה עשוי לקדם קלף נמוך יותר שלכם או של השותף. <button class="finesse-link" type="button" data-finesse="cover">לחצו לראות את החלוקות</button>.</p>
+      <p>אל תכסו כשהכרוז מוביל מתוך <strong>הונורים צמודים</strong> (Q-J-10): עדיין אין מה לקדם. כסו את האחרון שבהם.</p>
+      <div class="deal-example" data-deal="def-cover"></div>
+      <h3 data-key="def-holdup">השהיה של המגינים</h3>
+      <p>גם המגינים יכולים להשהות. כשלדומם יש סדרה ארוכה ו<strong>אין לו כניסה אחרת</strong>, אל תיקחו את האס מיד: חכו עד שלכרוז לא נשאר קלף בסדרה כדי להגיע לדומם.
+      אז הזוכים של הדומם תקועים.</p>
+      <div class="deal-example" data-deal="def-holdup"></div>
+      <h3 data-key="unblock">שחרור חסימה</h3>
+      <p>כשהשותף מוביל סדרה ארוכה ויש לכם בה <strong>הונור קצר</strong> (A-x, K-x), הוא עלול לחסום את הסדרה: אתם זוכים בה בלקיחה ולא נשאר לכם קלף להחזיר.
+      <strong>שחררו את החסימה</strong>: שחקו את ההונור מוקדם, אפילו מעל הקלף של השותף, והחזירו את הסדרה כל עוד השותף יכול להריץ אותה.</p>
+      <div class="deal-example" data-deal="def-unblock"></div>
       <h3 data-key="count">איתות ספירה</h3>
       <p>כשהכרוז משחק סדרה, אפשר לספר לשותף כמה קלפים יש לכם בה: <strong>גבוה ואחר כך נמוך מראה מספר זוגי</strong> (שניים או ארבעה), <strong>נמוך ואחר כך גבוה מספר אי-זוגי</strong> (שלושה).</p>
       <p>השימוש העיקרי: לדומם יש סדרה ארוכה בלי כניסה אחרת, והשותף צריך לבחור מתי לקחת את האס. הספירה שלכם אומרת לשותף כמה קלפים היו לכרוז.</p>
@@ -2510,6 +2510,16 @@ const LESSONS_HE = [
     parts: true,
     body: `
       <p>כשהיסודות כבר נוחים, הטכניקות האלה זוכות בלקיחות בידיים קשות יותר. שתי האחרונות, לחץ ומשחקי סיום, זוכות בלקיחות שנראות בלתי אפשריות.</p>
+      <h3 data-key="entryplays">יצירת כניסות</h3>
+      <p>סדרה ארוכה בדומם לא שווה כלום אם אי אפשר להגיע אליה. כשחסרות לדומם כניסות, אפשר <strong>ליצור</strong> אותן.</p>
+      <ul>
+        <li><strong>עלייה על הקלף שלכם</strong>: עם K-Q מול A-J-10-9-x-x, ממשו את המלך, ואז עלו על המלכה עם האס. הדומם זוכה בסיבוב השני ומריץ את הסדרה.</li>
+        <li><strong>זכו בלקיחה הראשונה ביד הנכונה</strong>: אם אפשר לזכות בשתי הידיים, זכו ביד שלכם ושמרו את הקלף הגבוה של הדומם ככניסה למאוחר יותר.</li>
+        <li><strong>השלכת קלף חוסם</strong>: השליכו קלף גבוה שחוסם מהיד שלכם על זוכה בסדרה אחרת, כך שהוא כבר לא חוסם את הסדרה של הדומם.</li>
+        <li><strong>עקיפה בשביל כניסה</strong>: לפעמים כדאי לעקוף לא בשביל הלקיחה שהעקיפה זוכה בה, אלא כי היא מביאה אתכם ליד שאתם צריכים.</li>
+      </ul>
+      <div class="deal-example" data-deal="entryplays"></div>
+      <p class="part-practice" data-topic="entryplays"></p>
       <h3 data-key="safety">משחקי ביטחון</h3>
       <p><strong>משחק ביטחון</strong> מוותר על סיכוי ללקיחה נוספת כדי להגן על החוזה מפני חלוקה רעה.</p>
       <ul>
@@ -2520,6 +2530,16 @@ const LESSONS_HE = [
       <p>בידיים לתרגול רואים את כל הקלפים, כך שהדרך הבטוחה היא גם הדרך שעובדת.</p>
       <div class="deal-example" data-deal="safety"></div>
       <p class="part-practice" data-topic="safety"></p>
+      <h3 data-key="trumps">שליטה בשליטים</h3>
+      <p>השליטים שלכם מונעים מהמגינים לממש את הסדרה הארוכה שלהם. <strong>שליטה בשליטים</strong> פירושה לשמור שליט לתפקיד הזה. אפשר לאבד אותה כשלמגן יש <strong>יותר שליטים ממה שציפיתם</strong> (חלוקה 4-1), או כשהמגינים ממשיכים להוביל את הסדרה הארוכה שלהם כדי לאלץ אתכם לחתוך, עד שלאחד מהם יש יותר שליטים מאשר לכם.</p>
+      <ul>
+        <li>כשהשליטים מתחלקים רע, <strong>הפסיקו להוציא שליטים</strong> כשלמגינים נשאר רק <em>השליט הגבוה</em>, הגבוה מכל השליטים שנשארו. הוא ייקח לקיחה בכל מקרה, וכדי להוציא אותו תצטרכו להשתמש גם באחד מהשליטים שלכם.</li>
+        <li>הוציאו את האס הצדדי של המגינים כל עוד יש לכם שליט לחתוך את הסדרה שלהם.</li>
+        <li>כשאפשר, חתכו את הסדרה של המגינים ביד עם פחות שליטים, ושמרו על היד הארוכה בשליט.</li>
+        <li>לפעמים עדיף לא לחתוך בכלל: השליכו מפסיד במקום, ושמרו על אורך השליטים שלכם.</li>
+      </ul>
+      <div class="deal-example" data-deal="trumps"></div>
+      <p class="part-practice" data-topic="trumps"></p>
       <h3 data-key="reversal">היפוך דומם</h3>
       <p>בדרך כלל חותכים בדומם, ביד עם פחות שליטים. חיתוך ביד הארוכה בשליט לא מוסיף לקיחות, כי השליטים האלה היו זוכים בכל מקרה. <strong>היפוך דומם</strong> הופך את זה: חותכים כמה פעמים ביד <em>שלכם</em>, עד שנשארים בה פחות שליטים מאשר בדומם, ואז מוציאים שליטים עם השליטים של <strong>הדומם</strong>.</p>
       <ul>
@@ -2540,16 +2560,6 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="danger"></div>
       <p class="part-practice" data-topic="danger"></p>
-      <h3 data-key="trumps">שליטה בשליטים</h3>
-      <p>השליטים שלכם מונעים מהמגינים לממש את הסדרה הארוכה שלהם. <strong>שליטה בשליטים</strong> פירושה לשמור שליט לתפקיד הזה. אפשר לאבד אותה כשלמגן יש <strong>יותר שליטים ממה שציפיתם</strong> (חלוקה 4-1), או כשהמגינים ממשיכים להוביל את הסדרה הארוכה שלהם כדי לאלץ אתכם לחתוך, עד שלאחד מהם יש יותר שליטים מאשר לכם.</p>
-      <ul>
-        <li>כשהשליטים מתחלקים רע, <strong>הפסיקו להוציא שליטים</strong> כשלמגינים נשאר רק <em>השליט הגבוה</em>, הגבוה מכל השליטים שנשארו. הוא ייקח לקיחה בכל מקרה, וכדי להוציא אותו תצטרכו להשתמש גם באחד מהשליטים שלכם.</li>
-        <li>הוציאו את האס הצדדי של המגינים כל עוד יש לכם שליט לחתוך את הסדרה שלהם.</li>
-        <li>כשאפשר, חתכו את הסדרה של המגינים ביד עם פחות שליטים, ושמרו על היד הארוכה בשליט.</li>
-        <li>לפעמים עדיף לא לחתוך בכלל: השליכו מפסיד במקום, ושמרו על אורך השליטים שלכם.</li>
-      </ul>
-      <div class="deal-example" data-deal="trumps"></div>
-      <p class="part-practice" data-topic="trumps"></p>
       <h3 data-key="timing">תזמון</h3>
       <p>בללא שליט, הכרוז והמגינים מתחרים לעתים קרובות מי יפתח קודם את הסדרה הארוכה שלו. <strong>תזמון</strong> הוא בחירת סדר המשחק כך שתנצחו במרוץ.</p>
       <ul>
@@ -2561,16 +2571,6 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="timing"></div>
       <p class="part-practice" data-topic="timing"></p>
-      <h3 data-key="entryplays">יצירת כניסות</h3>
-      <p>סדרה ארוכה בדומם לא שווה כלום אם אי אפשר להגיע אליה. כשחסרות לדומם כניסות, אפשר <strong>ליצור</strong> אותן.</p>
-      <ul>
-        <li><strong>עלייה על הקלף שלכם</strong>: עם K-Q מול A-J-10-9-x-x, ממשו את המלך, ואז עלו על המלכה עם האס. הדומם זוכה בסיבוב השני ומריץ את הסדרה.</li>
-        <li><strong>זכו בלקיחה הראשונה ביד הנכונה</strong>: אם אפשר לזכות בשתי הידיים, זכו ביד שלכם ושמרו את הקלף הגבוה של הדומם ככניסה למאוחר יותר.</li>
-        <li><strong>השלכת קלף חוסם</strong>: השליכו קלף גבוה שחוסם מהיד שלכם על זוכה בסדרה אחרת, כך שהוא כבר לא חוסם את הסדרה של הדומם.</li>
-        <li><strong>עקיפה בשביל כניסה</strong>: לפעמים כדאי לעקוף לא בשביל הלקיחה שהעקיפה זוכה בה, אלא כי היא מביאה אתכם ליד שאתם צריכים.</li>
-      </ul>
-      <div class="deal-example" data-deal="entryplays"></div>
-      <p class="part-practice" data-topic="entryplays"></p>
       <h3 data-key="loseronloser">מפסיד על מפסיד</h3>
       <p>לפעמים התשובה הטובה ביותר לזוכה של מגן היא <strong>לא לחתוך אותו</strong>. במקום זה, השליכו עליו מפסיד מסדרה אחרת: אתם מפסידים לקיחה שהייתם מפסידים בכל מקרה, ונפטרים ממפסיד. זה נקרא <strong>מפסיד על מפסיד</strong>.</p>
       <ul>
