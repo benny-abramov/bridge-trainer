@@ -1899,12 +1899,12 @@ const PRACTICE = {
    ],
    "need": 5,
    "why": {
-    "en": "<p>Knock out the ♦A <strong>now</strong>, while your ♠A still stops West's spades. If West wins and leads a spade, your ♠A wins, and West has no way back to cash the ♠K. Then the ♥A-K-Q and the ♦Q give you five tricks.</p> <p>If you play clubs first, East wins the ♣A and leads a spade. Your ♠A is gone, and when you knock out the ♦A, West cashes the ♠K-Q.</p>",
-    "he": "<p>הוציאו את ה-♦A <strong>עכשיו</strong>, כל עוד ה-♠A שלכם עוד עוצר את הספיידים של מערב. אם מערב זוכה ומוביל ספייד, ה-♠A שלכם זוכה, ולמערב אין דרך לחזור ולממש את ה-♠K. אחר כך ה-♥A-K-Q וה-♦Q נותנים לכם חמש לקיחות.</p> <p>אם תשחקו קלאב קודם, מזרח יזכה ב-♣A ויוביל ספייד. ה-♠A שלכם ילך, וכשתוציאו את ה-♦A, מערב יממש את ה-♠K-Q.</p>"
+    "en": "<p>Knock out the ♦A <strong>now</strong>, while your ♠A still stops West's spades. If West wins and leads a spade, your ♠A wins, and West has no way back to cash the ♠K. Then the ♥A-K-Q and the ♦Q give you five tricks.</p> <p>If you play clubs first, East wins the ♣A here and leads a spade. Your ♠A is gone, and when you knock out the ♦A, West cashes the ♠K-Q.</p>",
+    "he": "<p>הוציאו את ה-♦A <strong>עכשיו</strong>, כל עוד ה-♠A שלכם עוד עוצר את הספיידים של מערב. אם מערב זוכה ומוביל ספייד, ה-♠A שלכם זוכה, ולמערב אין דרך לחזור ולממש את ה-♠K. אחר כך ה-♥A-K-Q וה-♦Q נותנים לכם חמש לקיחות.</p> <p>אם תשחקו קלאב קודם, מזרח יזכה כאן ב-♣A ויוביל ספייד. ה-♠A שלכם ילך, וכשתוציאו את ה-♦A, מערב יממש את ה-♠K-Q.</p>"
    },
    "note": {
-    "en": "No-trump, and you need five of the last six tricks. West has the ♠K-Q and the ♦A; East has the ♣A. You need a diamond trick. What do you play first?",
-    "he": "ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש את ה-♠K-Q ואת ה-♦A; למזרח יש את ה-♣A. אתם צריכים לקיחה בדיאמונד. מה תשחקו קודם?"
+    "en": "No-trump, and you need five of the last six tricks. West bid spades and diamonds in the auction, and the only diamond honor you're missing is the ♦A, so West has it. West also has the ♠K-Q. You need a diamond trick. What do you play first?",
+    "he": "ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. מערב הכריז ספייד ודיאמונד במכרז, וההונור היחיד בדיאמונד שחסר לכם הוא ה-♦A, ולכן הוא אצל מערב. למערב יש גם את ה-♠K-Q. אתם צריכים לקיחה בדיאמונד. מה תשחקו קודם?"
    },
    "title": {
     "en": "Which ace first?",
@@ -1914,25 +1914,25 @@ const PRACTICE = {
   {
    "section": "timing",
    "contract": "3N",
-   "leader": 3,
+   "leader": 1,
    "hands": [
-    "S:K65 H:764 D:432 C:KQJT",
-    "S:87 H:QJT985 D:65 C:A65",
-    "S:A432 H:AK D:KQJT C:432",
-    "S:QJT9 H:32 D:A987 C:987"
+    "S:K65 H:7642 D:32 C:KQJT",
+    "S:QJT9 H:53 D:A9874 C:52",
+    "S:A432 H:AK D:KQJT6 C:43",
+    "S:87 H:QJT98 D:5 C:A9876"
    ],
    "need": 9,
    "why": {
-    "en": "<p>Knock out the entry of the defender with the long suit: <strong>East's ♣A</strong>. If West leads a heart, win it and play clubs. East wins and leads another heart, which takes your second stopper, and West plays the last heart. East's hearts are set up now, but East has no entry. West wins the ♦A later, but has no heart to lead.</p> <p>If you play diamonds first, West wins the ♦A and leads a heart, and when East wins the ♣A, the hearts run.</p>",
-    "he": "<p>הוציאו את הכניסה של המגן עם הסדרה הארוכה: <strong>ה-♣A של מזרח</strong>. אם מערב מוביל הארט, זכו ושחקו קלאב. מזרח זוכה ומוביל עוד הארט, שלוקח את העוצר השני שלכם, ומערב משחק את ההארט האחרון שלו. עכשיו ההארט של מזרח פתוחים, אבל למזרח אין כניסה. מערב זוכה ב-♦A מאוחר יותר, אבל אין לו הארט להוביל.</p> <p>אם תשחקו דיאמונד קודם, מערב יזכה ב-♦A ויוביל הארט, וכשמזרח יזכה ב-♣A, ההארט ירוצו.</p>"
+    "en": "<p>You hold the ♣K-Q-J-10, so West's five clubs must be headed by the <strong>♣A</strong>: it is the entry to West's hearts. Knock it out <strong>first</strong>, while you still have a heart stopper. Win the heart lead and play clubs. When West wins the ♣A and leads another heart, you win the ♥K, and East follows with the last heart. Now West's hearts are set up, but West has no entry, and when East wins the ♦A, East has no heart to lead.</p> <p>If you play diamonds first, East wins the ♦A and leads a heart, and when West wins the ♣A, the hearts run.</p>",
+    "he": "<p>ה-♣K-Q-J-10 אצלכם, ולכן חמשת הקלאבים של מערב חייבים להיות בראשות ה-<strong>♣A</strong>: הוא הכניסה להארט של מערב. הוציאו אותו <strong>קודם</strong>, כל עוד יש לכם עוצר בהארט. זכו בהובלת ההארט ושחקו קלאב. כשמערב זוכה ב-♣A ומוביל עוד הארט, אתם זוכים ב-♥K, ומזרח משרת עם ההארט האחרון שלו. עכשיו ההארט של מערב פתוחים, אבל למערב אין כניסה, וכשמזרח זוכה ב-♦A, אין לו הארט להוביל.</p> <p>אם תשחקו דיאמונד קודם, מזרח יזכה ב-♦A ויוביל הארט, וכשמערב יזכה ב-♣A, ההארט ירוצו.</p>"
    },
    "note": {
-    "en": "East has six hearts and the ♣A; West has the ♦A. You have two heart stoppers, and you must give up the lead to both aces. Which ace do you knock out first?",
-    "he": "למזרח יש שישה הארט ואת ה-♣A; למערב יש את ה-♦A. יש לכם שני עוצרים בהארט, ואתם חייבים למסור את ההובלה לשני האסים. איזה אס תוציאו קודם?"
+    "en": "You opened 1♦, West bid 2NT (the unusual no-trump: at least five hearts and five clubs), and partner bid 3NT. East leads a heart. You have two heart stoppers, and you must give up the lead to the ♦A and the ♣A. Where are they, and which do you knock out first?",
+    "he": "פתחתם 1♦, מערב הכריז 2NT (ללא שליט חריג: לפחות חמישה הארט וחמישה קלאב), והשותף הכריז 3NT. מזרח מוביל הארט. יש לכם שני עוצרים בהארט, ואתם חייבים למסור את ההובלה ל-♦A ול-♣A. איפה הם, ואת מי תוציאו קודם?"
    },
    "title": {
-    "en": "Knock out East's entry first",
-    "he": "הוציאו קודם את הכניסה של מזרח"
+    "en": "Knock out West's entry first",
+    "he": "הוציאו קודם את הכניסה של מערב"
    }
   },
   {

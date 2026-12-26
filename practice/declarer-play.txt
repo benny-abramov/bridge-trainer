@@ -443,25 +443,25 @@ North: H AKQ  D 32  C 2
 East:  S 7  H J10  C AJ10
 South: S A  H 2  D KQ  C KQ
 West:  S KQ  H 98  D A4
-Note: No-trump, and you need five of the last six tricks. West has the ♠K-Q and the ♦A; East has the ♣A. You need a diamond trick. What do you play first?
-הערה: ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש את ה-♠K-Q ואת ה-♦A; למזרח יש את ה-♣A. אתם צריכים לקיחה בדיאמונד. מה תשחקו קודם?
-Explanation: <p>Knock out the ♦A <strong>now</strong>, while your ♠A still stops West's spades. If West wins and leads a spade, your ♠A wins, and West has no way back to cash the ♠K. Then the ♥A-K-Q and the ♦Q give you five tricks.</p> <p>If you play clubs first, East wins the ♣A and leads a spade. Your ♠A is gone, and when you knock out the ♦A, West cashes the ♠K-Q.</p>
-הסבר: <p>הוציאו את ה-♦A <strong>עכשיו</strong>, כל עוד ה-♠A שלכם עוד עוצר את הספיידים של מערב. אם מערב זוכה ומוביל ספייד, ה-♠A שלכם זוכה, ולמערב אין דרך לחזור ולממש את ה-♠K. אחר כך ה-♥A-K-Q וה-♦Q נותנים לכם חמש לקיחות.</p> <p>אם תשחקו קלאב קודם, מזרח יזכה ב-♣A ויוביל ספייד. ה-♠A שלכם ילך, וכשתוציאו את ה-♦A, מערב יממש את ה-♠K-Q.</p>
+Note: No-trump, and you need five of the last six tricks. West bid spades and diamonds in the auction, and the only diamond honor you're missing is the ♦A, so West has it. West also has the ♠K-Q. You need a diamond trick. What do you play first?
+הערה: ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. מערב הכריז ספייד ודיאמונד במכרז, וההונור היחיד בדיאמונד שחסר לכם הוא ה-♦A, ולכן הוא אצל מערב. למערב יש גם את ה-♠K-Q. אתם צריכים לקיחה בדיאמונד. מה תשחקו קודם?
+Explanation: <p>Knock out the ♦A <strong>now</strong>, while your ♠A still stops West's spades. If West wins and leads a spade, your ♠A wins, and West has no way back to cash the ♠K. Then the ♥A-K-Q and the ♦Q give you five tricks.</p> <p>If you play clubs first, East wins the ♣A here and leads a spade. Your ♠A is gone, and when you knock out the ♦A, West cashes the ♠K-Q.</p>
+הסבר: <p>הוציאו את ה-♦A <strong>עכשיו</strong>, כל עוד ה-♠A שלכם עוד עוצר את הספיידים של מערב. אם מערב זוכה ומוביל ספייד, ה-♠A שלכם זוכה, ולמערב אין דרך לחזור ולממש את ה-♠K. אחר כך ה-♥A-K-Q וה-♦Q נותנים לכם חמש לקיחות.</p> <p>אם תשחקו קלאב קודם, מזרח יזכה כאן ב-♣A ויוביל ספייד. ה-♠A שלכם ילך, וכשתוציאו את ה-♦A, מערב יממש את ה-♠K-Q.</p>
 
 Section: timing
-Title: Knock out East's entry first
-כותרת: הוציאו קודם את הכניסה של מזרח
+Title: Knock out West's entry first
+כותרת: הוציאו קודם את הכניסה של מערב
 Contract: 3NT
-Leader: W
+Leader: E
 Need: 9
-North: S K65  H 764  D 432  C KQJ10
-East:  S 87  H QJ10985  D 65  C A65
-South: S A432  H AK  D KQJ10  C 432
-West:  S QJ109  H 32  D A987  C 987
-Note: East has six hearts and the ♣A; West has the ♦A. You have two heart stoppers, and you must give up the lead to both aces. Which ace do you knock out first?
-הערה: למזרח יש שישה הארט ואת ה-♣A; למערב יש את ה-♦A. יש לכם שני עוצרים בהארט, ואתם חייבים למסור את ההובלה לשני האסים. איזה אס תוציאו קודם?
-Explanation: <p>Knock out the entry of the defender with the long suit: <strong>East's ♣A</strong>. If West leads a heart, win it and play clubs. East wins and leads another heart, which takes your second stopper, and West plays the last heart. East's hearts are set up now, but East has no entry. West wins the ♦A later, but has no heart to lead.</p> <p>If you play diamonds first, West wins the ♦A and leads a heart, and when East wins the ♣A, the hearts run.</p>
-הסבר: <p>הוציאו את הכניסה של המגן עם הסדרה הארוכה: <strong>ה-♣A של מזרח</strong>. אם מערב מוביל הארט, זכו ושחקו קלאב. מזרח זוכה ומוביל עוד הארט, שלוקח את העוצר השני שלכם, ומערב משחק את ההארט האחרון שלו. עכשיו ההארט של מזרח פתוחים, אבל למזרח אין כניסה. מערב זוכה ב-♦A מאוחר יותר, אבל אין לו הארט להוביל.</p> <p>אם תשחקו דיאמונד קודם, מערב יזכה ב-♦A ויוביל הארט, וכשמזרח יזכה ב-♣A, ההארט ירוצו.</p>
+North: S K65  H 7642  D 32  C KQJ10
+East:  S QJ109  H 53  D A9874  C 52
+South: S A432  H AK  D KQJ106  C 43
+West:  S 87  H QJ1098  D 5  C A9876
+Note: You opened 1♦, West bid 2NT (the unusual no-trump: at least five hearts and five clubs), and partner bid 3NT. East leads a heart. You have two heart stoppers, and you must give up the lead to the ♦A and the ♣A. Where are they, and which do you knock out first?
+הערה: פתחתם 1♦, מערב הכריז 2NT (ללא שליט חריג: לפחות חמישה הארט וחמישה קלאב), והשותף הכריז 3NT. מזרח מוביל הארט. יש לכם שני עוצרים בהארט, ואתם חייבים למסור את ההובלה ל-♦A ול-♣A. איפה הם, ואת מי תוציאו קודם?
+Explanation: <p>You hold the ♣K-Q-J-10, so West's five clubs must be headed by the <strong>♣A</strong>: it is the entry to West's hearts. Knock it out <strong>first</strong>, while you still have a heart stopper. Win the heart lead and play clubs. When West wins the ♣A and leads another heart, you win the ♥K, and East follows with the last heart. Now West's hearts are set up, but West has no entry, and when East wins the ♦A, East has no heart to lead.</p> <p>If you play diamonds first, East wins the ♦A and leads a heart, and when West wins the ♣A, the hearts run.</p>
+הסבר: <p>ה-♣K-Q-J-10 אצלכם, ולכן חמשת הקלאבים של מערב חייבים להיות בראשות ה-<strong>♣A</strong>: הוא הכניסה להארט של מערב. הוציאו אותו <strong>קודם</strong>, כל עוד יש לכם עוצר בהארט. זכו בהובלת ההארט ושחקו קלאב. כשמערב זוכה ב-♣A ומוביל עוד הארט, אתם זוכים ב-♥K, ומזרח משרת עם ההארט האחרון שלו. עכשיו ההארט של מערב פתוחים, אבל למערב אין כניסה, וכשמזרח זוכה ב-♦A, אין לו הארט להוביל.</p> <p>אם תשחקו דיאמונד קודם, מזרח יזכה ב-♦A ויוביל הארט, וכשמערב יזכה ב-♣A, ההארט ירוצו.</p>
 
 Section: entryplays
 Title: Throw away the blocking ace

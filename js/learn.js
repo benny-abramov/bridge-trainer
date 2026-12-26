@@ -1280,6 +1280,7 @@ const LESSONS_EN = [
         <li>Count your stoppers in the defenders' long suit: each time they get in, they can knock one out.</li>
         <li>When you must give up the lead twice, <strong>first knock out the entry of the defender with the long suit</strong>, while you still have a stopper. The long suit gets set up, but that defender can't get in to cash it.</li>
         <li>When the other defender gets in later, they have no cards left in the long suit to lead.</li>
+        <li><strong>Use the bidding to find the entries.</strong> If a defender bid a suit in which you hold every high card except the ace, that defender has the ace.</li>
         <li>Before you play to the first trick, count how many times you must give up the lead, and how many times the defenders need it.</li>
       </ul>
       <div class="deal-example" data-deal="timing"></div>
@@ -2481,6 +2482,7 @@ const LESSONS_HE = [
         <li>ספרו את העוצרים שלכם בסדרה הארוכה של המגינים: בכל פעם שהם מקבלים את ההובלה, הם יכולים להוציא אחד מהם.</li>
         <li>כשאתם חייבים למסור את ההובלה פעמיים, <strong>הוציאו קודם את הכניסה של המגן עם הסדרה הארוכה</strong>, כל עוד יש לכם עוצר. הסדרה הארוכה נפתחת, אבל למגן הזה אין איך לקבל את ההובלה ולממש אותה.</li>
         <li>כשהמגן השני מקבל את ההובלה מאוחר יותר, לא נשארו לו קלפים בסדרה הארוכה להוביל.</li>
+        <li><strong>היעזרו במכרז כדי למצוא את הכניסות.</strong> אם מגן הכריז סדרה שבה כל הקלפים הגבוהים אצלכם חוץ מהאס, האס אצל המגן הזה.</li>
         <li>לפני שאתם משחקים ללקיחה הראשונה, ספרו כמה פעמים אתם חייבים למסור את ההובלה, וכמה פעמים המגינים צריכים אותה.</li>
       </ul>
       <div class="deal-example" data-deal="timing"></div>
@@ -5723,52 +5725,51 @@ const DEAL_EXAMPLES = {
     const T = (cards, en, he) => ({ cards, note: L(en, he) });
     return {
       hands: {
-        N: { S: '764', H: 'A54', D: 'KQJT', C: '987' },
-        W: { S: 'QJT985', H: 'JT', D: 'A65', C: '32' },
-        E: { S: '32', H: 'Q987', D: '987', C: 'A654' },
-        S: { S: 'AK', H: 'K632', D: '432', C: 'KQJT' },
+        N: { S: '65', H: '9764', D: 'KQJT5', C: '32' },
+        W: { S: 'JT9872', H: '53', D: 'A987', C: '4' },
+        E: { S: 'Q3', H: 'KQ82', D: '6', C: 'A98765' },
+        S: { S: 'AK4', H: 'AJT', D: '432', C: 'KQJT' },
       },
       names: SEAT_LABELS(),
-      dealer: 2, auction: ['1N', 'P', '3N', 'P', 'P', 'P'], contract: '3N',
+      dealer: 1, auction: ['1C', '1N', '2S', '3N', 'P', 'P', 'P'], contract: '3N',
       count: { seats: ['E'], suit: 'S', label: L("East's spades left", 'ספיידים שנשארו למזרח') },
-      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. You have the ${s('♠A-K')} and ${s('♥A-K')}: 4. The diamonds and clubs give six more, but you must give up the lead <strong>twice</strong>, to the ${s('♦A')} and the ${s('♣A')}. West leads the ${s('♠Q')} from a long suit, and you have two spade stoppers: each time the defenders get in, they lead another spade. West's ${s('♦A')} is the only entry to West's spades. <strong>Knock it out first</strong>, while you still have a spade stopper.`,
-        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. יש לכם את ה-${s('♠A-K')} ואת ה-${s('♥A-K')}: 4. הדיאמונד והקלאב נותנים עוד שש, אבל אתם חייבים למסור את ההובלה <strong>פעמיים</strong>, ל-${s('♦A')} ול-${s('♣A')}. מערב מוביל את ה-${s('♠Q')} מסדרה ארוכה, ויש לכם שני עוצרים בספייד: בכל פעם שהמגינים מקבלים את ההובלה, הם מובילים עוד ספייד. ה-${s('♦A')} של מערב הוא הכניסה היחידה לספיידים של מערב. <strong>הוציאו אותו קודם</strong>, כל עוד יש לכם עוצר בספייד.`),
-      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'K', L('a winner once the ace is gone', 'זוכה אחרי שהאס יוצא')], ['danger', 'Q', L("West's long spades", 'הספיידים הארוכים של מערב')], ['entry', 'A', L("West's entry", 'הכניסה של מערב')]],
+      intro: L(`You are South, declarer in ${bidHtml('3N')}: you need <strong>9 tricks</strong>. East opened ${bidHtml('1C')}, you overcalled ${bidHtml('1N')}, and West bid ${bidHtml('2S')}. West leads the ${s('♠J')}, and you have two spade stoppers. You need tricks from both minors, so you must give up the lead to the ${s('♦A')} and to the ${s('♣A')}. <strong>The bidding tells you where they are</strong>: you hold the ${s('♣K-Q-J-10')}, so East's clubs must be headed by the ${s('♣A')}. Then the ${s('♦A')}, if West has it, is the only entry to West's spades. Knock out the ${s('♦A')} <strong>first</strong>, while you still have a spade stopper. (If East has both aces, the order doesn't matter: East will have no spades left.)`,
+        `אתם בדרום, הכרוז ב-${bidHtml('3N')}: אתם צריכים <strong>9 לקיחות</strong>. מזרח פתח ${bidHtml('1C')}, אתם התערבתם ${bidHtml('1N')}, ומערב הכריז ${bidHtml('2S')}. מערב מוביל את ה-${s('♠J')}, ויש לכם שני עוצרים בספייד. אתם צריכים לקיחות משתי הסדרות המינוריות, ולכן אתם חייבים למסור את ההובלה ל-${s('♦A')} ול-${s('♣A')}. <strong>המכרז מגלה לכם איפה הם</strong>: ה-${s('♣K-Q-J-10')} אצלכם, ולכן הקלאבים של מזרח חייבים להיות בראשות ה-${s('♣A')}. אז ה-${s('♦A')}, אם הוא אצל מערב, הוא הכניסה היחידה לספיידים של מערב. הוציאו את ה-${s('♦A')} <strong>קודם</strong>, כל עוד יש לכם עוצר בספייד. (אם שני האסים אצל מזרח, הסדר לא משנה: לא יישארו לו ספיידים.)`),
+      legend: [['sure', 'A', L('sure trick', 'לקיחה בטוחה')], ['potential', 'K', L('a winner once the ace is gone', 'זוכה אחרי שהאס יוצא')], ['danger', 'J', L("West's long spades", 'הספיידים הארוכים של מערב')]],
       mark: (seat, suit, r) => {
-        if ((seat === 'S' && ((suit === 'S') || (suit === 'H' && r === 'K'))) || (seat === 'N' && suit === 'H' && r === 'A')) return 'sure';
-        if ((seat === 'N' && suit === 'D') || (seat === 'S' && suit === 'C')) return 'potential';
+        if (seat === 'S' && ((suit === 'S' && r !== '4') || (suit === 'H' && r === 'A'))) return 'sure';
+        if ((seat === 'N' && suit === 'D' && r !== '5') || (seat === 'S' && suit === 'C')) return 'potential';
         if (seat === 'W' && suit === 'S') return 'danger';
-        if (seat === 'W' && suit === 'D' && r === 'A') return 'entry';
       },
       startNote: L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you knock out the ${s('♣A')} first.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם מוציאים קודם את ה-${s('♣A')}.`),
       tricks: [
-        T(['WSQ', 'NS4', 'ES2', 'SSA'], `West leads the ${s('♠Q')}, and you win the ${s('♠A')}. One spade stopper is left.`, `מערב מוביל את ה-${s('♠Q')}, ואתם זוכים ב-${s('♠A')}. נשאר לכם עוצר אחד בספייד.`),
-        T(['SD2', 'WDA', 'NDK', 'ED7'], `<strong>Knock out West's entry first</strong>: lead a diamond. West wins the ${s('♦A')}...`, `<strong>הוציאו קודם את הכניסה של מערב</strong>: הובילו דיאמונד. מערב זוכה ב-${s('♦A')}...`),
-        T(['WSJ', 'NS6', 'ES3', 'SSK'], `...and leads another spade, and you win the ${s('♠K')}. West's spades are set up, but West has no way to get in.`, `...ומוביל עוד ספייד, ואתם זוכים ב-${s('♠K')}. הספיידים של מערב פתוחים, אבל למערב אין איך לקבל את ההובלה.`),
-        T(['SCK', 'WC2', 'NC7', 'ECA'], `Now the clubs: East wins the ${s('♣A')}...`, `עכשיו הקלאב: מזרח זוכה ב-${s('♣A')}...`),
-        T(['EC4', 'SCT', 'WC3', 'NC8'], `...but East has no spades left. East leads a club, and you win.`, `...אבל למזרח לא נשארו ספיידים. מזרח מוביל קלאב, ואתם זוכים.`),
-        T(['SD3', 'WD5', 'NDT', 'ED8'], `Cash the diamonds...`, `ממשו את הדיאמונד...`),
-        T(['NDJ', 'ED9', 'SD4', 'WD6'], `...`, `...`),
-        T(['NH4', 'EH7', 'SHK', 'WHT'], `...the ${s('♥K')}...`, `...ה-${s('♥K')}...`),
-        T(['SH2', 'WHJ', 'NHA', 'EH8'], `...the ${s('♥A')}...`, `...ה-${s('♥A')}...`),
-        T(['NDQ', 'EC5', 'SH3', 'WS5'], `...dummy's last diamond...`, `...הדיאמונד האחרון של הדומם...`),
-        T(['NC9', 'EC6', 'SCJ', 'WS8'], `...and the clubs.`, `...והקלאב.`),
-        T(['SCQ', 'WS9', 'NH5', 'EH9'], `West's spades are still there, but West never gets in.`, `הספיידים של מערב עדיין שם, אבל מערב לא מקבל את ההובלה אף פעם.`),
-        T(['SH6', 'WST', 'NS7', 'EHQ'], `East takes the last trick. <strong>10 tricks</strong>: ${bidHtml('3N')} made with an overtrick. You gave West the lead while you still had a spade stopper, and East got in only when East had no spades left.`,
-          `מזרח לוקח את הלקיחה האחרונה. <strong>10 לקיחות</strong>: ${bidHtml('3N')} בוצע עם לקיחה עודפת. נתתם למערב את ההובלה כשעוד היה לכם עוצר בספייד, ומזרח קיבל את ההובלה רק כשלא נשארו לו ספיידים.`),
+        T(['WSJ', 'NS5', 'ESQ', 'SSA'], `West leads the ${s('♠J')}, East plays the ${s('♠Q')}, and you win the ${s('♠A')}. One spade stopper is left.`, `מערב מוביל את ה-${s('♠J')}, מזרח משחק את ה-${s('♠Q')}, ואתם זוכים ב-${s('♠A')}. נשאר לכם עוצר אחד בספייד.`),
+        T(['SD2', 'WD7', 'NDK', 'ED6'], `<strong>Diamonds first.</strong> West ducks...`, `<strong>קודם דיאמונד.</strong> מערב מוותר...`),
+        T(['NDQ', 'EH2', 'SD3', 'WD8'], `...and ducks again...`, `...ומוותר שוב...`),
+        T(['NDJ', 'EC5', 'SD4', 'WDA'], `...and wins the third diamond with the ${s('♦A')}.`, `...וזוכה בדיאמונד השלישי עם ה-${s('♦A')}.`),
+        T(['WS7', 'NS6', 'ES3', 'SSK'], `West leads another spade, and you win the ${s('♠K')}. West's spades are set up, but West has no entry left, and East has no spades.`, `מערב מוביל עוד ספייד, ואתם זוכים ב-${s('♠K')}. הספיידים של מערב פתוחים, אבל לא נשארה למערב כניסה, ולמזרח אין ספיידים.`),
+        T(['SCT', 'WC4', 'NC2', 'ECA'], `Now knock out the ${s('♣A')}. East wins it, as the bidding told you.`, `עכשיו הוציאו את ה-${s('♣A')}. מזרח זוכה בו, כמו שהמכרז גילה לכם.`),
+        T(['EHQ', 'SHA', 'WH3', 'NH4'], `East has no spade to lead, and switches to a heart. You win the ${s('♥A')}.`, `למזרח אין ספייד להוביל, והוא עובר להארט. אתם זוכים ב-${s('♥A')}.`),
+        T(['SHT', 'WH5', 'NH6', 'EHK'], `Give up a heart to East's ${s('♥K')}...`, `מסרו הארט ל-${s('♥K')} של מזרח...`),
+        T(['EH8', 'SHJ', 'WS2', 'NH7'], `...and your ${s('♥J')} is a winner.`, `...וה-${s('♥J')} שלכם זוכה.`),
+        T(['SCJ', 'WS8', 'NC3', 'EC6'], `Cash the clubs...`, `ממשו את הקלאבים...`),
+        T(['SCQ', 'WD9', 'ND5', 'EC7'], `...`, `...`),
+        T(['SCK', 'WS9', 'NH9', 'EC8'], `...`, `...`),
+        T(['SS4', 'WST', 'NDT', 'EC9'], `West takes one spade at the end. <strong>9 tricks</strong>: ${bidHtml('3N')} made. You gave West the lead while you still had a spade stopper, and East got in only when East had no spades left.`,
+          `מערב לוקח ספייד אחד בסוף. <strong>9 לקיחות</strong>: ${bidHtml('3N')} בוצע. נתתם למערב את ההובלה כשעוד היה לכם עוצר בספייד, ומזרח קיבל את ההובלה רק כשלא נשארו לו ספיידים.`),
       ],
       alt: {
         button: L(`What if you knock out the ♣A first?`, `ומה אם מוציאים קודם את ה-♣A?`),
         startNote: L(`This time you play clubs first. Press <strong>Next card</strong>.`, `הפעם אתם משחקים קלאב קודם. לחצו על <strong>הקלף הבא</strong>.`),
         tricks: [
-          T(['WSQ', 'NS4', 'ES2', 'SSA'], `You win the ${s('♠A')}.`, `אתם זוכים ב-${s('♠A')}.`),
-          T(['SCK', 'WC2', 'NC7', 'ECA'], `You knock out the ${s('♣A')} first. East wins...`, `אתם מוציאים קודם את ה-${s('♣A')}. מזרח זוכה...`),
-          T(['ES3', 'SSK', 'WS5', 'NS6'], `...and leads a spade: your last stopper is gone.`, `...ומוביל ספייד: העוצר האחרון שלכם הלך.`),
-          T(['SD2', 'WDA', 'NDT', 'ED7'], `Now you lead a diamond, and West wins the ${s('♦A')}...`, `עכשיו אתם מובילים דיאמונד, ומערב זוכה ב-${s('♦A')}...`),
-          T(['WST', 'NS7', 'EC4', 'SH2'], `...and cashes the spades...`, `...ומממש את הספיידים...`),
-          T(['WS9', 'NH4', 'EH7', 'SH3'], `...`, `...`),
-          T(['WS8', 'NH5', 'EH8', 'SD3'], `...`, `...`),
-          T(['WSJ', 'NC8', 'EC5', 'SD4'], `Four spades and two aces: <strong>down two</strong>. Knock out the entry of the defender with the long suit first.`, `ארבעה ספיידים ושני אסים: <strong>נפילה של שתי לקיחות</strong>. הוציאו קודם את הכניסה של המגן עם הסדרה הארוכה.`),
+          T(['WSJ', 'NS5', 'ESQ', 'SSA'], `You win the ${s('♠A')}.`, `אתם זוכים ב-${s('♠A')}.`),
+          T(['SCK', 'WC4', 'NC2', 'ECA'], `You knock out the ${s('♣A')} first. East wins...`, `אתם מוציאים קודם את ה-${s('♣A')}. מזרח זוכה...`),
+          T(['ES3', 'SSK', 'WS2', 'NS6'], `...and leads a spade: your last stopper is gone.`, `...ומוביל ספייד: העוצר האחרון שלכם הלך.`),
+          T(['SD2', 'WDA', 'ND5', 'ED6'], `Now you lead a diamond, and West wins the ${s('♦A')}...`, `עכשיו אתם מובילים דיאמונד, ומערב זוכה ב-${s('♦A')}...`),
+          T(['WS7', 'NH4', 'EH2', 'SS4'], `...and cashes the spades...`, `...ומממש את הספיידים...`),
+          T(['WS8', 'NH6', 'EC5', 'SD3'], `...`, `...`),
+          T(['WS9', 'NC3', 'EC6', 'SHT'], `...`, `...`),
+          T(['WST', 'NH7', 'EH8', 'SCT'], `Four spades and two aces: <strong>down two</strong>. Knock out the entry of the defender with the long suit first.`, `ארבעה ספיידים ושני אסים: <strong>נפילה של שתי לקיחות</strong>. הוציאו קודם את הכניסה של המגן עם הסדרה הארוכה.`),
         ],
       },
     };
