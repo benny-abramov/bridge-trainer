@@ -1783,8 +1783,8 @@ const PRACTICE = {
     "he": "<p>מערב הוא <strong>היד המסוכנת</strong>: אם מערב יקבל את ההובלה, הוא יממש את שני הספיידים. הובילו דיאמונד, וכשמערב משחק נמוך, <strong>עקפו עם ה-♦10</strong> של הדומם (או ה-♦9). אם העקיפה מפסידה, היא מפסידה למזרח, <strong>היד הבטוחה</strong>, שאין לו ספייד להוביל. אחר כך ה-♦A-K מפילים את ה-♦Q של מערב, והדיאמונד האחרון של הדומם זוכה.</p> <p>אם תממשו את ה-♦A-K ואז תמסרו דיאמונד, מערב יזכה ב-♦Q ויממש שני ספיידים.</p>"
    },
    "note": {
-    "en": "No-trump, and you need five of the last six tricks. West has two spade winners, and East has no spades. You will lose one diamond trick: who should win it?",
-    "he": "ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש שני זוכים בספייד, ולמזרח אין ספיידים. תפסידו לקיחה אחת בדיאמונד: מי צריך לזכות בה?"
+    "en": "No-trump, and you need five of the last six tricks. West has two spade winners, and East has no spades. You will lose one diamond trick: who should win it? Tip: press <strong>Hide the defenders' cards</strong> first, so you have to decide without seeing them.",
+    "he": "ללא שליט, ואתם צריכים חמש מתוך שש הלקיחות האחרונות. למערב יש שני זוכים בספייד, ולמזרח אין ספיידים. תפסידו לקיחה אחת בדיאמונד: מי צריך לזכות בה? טיפ: לחצו קודם על <strong>הסתרת הקלפים של המגינים</strong>, כדי שתצטרכו להחליט בלי לראות אותם."
    },
    "title": {
     "en": "Lose the trick to the safe hand",
@@ -1807,8 +1807,8 @@ const PRACTICE = {
     "he": "<p>מערב הוא היד המסוכנת, ולכן עקפו כך שאם תפסידו, תפסידו למזרח. ממשו את ה-♦K, ואז הובילו לעבר ה-♦A-J של הדומם, וכשמערב משחק נמוך, עקפו עם ה-♦J. כאן העקיפה מצליחה, וה-♦A מפיל את ה-♦Q של מערב. אילו ה-♦Q היה אצל מזרח, הייתם מפסידים רק את הלקיחה הזאת, ולמזרח אין ספייד להוביל.</p> <p>אם תעקפו לכיוון השני (ה-♦A, ואחר כך ה-♦10 דרך מזרח), מערב יזכה ב-♦Q ויממש שני ספיידים.</p>"
    },
    "note": {
-    "en": "No-trump, and you need all six tricks. West has two spade winners. You can finesse for the ♦Q either way. Which way?",
-    "he": "ללא שליט, ואתם צריכים את כל שש הלקיחות. למערב יש שני זוכים בספייד. אפשר לעקוף את ה-♦Q לשני הכיוונים. לאיזה כיוון?"
+    "en": "No-trump, and you need all six tricks. West has two spade winners. You can finesse for the ♦Q either way. Which way? Tip: press <strong>Hide the defenders' cards</strong> first, so you have to decide without seeing them.",
+    "he": "ללא שליט, ואתם צריכים את כל שש הלקיחות. למערב יש שני זוכים בספייד. אפשר לעקוף את ה-♦Q לשני הכיוונים. לאיזה כיוון? טיפ: לחצו קודם על <strong>הסתרת הקלפים של המגינים</strong>, כדי שתצטרכו להחליט בלי לראות אותם."
    },
    "title": {
     "en": "Which way to finesse?",
@@ -1831,8 +1831,8 @@ const PRACTICE = {
     "he": "<p>השהו את ה-♠A עד הסיבוב השלישי, כך שלמזרח לא נשארים ספיידים. עכשיו מערב הוא <strong>היד המסוכנת</strong>. בדיאמונד אפשר לעקוף את המלכה לשני הכיוונים: שחקו את ה-♦K, ואז הובילו לעבר הדומם ועקפו עם ה-♦J. אילו העקיפה הייתה מפסידה, היא הייתה מפסידה למזרח, היד הבטוחה. כאן היא מצליחה, ואתם לוקחים ארבע לקיחות בדיאמונד.</p> <p>אם תשחקו את ה-♦A ותעקפו עם ה-♦10 לכיוון השני, מערב יזכה ב-♦Q ויממש את הספיידים.</p>"
    },
    "note": {
-    "en": "You have five top tricks: the ♠A, ♥A-K and ♣A-K. The diamonds can give four more. If West leads spades, which defender is dangerous, and how should you play the diamonds?",
-    "he": "יש לכם חמש לקיחות בטוחות: ה-♠A, ה-♥A-K וה-♣A-K. הדיאמונד יכולים לתת עוד ארבע. אם מערב מוביל ספייד, איזה מגן מסוכן, ואיך כדאי לשחק את הדיאמונד?"
+    "en": "You have five top tricks: the ♠A, ♥A-K and ♣A-K. The diamonds can give four more. If West leads spades, which defender is dangerous, and how should you play the diamonds? Tip: press <strong>Hide the defenders' cards</strong> first, so you have to decide without seeing them.",
+    "he": "יש לכם חמש לקיחות בטוחות: ה-♠A, ה-♥A-K וה-♣A-K. הדיאמונד יכולים לתת עוד ארבע. אם מערב מוביל ספייד, איזה מגן מסוכן, ואיך כדאי לשחק את הדיאמונד? טיפ: לחצו קודם על <strong>הסתרת הקלפים של המגינים</strong>, כדי שתצטרכו להחליט בלי לראות אותם."
    },
    "title": {
     "en": "Hold up, then keep West off lead",
