@@ -774,6 +774,18 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .set-pill { display: inline-block; padding: .2rem .6rem; border-radius: 999px; background: rgba(0, 0, 0, .25); border: 1.5px solid #f5c542; line-height: 1.3; }
 .set-pill strong { color: #f5c542; }
 .card.after-set { filter: saturate(.4) brightness(.85); }
+/* Declarer practice: the card that makes the contract. */
+.card.made-card { box-shadow: 0 0 0 3px #f5c542, 0 0 18px 6px rgba(245, 197, 66, .7), 0 4px 10px rgba(0, 0, 0, .35); }
+.card.made-card.burst { animation: made-burst 1s ease-out; }
+@keyframes made-burst {
+  0% { transform: scale(1); box-shadow: 0 0 0 3px #f5c542, 0 0 0 0 rgba(245, 197, 66, .9); }
+  35% { transform: scale(1.12); box-shadow: 0 0 0 4px #f5c542, 0 0 0 22px rgba(245, 197, 66, .3); }
+  100% { transform: scale(1); box-shadow: 0 0 0 3px #f5c542, 0 0 18px 6px rgba(245, 197, 66, .7), 0 4px 10px rgba(0, 0, 0, .35); }
+}
+.slot .set-callout { right: calc(100% + .5rem); }
+.slot.east .set-callout, .slot.north .set-callout, .slot.south .set-callout { right: auto; left: calc(100% + .5rem); }
+.made-pill { display: inline-block; padding: .15rem .6rem; border-radius: 999px; background: #fdf1cf; color: #7a5300; border: 1.5px solid #e0a800; }
+@media (prefers-reduced-motion: reduce) { .card.made-card.burst { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .tr-slot.setting.burst, .set-callout { animation: none; } }
 .lead-play { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .4rem; }
 .lead-play p { flex-basis: 100%; margin: 0; }

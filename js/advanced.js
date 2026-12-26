@@ -152,6 +152,9 @@ function makePuzzleSection(prefix, topics, groups) {
       lost: 0, // tricks your mistakes have cost so far: the light stays red once this is above 0
       greenPoint: null, // the position before your last card while the light was still green
       showAll: false, // the hand is over and West's and East's cards are turned face up
+      made: false, // the target has been reached
+      madeNow: false, // ... with the trick on the table: its winning card glows
+      madeAt: 0, // when: the trick is drawn again during the pause, and its burst carries on from there
     };
     // Shown while the first position is solved (with DDS, that includes loading it).
     st.possible = st.bestAtStart = st.target = p.target ?? size;
@@ -243,6 +246,7 @@ function makePuzzleSection(prefix, topics, groups) {
     }
     st.hands[seat] = st.hands[seat].filter(c => c !== card);
     st.trick.push({ seat, card });
+    st.madeNow = false;
     Sound.cardPlayed();
     if (isHuman(seat) && !st.verdict.good) setTimeout(() => Sound.wrong(), 120); // after the card's own sound
     st.hint = null;
@@ -258,6 +262,11 @@ function makePuzzleSection(prefix, topics, groups) {
     st.tricks[w % 2]++;
     st.turn = w;
     st.busy = true;
+    if (!st.made && st.tricks[0] >= st.target) {
+      st.made = st.madeNow = true;
+      st.madeAt = Date.now();
+      setTimeout(() => Sound.correct(), 150); // after the card's own sound
+    }
     render();
     if (!(await refresh()) || st !== me) return;
     render();
@@ -267,11 +276,10 @@ function makePuzzleSection(prefix, topics, groups) {
       if (!st.hands[w].length) {
         st.done = true;
         st.showAll = true;
-        if (st.tricks[0] >= st.target) Sound.correct();
       }
       render();
       schedule();
-    }, TRICK_PAUSE);
+    }, st.madeNow ? TRICK_PAUSE * 2 : TRICK_PAUSE); // a longer moment on the trick that makes the contract
   }
 
   function schedule() {
@@ -349,10 +357,20 @@ function makePuzzleSection(prefix, topics, groups) {
         const cardEl = createCardEl(played.card);
         if (seat === winner) cardEl.classList.add('winner');
         slot.appendChild(cardEl);
+        // The card that makes the contract: a gold glow (a burst the first time) and a note beside it.
+        if (seat === winner && st.madeNow) {
+          const delay = `-${Date.now() - st.madeAt}ms`;
+          cardEl.classList.add('made-card', 'burst');
+          cardEl.style.animationDelay = delay;
+          slot.insertAdjacentHTML('beforeend', `<span class="set-callout" style="animation-delay: ${delay}">✨ ${madeText()}!</span>`);
+        }
       }
       center.appendChild(slot);
     });
   }
+
+  const madeText = () => (puzzle().contract ? L('Contract made', 'החוזה בוצע') : L('Target reached', 'הגעתם ליעד'));
+  const madePill = () => `<span class="made-pill">✓ ${L(`Tricks: N-S ${st.tricks[0]}`, `לקיחות: צפון-דרום ${st.tricks[0]}`)} · <strong>${madeText()}</strong></span>`;
 
   function statusText() {
     const p = puzzle();
@@ -373,10 +391,11 @@ function makePuzzleSection(prefix, topics, groups) {
       warn = ` <span class="warn">${L('A mistake cost a trick (✕), but you can still reach the target.', 'טעות עלתה בלקיחה (✕), אבל עדיין אפשר להגיע ליעד.')}</span>`;
     }
     // The warning stays during the pause after a trick too, so the line doesn't change height.
+    if (st.busy && st.madeNow) return madePill();
     if (st.busy) return L(`${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} wins the trick.`, `${SEAT_NAMES[trickWinnerOf(st.trick, p.trump)]} זוכה בלקיחה.`) + warn;
     if (!isHuman(st.turn)) return L(`${SEAT_NAMES[st.turn]} is thinking…`, `${SEAT_NAMES[st.turn]} חושב…`) + warn;
     const from = st.turn === 2 ? L('your hand (South)', 'מהיד שלכם (דרום)') : L('dummy (North)', 'מהדומם (צפון)');
-    const still = L(`You still need ${need} trick${need === 1 ? '' : 's'}.`, need === 1 ? 'נדרשת לכם עוד לקיחה אחת.' : `נדרשות לכם עוד ${need} לקיחות.`);
+    const still = st.made ? madePill() : L(`You still need ${need} trick${need === 1 ? '' : 's'}.`, need === 1 ? 'נדרשת לכם עוד לקיחה אחת.' : `נדרשות לכם עוד ${need} לקיחות.`);
     return L(`Play a card from <strong>${from}</strong>. `, `שחקו קלף <strong>${from}</strong>. `) + still + warn;
   }
 
@@ -507,6 +526,8 @@ function makePuzzleSection(prefix, topics, groups) {
         hands: [...g.hands], trick: [...g.trick], turn: g.turn, tricks: [...g.tricks], verdict: g.verdict,
         values: g.values, possible: g.possible, lost: 0, busy: false, done: false, showAll: false, solving: false, hint: null,
       });
+      st.made = st.tricks[0] >= st.target;
+      st.madeNow = false;
       render();
     });
     $('solution').addEventListener('click', () => { st.showSolution = true; render(); });
