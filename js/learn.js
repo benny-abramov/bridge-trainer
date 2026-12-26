@@ -2380,7 +2380,7 @@ const LESSONS_HE = [
       <p>ספרו את הלקיחות שהצד שלכם יכול לקחת, ומאיפה יבואו הלקיחות של הכרוז.</p>
       <ul>
         <li><strong>תקפו</strong> כשלדומם יש סדרה ארוכה או חיתוכים שיטפלו במפסידים של הכרוז: קחו או פתחו את הלקיחות שלכם עכשיו.</li>
-        <li><strong>חכו</strong> כשהדומם שטוח ולכרוז אין דרך להיפטר ממפסידים: אל תובילו מתחת להונורים ואל תפתחו סדרות חדשות. צאו בבטחה (לעיתים קרובות בשליט) ותנו לכרוז להוביל את הסדרות האלה.</li>
+        <li><strong>חכו</strong> כשהדומם מאוזן ולכרוז אין דרך להיפטר ממפסידים: אל תובילו מתחת להונורים ואל תפתחו סדרות חדשות. צאו בבטחה (לעיתים קרובות בשליט) ותנו לכרוז להוביל את הסדרות האלה.</li>
       </ul>
       <div class="deal-example" data-deal="def-count-tricks"></div>
       <h3 data-key="def-trumps">הגנה נגד חוזה בשליט</h3>
@@ -5145,7 +5145,7 @@ const DEAL_EXAMPLES = {
       names: { N: L('North (dummy)', 'צפון (דומם)'), S: L('South (declarer)', 'דרום (הכרוז)'), W: L('West (you)', 'מערב (אתם)'), E: L('East (partner)', 'מזרח (השותף)') },
       dealer: 2, auction: ["1S", "P", "2S", "P", "4S", "P", "P", "P"], contract: '4S',
       count: { seats: ["W", "E"], suit: 'C', label: L(`Your side's clubs left`, `הקלאבים שנשארו לצד שלכם`) },
-      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. You cash the ♥A-K. Dummy is flat, with no long suit and no ruffs, so declarer can't get rid of losers: <strong>wait</strong> for your club tricks.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. אתם מממשים את ה-♥A-K. הדומם שטוח, בלי סדרה ארוכה ובלי חיתוכים, ולכן הכרוז לא יכול להיפטר ממפסידים: <strong>חכו</strong> ללקיחות שלכם בקלאב.`)),
+      intro: s(L(`You are West, defending {{4S}}: you need <strong>4</strong> tricks. You cash the ♥A-K. Dummy is flat, with no long suit and no ruffs, so declarer can't get rid of losers: <strong>wait</strong> for your club tricks.`, `אתם במערב, מגינים נגד {{4S}}: אתם צריכים <strong>4</strong> לקיחות. אתם מממשים את ה-♥A-K. הדומם מאוזן, בלי סדרה ארוכה ובלי חיתוכים, ולכן הכרוז לא יכול להיפטר ממפסידים: <strong>חכו</strong> ללקיחות שלכם בקלאב.`)),
       legend: [['potential', 'K', L(`wait for these`, `חכו לאלה`)]],
       mark: (seat, suit, r) => marks[seat + suit + r],
       startNote: s(L(`Press <strong>Next card</strong> to defend passively, or see what happens if you lead a club.`, `לחצו על <strong>הקלף הבא</strong> כדי להגן באופן סביל, או ראו מה קורה אם מובילים קלאב.`)),
