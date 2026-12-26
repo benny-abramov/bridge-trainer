@@ -1328,6 +1328,10 @@ const LESSONS_EN = [
       So a triple squeeze can win <strong>two</strong> extra tricks.</p>
       <p>It needs a threat in each of the three suits, and enough entries to cash whichever suit the defender gives up and still reach the last threat. Typical threats are A-J opposite a small card when the defender holds K-Q.</p>
       <p><button class="btn secondary" type="button" data-squeeze-diagram="triple">Example</button></p>
+      <h4>Trump squeeze</h4>
+      <p>In a suit contract, a guard that would be safe in no-trump can fail, because you can <strong>ruff</strong> it out. In a <strong>trump squeeze</strong>, one of the two threats is such a suit: you need to ruff it once or twice to set up a winner.</p>
+      <p>The squeeze card is often a trump. The defender must keep every card in the long suit, or you ruff it out, and must also keep their guard in the other suit. Keep a trump to ruff with, and an entry to reach the established card.</p>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="trump">Example</button></p>
       <p class="part-practice" data-topic="squeeze"></p>
       <h3 data-key="endplay">Elimination and endplays</h3>
       <p>An <strong>endplay</strong> (or <em>throw-in</em>) puts a defender on lead when every card they can lead helps you. It's the answer when a finesse is likely to lose.</p>
@@ -2539,6 +2543,10 @@ const LESSONS_HE = [
       כך לחץ משולש יכול לזכות ב<strong>שתי</strong> לקיחות נוספות.</p>
       <p>צריך איום בכל אחת משלוש הסדרות, ומספיק כניסות כדי לממש את הסדרה שהמגן ויתר עליה ועדיין להגיע לאיום האחרון. איומים טיפוסיים הם A-J מול קלף קטן כשלמגן יש K-Q.</p>
       <p><button class="btn secondary" type="button" data-squeeze-diagram="triple">דוגמה</button></p>
+      <h4>לחץ שליט</h4>
+      <p>בחוזה שליט, שמירה שהייתה בטוחה בלי שליט יכולה להיכשל, כי אתם יכולים <strong>לחתוך</strong> אותה החוצה. ב<strong>לחץ שליט</strong> אחד משני האיומים הוא סדרה כזו: צריך לחתוך בה פעם או פעמיים כדי לפתח זוכה.</p>
+      <p>קלף הלחץ הוא לרוב שליט. המגן חייב לשמור את כל הקלפים בסדרה הארוכה, אחרת תחתכו אותה החוצה, וגם את השמירה שלו בסדרה השנייה. שמרו שליט לחיתוך, וכניסה כדי להגיע לקלף שפיתחתם.</p>
+      <p><button class="btn secondary" type="button" data-squeeze-diagram="trump">דוגמה</button></p>
       <p class="part-practice" data-topic="squeeze"></p>
       <h3 data-key="endplay">ניקוי ומשחקי סיום</h3>
       <p><strong>משחק סיום</strong> (אנדפליי, או <em>הכנסה</em>) מכניס מגן להובלה כשכל קלף שהוא יכול להוביל עוזר לכם. זה הפתרון כשעקיפה צפויה להיכשל.</p>

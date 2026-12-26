@@ -284,9 +284,12 @@ full hands) cover the outline well. Possibly later:
 - The criss-cross squeeze: **expert**
 - Vienna coup: cash a high card early so it no longer blocks the threat, letting the squeeze work
   (added from section 8): **expert**
-- Trump squeeze: in a suit contract, a ruff in the other hand is one of the threats, so a defender
-  who guards a suit by length can be squeezed by a threat that you set up by ruffing (added from
-  section 8): **expert**
+- Trump squeeze: in a suit contract, one threat is a long suit that you can set up by ruffing, so a
+  defender's length guard that would hold in no-trump is not enough. The squeeze card (often a
+  trump) makes the defender give up either that length or their guard in the other suit. You keep a
+  trump to ruff with and an entry to the established card (added from section 8): **expert**.
+  Done 2026-12-26: a "Trump squeeze" part of the Squeeze lesson with an Example diagram, and a
+  6-card practice ending in 4H (East squeezed in the minors).
 - Strip squeeze (squeeze endplay): the squeeze card makes a defender throw away their safe exit
   cards, then you throw them in to lead into your tenace (added from section 8): **expert**
 - Entry-shifting: keep (or unblock) the right entries so the squeeze card is led from the right

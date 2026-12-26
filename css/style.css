@@ -1046,6 +1046,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .sq-tag.threat { color: var(--accent); }
 .sq-tag.guard { color: var(--bad); }
 .sq-tag.free { color: #a86b00; }
+.sq-tag.trump { color: #2e7d32; }
 .sq-table { grid-area: c; width: 3.4rem; height: 3.4rem; border: 2px solid var(--muted); border-radius: 6px; }
 .sq-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .sq-arrows .sq-arrow { fill: none; stroke: var(--accent); stroke-width: 2; }

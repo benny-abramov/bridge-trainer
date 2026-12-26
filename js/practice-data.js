@@ -2224,6 +2224,30 @@ const PRACTICE = {
    }
   },
   {
+   "section": "squeeze",
+   "contract": "4H",
+   "leader": 2,
+   "hands": [
+    "D:AK65 C:A3",
+    "D:QJT9 C:K8",
+    "H:92 D:43 C:Q7",
+    "S:KQJT9 C:J"
+   ],
+   "need": 6,
+   "why": {
+    "en": "<p><strong>Lead the ♥9 first</strong>, the squeeze card, and throw the ♣3 from dummy. East discards after dummy and has no spare card:</p> <ul><li>If East throws a diamond, East has only three left. Cash the ♦A and ♦K, ruff a diamond with the ♥2, and cross to the ♣A to cash dummy's last diamond.</li> <li>If East throws the ♣8, the ♣K is bare. Lead the ♣7 to the ♣A, dropping the ♣K. Then cash the ♦A-K, ruff a diamond back to your hand and win the ♣Q.</li></ul> <p>This is a <em>trump squeeze</em>: the diamonds are a threat only because you can ruff out East's guard. You need both trumps, one as the squeeze card and one to ruff with. In no-trump you would make only five. Playing a diamond or a club first also makes only five.</p>",
+    "he": "<p><strong>הובילו קודם את ה-♥9</strong>, קלף הלחץ, והשליכו את ה-♣3 מהדומם. מזרח משליך אחרי הדומם ואין לו קלף מיותר:</p> <ul><li>אם מזרח משליך דיאמונד, נשארו לו רק שלושה. ממשו את ה-♦A ואת ה-♦K, חתכו דיאמונד עם ה-♥2, ועברו ל-♣A כדי לממש את הדיאמונד האחרון של הדומם.</li> <li>אם מזרח משליך את ה-♣8, ה-♣K נשאר לבד. הובילו את ה-♣7 ל-♣A, ה-♣K נופל. אחר כך ממשו את ה-♦A-K, חתכו דיאמונד בחזרה לידכם וזכו ב-♣Q.</li></ul> <p>זהו <em>לחץ שליט</em>: הדיאמונד הוא איום רק כי אפשר לחתוך החוצה את השמירה של מזרח. צריך את שני השליטים, אחד כקלף לחץ ואחד לחיתוך. בלי שליט הייתם לוקחים רק חמש. גם משחק דיאמונד או קלאב קודם לוקח רק חמש.</p>"
+   },
+   "note": {
+    "en": "Hearts are trumps and you need all six tricks. East guards dummy's diamonds with Q-J-10-9 and guards clubs with the ♣K-8 against your ♣Q. In no-trump East would be safe. Here you have trumps.",
+    "he": "הארט הוא השליט ואתם צריכים את כל שש הלקיחות. מזרח שומר על הדיאמונד של הדומם עם Q-J-10-9, ושומר על הקלאב עם ה-♣K-8 מול ה-♣Q שלכם. בלי שליט מזרח היה מוגן. כאן יש לכם שליטים."
+   },
+   "title": {
+    "en": "The trump squeeze",
+    "he": "לחץ שליט"
+   }
+  },
+  {
    "section": "endplay",
    "contract": "4S",
    "leader": 2,

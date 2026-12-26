@@ -645,6 +645,22 @@ Explanation: <p><strong>Run the five clubs first.</strong> West can throw the th
 הסבר: <p><strong>הריצו קודם את חמשת קלפי הקלאב.</strong> מערב יכול להשליך את שלושת החמישיות הקטנות, אבל על הקלאב האחרון כבר אין לו קלף מיותר, והוא חייב לוותר על אחת משלוש השמירות. הדומם משליך את ה-♥2.</p> <ul><li>ממשו את הסדרה שמערב ויתר עליה. לדוגמה, אם מערב משליך ספייד, הובילו ספייד ל-♠K ול-♠A, ה-♠Q-J נופלים, וה-♠9 של הדומם הופך לזוכה.</li> <li>ה-9 הזה הוא קלף לחץ שני. מערב צריך לשמור Q-J-10 בשתי הסדרות האחרות ולא יכול, ולכן הוא מוותר על שמירה נוספת. ממשו את הסדרה הזו, וה-9 שלה לוקח את הלקיחה ה-13.</li></ul> <p>שמרו את ה-<strong>♥A-K</strong> עד אחרי הקלאב. ה-♥9 נמצא ביד שלכם, יחד עם הקלאב, והוא נשאר איום רק כל עוד ה-♥A-K לידו. אם תממשו אותם מוקדם, תיקחו רק 12 לקיחות. זהו <em>לחץ משולש</em>: מגן אחד שומר על שלוש סדרות, וכל קלף לחץ זוכה בלקיחה נוספת אחת.</p>
 
 
+Section: squeeze
+Title: The trump squeeze
+כותרת: לחץ שליט
+Contract: 4H
+Leader: S
+Need: 6
+North: D AK65  C A3
+East:  D QJ109  C K8
+South: H 92  D 43  C Q7
+West:  S KQJ109  C J
+Note: Hearts are trumps and you need all six tricks. East guards dummy's diamonds with Q-J-10-9 and guards clubs with the ♣K-8 against your ♣Q. In no-trump East would be safe. Here you have trumps.
+הערה: הארט הוא השליט ואתם צריכים את כל שש הלקיחות. מזרח שומר על הדיאמונד של הדומם עם Q-J-10-9, ושומר על הקלאב עם ה-♣K-8 מול ה-♣Q שלכם. בלי שליט מזרח היה מוגן. כאן יש לכם שליטים.
+Explanation: <p><strong>Lead the ♥9 first</strong>, the squeeze card, and throw the ♣3 from dummy. East discards after dummy and has no spare card:</p> <ul><li>If East throws a diamond, East has only three left. Cash the ♦A and ♦K, ruff a diamond with the ♥2, and cross to the ♣A to cash dummy's last diamond.</li> <li>If East throws the ♣8, the ♣K is bare. Lead the ♣7 to the ♣A, dropping the ♣K. Then cash the ♦A-K, ruff a diamond back to your hand and win the ♣Q.</li></ul> <p>This is a <em>trump squeeze</em>: the diamonds are a threat only because you can ruff out East's guard. You need both trumps, one as the squeeze card and one to ruff with. In no-trump you would make only five. Playing a diamond or a club first also makes only five.</p>
+הסבר: <p><strong>הובילו קודם את ה-♥9</strong>, קלף הלחץ, והשליכו את ה-♣3 מהדומם. מזרח משליך אחרי הדומם ואין לו קלף מיותר:</p> <ul><li>אם מזרח משליך דיאמונד, נשארו לו רק שלושה. ממשו את ה-♦A ואת ה-♦K, חתכו דיאמונד עם ה-♥2, ועברו ל-♣A כדי לממש את הדיאמונד האחרון של הדומם.</li> <li>אם מזרח משליך את ה-♣8, ה-♣K נשאר לבד. הובילו את ה-♣7 ל-♣A, ה-♣K נופל. אחר כך ממשו את ה-♦A-K, חתכו דיאמונד בחזרה לידכם וזכו ב-♣Q.</li></ul> <p>זהו <em>לחץ שליט</em>: הדיאמונד הוא איום רק כי אפשר לחתוך החוצה את השמירה של מזרח. צריך את שני השליטים, אחד כקלף לחץ ואחד לחיתוך. בלי שליט הייתם לוקחים רק חמש. גם משחק דיאמונד או קלאב קודם לוקח רק חמש.</p>
+
+
 Section: endplay
 Title: The basic throw-in
 כותרת: הכנסה בסיסית

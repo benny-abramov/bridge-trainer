@@ -179,7 +179,27 @@ const SqueezeDiagram = (() => {
       הזוכה האחרון הזה לוחץ את מערב שוב בשתי הסדרות שנשארו, ולכן אתם לוקחים את כל שש הלקיחות.</p>`,
     ],
   };
-  const TAG = { threat: ['Threat', 'איום'], guard: ['Guard', 'שמירה'], free: ['Free suit', 'סדרה חופשית'], shared: ['Threat vs both', 'איום על שניהם'] };
+  DIAGRAMS.trump = {
+    title: ['The trump squeeze', 'לחץ שליט'],
+    hands: { n: { D: 'A3', C: 'AK65' }, e: { D: 'K8', C: 'QJT9' }, s: { S: '92', D: 'Q7', C: '43' }, w: { H: 'KQJT9', D: 'J' } },
+    tags: { nC: 'threat', sD: 'threat', eC: 'guard', eD: 'guard', sS: 'trump' },
+    arrows: [['nC', 'eC'], ['sD', 'eD']],
+    text: [
+      `<p>Spades are trumps. East alone guards both minors: the ${sym('C')}Q-J-10-9 against dummy's ${sym('C')}A-K-6-5, and the ${sym('D')}K against your ${sym('D')}Q.
+      In no-trump East could spare a club, because dummy's clubs take only two tricks. But you have trumps: if East keeps only three clubs, you can ruff the third round and dummy's last club is good.
+      That ruffing threat makes this a <strong>trump squeeze</strong>. The squeeze card is a trump.</p>
+      <p>Lead the ${sym('S')}9 and throw a diamond from dummy. East discards after dummy and has no spare card.
+      If East throws a club, cash the ${sym('C')}K and ${sym('C')}A, ruff a club with the ${sym('S')}2, and cross to the ${sym('D')}A to cash the ${sym('C')}6.
+      If East throws a diamond, the ${sym('D')}A drops the ${sym('D')}K; then cash the clubs, ruff the third round back to hand, and win the ${sym('D')}Q. Either way you take all six tricks.</p>`,
+      `<p>ספייד הוא השליט. מזרח לבדו שומר על שתי הסדרות הנמוכות: ה-${sym('C')}Q-J-10-9 מול ה-${sym('C')}A-K-6-5 של הדומם, וה-${sym('D')}K מול ה-${sym('D')}Q שלכם.
+      בלי שליט מזרח יכול לוותר על קלאב, כי הקלאב של הדומם לוקח רק שתי לקיחות. אבל יש לכם שליטים: אם למזרח נשארים רק שלושה קלאבים, תוכלו לחתוך את הסיבוב השלישי, והקלאב האחרון של הדומם יזכה.
+      האיום הזה, בחיתוך, הופך את זה ל<strong>לחץ שליט</strong>. קלף הלחץ הוא שליט.</p>
+      <p>הובילו את ה-${sym('S')}9 והשליכו דיאמונד מהדומם. מזרח משליך אחרי הדומם ואין לו קלף מיותר.
+      אם מזרח משליך קלאב, ממשו את ה-${sym('C')}K ואת ה-${sym('C')}A, חתכו קלאב עם ה-${sym('S')}2, ועברו ל-${sym('D')}A כדי לממש את ה-${sym('C')}6.
+      אם מזרח משליך דיאמונד, ה-${sym('D')}A מפיל את ה-${sym('D')}K; אחר כך ממשו את הקלאב, חתכו את הסיבוב השלישי בחזרה לידכם, וזכו ב-${sym('D')}Q. בכל מקרה אתם לוקחים את כל שש הלקיחות.</p>`,
+    ],
+  };
+  const TAG = { threat: ['Threat', 'איום'], guard: ['Guard', 'שמירה'], free: ['Free suit', 'סדרה חופשית'], shared: ['Threat vs both', 'איום על שניהם'], trump: ['Trumps', 'שליטים'] };
   const LABEL = { n: ['North (dummy)', 'צפון (דומם)'], e: ['East', 'מזרח'], s: ['South (you)', 'דרום (אתם)'], w: ['West', 'מערב'] };
   let dialog, current;
 
