@@ -1236,3 +1236,6 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .att-tbl small { color: var(--muted); font-weight: 400; }
 .lq-led { font-size: .9rem; color: var(--muted); }
 .lq-led bdi { color: var(--text); font-weight: 700; }
+.lq-dummy { display: inline-flex; align-items: baseline; gap: .3em; margin-inline: .15em; }
+.lq-led .lq-dummy span { color: var(--muted); font-weight: 400; opacity: .6; }
+.lq-led .lq-dummy span.played { color: var(--text); font-weight: 800; font-size: 1.35em; opacity: 1; }

@@ -4401,8 +4401,7 @@ const LeadQuiz = (() => {
           const result = pick === null ? ''
             : ok(i, pick) ? `<span class="lq-result good">✓ ${L('Success', 'הצלחה')}: ${reason(kind)}</span>`
               : `<span class="lq-result bad">✗ ${L('Fail', 'כישלון')}: ${L(`${verb} the ${cardsRight}: ${reason(kind)}`, `${verb} את ה-${cardsRight}: ${reason(kind)}`)}</span>`;
-          const hold = r => [...r].map(label).join('-');
-          const lead = set.third ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('dummy', 'הדומם')} (<bdi dir="ltr">${hold(dummy)}</bdi>) ${L('plays the ', 'משחק את ה-')}<bdi dir="ltr">${label(plays)}</bdi>, ${L('you hold', 'אצלכם')}</span>`
+          const lead = set.third ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('dummy plays', 'הדומם משחק')} <bdi dir="ltr" class="lq-dummy">${[...dummy].map(r => `<span${r === plays ? ' class="played"' : ''}>${label(r)}</span>`).join('')}</bdi>, ${L('you hold', 'אצלכם')}</span>`
             : set.count ? `<span class="lq-led">${L('Declarer leads', 'הכרוז מוביל')} <bdi dir="ltr">${suitHtml(suit)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : led ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : '';
           return `<li>${lead}<span class="lq-hand">${suitHtml(suit)}<bdi dir="ltr">${buttons}</bdi></span>${result}</li>`;
         }).join('')}</ol>
