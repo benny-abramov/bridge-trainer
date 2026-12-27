@@ -1058,6 +1058,21 @@ const LESSONS_EN = [
       <div class="deal-example" data-deal="def-second"></div>
       <h3 data-key="third">Third hand high</h3>
       <p>When partner leads and dummy plays low, you play <strong>third</strong>: play your <strong>highest</strong> card (or the cheaper of touching cards, the Q from Q-J) to win the trick or push out declarer's. <button class="finesse-link" type="button" data-finesse="third">Tap for the layouts</button>.</p>
+      <p>Partner leads the 4 (low), and dummy plays:</p>
+      <table class="tbl">
+        <tr><th>Dummy</th><th>You hold</th><th>Play</th><th>Why</th></tr>
+        <tr><td><span class="holding">7-6-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">K-J-5</span></td><td><strong>K</strong></td><td>Third hand high: your K forces out declarer's A</td></tr>
+        <tr><td><span class="holding">7-6-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">Q-J-5</span></td><td><strong>J</strong></td><td>The cheaper of touching honors: the J does the work of the Q</td></tr>
+        <tr><td><span class="holding">J-8-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">Q-10-5</span></td><td><strong>10</strong></td><td>Play cheaply: with dummy's J still there, your 10 is as good as the Q</td></tr>
+        <tr><td><span class="holding">Q-8-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">K-J-5</span></td><td><strong>J</strong></td><td>Play cheaply: your K stays over dummy's Q</td></tr>
+        <tr><td><span class="holding">Q-8-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">A-J-5</span></td><td><strong>J</strong></td><td>Finesse against dummy's Q: your A stays over it</td></tr>
+        <tr><td><span class="holding">K-8-3</span><br><small class="nowrap">plays the K</small></td><td><span class="holding">A-J-5</span></td><td><strong>A</strong></td><td>Dummy played the K: cover it with the A to win the trick</td></tr>
+        <tr><td><span class="holding">7-6-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">A-K-5</span></td><td><strong>K</strong></td><td>The cheaper of touching honors: the K from A-K</td></tr>
+        <tr><td><span class="holding">7-6-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">K-Q-5</span></td><td><strong>Q</strong></td><td>The cheaper of touching honors: the Q from K-Q</td></tr>
+        <tr><td><span class="holding">7-6-3</span><br><small class="nowrap">plays the 3</small></td><td><span class="holding">9-5-2</span></td><td><strong>9</strong></td><td>Third hand high even with small cards: the 9 can push out a high card</td></tr>
+        <tr><td><span class="holding">Q-7-2</span><br><small class="nowrap">plays the Q</small></td><td><span class="holding">K-8-5</span></td><td><strong>K</strong></td><td>Cover an honor with an honor: your K beats dummy's Q</td></tr>
+      </table>
+      <div class="lead-quiz" data-quiz="third"></div>
       <p><strong>The Rule of 11:</strong> when partner leads fourth best, take the card's number away from 11. The answer is how many higher cards are in the other three hands. Take away the ones you see in dummy and in your hand, and you know how many declarer has.</p>
       <p>When you win a trick, <button class="finesse-link" type="button" data-finesse="return">return partner's suit</button> unless you have something clearly better.</p>
       <div class="deal-example" data-deal="def-third"></div>
@@ -2335,6 +2350,21 @@ const LESSONS_HE = [
       <div class="deal-example" data-deal="def-second"></div>
       <h3 data-key="third">יד שלישית גבוה</h3>
       <p>כשהשותף מוביל והדומם משחק נמוך, אתם משחקים <strong>שלישיים</strong>: שחקו את הקלף <strong>הגבוה</strong> שלכם (או הזול מבין קלפים צמודים, ה-Q מתוך Q-J) כדי לזכות בלקיחה או להוציא את הקלף של הכרוז. <button class="finesse-link" type="button" data-finesse="third">לחצו לראות את החלוקות</button>.</p>
+      <p>השותף מוביל את ה-4 (נמוך), והדומם משחק:</p>
+      <table class="tbl">
+        <tr><th>הדומם</th><th>אצלכם</th><th>שחקו</th><th>למה</th></tr>
+        <tr><td><bdi dir="ltr" class="holding">7-6-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">K-J-5</bdi></td><td><strong>K</strong></td><td>יד שלישית גבוה: ה-K מוציא את ה-A של הכרוז</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">7-6-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">Q-J-5</bdi></td><td><strong>J</strong></td><td>הזול מבין הונורים צמודים: ה-J עושה את העבודה של ה-Q</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">J-8-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">Q-10-5</bdi></td><td><strong>10</strong></td><td>שחקו בזול: כשה-J בדומם, ה-10 שלכם שווה ל-Q</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">Q-8-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">K-J-5</bdi></td><td><strong>J</strong></td><td>שחקו בזול: ה-K שלכם נשאר מעל ה-Q של הדומם</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">Q-8-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">A-J-5</bdi></td><td><strong>J</strong></td><td>עקיפה נגד ה-Q של הדומם: ה-A שלכם נשאר מעליה</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">K-8-3</bdi><br><small class="nowrap">משחק את ה-K</small></td><td><bdi dir="ltr" class="holding">A-J-5</bdi></td><td><strong>A</strong></td><td>הדומם שיחק את ה-K: כסו אותו ב-A כדי לזכות בלקיחה</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">7-6-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">A-K-5</bdi></td><td><strong>K</strong></td><td>הזול מבין הונורים צמודים: ה-K מתוך <bdi dir="ltr">A-K</bdi></td></tr>
+        <tr><td><bdi dir="ltr" class="holding">7-6-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">K-Q-5</bdi></td><td><strong>Q</strong></td><td>הזול מבין הונורים צמודים: ה-Q מתוך <bdi dir="ltr">K-Q</bdi></td></tr>
+        <tr><td><bdi dir="ltr" class="holding">7-6-3</bdi><br><small class="nowrap">משחק את ה-3</small></td><td><bdi dir="ltr" class="holding">9-5-2</bdi></td><td><strong>9</strong></td><td>יד שלישית גבוה גם עם קלפים קטנים: ה-9 יכול להוציא קלף גבוה</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">Q-7-2</bdi><br><small class="nowrap">משחק את ה-Q</small></td><td><bdi dir="ltr" class="holding">K-8-5</bdi></td><td><strong>K</strong></td><td>כסו הונור בהונור: ה-K שלכם מנצח את ה-Q של הדומם</td></tr>
+      </table>
+      <div class="lead-quiz" data-quiz="third"></div>
       <p><strong>כלל ה-11:</strong> כשהשותף מוביל את הרביעי מלמעלה, הורידו את המספר של הקלף מ-11. התוצאה היא כמה קלפים גבוהים ממנו יש בשלוש הידיים האחרות. הורידו את אלה שאתם רואים בדומם וביד שלכם, ותדעו כמה יש לכרוז.</p>
       <p>כשאתם זוכים בלקיחה, <button class="finesse-link" type="button" data-finesse="return">החזירו את הסדרה של השותף</button>, אלא אם יש לכם משהו טוב יותר בבירור.</p>
       <div class="deal-example" data-deal="def-third"></div>
@@ -4328,6 +4358,19 @@ const LeadQuiz = (() => {
       ['73', '7', 'doubleton'], ['K963', '3', 'honor4'], ['K93', '3', 'honor3'],
       ['862', '8', 'nothing3'], ['9752', '7', 'nothing4'],
     ] },
+    // The table in Third hand high: partner leads the 4, dummy plays, and you play third.
+    third: { third: true, suits: SUITS, holdings: [
+      ['KJ5', 'K', () => L('third hand high: your K forces out declarer\'s A', 'יד שלישית גבוה: ה-K מוציא את ה-A של הכרוז'), '4', '763', '3'],
+      ['QJ5', 'J', () => L('the cheaper of touching honors: the J does the work of the Q', 'הזול מבין הונורים צמודים: ה-J עושה את העבודה של ה-Q'), '4', '763', '3'],
+      ['QT5', 'T', () => L('play cheaply: with dummy\'s J still there, your 10 is as good as the Q', 'שחקו בזול: כשה-J בדומם, ה-10 שלכם שווה ל-Q'), '4', 'J83', '3'],
+      ['KJ5', 'J', () => L('play cheaply: your K stays over dummy\'s Q', 'שחקו בזול: ה-K שלכם נשאר מעל ה-Q של הדומם'), '4', 'Q83', '3'],
+      ['AJ5', 'J', () => L('finesse against dummy\'s Q: your A stays over it', 'עקיפה נגד ה-Q של הדומם: ה-A שלכם נשאר מעליה'), '4', 'Q83', '3'],
+      ['AJ5', 'A', () => L('dummy played the K: cover it with the A to win the trick', 'הדומם שיחק את ה-K: כסו אותו ב-A כדי לזכות בלקיחה'), '4', 'K83', 'K'],
+      ['AK5', 'K', () => L('the cheaper of touching honors: the K from A-K', 'הזול מבין הונורים צמודים: ה-K מתוך <bdi dir="ltr">A-K</bdi>'), '4', '763', '3'],
+      ['KQ5', 'Q', () => L('the cheaper of touching honors: the Q from K-Q', 'הזול מבין הונורים צמודים: ה-Q מתוך <bdi dir="ltr">K-Q</bdi>'), '4', '763', '3'],
+      ['952', '9', () => L('third hand high even with small cards: the 9 can push out a high card', 'יד שלישית גבוה גם עם קלפים קטנים: ה-9 יכול להוציא קלף גבוה'), '4', '763', '3'],
+      ['K85', 'K', () => L('cover an honor with an honor: your K beats dummy\'s Q', 'כסו הונור בהונור: ה-K שלכם מנצח את ה-Q של הדומם'), '4', 'Q72', 'Q'],
+    ] },
     // The table in Count signals: declarer leads the suit, and you show how many cards you hold.
     count: { count: true, suits: SUITS, holdings: [
       ['73', '7', 'even2'], ['82', '8', 'even2'],
@@ -4363,9 +4406,12 @@ const LeadQuiz = (() => {
     const render = () => {
       const right = picks.filter((p, i) => p !== null && ok(i, p)).length;
       const done = picks.every(p => p !== null);
-      const verb = set.signal || set.count ? L('play', 'שחקו') : L('lead', 'הובילו');
+      const verb = set.signal || set.count || set.third ? L('play', 'שחקו') : L('lead', 'הובילו');
       box.innerHTML = `
-        <p class="lq-title">${set.count
+        <p class="lq-title">${set.third
+          ? `<strong>${L('Practice: partner leads low and dummy plays. Which card do you play third?', 'תרגול: השותף מוביל נמוך והדומם משחק. איזה קלף אתם משחקים שלישיים?')}</strong>
+            ${L('Click your card in each row.', 'לחצו על הקלף שלכם בכל שורה.')}`
+          : set.count
           ? `<strong>${L('Practice: declarer leads a suit, and partner needs your count. Which card do you play?', 'תרגול: הכרוז מוביל סדרה, והשותף צריך את הספירה שלכם. איזה קלף אתם משחקים?')}</strong>
             ${L('Click your card in each row.', 'לחצו על הקלף שלכם בכל שורה.')}`
           : set.signal
@@ -4373,7 +4419,7 @@ const LeadQuiz = (() => {
             ${L('Click your card in each row.', 'לחצו על הקלף שלכם בכל שורה.')}`
           : `<strong>${L(`Practice: which card do you lead against ${bidHtml(set.contract)}?`, `תרגול: נגד ${bidHtml(set.contract)}, איזה קלף מובילים?`)}</strong>
             ${L('Click the card you would lead from each holding.', 'לחצו על הקלף שהייתם מובילים מכל החזקה.')}`}</p>
-        <ol class="lq-rows">${order.map(({ h: [cards, answer, kind, led], suit }, i) => {
+        <ol class="lq-rows">${order.map(({ h: [cards, answer, kind, led, dummy, plays], suit }, i) => {
           const pick = picks[i];
           const buttons = [...cards].map(r => {
             const cls = pick === null ? '' : answer.includes(r) ? ' lead' : r === pick ? ' wrong' : '';
@@ -4383,7 +4429,9 @@ const LeadQuiz = (() => {
           const result = pick === null ? ''
             : ok(i, pick) ? `<span class="lq-result good">✓ ${L('Success', 'הצלחה')}: ${reason(kind)}</span>`
               : `<span class="lq-result bad">✗ ${L('Fail', 'כישלון')}: ${L(`${verb} the ${cardsRight}: ${reason(kind)}`, `${verb} את ה-${cardsRight}: ${reason(kind)}`)}</span>`;
-          const lead = set.count ? `<span class="lq-led">${L('Declarer leads', 'הכרוז מוביל')} <bdi dir="ltr">${suitHtml(suit)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : led ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : '';
+          const hold = r => [...r].map(label).join('-');
+          const lead = set.third ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('dummy', 'הדומם')} (<bdi dir="ltr">${hold(dummy)}</bdi>) ${L('plays the ', 'משחק את ה-')}<bdi dir="ltr">${label(plays)}</bdi>, ${L('you hold', 'אצלכם')}</span>`
+            : set.count ? `<span class="lq-led">${L('Declarer leads', 'הכרוז מוביל')} <bdi dir="ltr">${suitHtml(suit)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : led ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : '';
           return `<li>${lead}<span class="lq-hand">${suitHtml(suit)}<bdi dir="ltr">${buttons}</bdi></span>${result}</li>`;
         }).join('')}</ol>
         ${done ? `<p class="lq-score"><strong>${L(`${right} of ${order.length} right.`, `${right} מתוך ${order.length} נכונות.`)}</strong> <button type="button" class="btn secondary lq-again">${L('Try again', 'נסו שוב')}</button></p>` : ''}`;
