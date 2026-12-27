@@ -69,7 +69,7 @@ const GLOSSARY = [
       'הקלף הראשון במשחק. מוביל אותו השחקן שמשמאל לכרוז, לפני שקלפי הדומם נחשפים.'] },
   { name: ['Declarer', 'כרוז'], en: ['declarers?'], he: ['כרוז'],
     def: [`The player who plays the contract. This is the player of the side that won the auction who first named the contract's strain (its suit, or no-trump). Example: ${B('1S')} – ${B('1N')} – ${B('2H')} – ${B('3H')} – all pass (the opponents pass throughout). The contract is ${B('3H')}, and declarer is South, who bid hearts first. Declarer plays both their own cards and dummy's.`,
-      `השחקן שמשחק את החוזה. זה השחקן בצד שזכה במכרז, שהכריז ראשון על הסדרה של החוזה (או על ללא שליט). לדוגמה: דרום ${B('1S')}, צפון ${B('1N')}, דרום ${B('2H')}, צפון ${B('3H')}, וכולם פס (היריבים פסו כל הזמן). החוזה הוא ${B('3H')}, והכרוז הוא דרום, שהכריז ראשון הארט. הכרוז משחק גם בקלפים שלו וגם בקלפי הדומם.`],
+      `השחקן שמשחק את החוזה. זה השחקן בצד שזכה במכרז, שהכריז ראשון על הסדרה של החוזה (או על ללא שליט). לדוגמה: דרום ${B('1S')}, צפון ${B('1N')}, דרום ${B('2H')}, צפון ${B('3H')}, וכולם פס (היריבים הכריזו פאס כל הזמן). החוזה הוא ${B('3H')}, והכרוז הוא דרום, שהכריז ראשון הארט. הכרוז משחק גם בקלפים שלו וגם בקלפי הדומם.`],
     // The example's auction, drawn under the explanation: South deals, the opponents pass.
     picture: () => exampleAuction(2, ['1S', 'P', '1N', 'P', '2H', 'P', '3H', 'P', 'P', 'P']) },
   { name: ['Dummy', 'דומם'], en: ['dummy'], he: ['דומם'],
