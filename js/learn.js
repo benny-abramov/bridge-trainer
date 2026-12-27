@@ -1092,6 +1092,23 @@ const LESSONS_EN = [
       <h3 data-key="attitude">Attitude signals</h3>
       <p>When partner leads a suit and you can't win the trick, the card you play tells partner whether you like it. <strong>A high spot card encourages</strong> (continue the suit); <strong>a low one discourages</strong> (switch).</p>
       <p>With touching honors, play the top of them when you can't win: the K from K-Q tells partner you have the queen too.</p>
+      <p>Partner leads an honor, dummy plays low, and you play to the trick:</p>
+      <table class="tbl att-tbl">
+        <tr><th>Partner leads</th><th>You hold</th><th>Play</th><th>Why</th></tr>
+        <tr><td rowspan="3"><strong>A</strong><br><small>from A-K, against a suit contract</small></td><td><span class="holding">Q-8-3</span></td><td><strong>8</strong></td><td>Encourage: you hold the Q</td></tr>
+        <tr><td><span class="holding">9-6-2</span></td><td><strong>2</strong></td><td>Discourage: no honor to help</td></tr>
+        <tr><td><span class="holding">7-3</span></td><td><strong>7</strong>, then 3</td><td>High-low shows a doubleton: partner can give you a ruff on the third round</td></tr>
+        <tr><td rowspan="3"><strong>K</strong><br><small>from K-Q</small></td><td><span class="holding">A-6-2</span></td><td><strong>A</strong> or <strong>6</strong></td><td>Overtake with the A if you want a switch, or encourage with the 6</td></tr>
+        <tr><td><span class="holding">J-7-3</span></td><td><strong>7</strong></td><td>Encourage: your J completes partner's K-Q-J</td></tr>
+        <tr><td><span class="holding">8-5-2</span></td><td><strong>2</strong></td><td>Discourage: you have neither the A nor the J</td></tr>
+        <tr><td rowspan="3"><strong>Q</strong><br><small>from Q-J</small></td><td><span class="holding">A-8-3</span></td><td><strong>A</strong> or <strong>8</strong></td><td>Overtake with the A so you don't block the suit, or encourage with the 8</td></tr>
+        <tr><td><span class="holding">K-5-2</span></td><td><strong>5</strong></td><td>Encourage; unblock the K only from K-x</td></tr>
+        <tr><td><span class="holding">10-7-4</span></td><td><strong>7</strong></td><td>Encourage: your 10 fills in Q-J-10</td></tr>
+        <tr><td rowspan="3"><strong>J</strong><br><small>from J-10</small></td><td><span class="holding">A-7-3</span></td><td><strong>7</strong> or <strong>A</strong></td><td>The 7 encourages when dummy plays low; play the A (third hand high) if dummy plays an honor</td></tr>
+        <tr><td><span class="holding">K-6-2</span></td><td><strong>6</strong> or <strong>K</strong></td><td>The 6 encourages when dummy plays low; play the K if dummy plays the Q</td></tr>
+        <tr><td><span class="holding">9-6-2</span></td><td><strong>2</strong></td><td>Discourage: the 9 alone isn't a reason to continue</td></tr>
+      </table>
+      <div class="lead-quiz" data-quiz="attitude"></div>
       <div class="deal-example" data-deal="def-attitude"></div>
       <h3 data-key="lead-auction">Listening to the auction</h3>
       <p>The auction tells you a lot about the hands you can't see. Use it before you choose the lead:</p>
@@ -2339,6 +2356,23 @@ const LESSONS_HE = [
       <h3 data-key="attitude">איתות רוצה / לא רוצה</h3>
       <p>כשהשותף מוביל סדרה ואתם לא יכולים לזכות בלקיחה, הקלף שאתם משחקים אומר לשותף אם אתם אוהבים אותה. <strong>קלף גבוה אומר "רוצה"</strong> (המשיכו בסדרה); <strong>קלף נמוך אומר "לא רוצה"</strong> (עברו לסדרה אחרת).</p>
       <p>עם הונורים צמודים, שחקו את העליון שבהם כשאתם לא יכולים לזכות: ה-K מתוך K-Q אומר לשותף שיש לכם גם את המלכה.</p>
+      <p>השותף מוביל הונור, הדומם משחק נמוך, ואתם משחקים ללקיחה:</p>
+      <table class="tbl att-tbl">
+        <tr><th>השותף מוביל</th><th>אצלכם</th><th>שחקו</th><th>למה</th></tr>
+        <tr><td rowspan="3"><strong>A</strong><br><small>מ-<bdi dir="ltr">A-K</bdi>, נגד חוזה בשליט</small></td><td><bdi dir="ltr" class="holding">Q-8-3</bdi></td><td><strong>8</strong></td><td>רוצה: יש לכם את ה-Q</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">9-6-2</bdi></td><td><strong>2</strong></td><td>לא רוצה: אין לכם הונור שעוזר</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">7-3</bdi></td><td><strong>7</strong>, ואחריו 3</td><td>גבוה-נמוך מראה דאבלטון: השותף יכול לתת לכם חיתוך בסיבוב השלישי</td></tr>
+        <tr><td rowspan="3"><strong>K</strong><br><small>מ-<bdi dir="ltr">K-Q</bdi></small></td><td><bdi dir="ltr" class="holding">A-6-2</bdi></td><td><strong>A</strong> או <strong>6</strong></td><td>עקפו עם ה-A אם אתם רוצים מעבר לסדרה אחרת, או אמרו רוצה עם ה-6</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">J-7-3</bdi></td><td><strong>7</strong></td><td>רוצה: ה-J שלכם משלים את ה-K-Q-J של השותף</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">8-5-2</bdi></td><td><strong>2</strong></td><td>לא רוצה: אין לכם לא A ולא J</td></tr>
+        <tr><td rowspan="3"><strong>Q</strong><br><small>מ-<bdi dir="ltr">Q-J</bdi></small></td><td><bdi dir="ltr" class="holding">A-8-3</bdi></td><td><strong>A</strong> או <strong>8</strong></td><td>עקפו עם ה-A כדי לא לחסום את הסדרה, או אמרו רוצה עם ה-8</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">K-5-2</bdi></td><td><strong>5</strong></td><td>רוצה; את ה-K משחררים רק מ-K-x</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">10-7-4</bdi></td><td><strong>7</strong></td><td>רוצה: ה-10 שלכם משלים את Q-J-10</td></tr>
+        <tr><td rowspan="3"><strong>J</strong><br><small>מ-<bdi dir="ltr">J-10</bdi></small></td><td><bdi dir="ltr" class="holding">A-7-3</bdi></td><td><strong>7</strong> או <strong>A</strong></td><td>ה-7 אומר רוצה כשהדומם משחק נמוך; שחקו את ה-A (שלישי גבוה) אם הדומם משחק הונור</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">K-6-2</bdi></td><td><strong>6</strong> או <strong>K</strong></td><td>ה-6 אומר רוצה כשהדומם משחק נמוך; שחקו את ה-K אם הדומם משחק את ה-Q</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">9-6-2</bdi></td><td><strong>2</strong></td><td>לא רוצה: ה-9 לבד אינו סיבה להמשיך</td></tr>
+      </table>
+      <div class="lead-quiz" data-quiz="attitude"></div>
       <div class="deal-example" data-deal="def-attitude"></div>
       <h3 data-key="lead-auction">הקשבה למכרז</h3>
       <p>המכרז מספר הרבה על הידיים שאתם לא רואים. השתמשו בו לפני שאתם בוחרים הובלה:</p>
@@ -4265,6 +4299,21 @@ const LeadQuiz = (() => {
       ['73', '7', 'doubleton'], ['K963', '3', 'honor4'], ['K93', '3', 'honor3'],
       ['862', '8', 'nothing3'], ['9752', '7', 'nothing4'],
     ] },
+    // The table in Attitude signals: your cards when partner leads an honor and dummy plays low.
+    attitude: { signal: true, suits: SUITS, holdings: [
+      ['Q83', '8', () => L('encourage with a high card: you hold the Q', 'רוצה, עם קלף גבוה: יש לכם את ה-Q'), 'A'],
+      ['962', '2', () => L('discourage with your lowest card: you have no honor to help', 'לא רוצה, עם הקלף הנמוך ביותר: אין לכם הונור שעוזר'), 'A'],
+      ['73', '7', () => L('high-low shows a doubleton: partner can give you a ruff on the third round', 'גבוה-נמוך מראה דאבלטון: השותף יכול לתת לכם חיתוך בסיבוב השלישי'), 'A'],
+      ['A62', 'A6', () => L('overtake with the A if you want a switch, or encourage with the 6', 'עקפו עם ה-A אם אתם רוצים מעבר לסדרה אחרת, או אמרו רוצה עם ה-6'), 'K'],
+      ['J73', '7', () => L("encourage: your J completes partner's K-Q-J", 'רוצה: ה-J שלכם משלים את ה-K-Q-J של השותף'), 'K'],
+      ['852', '2', () => L('discourage: you have neither the A nor the J', 'לא רוצה: אין לכם לא A ולא J'), 'K'],
+      ['A83', 'A8', () => L("overtake with the A so you don't block the suit, or encourage with the 8", 'עקפו עם ה-A כדי לא לחסום את הסדרה, או אמרו רוצה עם ה-8'), 'Q'],
+      ['K52', '5', () => L('encourage with the 5: unblock the K only from K-x', 'רוצה עם ה-5: את ה-K משחררים רק מ-K-x'), 'Q'],
+      ['T74', '7', () => L('encourage: your 10 fills in Q-J-10', 'רוצה: ה-10 שלכם משלים את Q-J-10'), 'Q'],
+      ['A73', '7A', () => L('the 7 encourages when dummy plays low; play the A (third hand high) if dummy plays an honor', 'ה-7 אומר רוצה כשהדומם משחק נמוך; שחקו את ה-A (שלישי גבוה) אם הדומם משחק הונור'), 'J'],
+      ['K62', '6K', () => L('the 6 encourages when dummy plays low; play the K if dummy plays the Q', 'ה-6 אומר רוצה כשהדומם משחק נמוך; שחקו את ה-K אם הדומם משחק את ה-Q'), 'J'],
+      ['962', '2', () => L("discourage: the 9 alone isn't a reason to continue", 'לא רוצה: ה-9 לבד אינו סיבה להמשיך'), 'J'],
+    ] },
   };
   const label = r => (r === 'T' ? '10' : r);
 
@@ -4272,28 +4321,37 @@ const LeadQuiz = (() => {
     const set = SETS[box.dataset.quiz] || SETS.nt;
     const order = set.holdings.map((h, i) => ({ h, suit: set.suits[i % set.suits.length], key: Math.random() })).sort((a, b) => a.key - b.key);
     const picks = order.map(() => null);
+    // A row: [your cards, the right card(s), the reason, and for a signal, partner's lead].
+    const reason = kind => (typeof kind === 'function' ? kind() : why[kind]());
+    const ok = (i, pick) => order[i].h[1].includes(pick);
     const render = () => {
-      const right = picks.filter((p, i) => p === order[i].h[1]).length;
+      const right = picks.filter((p, i) => p !== null && ok(i, p)).length;
       const done = picks.every(p => p !== null);
+      const verb = set.signal ? L('play', 'שחקו') : L('lead', 'הובילו');
       box.innerHTML = `
-        <p class="lq-title"><strong>${L(`Practice: which card do you lead against ${bidHtml(set.contract)}?`, `תרגול: נגד ${bidHtml(set.contract)}, איזה קלף מובילים?`)}</strong>
-          ${L('Click the card you would lead from each holding.', 'לחצו על הקלף שהייתם מובילים מכל החזקה.')}</p>
-        <ol class="lq-rows">${order.map(({ h: [cards, lead, kind], suit }, i) => {
+        <p class="lq-title">${set.signal
+          ? `<strong>${L('Practice: partner leads an honor and dummy plays low. Which card do you play?', 'תרגול: השותף מוביל הונור והדומם משחק נמוך. איזה קלף אתם משחקים?')}</strong>
+            ${L('Click your card in each row.', 'לחצו על הקלף שלכם בכל שורה.')}`
+          : `<strong>${L(`Practice: which card do you lead against ${bidHtml(set.contract)}?`, `תרגול: נגד ${bidHtml(set.contract)}, איזה קלף מובילים?`)}</strong>
+            ${L('Click the card you would lead from each holding.', 'לחצו על הקלף שהייתם מובילים מכל החזקה.')}`}</p>
+        <ol class="lq-rows">${order.map(({ h: [cards, answer, kind, led], suit }, i) => {
           const pick = picks[i];
           const buttons = [...cards].map(r => {
-            const cls = pick === null ? '' : r === lead ? ' lead' : r === pick ? ' wrong' : '';
+            const cls = pick === null ? '' : answer.includes(r) ? ' lead' : r === pick ? ' wrong' : '';
             return `<button type="button" class="lq-card${cls}" data-row="${i}" data-rank="${r}" ${pick === null ? '' : 'disabled'}>${label(r)}</button>`;
           }).join('');
+          const cardsRight = [...answer].map(label).join(L(' or ', ' או '));
           const result = pick === null ? ''
-            : pick === lead ? `<span class="lq-result good">✓ ${L('Success', 'הצלחה')}: ${why[kind]()}</span>`
-              : `<span class="lq-result bad">✗ ${L('Fail', 'כישלון')}: ${L(`lead the ${label(lead)}, ${why[kind]()}`, `הובילו את ה-${label(lead)}, ${why[kind]()}`)}</span>`;
-          return `<li><span class="lq-hand">${suitHtml(suit)}<bdi dir="ltr">${buttons}</bdi></span>${result}</li>`;
+            : ok(i, pick) ? `<span class="lq-result good">✓ ${L('Success', 'הצלחה')}: ${reason(kind)}</span>`
+              : `<span class="lq-result bad">✗ ${L('Fail', 'כישלון')}: ${L(`${verb} the ${cardsRight}: ${reason(kind)}`, `${verb} את ה-${cardsRight}: ${reason(kind)}`)}</span>`;
+          const lead = led ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : '';
+          return `<li>${lead}<span class="lq-hand">${suitHtml(suit)}<bdi dir="ltr">${buttons}</bdi></span>${result}</li>`;
         }).join('')}</ol>
         ${done ? `<p class="lq-score"><strong>${L(`${right} of ${order.length} right.`, `${right} מתוך ${order.length} נכונות.`)}</strong> <button type="button" class="btn secondary lq-again">${L('Try again', 'נסו שוב')}</button></p>` : ''}`;
       box.querySelectorAll('.lq-card:not([disabled])').forEach(b => b.addEventListener('click', () => {
         const i = Number(b.dataset.row);
         picks[i] = b.dataset.rank;
-        (picks[i] === order[i].h[1] ? Sound.correct : Sound.wrong)();
+        (ok(i, picks[i]) ? Sound.correct : Sound.wrong)();
         render();
       }));
       box.querySelector('.lq-again')?.addEventListener('click', () => mount(box));

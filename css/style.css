@@ -1232,3 +1232,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .lq-result.good { color: #15803d; font-weight: 600; }
 .lq-result.bad { color: var(--bad); }
 .lq-score { margin: .7rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.att-tbl td[rowspan] { vertical-align: top; }
+.att-tbl small { color: var(--muted); font-weight: 400; }
+.lq-led { font-size: .9rem; color: var(--muted); }
+.lq-led bdi { color: var(--text); font-weight: 700; }
