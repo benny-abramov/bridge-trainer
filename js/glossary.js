@@ -68,8 +68,10 @@ const GLOSSARY = [
     def: ['The first card of the play, led by the player on declarer\'s left before dummy\'s cards are shown.',
       'הקלף הראשון במשחק. מוביל אותו השחקן שמשמאל לכרוז, לפני שקלפי הדומם נחשפים.'] },
   { name: ['Declarer', 'כרוז'], en: ['declarers?'], he: ['כרוז'],
-    def: ['The player who plays the contract. Declarer plays both their own cards and dummy\'s.',
-      'השחקן שמשחק את החוזה. הכרוז משחק גם בקלפים שלו וגם בקלפי הדומם.'] },
+    def: [`The player who plays the contract. This is the player of the side that won the auction who first named the contract's strain (its suit, or no-trump). Example: ${B('1S')} – ${B('1N')} – ${B('2H')} – ${B('3H')} – all pass (the opponents pass throughout). The contract is ${B('3H')}, and declarer is South, who bid hearts first. Declarer plays both their own cards and dummy's.`,
+      `השחקן שמשחק את החוזה. זה השחקן בצד שזכה במכרז, שהכריז ראשון על הסדרה של החוזה (או על ללא שליט). לדוגמה: דרום ${B('1S')}, צפון ${B('1N')}, דרום ${B('2H')}, צפון ${B('3H')}, וכולם פס (היריבים פסו כל הזמן). החוזה הוא ${B('3H')}, והכרוז הוא דרום, שהכריז ראשון הארט. הכרוז משחק גם בקלפים שלו וגם בקלפי הדומם.`],
+    // The example's auction, drawn under the explanation: South deals, the opponents pass.
+    picture: () => exampleAuction(2, ['1S', 'P', '1N', 'P', '2H', 'P', '3H', 'P', 'P', 'P']) },
   { name: ['Dummy', 'דומם'], en: ['dummy'], he: ['דומם'],
     def: ['Declarer\'s partner. After the opening lead, dummy\'s cards are laid face up on the table and declarer plays them.',
       'השותף של הכרוז. אחרי הובלת הפתיחה, קלפי הדומם נפרשים גלויים על השולחן והכרוז משחק בהם.'] },
@@ -230,7 +232,7 @@ const GLOSSARY = [
 
 const Glossary = (() => {
   // In Hebrew, the English name is shown too, for reading English books and sites.
-  const words = GLOSSARY.map(w => ({ name: L(...w.name), other: L('', w.name[0]), def: L(...w.def), forms: L(w.en, w.he), every: !!w.every }));
+  const words = GLOSSARY.map(w => ({ name: L(...w.name), other: L('', w.name[0]), def: L(...w.def), picture: w.picture, forms: L(w.en, w.he), every: !!w.every }));
   const heb = '\\u05D0-\\u05EA';
   // Longer forms first, so "follow suit" is found before "suit".
   const all = words.flatMap((w, i) => w.forms.map(f => ({ f, i }))).sort((a, b) => b.f.length - a.f.length);
@@ -295,7 +297,7 @@ const Glossary = (() => {
     pop.anchor = btn;
     pop.innerHTML = `
       <div class="term-pop-name"><strong>${w.name}</strong> <span class="term-other" dir="auto">${w.other}</span></div>
-      <p>${w.def}</p>
+      <p>${w.def}</p>${w.picture ? `<div class="term-picture">${w.picture()}</div>` : ''}
       <button type="button" class="finesse-link" data-all>${L('All words →', 'כל המונחים ←')}</button>`;
     pop.querySelector('[data-all]').addEventListener('click', () => { hide(); Learn.showGlossary(); });
     document.body.appendChild(pop);
@@ -325,7 +327,7 @@ const Glossary = (() => {
     el.innerHTML = `
       <input type="search" class="glossary-search" placeholder="${L('Find a word', 'חיפוש מונח')}" aria-label="${L('Find a word', 'חיפוש מונח')}">
       <dl class="glossary-list">
-        ${sorted.map(w => `<div class="glossary-item"><dt><strong>${w.name}</strong> <span class="term-other" dir="auto">${w.other}</span></dt><dd>${w.def}</dd></div>`).join('')}
+        ${sorted.map(w => `<div class="glossary-item"><dt><strong>${w.name}</strong> <span class="term-other" dir="auto">${w.other}</span></dt><dd>${w.def}${w.picture ? `<div class="term-picture">${w.picture()}</div>` : ''}</dd></div>`).join('')}
       </dl>
       <p class="glossary-none" hidden>${L('No word matches.', 'אין מונח מתאים.')}</p>`;
     const items = [...el.querySelectorAll('.glossary-item')];
