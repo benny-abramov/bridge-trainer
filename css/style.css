@@ -677,7 +677,21 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .feedback.bad strong { color: var(--bad); }
 .breakdown { margin-top: .35rem; }
 
-.bids { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .45rem; max-width: 460px; margin-bottom: 1rem; }
+/* 15 columns: a bid takes 3 (five strains a row), Pass, Double and Redouble take 5 each. */
+.bids { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: .45rem; max-width: 460px; margin-bottom: 1rem; }
+.bids .bid { grid-column: span 3; }
+.bids .bid.special { grid-column: span 5; color: #fff; border-color: transparent; }
+.bid.special.pass { background: #15803d; }
+.bid.special.dbl { background: #c62828; }
+.bid.special.rdbl { background: #2563eb; }
+.bid.special:hover:not(:disabled) { color: #fff; border-color: transparent; filter: brightness(1.12); }
+.bid.special.pass:hover:not(:disabled) { background: #15803d; }
+.bid.special.dbl:hover:not(:disabled) { background: #c62828; }
+.bid.special.rdbl:hover:not(:disabled) { background: #2563eb; }
+.bid.special:disabled { opacity: .3; filter: saturate(.5); }
+.bid.special.correct, .bid.special.wrong { opacity: 1; filter: none; border: 2px solid transparent; }
+.bid.special.correct { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--good); }
+.bid.special.wrong { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--bad); }
 .bid {
   font: inherit;
   font-weight: 700;
@@ -689,10 +703,6 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   cursor: pointer;
 }
 .bid:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-.bid.pass { grid-column: 1 / -1; }
-.bids.with-double .bid.pass { grid-column: span 3; }
-.bids.with-double .bid.dbl { grid-column: span 2; }
-.bids.with-redouble .bid.pass, .bids.with-redouble .bid.dbl { grid-column: span 2; }
 .practice-count { font-size: .85rem; font-weight: 600; color: var(--accent); margin-bottom: .35rem; }
 .bid:disabled { cursor: default; opacity: .55; }
 .bid.correct { opacity: 1; border: 2px solid var(--good); background: var(--good-soft); }

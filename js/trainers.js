@@ -1138,13 +1138,15 @@ function makeBidDrill({ prefix, bids, generate, practice }) {
     const box = $('bids');
     const list = deal.bids || bids;
     box.innerHTML = '';
-    box.classList.toggle('with-double', list.includes('X'));
-    box.classList.toggle('with-redouble', list.includes('XX'));
-    for (const bid of list) {
+    // Pass, Double and Redouble always come first, in their own colors; one this drill doesn't
+    // offer, or the auction doesn't allow, is dimmed.
+    const SPECIAL = { P: ['pass', L('Pass', 'פאס')], X: ['dbl', L('Double', 'דאבל')], XX: ['rdbl', L('Redouble', 'רידאבל')] };
+    for (const bid of ['P', 'X', 'XX', ...list.filter(b => !SPECIAL[b])]) {
       const btn = document.createElement('button');
-      btn.className = 'bid' + (bid === 'P' ? ' pass' : bid === 'X' ? ' dbl' : bid === 'XX' ? ' rdbl' : '');
-      btn.innerHTML = bh(bid);
-      if (deal.allowed && !deal.allowed(bid)) btn.disabled = true;
+      const special = SPECIAL[bid];
+      btn.className = 'bid' + (special ? ' special ' + special[0] : '');
+      btn.innerHTML = special ? special[1] : bh(bid);
+      if (!list.includes(bid) || (deal.allowed && !deal.allowed(bid))) btn.disabled = true;
       if (chosen) {
         btn.disabled = true;
         if (bid === deal.answer.bid) btn.classList.add('correct');
