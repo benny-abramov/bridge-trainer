@@ -819,6 +819,21 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .bid-box td:empty { background: transparent; }
 .bid-box td.latest { box-shadow: 0 0 0 2px var(--hint); font-weight: 700; }
 .bid-box td.ask { background: transparent; color: var(--felt-text); font-weight: 700; border: 1px dashed rgba(255, 255, 255, .5); }
+/* An alerted call: a "!" mark, and its explanation on hover, focus or tap. */
+.bid-box td.alerted { position: relative; padding: 0; }
+.alert-call { position: relative; display: block; width: 100%; height: 100%; min-height: 1.7rem; padding: 0 .45rem; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: help; }
+.alert-call:focus-visible { outline: 2px solid var(--hint); outline-offset: 1px; }
+.alert-mark { position: absolute; top: -5px; right: -5px; width: 13px; height: 13px; border-radius: 50%; background: #f59e0b; color: #fff; font-size: 9px; font-weight: 800; line-height: 13px; text-align: center; box-shadow: 0 0 0 1.5px var(--surface); }
+.alert-tip { display: none; position: absolute; z-index: 30; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 15rem; padding: .45rem .6rem; border-radius: 8px; background: var(--surface); color: var(--text); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); font-size: .78rem; font-weight: 400; line-height: 1.35; text-align: start; white-space: normal; }
+.alert-tip::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--surface); }
+[dir="rtl"] .alert-tip { direction: rtl; }
+/* In the outer columns the explanation opens toward the middle, so it stays on screen (the box
+   keeps West on the left in Hebrew too). */
+.bid-box td.alerted:first-child .alert-tip { left: 0; transform: none; }
+.bid-box td.alerted:last-child .alert-tip { left: auto; right: 0; transform: none; }
+.bid-box td.alerted:first-child .alert-tip::after { left: .9rem; margin: 0; }
+.bid-box td.alerted:last-child .alert-tip::after { left: auto; right: .9rem; margin: 0; }
+.bid-box td.alerted:hover .alert-tip, .bid-box td.alerted:focus-within .alert-tip, .bid-box td.alerted.open .alert-tip { display: block; }
 [dir="rtl"] .bid-box { direction: ltr; }
 
 /* Play a Hand's bidding box: top-right of the table, as on BBO (above the table on narrow screens). */

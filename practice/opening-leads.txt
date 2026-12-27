@@ -18,6 +18,12 @@
 #   Auction:      every call, starting with the dealer, until the auction ends (three passes after
 #                 the last bid). Bids like 1S or 2NT, P for pass, X for double, XX for redouble.
 #                 The contract, the declarer and the player on lead (declarer's left) come from it.
+#                 End a call with ! to alert it (an artificial bid, such as 2C! for Stayman): the
+#                 bidding box marks it, and hovering over it or tapping it shows its explanation.
+#   Alerts:       the explanations of the alerted calls, in English, in the auction's order,
+#                 separated by |   e.g.  Stayman: asks for a 4-card major | Shows good clubs
+#   התראות:        the same, in Hebrew                            (with only one of the two, it's
+#                 shown in both languages)
 #   Answer:       the card to lead, e.g.  KH  or  ♥K  or  10S   (it must be in the leader's hand)
 #   Section:      the topic in the Defense tab, the same as the Defense lesson part:
 #                 lead-nt, lead-suit, lead-card or lead-auction
@@ -238,7 +244,9 @@ North: S AQ73  H 843  D KQ103  C 86
 East:  S 85  H J6  D A654  C KQJ109
 South: S K94  H AKQ2  D J72  C A73
 West:  S J1062  H 10975  D 98  C 542
-Auction: 1NT P 2C X 2H P 3NT P P P
+Auction: 1NT P 2C! X! 2H P 3NT P P P
+Alerts: Stayman: asks opener for a 4-card major | Double of an artificial bid: shows good clubs and asks partner to lead one
+התראות: סטיימן: שואל את הפותח אם יש לו סדרה מז'ורית של 4 קלפים | דאבל על הכרזה מלאכותית: מראה קלאב טוב ומבקש מהשותף להוביל קלאב
 Answer: 5C
 Key: E C KQJ109, E D A
 Explanation: North's 2♣ was Stayman: it asks for a major and says nothing about clubs. So partner's double of it means "I have good clubs: lead one". Lead a club, the ♣5, top of your three small. Declarer has only eight tricks without the diamonds, and when declarer knocks out the ♦A, partner wins it and cashes the clubs: down one. Any other lead, such as the ♠J from your own four spades, gives declarer time to knock out the ♦A before the clubs are set up, and 3NT makes with two overtricks.

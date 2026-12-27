@@ -31,12 +31,12 @@ DRILLS = [
     ('opening-leads.txt', 'openingLeads', 'lead'),
 ]
 
-FIELD = re.compile(r'^\s*(hand|dealer|north|east|south|west|auction|answer|lesson|trump|leader|contract|vulnerable|result|section|title|need|key|explanation|note|הסבר|הערה|כותרת)\s*:\s*(.*)$', re.I)
+FIELD = re.compile(r'^\s*(hand|dealer|north|east|south|west|auction|answer|lesson|trump|leader|contract|vulnerable|result|section|title|need|key|alerts|explanation|note|הסבר|הערה|כותרת|התראות)\s*:\s*(.*)$', re.I)
 FIELD_KEY = {'hand': 'hand', 'dealer': 'dealer', 'auction': 'auction', 'answer': 'answer',
              'north': 'north', 'east': 'east', 'south': 'south', 'west': 'west',
              'lesson': 'lesson', 'trump': 'trump', 'leader': 'leader',
              'contract': 'contract', 'vulnerable': 'vulnerable', 'result': 'result',
-             'section': 'section', 'need': 'need', 'key': 'key', 'title': 'title_en', 'כותרת': 'title_he',
+             'section': 'section', 'need': 'need', 'key': 'key', 'alerts': 'alerts_en', 'התראות': 'alerts_he', 'title': 'title_en', 'כותרת': 'title_he',
              'explanation': 'why_en', 'הסבר': 'why_he', 'note': 'note_en', 'הערה': 'note_he'}
 SEATS = ['north', 'east', 'south', 'west']
 SUIT_SYMBOLS = {'♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C'}
@@ -276,7 +276,10 @@ def convert_deal(block):
             raise Problem(f'the four hands have {n} {suit} cards between them, not 13')
     fill_small_cards(hands, ' '.join(block[seat] for seat in SEATS))
     out['hands'] = [hand_spec(h) for h in hands]
-    calls = [parse_call(t) for t in clean(block.get('auction', '')).replace(',', ' ').split()]
+    # A call ending in "!" is alerted: its explanation is the next one in "Alerts:" (and "התראות:").
+    tokens = re.sub(r'\s+!', '!', clean(block.get('auction', '')).replace(',', ' ')).split()
+    alerted = [i for i, tok in enumerate(tokens) if tok.endswith('!')]
+    calls = [parse_call(tok.rstrip('!')) for tok in tokens]
     if not calls:
         raise Problem('the deal has no "Auction:" line')
     if '?' in calls:
@@ -287,6 +290,12 @@ def convert_deal(block):
     if (has_bid and calls[-3:] != ['P', 'P', 'P']) or (not has_bid and len(calls) < 4):
         raise Problem('the auction isn\'t over: it ends with three passes after the last bid (or four passes)')
     out['auction'] = calls
+    en = [x.strip() for x in block.get('alerts_en', '').split('|') if x.strip()]
+    he = [x.strip() for x in block.get('alerts_he', '').split('|') if x.strip()]
+    if (en or he or alerted) and (len(en or he) != len(alerted) or (en and he and len(en) != len(he))):
+        raise Problem(f'the auction has {len(alerted)} alerted call(s) (marked with "!"), but "Alerts:" has {len(en)} explanation(s) and "התראות:" {len(he)} (separate them with |)')
+    if alerted:
+        out['alerts'] = [{'call': i, 'en': en[k] if en else he[k], 'he': he[k] if he else en[k]} for k, i in enumerate(alerted)]
     for part in ('why', 'note'):
         en, he = block.get(part + '_en', ''), block.get(part + '_he', '')
         if en or he:

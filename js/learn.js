@@ -4201,11 +4201,28 @@ const AuctionDemo = (() => {
 
 // An example hand's auction, drawn like Play a Hand's (West, North, East, South columns), with the
 // final bid highlighted. `dealer` is a seat (0 North, 1 East, 2 South, 3 West); calls like '1S', 'P'.
-function exampleAuction(dealer, calls) {
+// `alerts` (optional) lists the alerted calls: [{ call: index in `calls`, en, he }]. An alerted call
+// gets a "!" mark, and hovering over it, or tapping it, shows its explanation.
+let alertIds = 0;
+// A tap opens an alerted call's explanation (phones don't focus a tapped button); a tap anywhere else closes it.
+document.addEventListener('click', e => {
+  const cell = e.target.closest('.alert-call')?.parentElement;
+  document.querySelectorAll('td.alerted.open').forEach(td => { if (td !== cell) td.classList.remove('open'); });
+  if (cell) cell.classList.toggle('open');
+});
+function exampleAuction(dealer, calls, alerts = []) {
   const cols = [3, 0, 1, 2];
   const final = calls.reduce((j, c, i) => (/^\d/.test(c) ? i : j), -1);
   const cells = Array(cols.indexOf(dealer)).fill('<td></td>');
-  calls.forEach((c, i) => cells.push(`<td${i === final ? ' class="final"' : ''}>${bidHtml(c)}</td>`));
+  calls.forEach((c, i) => {
+    const alert = alerts.find(a => a.call === i);
+    const cls = [i === final ? 'final' : '', alert ? 'alerted' : ''].filter(Boolean).join(' ');
+    const id = alert && `alert-${++alertIds}`;
+    const body = alert
+      ? `<button type="button" class="alert-call" aria-describedby="${id}">${bidHtml(c)}<span class="alert-mark" aria-hidden="true">!</span></button><span class="alert-tip" role="tooltip" id="${id}"><strong>${L('Alert', 'התראה')}:</strong> ${colorSuits(L(alert.en, alert.he))}</span>`
+      : bidHtml(c);
+    cells.push(`<td${cls ? ` class="${cls}"` : ''}>${body}</td>`);
+  });
   while (cells.length % 4) cells.push('<td></td>');
   const rows = [];
   for (let i = 0; i < cells.length; i += 4) rows.push(`<tr>${cells.slice(i, i + 4).join('')}</tr>`);

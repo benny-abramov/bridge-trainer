@@ -199,7 +199,7 @@ const LeadTrainer = (() => {
     const bid = bidHtml(it.contract) + [L('', ''), L(' doubled', ' בדאבל'), L(' redoubled', ' ברידאבל')][it.doubled];
     const declarer = SEAT_NAMES[it.declarer], you = SEAT_NAMES[it.leader];
     const note = practiceText(it.note);
-    return (note ? `<div>${note}</div>` : '') + exampleAuction(it.dealer, it.auction) + `<p>${L(
+    return (note ? `<div>${note}</div>` : '') + exampleAuction(it.dealer, it.auction, it.alerts) + `<p>${L(
       `${declarer} is declarer in <strong>${bid}</strong> (${trumpText(it.contract[1])}). You are ${you}, on declarer's left, so you make the opening lead. Click the card you would lead.`,
       `${declarer} הוא הכרוז בחוזה <strong>${bid}</strong> (${trumpText(it.contract[1])}). אתם ב${you}, משמאל לכרוז, ולכן אתם מבצעים את הובלת הפתיחה. לחצו על הקלף שהייתם מובילים.`)}</p>`;
   }
@@ -271,7 +271,7 @@ const LeadTrainer = (() => {
       <div class="lead-deal-title">${L('The full deal', 'החלוקה המלאה')}</div>
       ${keys.length ? `<p class="muted small">${L('The cards with a gold ring are the ones that show why the lead is right.', 'הקלפים עם הטבעת הזהובה הם אלה שמראים למה ההובלה נכונה.')}</p>` : ''}
       <div class="table puzzle-table deal-table lead-table">
-        ${exampleAuction(item.dealer, item.auction)}
+        ${exampleAuction(item.dealer, item.auction, item.alerts)}
         ${[0, 3, 1, 2].map(s => `<div class="seat ${['north', 'east', 'south', 'west'][s]}" data-seat="${s}"></div>`).join('')}
         <div class="deal-center">${bidHtml(item.contract)}<br>${L(`by ${SEAT_NAMES[item.declarer]}`, `הכרוז: ${SEAT_NAMES[item.declarer]}`)}</div>
       </div>

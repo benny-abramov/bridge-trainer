@@ -3065,6 +3065,18 @@ const PRACTICE = {
     "P",
     "P"
    ],
+   "alerts": [
+    {
+     "call": 2,
+     "en": "Stayman: asks opener for a 4-card major",
+     "he": "סטיימן: שואל את הפותח אם יש לו סדרה מז'ורית של 4 קלפים"
+    },
+    {
+     "call": 3,
+     "en": "Double of an artificial bid: shows good clubs and asks partner to lead one",
+     "he": "דאבל על הכרזה מלאכותית: מראה קלאב טוב ומבקש מהשותף להוביל קלאב"
+    }
+   ],
    "why": {
     "en": "North's 2♣ was Stayman: it asks for a major and says nothing about clubs. So partner's double of it means \"I have good clubs: lead one\". Lead a club, the ♣5, top of your three small. Declarer has only eight tricks without the diamonds, and when declarer knocks out the ♦A, partner wins it and cashes the clubs: down one. Any other lead, such as the ♠J from your own four spades, gives declarer time to knock out the ♦A before the clubs are set up, and 3NT makes with two overtricks.",
     "he": "ה-2♣ של צפון היה סטיימן: הוא שואל על סדרה מז'ורית ולא אומר דבר על קלאב. לכן הדאבל של השותף עליו אומר \"יש לי קלאב טוב: הובילו קלאב\". הובילו קלאב, את ה-♣5, העליון משלושת הקטנים שלכם. לכרוז יש רק שמונה לקיחות בלי הדיאמונד, וכשהכרוז מוציא את ה-♦A, השותף זוכה בו ומממש את הקלאב: נפילה של אחת. כל הובלה אחרת, למשל ה-♠J מארבעת הספייד שלכם, נותנת לכרוז זמן להוציא את ה-♦A לפני שהקלאב מפותח, ו-3NT מתבצע עם שתי לקיחות עודפות."
