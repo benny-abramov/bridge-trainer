@@ -1028,6 +1028,7 @@ const LESSONS_EN = [
         <tr><td>Three small cards: <span class="holding"><strong>8</strong>-6-2</span></td><td>The top, "top of nothing": <strong>8</strong></td></tr>
         <tr><td>Four or more small cards: <span class="holding">9-<strong>7</strong>-5-2</span></td><td>Second highest: <strong>7</strong></td></tr>
       </table>
+      <div class="lead-quiz" data-quiz="suit"></div>
       <p><strong>Avoid</strong> leading low from a suit headed by the ace against a suit contract, because declarer may win a cheap king and then ruff your ace. Also avoid leading from a doubleton honor such as K-x.
       When every lead looks dangerous, a small trump is often safe.</p>
       <div class="deal-example" data-deal="def-lead-suit"></div>
@@ -2274,6 +2275,7 @@ const LESSONS_HE = [
         <tr><td>שלושה קלפים קטנים: <bdi dir="ltr" class="holding"><strong>8</strong>-6-2</bdi></td><td>העליון, "עליון מכלום": <strong>8</strong></td></tr>
         <tr><td>ארבעה קלפים קטנים ומעלה: <bdi dir="ltr" class="holding">9-<strong>7</strong>-5-2</bdi></td><td>השני מלמעלה: <strong>7</strong></td></tr>
       </table>
+      <div class="lead-quiz" data-quiz="suit"></div>
       <p><strong>הימנעו</strong> מהובלה נמוכה מסדרה שבראשה אס נגד חוזה בשליט: הכרוז עשוי לזכות במלך בזול ואחר כך לחתוך את האס שלכם. הימנעו גם מהובלה מדאבלטון עם הונור, כמו K-x.
       כשכל הובלה נראית מסוכנת, שליט קטן הוא לעיתים קרובות הובלה בטוחה.</p>
       <div class="deal-example" data-deal="def-lead-suit"></div>
@@ -4241,24 +4243,40 @@ const LeadQuiz = (() => {
     broken: () => L('the top of a broken sequence', 'העליון ברצף השבור'),
     interior: () => L('the top of the interior sequence', 'העליון ברצף הפנימי'),
     fourth: () => L('fourth best from your longest suit', 'הרביעי מלמעלה בסדרה הארוכה שלכם'),
+    ak: () => L('the A from A-K', 'ה-A מתוך A-K'),
+    honors: () => L('the top of touching honors', 'העליון מבין הונורים צמודים'),
+    doubleton: () => L('the top of a doubleton', 'העליון מדאבלטון'),
+    honor4: () => L('fourth best from a suit with an honor', 'הרביעי מלמעלה מסדרה עם הונור'),
+    honor3: () => L('low from three cards with an honor', 'נמוך משלושה קלפים עם הונור'),
+    nothing3: () => L('the top of three small cards, "top of nothing"', 'העליון משלושה קטנים, "העליון מכלום"'),
+    nothing4: () => L('the second highest from four small cards', 'השני מלמעלה מארבעה קטנים'),
   };
-  // Each holding in the table, with a small card (x) added after three honors, and the card to lead.
-  const HOLDINGS = [
-    ['AKQx', 'A', 'touching'], ['KQJx', 'K', 'touching'], ['QJTx', 'Q', 'touching'], ['JT9x', 'J', 'touching'],
-    ['KQTx', 'K', 'broken'], ['QJ9x', 'Q', 'broken'], ['JT8x', 'J', 'broken'],
-    ['AJTx', 'J', 'interior'], ['KJTx', 'J', 'interior'], ['KT9x', 'T', 'interior'], ['QT9x', 'T', 'interior'],
-    ['KJ742', '4', 'fourth'],
-  ];
+  // Each holding in a table, with a small card (x) after the honors, and the card to lead. No
+  // trumps against the suit contract, so a holding is never in spades there.
+  const SETS = {
+    nt: { contract: '3N', suits: SUITS, holdings: [
+      ['AKQx', 'A', 'touching'], ['KQJx', 'K', 'touching'], ['QJTx', 'Q', 'touching'], ['JT9x', 'J', 'touching'],
+      ['KQTx', 'K', 'broken'], ['QJ9x', 'Q', 'broken'], ['JT8x', 'J', 'broken'],
+      ['AJTx', 'J', 'interior'], ['KJTx', 'J', 'interior'], ['KT9x', 'T', 'interior'], ['QT9x', 'T', 'interior'],
+      ['KJ742', '4', 'fourth'],
+    ] },
+    suit: { contract: '4S', suits: ['H', 'D', 'C'], holdings: [
+      ['AKx', 'A', 'ak'], ['KQx', 'K', 'honors'], ['QJx', 'Q', 'honors'], ['JTx', 'J', 'honors'],
+      ['73', '7', 'doubleton'], ['K963', '3', 'honor4'], ['K93', '3', 'honor3'],
+      ['862', '8', 'nothing3'], ['9752', '7', 'nothing4'],
+    ] },
+  };
   const label = r => (r === 'T' ? '10' : r);
 
   function mount(box) {
-    const order = HOLDINGS.map((h, i) => ({ h, suit: SUITS[i % 4], key: Math.random() })).sort((a, b) => a.key - b.key);
+    const set = SETS[box.dataset.quiz] || SETS.nt;
+    const order = set.holdings.map((h, i) => ({ h, suit: set.suits[i % set.suits.length], key: Math.random() })).sort((a, b) => a.key - b.key);
     const picks = order.map(() => null);
     const render = () => {
       const right = picks.filter((p, i) => p === order[i].h[1]).length;
       const done = picks.every(p => p !== null);
       box.innerHTML = `
-        <p class="lq-title"><strong>${L(`Practice: which card do you lead against ${bidHtml('3N')}?`, `תרגול: נגד ${bidHtml('3N')}, איזה קלף מובילים?`)}</strong>
+        <p class="lq-title"><strong>${L(`Practice: which card do you lead against ${bidHtml(set.contract)}?`, `תרגול: נגד ${bidHtml(set.contract)}, איזה קלף מובילים?`)}</strong>
           ${L('Click the card you would lead from each holding.', 'לחצו על הקלף שהייתם מובילים מכל החזקה.')}</p>
         <ol class="lq-rows">${order.map(({ h: [cards, lead, kind], suit }, i) => {
           const pick = picks[i];
