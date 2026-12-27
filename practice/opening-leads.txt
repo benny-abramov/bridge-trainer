@@ -229,3 +229,17 @@ Answer: 3H
 Key: N H QJ62, W S KQ109
 Explanation: Declarer bid spades and hearts, and dummy chose hearts: dummy is probably short in spades, ready to ruff declarer's spade losers. You hold the spades, so declarer's tricks must come from ruffs. Lead a trump, the ♥3, and lead another each time you get in: that cuts down the ruffs, and the contract goes down. A diamond lead lets declarer ruff spades in dummy and make 4♥.
 הסבר: הכרוז הכריז ספייד והארט, והדומם בחר בהארט: לדומם כנראה מעט ספייד, והוא מוכן לחתוך את המפסידים של הכרוז בספייד. הספייד אצלכם, ולכן הלקיחות של הכרוז חייבות לבוא מחיתוכים. הובילו שליט, את ה-♥3, והובילו עוד שליט בכל פעם שאתם נכנסים: כך החיתוכים מצטמצמים והחוזה נופל. הובלת דיאמונד מאפשרת לכרוז לחתוך ספייד בדומם ולבצע 4♥.
+
+Dealer: S
+Section: lead-auction
+Title: Partner doubled Stayman
+כותרת: השותף הכפיל את הסטיימן
+North: S AQ73  H 843  D KQ103  C 86
+East:  S 85  H J6  D A654  C KQJ109
+South: S K94  H AKQ2  D J72  C A73
+West:  S J1062  H 10975  D 98  C 542
+Auction: 1NT P 2C X 2H P 3NT P P P
+Answer: 5C
+Key: E C KQJ109, E D A
+Explanation: North's 2♣ was Stayman: it asks for a major and says nothing about clubs. So partner's double of it means "I have good clubs: lead one". Lead a club, the ♣5, top of your three small. Declarer has only eight tricks without the diamonds, and when declarer knocks out the ♦A, partner wins it and cashes the clubs: down one. Any other lead, such as the ♠J from your own four spades, gives declarer time to knock out the ♦A before the clubs are set up, and 3NT makes with two overtricks.
+הסבר: ה-2♣ של צפון היה סטיימן: הוא שואל על סדרה מז'ורית ולא אומר דבר על קלאב. לכן הדאבל של השותף עליו אומר "יש לי קלאב טוב: הובילו קלאב". הובילו קלאב, את ה-♣5, העליון משלושת הקטנים שלכם. לכרוז יש רק שמונה לקיחות בלי הדיאמונד, וכשהכרוז מוציא את ה-♦A, השותף זוכה בו ומממש את הקלאב: נפילה של אחת. כל הובלה אחרת, למשל ה-♠J מארבעת הספייד שלכם, נותנת לכרוז זמן להוציא את ה-♦A לפני שהקלאב מפותח, ו-3NT מתבצע עם שתי לקיחות עודפות.

@@ -3044,6 +3044,67 @@ const PRACTICE = {
      "card": "S9"
     }
    ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:AQ73 H:843 D:KQT3 C:86",
+    "S:85 H:J6 D:A654 C:KQJT9",
+    "S:K94 H:AKQ2 D:J72 C:A73",
+    "S:JT62 H:T975 D:98 C:542"
+   ],
+   "auction": [
+    "1N",
+    "P",
+    "2C",
+    "X",
+    "2H",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "why": {
+    "en": "North's 2♣ was Stayman: it asks for a major and says nothing about clubs. So partner's double of it means \"I have good clubs: lead one\". Lead a club, the ♣5, top of your three small. Declarer has only eight tricks without the diamonds, and when declarer knocks out the ♦A, partner wins it and cashes the clubs: down one. Any other lead, such as the ♠J from your own four spades, gives declarer time to knock out the ♦A before the clubs are set up, and 3NT makes with two overtricks.",
+    "he": "ה-2♣ של צפון היה סטיימן: הוא שואל על סדרה מז'ורית ולא אומר דבר על קלאב. לכן הדאבל של השותף עליו אומר \"יש לי קלאב טוב: הובילו קלאב\". הובילו קלאב, את ה-♣5, העליון משלושת הקטנים שלכם. לכרוז יש רק שמונה לקיחות בלי הדיאמונד, וכשהכרוז מוציא את ה-♦A, השותף זוכה בו ומממש את הקלאב: נפילה של אחת. כל הובלה אחרת, למשל ה-♠J מארבעת הספייד שלכם, נותנת לכרוז זמן להוציא את ה-♦A לפני שהקלאב מפותח, ו-3NT מתבצע עם שתי לקיחות עודפות."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "C5",
+   "section": "lead-auction",
+   "title": {
+    "en": "Partner doubled Stayman",
+    "he": "השותף הכפיל את הסטיימן"
+   },
+   "key": [
+    {
+     "seat": 1,
+     "card": "CK"
+    },
+    {
+     "seat": 1,
+     "card": "CQ"
+    },
+    {
+     "seat": 1,
+     "card": "CJ"
+    },
+    {
+     "seat": 1,
+     "card": "CT"
+    },
+    {
+     "seat": 1,
+     "card": "C9"
+    },
+    {
+     "seat": 1,
+     "card": "DA"
+    }
+   ]
   }
  ]
 };
