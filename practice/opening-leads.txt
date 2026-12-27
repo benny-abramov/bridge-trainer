@@ -3,7 +3,7 @@
 # The selected hands of the Defense tab, by topic (one topic for each opening-lead part of the
 # Defense lesson). You see the auction and the hand of the player on lead, and choose the card to
 # lead; then all four hands are shown, and the solver can play the hand on from the lead.
-# Random deals are a separate topic. Lines starting with # are ignored.
+# Random deals are a separate topic (hidden for now). Lines starting with # are ignored.
 # Check every new hand with the double-dummy solver: the answer should be the best lead, and
 # preferably the only one that defeats the contract.
 # After editing, run from the project folder:   python tools/import_practice.py

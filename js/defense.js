@@ -140,8 +140,10 @@ const LEAD_TOPICS = [
   { key: 'lead-suit', label: L('Leading against a suit contract', 'הובלה נגד חוזה בשליט') },
   { key: 'lead-card', label: L('Which card to lead', 'איזה קלף להוביל') },
   { key: 'lead-auction', label: L('Listening to the auction', 'הקשבה למכרז') },
-  { key: 'random', label: L('Random deals', 'חלוקות אקראיות') },
+  // Hidden for now (2026-12-27): remove `hidden` to show the Random deals button again.
+  { key: 'random', label: L('Random deals', 'חלוקות אקראיות'), hidden: true },
 ];
+const shownLeadTopics = () => LEAD_TOPICS.filter(t => !t.hidden);
 const leadTopicHands = key => practiceHands('openingLeads').filter(h => h.section === key);
 
 const LeadTrainer = (() => {
@@ -346,7 +348,7 @@ const LeadTrainer = (() => {
   }
 
   function showTopic(key) {
-    topic = LEAD_TOPICS.some(t => t.key === key) ? key : LEAD_TOPICS[0].key;
+    topic = shownLeadTopics().some(t => t.key === key) ? key : LEAD_TOPICS[0].key; // a hidden topic, even if saved, isn't shown
     index = 0;
     Saved.set('lead-topic', topic);
     document.querySelectorAll('#lead-topic button').forEach(b => b.classList.toggle('active', b.dataset.topic === topic));
@@ -360,7 +362,7 @@ const LeadTrainer = (() => {
     $('lead-topic').innerHTML = `
       <div class="topic-group">
         <div class="segmented" role="group" aria-label="${L('Opening leads', 'הובלות פתיחה')}">
-          ${LEAD_TOPICS.map(t => `<button type="button" data-topic="${t.key}">${levelDot(PART_LEVELS[t.key])}${t.label}${t.key === 'random' ? '' : ` (${leadTopicHands(t.key).length})`}</button>`).join('')}
+          ${shownLeadTopics().map(t => `<button type="button" data-topic="${t.key}">${levelDot(PART_LEVELS[t.key])}${t.label}${t.key === 'random' ? '' : ` (${leadTopicHands(t.key).length})`}</button>`).join('')}
         </div>
       </div>${levelLegend()}`;
     document.querySelectorAll('#lead-topic button').forEach(b => b.addEventListener('click', () => showTopic(b.dataset.topic)));
