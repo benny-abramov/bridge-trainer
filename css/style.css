@@ -854,6 +854,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .bi-board.vul-ns { border-top-color: #c62828; border-bottom-color: #c62828; }
 .bi-board.vul-ew { border-left-color: #c62828; border-right-color: #c62828; }
 .bi-num { font-size: 1.5rem; font-weight: 700; color: #1a1a1a; }
+/* The separators between the four sides and around the middle, as on a real board. */
+.bi-board::before { content: ""; position: absolute; inset: -.6rem; border-radius: 12px; pointer-events: none; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70' preserveAspectRatio='none'><g stroke='%237a7a7a' stroke-width='1' fill='none' vector-effect='non-scaling-stroke'><path d='M0 0L10 10M70 0L60 10M0 70L10 60M70 70L60 60' vector-effect='non-scaling-stroke'/><rect x='10' y='10' width='50' height='50' vector-effect='non-scaling-stroke'/></g></svg>") center / 100% 100% no-repeat; }
 .bi-dealer { position: absolute; font-size: .6rem; font-weight: 800; line-height: 1; color: #1a1a1a; }
 .bi-board.vul-ns .bi-dealer.top, .bi-board.vul-ns .bi-dealer.bottom, .bi-board.vul-ew .bi-dealer.left, .bi-board.vul-ew .bi-dealer.right { color: #fff; }
 .bi-dealer.top { top: -.6rem; left: 50%; transform: translate(-50%, .05rem); }
