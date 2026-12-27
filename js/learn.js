@@ -1137,6 +1137,19 @@ const LESSONS_EN = [
       <h3 data-key="count">Count signals</h3>
       <p>When declarer plays a suit, you can tell partner how many cards you hold in it: <strong>high then low shows an even number</strong> (two or four), <strong>low then high an odd number</strong> (three).</p>
       <p>The main use: dummy has a long suit and no other entry, and partner has to choose when to take the ace. Your count tells partner how many cards declarer started with.</p>
+      <p><strong>Declarer leads the suit</strong> and you are not trying to win the trick: play your <strong>count card</strong>. Partner adds your cards, dummy's and their own, and works out how many declarer holds.</p>
+      <table class="tbl">
+        <tr><th>You hold</th><th>Cards</th><th>Play</th><th>Why</th></tr>
+        <tr><td><span class="holding">7-3</span></td><td>2 (even)</td><td><strong>7</strong>, then 3</td><td>High-low: an even number</td></tr>
+        <tr><td><span class="holding">8-2</span></td><td>2 (even)</td><td><strong>8</strong>, then 2</td><td>High-low: an even number</td></tr>
+        <tr><td><span class="holding">9-6-2</span></td><td>3 (odd)</td><td><strong>2</strong></td><td>Your lowest: an odd number</td></tr>
+        <tr><td><span class="holding">8-5-3</span></td><td>3 (odd)</td><td><strong>3</strong></td><td>Your lowest: an odd number</td></tr>
+        <tr><td><span class="holding">9-7-4-2</span></td><td>4 (even)</td><td><strong>7</strong> (or 9)</td><td>A high card: an even number. From four, the second highest keeps your top card</td></tr>
+        <tr><td><span class="holding">8-6-5-3</span></td><td>4 (even)</td><td><strong>6</strong> (or 8)</td><td>A high card: an even number</td></tr>
+        <tr><td><span class="holding">9-7-5-3-2</span></td><td>5 (odd)</td><td><strong>2</strong></td><td>Your lowest: an odd number</td></tr>
+        <tr><td><span class="holding">10-8-6-4-3</span></td><td>5 (odd)</td><td><strong>3</strong></td><td>Your lowest: an odd number</td></tr>
+      </table>
+      <div class="lead-quiz" data-quiz="count"></div>
       <div class="deal-example" data-deal="def-count"></div>
       <h3 data-key="preference">Suit-preference signals</h3>
       <p>Sometimes the card you play is clearly not about the suit itself: for example, when you lead a card for partner to ruff. Then its size points to one of the other two suits (not trumps):
@@ -2401,6 +2414,19 @@ const LESSONS_HE = [
       <h3 data-key="count">איתות ספירה</h3>
       <p>כשהכרוז משחק סדרה, אפשר לספר לשותף כמה קלפים יש לכם בה: <strong>גבוה ואחר כך נמוך מראה מספר זוגי</strong> (שניים או ארבעה), <strong>נמוך ואחר כך גבוה מספר אי-זוגי</strong> (שלושה).</p>
       <p>השימוש העיקרי: לדומם יש סדרה ארוכה בלי כניסה אחרת, והשותף צריך לבחור מתי לקחת את האס. הספירה שלכם אומרת לשותף כמה קלפים היו לכרוז.</p>
+      <p><strong>הכרוז מוביל את הסדרה</strong> ואתם לא מנסים לזכות בלקיחה: שחקו את <strong>קלף הספירה</strong> שלכם. השותף מחבר את הקלפים שלכם, של הדומם ושלו, ומחשב כמה קלפים יש לכרוז.</p>
+      <table class="tbl">
+        <tr><th>אצלכם</th><th>קלפים</th><th>שחקו</th><th>למה</th></tr>
+        <tr><td><bdi dir="ltr" class="holding">7-3</bdi></td><td>2 (זוגי)</td><td><strong>7</strong>, ואחריו 3</td><td>גבוה-נמוך: מספר זוגי</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">8-2</bdi></td><td>2 (זוגי)</td><td><strong>8</strong>, ואחריו 2</td><td>גבוה-נמוך: מספר זוגי</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">9-6-2</bdi></td><td>3 (אי-זוגי)</td><td><strong>2</strong></td><td>הנמוך ביותר: מספר אי-זוגי</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">8-5-3</bdi></td><td>3 (אי-זוגי)</td><td><strong>3</strong></td><td>הנמוך ביותר: מספר אי-זוגי</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">9-7-4-2</bdi></td><td>4 (זוגי)</td><td><strong>7</strong> (או 9)</td><td>קלף גבוה: מספר זוגי. מארבעה, השני מלמעלה שומר על הקלף העליון</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">8-6-5-3</bdi></td><td>4 (זוגי)</td><td><strong>6</strong> (או 8)</td><td>קלף גבוה: מספר זוגי</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">9-7-5-3-2</bdi></td><td>5 (אי-זוגי)</td><td><strong>2</strong></td><td>הנמוך ביותר: מספר אי-זוגי</td></tr>
+        <tr><td><bdi dir="ltr" class="holding">10-8-6-4-3</bdi></td><td>5 (אי-זוגי)</td><td><strong>3</strong></td><td>הנמוך ביותר: מספר אי-זוגי</td></tr>
+      </table>
+      <div class="lead-quiz" data-quiz="count"></div>
       <div class="deal-example" data-deal="def-count"></div>
       <h3 data-key="preference">איתות העדפת סדרה</h3>
       <p>לפעמים ברור שהקלף שאתם משחקים לא קשור לסדרה עצמה: למשל, כשאתם מובילים קלף שהשותף יחתוך. אז הגודל שלו מצביע על אחת משתי הסדרות האחרות (לא השליט):
@@ -4284,6 +4310,9 @@ const LeadQuiz = (() => {
     honor3: () => L('low from three cards with an honor', 'נמוך משלושה קלפים עם הונור'),
     nothing3: () => L('the top of three small cards, "top of nothing"', 'העליון משלושה קטנים, "העליון מכלום"'),
     nothing4: () => L('the second highest from four small cards', 'השני מלמעלה מארבעה קטנים'),
+    even2: () => L('high-low shows an even number: the higher card first', 'גבוה-נמוך מראה מספר זוגי: קודם הקלף הגבוה'),
+    even4: () => L('a high card shows an even number; from four, the second highest keeps your top card (the highest shows even too)', 'קלף גבוה מראה מספר זוגי; מארבעה, השני מלמעלה שומר על הקלף העליון (גם העליון מראה זוגי)'),
+    odd: () => L('your lowest card shows an odd number', 'הקלף הנמוך ביותר שלכם מראה מספר אי-זוגי'),
   };
   // Each holding in a table, with a small card (x) after the honors, and the card to lead. No
   // trumps against the suit contract, so a holding is never in spades there.
@@ -4298,6 +4327,13 @@ const LeadQuiz = (() => {
       ['AKx', 'A', 'ak'], ['KQx', 'K', 'honors'], ['QJx', 'Q', 'honors'], ['JTx', 'J', 'honors'],
       ['73', '7', 'doubleton'], ['K963', '3', 'honor4'], ['K93', '3', 'honor3'],
       ['862', '8', 'nothing3'], ['9752', '7', 'nothing4'],
+    ] },
+    // The table in Count signals: declarer leads the suit, and you show how many cards you hold.
+    count: { count: true, suits: SUITS, holdings: [
+      ['73', '7', 'even2'], ['82', '8', 'even2'],
+      ['962', '2', 'odd'], ['853', '3', 'odd'],
+      ['9742', '97', 'even4'], ['8653', '86', 'even4'],
+      ['97532', '2', 'odd'], ['T8643', '3', 'odd'],
     ] },
     // The table in Attitude signals: your cards when partner leads an honor and dummy plays low.
     attitude: { signal: true, suits: SUITS, holdings: [
@@ -4327,9 +4363,12 @@ const LeadQuiz = (() => {
     const render = () => {
       const right = picks.filter((p, i) => p !== null && ok(i, p)).length;
       const done = picks.every(p => p !== null);
-      const verb = set.signal ? L('play', 'שחקו') : L('lead', 'הובילו');
+      const verb = set.signal || set.count ? L('play', 'שחקו') : L('lead', 'הובילו');
       box.innerHTML = `
-        <p class="lq-title">${set.signal
+        <p class="lq-title">${set.count
+          ? `<strong>${L('Practice: declarer leads a suit, and partner needs your count. Which card do you play?', 'תרגול: הכרוז מוביל סדרה, והשותף צריך את הספירה שלכם. איזה קלף אתם משחקים?')}</strong>
+            ${L('Click your card in each row.', 'לחצו על הקלף שלכם בכל שורה.')}`
+          : set.signal
           ? `<strong>${L('Practice: partner leads an honor and dummy plays low. Which card do you play?', 'תרגול: השותף מוביל הונור והדומם משחק נמוך. איזה קלף אתם משחקים?')}</strong>
             ${L('Click your card in each row.', 'לחצו על הקלף שלכם בכל שורה.')}`
           : `<strong>${L(`Practice: which card do you lead against ${bidHtml(set.contract)}?`, `תרגול: נגד ${bidHtml(set.contract)}, איזה קלף מובילים?`)}</strong>
@@ -4344,7 +4383,7 @@ const LeadQuiz = (() => {
           const result = pick === null ? ''
             : ok(i, pick) ? `<span class="lq-result good">✓ ${L('Success', 'הצלחה')}: ${reason(kind)}</span>`
               : `<span class="lq-result bad">✗ ${L('Fail', 'כישלון')}: ${L(`${verb} the ${cardsRight}: ${reason(kind)}`, `${verb} את ה-${cardsRight}: ${reason(kind)}`)}</span>`;
-          const lead = led ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : '';
+          const lead = set.count ? `<span class="lq-led">${L('Declarer leads', 'הכרוז מוביל')} <bdi dir="ltr">${suitHtml(suit)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : led ? `<span class="lq-led">${L('Partner leads', 'השותף מוביל')} <bdi dir="ltr">${suitHtml(suit)}${label(led)}</bdi>, ${L('you hold', 'אצלכם')}</span>` : '';
           return `<li>${lead}<span class="lq-hand">${suitHtml(suit)}<bdi dir="ltr">${buttons}</bdi></span>${result}</li>`;
         }).join('')}</ol>
         ${done ? `<p class="lq-score"><strong>${L(`${right} of ${order.length} right.`, `${right} מתוך ${order.length} נכונות.`)}</strong> <button type="button" class="btn secondary lq-again">${L('Try again', 'נסו שוב')}</button></p>` : ''}`;
