@@ -1006,12 +1006,13 @@ const LESSONS_EN = [
       <p><strong>Against no-trump</strong>, set up your long suit, even if you have to give up a trick or two first: once its high cards are gone, your small cards win. The longest suit with a sequence comes first:</p>
       <table class="tbl">
         <tr><th>Holding</th><th>Lead</th></tr>
-        <tr><td>Three touching honors: <span class="holding"><strong>K</strong>-Q-J</span>, <span class="holding"><strong>Q</strong>-J-10</span>, <span class="holding"><strong>J</strong>-10-9</span></td><td>The top one</td></tr>
+        <tr><td>Three touching honors: <span class="holding"><strong>A</strong>-K-Q</span>, <span class="holding"><strong>K</strong>-Q-J</span>, <span class="holding"><strong>Q</strong>-J-10</span>, <span class="holding"><strong>J</strong>-10-9</span></td><td>The top one</td></tr>
         <tr><td>Broken sequence ("2½" honors): <span class="holding"><strong>K</strong>-Q-10</span>, <span class="holding"><strong>Q</strong>-J-9</span>, <span class="holding"><strong>J</strong>-10-8</span></td><td>The top one</td></tr>
         <tr><td>Interior sequence: <span class="holding">A-<strong>J</strong>-10</span>, <span class="holding">K-<strong>J</strong>-10</span></td><td>The <strong>J</strong></td></tr>
         <tr><td>Interior sequence: <span class="holding">K-<strong>10</strong>-9</span>, <span class="holding">Q-<strong>10</strong>-9</span></td><td>The <strong>10</strong></td></tr>
         <tr><td>No sequence: your longest, strongest suit, <span class="holding">K-J-7-<strong>4</strong>-2</span></td><td>Fourth best: <strong>4</strong></td></tr>
       </table>
+      <div class="lead-quiz"></div>
       <p>Keep an <strong>entry</strong> (an ace or king in another suit) so you can get back to the long suit once it is set up.</p>
       <div class="deal-example" data-deal="def-lead-nt"></div>
       <p class="part-practice" data-tab="defense" data-topic="lead-nt"></p>
@@ -2251,12 +2252,13 @@ const LESSONS_HE = [
       <p><strong>נגד ללא שליט</strong>, פתחו את הסדרה הארוכה שלכם, גם אם צריך למסור קודם לקיחה או שתיים: כשהקלפים הגבוהים בה יוצאים, הקלפים הקטנים שלכם זוכים. הסדרה הארוכה ביותר עם רצף קודמת:</p>
       <table class="tbl">
         <tr><th>החזקה</th><th>הובלה</th></tr>
-        <tr><td>שלושה הונורים צמודים: <bdi dir="ltr" class="holding"><strong>K</strong>-Q-J</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-10</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-9</bdi></td><td>העליון</td></tr>
+        <tr><td>שלושה הונורים צמודים: <bdi dir="ltr" class="holding"><strong>A</strong>-K-Q</bdi>, <bdi dir="ltr" class="holding"><strong>K</strong>-Q-J</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-10</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-9</bdi></td><td>העליון</td></tr>
         <tr><td>רצף שבור ("<bdi dir="ltr">2½</bdi>" הונורים): <bdi dir="ltr" class="holding"><strong>K</strong>-Q-10</bdi>, <bdi dir="ltr" class="holding"><strong>Q</strong>-J-9</bdi>, <bdi dir="ltr" class="holding"><strong>J</strong>-10-8</bdi></td><td>העליון</td></tr>
         <tr><td>רצף פנימי: <bdi dir="ltr" class="holding">A-<strong>J</strong>-10</bdi>, <bdi dir="ltr" class="holding">K-<strong>J</strong>-10</bdi></td><td>ה-<strong>J</strong></td></tr>
         <tr><td>רצף פנימי: <bdi dir="ltr" class="holding">K-<strong>10</strong>-9</bdi>, <bdi dir="ltr" class="holding">Q-<strong>10</strong>-9</bdi></td><td>ה-<strong>10</strong></td></tr>
         <tr><td>בלי רצף: הסדרה הארוכה והחזקה ביותר, <bdi dir="ltr" class="holding">K-J-7-<strong>4</strong>-2</bdi></td><td>הרביעי מלמעלה: <strong>4</strong></td></tr>
       </table>
+      <div class="lead-quiz"></div>
       <p>שמרו <strong>כניסה</strong> (אס או מלך בסדרה אחרת) כדי לחזור לסדרה הארוכה כשהיא מפותחת.</p>
       <div class="deal-example" data-deal="def-lead-nt"></div>
       <p class="part-practice" data-tab="defense" data-topic="lead-nt"></p>
@@ -4229,6 +4231,59 @@ function exampleAuction(dealer, calls, alerts = []) {
   return `<div class="ex-auction"><table class="bid-box" aria-label="${L('The auction', 'המכרז')}">
     <tr>${cols.map(seat => `<th${seat === dealer ? ' class="dealer"' : ''}>${SEAT_NAMES[seat]}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
 }
+
+// The practice under the table of leads against no-trump: one holding per row of the table, and you
+// click the card you'd lead from each. Every answer shows right or wrong at once; the rows come in
+// a new order each time.
+const LeadQuiz = (() => {
+  const why = {
+    touching: () => L('the top of three touching honors', 'העליון מבין שלושה הונורים צמודים'),
+    broken: () => L('the top of a broken sequence', 'העליון ברצף השבור'),
+    interior: () => L('the top of the interior sequence', 'העליון ברצף הפנימי'),
+    fourth: () => L('fourth best from your longest suit', 'הרביעי מלמעלה בסדרה הארוכה שלכם'),
+  };
+  // Each holding in the table, with a small card (x) added after three honors, and the card to lead.
+  const HOLDINGS = [
+    ['AKQx', 'A', 'touching'], ['KQJx', 'K', 'touching'], ['QJTx', 'Q', 'touching'], ['JT9x', 'J', 'touching'],
+    ['KQTx', 'K', 'broken'], ['QJ9x', 'Q', 'broken'], ['JT8x', 'J', 'broken'],
+    ['AJTx', 'J', 'interior'], ['KJTx', 'J', 'interior'], ['KT9x', 'T', 'interior'], ['QT9x', 'T', 'interior'],
+    ['KJ742', '4', 'fourth'],
+  ];
+  const label = r => (r === 'T' ? '10' : r);
+
+  function mount(box) {
+    const order = HOLDINGS.map((h, i) => ({ h, suit: SUITS[i % 4], key: Math.random() })).sort((a, b) => a.key - b.key);
+    const picks = order.map(() => null);
+    const render = () => {
+      const right = picks.filter((p, i) => p === order[i].h[1]).length;
+      const done = picks.every(p => p !== null);
+      box.innerHTML = `
+        <p class="lq-title"><strong>${L(`Practice: which card do you lead against ${bidHtml('3N')}?`, `תרגול: נגד ${bidHtml('3N')}, איזה קלף מובילים?`)}</strong>
+          ${L('Click the card you would lead from each holding.', 'לחצו על הקלף שהייתם מובילים מכל החזקה.')}</p>
+        <ol class="lq-rows">${order.map(({ h: [cards, lead, kind], suit }, i) => {
+          const pick = picks[i];
+          const buttons = [...cards].map(r => {
+            const cls = pick === null ? '' : r === lead ? ' lead' : r === pick ? ' wrong' : '';
+            return `<button type="button" class="lq-card${cls}" data-row="${i}" data-rank="${r}" ${pick === null ? '' : 'disabled'}>${label(r)}</button>`;
+          }).join('');
+          const result = pick === null ? ''
+            : pick === lead ? `<span class="lq-result good">✓ ${L('Success', 'הצלחה')}: ${why[kind]()}</span>`
+              : `<span class="lq-result bad">✗ ${L('Fail', 'כישלון')}: ${L(`lead the ${label(lead)}, ${why[kind]()}`, `הובילו את ה-${label(lead)}, ${why[kind]()}`)}</span>`;
+          return `<li><span class="lq-hand">${suitHtml(suit)}<bdi dir="ltr">${buttons}</bdi></span>${result}</li>`;
+        }).join('')}</ol>
+        ${done ? `<p class="lq-score"><strong>${L(`${right} of ${order.length} right.`, `${right} מתוך ${order.length} נכונות.`)}</strong> <button type="button" class="btn secondary lq-again">${L('Try again', 'נסו שוב')}</button></p>` : ''}`;
+      box.querySelectorAll('.lq-card:not([disabled])').forEach(b => b.addEventListener('click', () => {
+        const i = Number(b.dataset.row);
+        picks[i] = b.dataset.rank;
+        (picks[i] === order[i].h[1] ? Sound.correct : Sound.wrong)();
+        render();
+      }));
+      box.querySelector('.lq-again')?.addEventListener('click', () => mount(box));
+    };
+    render();
+  }
+  return { mount };
+})();
 
 // Lesson 14's planning example (3NT): the sure tricks and the potential tricks in ♦K-Q-J, and a
 // button that leads the ♦K so the defenders' ♦A takes it and the ♦Q-J become sure tricks.
@@ -6475,6 +6530,7 @@ const Learn = (() => {
     document.querySelectorAll('#lesson-body .auction-picture').forEach(AuctionPicture.mount);
     document.querySelectorAll('#lesson-body .trick-picture').forEach(TrickPicture.mount);
     document.querySelectorAll('#lesson-body .plan-example').forEach(PlanExample.mount);
+    document.querySelectorAll('#lesson-body .lead-quiz').forEach(LeadQuiz.mount);
     document.querySelectorAll('#lesson-body .deal-example').forEach(box => dealExample(DEAL_EXAMPLES[box.dataset.deal]())(box));
     document.querySelectorAll('#lesson-body .bid-example').forEach(box => bidExample(BID_EXAMPLES[box.dataset.bid]())(box));
     document.querySelectorAll('#lesson-body [data-opening]').forEach(b => b.addEventListener('click', () => OpeningExamples.show(b.dataset.opening, b.innerHTML)));

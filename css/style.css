@@ -1205,3 +1205,20 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .lead-tricks.good { background: #15803d; }
 .lead-tricks.bad { background: #b91c1c; }
 .lead-count { margin: .3rem 0 .2rem; }
+/* The lead practice under the table of leads against no-trump. */
+.lead-quiz { margin: .8rem 0 1rem; padding: .8rem 1rem; border-radius: 10px; background: var(--accent-soft); }
+.lq-title { margin: 0 0 .5rem; }
+.lq-rows { margin: 0; padding-inline-start: 1.6rem; display: grid; gap: .35rem; }
+.lq-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
+.lq-hand { display: inline-flex; align-items: center; gap: .3rem; }
+.lq-hand .suit { font-size: 1.15rem; width: 1.1rem; text-align: center; }
+.lq-hand bdi { display: inline-flex; gap: .25rem; }
+.lq-card { min-width: 2rem; height: 2.1rem; padding: 0 .35rem; border: 1.5px solid var(--border, #c9d3cc); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.lq-card:hover:not([disabled]) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.lq-card[disabled] { cursor: default; opacity: .55; }
+.lq-card.lead { opacity: 1; background: #15803d; border-color: #15803d; color: #fff; }
+.lq-card.wrong { opacity: 1; background: var(--bad-soft); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.lq-result { font-size: .88rem; }
+.lq-result.good { color: #15803d; font-weight: 600; }
+.lq-result.bad { color: var(--bad); }
+.lq-score { margin: .7rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
