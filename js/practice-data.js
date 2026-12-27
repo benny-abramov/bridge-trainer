@@ -3117,6 +3117,79 @@ const PRACTICE = {
      "card": "DA"
     }
    ]
+  },
+  {
+   "dealer": 2,
+   "hands": [
+    "S:KQJ64 H:75 D:K83 C:Q92",
+    "S:A85 H:KQJT9 D:75 C:843",
+    "S:72 H:A84 D:AQ94 C:AK76",
+    "S:T93 H:632 D:JT62 C:JT5"
+   ],
+   "auction": [
+    "1N",
+    "P",
+    "2H",
+    "X",
+    "2S",
+    "P",
+    "3N",
+    "P",
+    "P",
+    "P"
+   ],
+   "alerts": [
+    {
+     "call": 2,
+     "en": "Transfer: shows 5 or more spades, and asks opener to bid 2♠",
+     "he": "טרנספר: מראה 5 ספייד או יותר, ומבקש מהפותח להכריז 2♠"
+    },
+    {
+     "call": 3,
+     "en": "Double of an artificial bid: shows good hearts and asks partner to lead one",
+     "he": "דאבל על הכרזה מלאכותית: מראה הארט טוב ומבקש מהשותף להוביל הארט"
+    }
+   ],
+   "why": {
+    "en": "North's 2♥ was a transfer: it shows spades and says nothing about hearts. So partner's double of it means \"I have good hearts: lead one\". Lead a heart, the ♥6, top of your three small. Declarer has only eight tricks without the spades, and when declarer knocks out the ♠A, partner wins it and cashes the hearts: down one. Any other lead gives declarer time to knock out the ♠A before the hearts are set up, and 3NT makes with three overtricks.",
+    "he": "ה-2♥ של צפון היה טרנספר: הוא מראה ספייד ולא אומר דבר על הארט. לכן הדאבל של השותף עליו אומר \"יש לי הארט טוב: הובילו הארט\". הובילו הארט, את ה-♥6, העליון משלושת הקטנים שלכם. לכרוז יש רק שמונה לקיחות בלי הספייד, וכשהכרוז מוציא את ה-♠A, השותף זוכה בו ומממש את ההארט: נפילה של אחת. כל הובלה אחרת נותנת לכרוז זמן להוציא את ה-♠A לפני שההארט מפותח, ו-3NT מתבצע עם שלוש לקיחות עודפות."
+   },
+   "contract": "3N",
+   "doubled": 0,
+   "declarer": 2,
+   "leader": 3,
+   "answer": "H6",
+   "section": "lead-auction",
+   "title": {
+    "en": "Partner doubled a transfer",
+    "he": "השותף הכפיל טרנספר"
+   },
+   "key": [
+    {
+     "seat": 1,
+     "card": "HK"
+    },
+    {
+     "seat": 1,
+     "card": "HQ"
+    },
+    {
+     "seat": 1,
+     "card": "HJ"
+    },
+    {
+     "seat": 1,
+     "card": "HT"
+    },
+    {
+     "seat": 1,
+     "card": "H9"
+    },
+    {
+     "seat": 1,
+     "card": "SA"
+    }
+   ]
   }
  ]
 };
