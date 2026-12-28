@@ -1344,7 +1344,7 @@ const LESSONS_EN = [
       <p>Your trumps stop the defenders from cashing their long suit. <strong>Trump control</strong> means keeping a trump for that job. You can lose it when a defender has <strong>more trumps than you expected</strong> (a 4-1 split), or when the defenders keep leading their long suit to make you ruff (a <em>force</em>), until one of them has more trumps than you.</p>
       <ul>
         <li>When trumps split badly, <strong>stop drawing trumps</strong> once only the defenders' highest trump, the <em>master trump</em>, is left. It takes a trick anyway, and drawing it would use up one of your own trumps too.</li>
-        <li>Knock out the defenders' side ace while you still have a trump to ruff their suit.</li>
+        <li>Develop your tricks in a side suit while you still have a trump to ruff their suit. Once the side suit is established, run it to force the defender to ruff with their master trump: the side suit is your <em>trump reserve</em>.</li>
         <li>When you can, ruff the defenders' suit in the hand with fewer trumps, and keep the long trump hand intact.</li>
         <li>Sometimes it's better not to ruff at all: discard a loser instead, and keep your trump length.</li>
       </ul>
@@ -2633,7 +2633,7 @@ const LESSONS_HE = [
       <p>השליטים שלכם מונעים מהמגינים לממש את הסדרה הארוכה שלהם. <strong>שליטה בשליטים</strong> פירושה לשמור שליט לתפקיד הזה. אפשר לאבד אותה כשלמגן יש <strong>יותר שליטים ממה שציפיתם</strong> (חלוקה 4-1), או כשהמגינים ממשיכים להוביל את הסדרה הארוכה שלהם כדי לאלץ אתכם לחתוך, עד שלאחד מהם יש יותר שליטים מאשר לכם.</p>
       <ul>
         <li>כשהשליטים מתחלקים רע, <strong>הפסיקו להוציא שליטים</strong> כשלמגינים נשאר רק <em>השליט הגבוה</em>, הגבוה מכל השליטים שנשארו. הוא ייקח לקיחה בכל מקרה, וכדי להוציא אותו תצטרכו להשתמש גם באחד מהשליטים שלכם.</li>
-        <li>הוציאו את האס הצדדי של המגינים כל עוד יש לכם שליט לחתוך את הסדרה שלהם.</li>
+        <li>פתחו את הלקיחות שלכם בסדרה צדדית כל עוד יש לכם שליט לחתוך את הסדרה שלהם. אחרי שהסדרה הצדדית מבוססת, הריצו אותה כדי לאלץ את המגן לחתוך עם השליט הגבוה שלו: הסדרה הצדדית משמשת לכם <em>רזרבת שליטים</em>.</li>
         <li>כשאפשר, חתכו את הסדרה של המגינים ביד עם פחות שליטים, ושמרו על היד הארוכה בשליט.</li>
         <li>לפעמים עדיף לא לחתוך בכלל: השליכו מפסיד במקום, ושמרו על אורך השליטים שלכם.</li>
       </ul>
