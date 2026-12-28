@@ -78,6 +78,85 @@ const Analyzer = (() => {
     return true;
   }
 
+  // Par: the result when both sides bid perfectly, knowing the tricks in the table. Each side bids
+  // on while that pays: a side doubles any contract that goes down, and the other side may outbid
+  // a making contract with a sacrifice that costs less, and so on up. Scores are for North-South.
+  const PAR_STRAINS = ['C', 'D', 'H', 'S', 'N']; // the order of the bids, lowest first
+  const SIDE_SEATS = [[0, 2], [1, 3]];           // N-S, E-W
+  function contractScore(level, strain, tricks, vul) {
+    const need = level + 6;
+    if (tricks < need) { // doubled
+      const down = need - tricks;
+      return -(vul ? [200, 500, 800][down - 1] ?? 800 + 300 * (down - 3) : [100, 300, 500][down - 1] ?? 500 + 300 * (down - 3));
+    }
+    const per = strain === 'C' || strain === 'D' ? 20 : 30;
+    const base = per * level + (strain === 'N' ? 10 : 0);
+    let score = base + per * (tricks - need) + (base >= 100 ? (vul ? 500 : 300) : 50);
+    if (level === 6) score += vul ? 750 : 500;
+    if (level === 7) score += vul ? 1500 : 1000;
+    return score;
+  }
+  function par(t, dealer, vul) {
+    const vulOf = side => vul === 'both' || vul === (side ? 'ew' : 'ns');
+    const tricks = (k, side) => Math.max(...SIDE_SEATS[side].map(s => t[PAR_STRAINS[k % 5]][s]));
+    const result = (k, side) => {
+      const s = contractScore(Math.floor(k / 5) + 1, PAR_STRAINS[k % 5], tricks(k, side), vulOf(side));
+      return side ? -s : s;
+    };
+    const better = (side, a, b) => (side ? a < b : a > b); // N-S wants more, E-W less
+    // V[side][k]: the outcome once `side` has bid contract k and the other side is to act. The
+    // other side passes (the contract stands) or bids a higher contract of its own.
+    const V = [[], []], ends = [[], []];
+    for (let k = 34; k >= 0; k--) {
+      for (const side of [0, 1]) {
+        const opp = 1 - side;
+        let best = result(k, side), list = [[k, side]];
+        for (let j = k + 1; j < 35; j++) {
+          const v = V[opp][j];
+          if (better(opp, v, best)) { best = v; list = [...ends[opp][j]]; } else if (v === best) list.push(...ends[opp][j]);
+        }
+        V[side][k] = best;
+        ends[side][k] = list;
+      }
+    }
+    // The opening: the dealer's side may open any contract, or wait and let the other side choose.
+    const first = dealer % 2, second = 1 - first;
+    const choose = (side, options) => options.reduce((acc, [v, list]) =>
+      (better(side, v, acc[0]) ? [v, [...list]] : v === acc[0] ? [v, [...acc[1], ...list]] : acc));
+    const opens = side => Array.from({ length: 35 }, (_, k) => [V[side][k], ends[side][k]]);
+    const waited = choose(second, [[0, []], ...opens(second)]);
+    const [score, list] = choose(first, [waited, ...opens(first)]);
+    const seen = new Set();
+    const contracts = list.filter(([k, side]) => !seen.has(k * 2 + side) && seen.add(k * 2 + side)).map(([k, side]) => {
+      const level = Math.floor(k / 5) + 1, strain = PAR_STRAINS[k % 5], n = tricks(k, side);
+      return { level, strain, side, tricks: n, declarers: SIDE_SEATS[side].filter(s => t[strain][s] === n) };
+    }).filter((c, _, all) => c.tricks < c.level + 6 // a making contract, unless the same one lower down scores the same (1♠ +1, not also 2♠)
+      || !all.some(o => o !== c && o.side === c.side && o.strain === c.strain && o.tricks === c.tricks && o.level < c.level))
+    .sort((a, b) => a.side - b.side || (a.level * 5 + PAR_STRAINS.indexOf(a.strain)) - (b.level * 5 + PAR_STRAINS.indexOf(b.strain)));
+    return { score, contracts };
+  }
+
+  function parHtml(p) {
+    const sideName = side => (side ? L('E-W', 'מזרח-מערב') : L('N-S', 'צפון-דרום'));
+    const who = c => c.declarers.map(s => SEAT_NAMES[s]).join(L(' or ', ' או '));
+    const line = c => {
+      const need = c.level + 6;
+      const res = c.tricks >= need
+        ? (c.tricks === need ? L(`makes ${c.tricks} tricks`, `לוקח ${c.tricks} לקיחות`) : L(`makes ${c.tricks} tricks (+${c.tricks - need})`, `לוקח ${c.tricks} לקיחות (<bdi dir="ltr">+${c.tricks - need}</bdi>)`))
+        : L(`doubled, down ${need - c.tricks}`, `בכפל, ${need - c.tricks} חסרות`);
+      return `<li>${bidHtml(c.level + c.strain)}${c.tricks < need ? 'X' : ''} ${L('by', 'של')} ${who(c)}: ${res}</li>`;
+    };
+    const score = p.score === 0 ? '0'
+      : `${p.score > 0 ? sideName(0) : sideName(1)} <bdi dir="ltr">+${Math.abs(p.score)}</bdi>`;
+    return `<div class="an-par">
+      <h4>${L('Par', 'פאר')}: <span class="an-par-score">${score}</span></h4>
+      ${p.contracts.length ? `<ul>${p.contracts.map(line).join('')}</ul>` : `<p>${L('Passed out: no contract pays for either side.', 'כולם פאס: אף חוזה לא משתלם לאף צד.')}</p>`}
+      <p class="muted an-note">${L(
+        'Par is the result when both sides bid perfectly, knowing the tricks in the table: a side bids on while it pays, doubles the opponents when they go down, and sacrifices when going down doubled costs less than the opponents\' contract. It depends on the vulnerability, and in rare cases on the dealer.',
+        'פאר הוא התוצאה כששני הצדדים מכריזים בצורה מושלמת ויודעים את הלקיחות שבטבלה: צד ממשיך להכריז כל עוד זה משתלם, מכפיל את היריבים כשהם נכשלים, ומקריב כשכישלון בכפל עולה פחות מהחוזה של היריבים. הוא תלוי בפגיעות, ובמקרים נדירים גם במחלק.')}</p>
+    </div>`;
+  }
+
   function showMessage(html, kind = 'bad') {
     $('an-result').innerHTML = `<div class="feedback ${kind}">${html}</div>`;
   }
@@ -97,7 +176,8 @@ const Analyzer = (() => {
     showMessage(L('Analyzing… (the first time, the solver takes a few seconds to load)', 'מנתח… (בפעם הראשונה הטעינה של הפותר לוקחת כמה שניות)'), 'info');
     await new Promise(r => setTimeout(r, 30)); // let the message show before the solver blocks the page
     try {
-      showTable(await DDS.table(hands), hands);
+      last = { t: await DDS.table(hands), hands };
+      showTable(last.t, last.hands);
     } catch (e) {
       showMessage(e.code === 'isolation'
         ? L('The analyzer can\'t run on this copy of the site: the solver needs the security headers the published site sends. Open the site from its usual address.',
@@ -107,6 +187,8 @@ const Analyzer = (() => {
       btn.disabled = false;
     }
   }
+
+  let last = null; // the last table solved, so a new dealer or vulnerability shows a new par at once
 
   function showTable(t, hands) {
     const seats = [0, 2, 1, 3]; // North, South, East, West
@@ -123,6 +205,7 @@ const Analyzer = (() => {
         <tr><th dir="${dir}">${L('Declarer', 'כרוז')}</th>${STRAINS.map(z => `<th>${suitHtml(z)}</th>`).join('')}</tr>
         ${seats.map(seat => `<tr><th dir="${dir}">${SEAT_NAMES[seat]} <span class="muted an-hcp">${points(seat)}</span></th>${STRAINS.map(z => cell(z, seat)).join('')}</tr>`).join('')}
       </table>
+      ${parHtml(par(t, Number($('an-dealer').value), $('an-vul').value))}
       <p class="muted an-note">${L(
         'Each number is how many tricks that player makes as declarer in that strain, when both sides play perfectly and can see all the cards (<em>double dummy</em>). Under it is the highest contract that makes. At the table, players can\'t see the other hands, so real results can be higher or lower.',
         'כל מספר הוא מספר הלקיחות שהשחקן לוקח ככרוז בסדרה הזאת, כששני הצדדים משחקים בצורה מושלמת ורואים את כל הקלפים (<em>דאבל דאמי</em>). מתחתיו מופיע החוזה הגבוה ביותר שמצליח. ליד השולחן השחקנים לא רואים את הידיים האחרות, ולכן התוצאות בפועל יכולות להיות גבוהות או נמוכות יותר.')}</p>
@@ -140,6 +223,7 @@ const Analyzer = (() => {
             aria-label="${SEAT_NAMES[seat]} ${SUIT_NAME[suit]}"></label>`).join('')}
       </div>`).join('') + '<div class="an-center" aria-hidden="true"></div>';
     $('an-analyze').addEventListener('click', analyze);
+    ['an-dealer', 'an-vul'].forEach(id => $(id).addEventListener('change', () => { if (last && $('an-result').querySelector('.an-table')) showTable(last.t, last.hands); }));
     // A new random deal, analyzed right away.
     $('an-random').addEventListener('click', () => {
       const deck = shuffle(makeDeck());
@@ -151,6 +235,7 @@ const Analyzer = (() => {
       document.querySelectorAll('#an-deal input').forEach(i => (i.value = ''));
       $('an-paste').value = '';
       $('an-result').innerHTML = '';
+      last = null;
     });
     $('an-paste').addEventListener('input', e => {
       if (!e.target.value.trim()) return;

@@ -1161,6 +1161,13 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .an-table tr:first-child th:not(:first-child) { text-align: center; }
 .an-table th[dir] { text-align: start; }
 .an-title { text-align: center; margin: 1.2rem 0 .2rem; font-size: 1.05rem; }
+.an-board { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 0 0 .8rem; font-size: .9rem; }
+.an-board label { display: flex; align-items: center; gap: .4rem; }
+.an-board select { font: inherit; padding: .2rem .4rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); }
+.an-par { max-width: 40rem; margin: 1rem auto 0; padding: .6rem .9rem; border-radius: 10px; background: var(--hint-bg, #e3f0e8); }
+.an-par h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.an-par ul { margin: .2rem 0 0; padding-inline-start: 1.2rem; }
+.an-par .an-par-score { font-weight: 800; }
 .an-tricks { display: block; font-size: 1.15rem; font-weight: 700; }
 .an-makes { display: block; font-size: .78rem; color: var(--muted); }
 .an-table td.an-yes { background: var(--good-soft); }
