@@ -243,6 +243,9 @@ Each line is one hand to generate. Existing hands are not repeated.
 - With nine cards missing the queen, play for the drop ("eight ever, nine never"): **advanced**
 - Combining chances: try for the split before committing to a finesse: **tournament**
 - Restricted choice: after an honor falls, finesse on the second round: **expert**
+  Done 2026-12-28 as a lesson part in Advanced techniques (`restricted`), with a full 13-card
+  example in 4S (East drops the singleton J under the ace; finesse through West's Q-x-x) and the
+  wrong line (playing for the drop). No practice hand yet.
 
 ### Timing (`timing`)
 - Knock out the entry to the opponents' long suit before developing your own: **advanced**. Done:
