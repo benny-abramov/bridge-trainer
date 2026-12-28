@@ -24,7 +24,7 @@ const PART_LEVELS = {
   develop: 'basic', finesse: 'basic', entries: 'basic', holdup: 'basic', duck: 'intermediate',
   draw: 'basic', ruff: 'basic', discard: 'intermediate', crossruff: 'intermediate',
   safety: 'intermediate', reversal: 'tournament', danger: 'tournament', trumps: 'intermediate',
-  timing: 'tournament', entryplays: 'basic', loseronloser: 'tournament', squeeze: 'expert', endplay: 'expert',
+  timing: 'tournament', entryplays: 'basic', loseronloser: 'tournament', restricted: 'tournament', squeeze: 'expert', endplay: 'expert',
   // Defense (lesson 15)
   'lead-nt': 'basic', 'lead-suit': 'basic', 'lead-auction': 'intermediate', 'lead-card': 'basic',
   second: 'basic', third: 'basic', cover: 'intermediate', 'def-holdup': 'intermediate', unblock: 'intermediate',
@@ -1390,6 +1390,16 @@ const LESSONS_EN = [
       </ul>
       <div class="deal-example" data-deal="loseronloser"></div>
       <p class="part-practice" data-topic="loseronloser"></p>
+      <h3 data-key="restricted">Restricted choice</h3>
+      <p>When a defender plays an honor that could have been one of two equal cards, such as the Q from Q-J, assume the defender <strong>had no choice</strong>: the honor was a <strong>singleton</strong>. This is the <strong>principle of restricted choice</strong>.</p>
+      <p><strong>Example:</strong> dummy has <span class="holding">A-K-10-9-5</span> and you have <span class="holding">4-3-2</span>; the defenders have the Q, J, 8, 7 and 6. You lead to the ace, and East drops the <strong>queen</strong>. Next you lead toward dummy again, and West plays low. Do you play the king, hoping East started with Q-J, or finesse the 10, hoping the queen was a singleton?</p>
+      <table class="tbl">
+        <tr><th>East started with</th><th>What East plays under the ace</th><th>The winning play</th></tr>
+        <tr><td><span class="holding">Q</span> (singleton)</td><td>The Q, always: there is no choice</td><td><strong>Finesse the 10</strong></td></tr>
+        <tr><td><span class="holding">Q-J</span></td><td>The Q or the J, each half the time</td><td>Play the king</td></tr>
+      </table>
+      <p>A singleton Q and Q-J are about equally likely before the play. But with Q-J, East plays the J half the time, so once the Q appears, the singleton is the better bet: about <strong>62% against 38%</strong>. <strong>Finesse.</strong></p>
+      <p>The same goes for any two equal cards (K-Q, Q-J, J-10): when a defender plays one of them, play that defender for a singleton, not for the other card too.</p>
       <h3 data-key="squeeze">Squeeze</h3>
       <p>A <strong>squeeze</strong> wins a trick from nothing. You cash a winner, and a defender who is guarding two suits has to discard. Whichever guard they throw away, one of your cards becomes a winner.</p>
       <p>A squeeze needs four things:</p>
@@ -2668,6 +2678,16 @@ const LESSONS_HE = [
       </ul>
       <div class="deal-example" data-deal="loseronloser"></div>
       <p class="part-practice" data-topic="loseronloser"></p>
+      <h3 data-key="restricted">בחירה מוגבלת</h3>
+      <p>כשמגן משחק הונור שהיה יכול להיות אחד משני קלפים שווים, כמו ה-Q מתוך <bdi dir="ltr">Q-J</bdi>, הניחו שלמגן <strong>לא הייתה ברירה</strong>: ההונור היה <strong>סינגלטון</strong>. זה <strong>עקרון הבחירה המוגבלת</strong>.</p>
+      <p><strong>דוגמה:</strong> לדומם יש <bdi dir="ltr" class="holding">A-K-10-9-5</bdi> ולכם <bdi dir="ltr" class="holding">4-3-2</bdi>; אצל המגינים ה-Q, ה-J, ה-8, ה-7 וה-6. אתם מובילים לאס, ומזרח משחק את <strong>המלכה</strong>. אחר כך אתם מובילים שוב לכיוון הדומם, ומערב משחק נמוך. האם לשחק את המלך, בתקווה שלמזרח היו <bdi dir="ltr">Q-J</bdi>, או לעקוף עם ה-10, בתקווה שהמלכה הייתה סינגלטון?</p>
+      <table class="tbl">
+        <tr><th>למזרח היו</th><th>מה מזרח משחק מתחת לאס</th><th>המשחק הנכון</th></tr>
+        <tr><td><bdi dir="ltr" class="holding">Q</bdi> (סינגלטון)</td><td>את ה-Q, תמיד: אין לו ברירה</td><td><strong>עקיפה עם ה-10</strong></td></tr>
+        <tr><td><bdi dir="ltr" class="holding">Q-J</bdi></td><td>את ה-Q או את ה-J, כל אחד בחצי מהפעמים</td><td>לשחק את המלך</td></tr>
+      </table>
+      <p>סינגלטון Q ו-<bdi dir="ltr">Q-J</bdi> סבירים בערך באותה מידה לפני המשחק. אבל עם <bdi dir="ltr">Q-J</bdi> מזרח משחק את ה-J בחצי מהפעמים, ולכן כשה-Q מופיעה, הסינגלטון הוא ההימור הטוב יותר: בערך <strong>62% מול 38%</strong>. <strong>עקפו.</strong></p>
+      <p>כך גם עם כל שני קלפים שווים (<bdi dir="ltr">K-Q</bdi>, <bdi dir="ltr">Q-J</bdi>, <bdi dir="ltr">J-10</bdi>): כשמגן משחק אחד מהם, שחקו כאילו יש לו סינגלטון, ולא גם את הקלף השני.</p>
       <h3 data-key="squeeze">לחץ</h3>
       <p><strong>לחץ</strong> (סקוויז) מייצר לקיחה יש מאין. אתם מממשים זוכה, ומגן ששומר על שתי סדרות נאלץ להשליך. על איזו שמירה שלא יוותר, אחד הקלפים שלכם הופך לזוכה.</p>
       <p>לחץ צריך ארבעה דברים:</p>
