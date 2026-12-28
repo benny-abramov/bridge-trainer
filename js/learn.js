@@ -1400,6 +1400,7 @@ const LESSONS_EN = [
       </table>
       <p>A singleton Q and Q-J are about equally likely before the play. But with Q-J, East plays the J half the time, so once the Q appears, the singleton is the better bet: about <strong>62% against 38%</strong>. <strong>Finesse.</strong></p>
       <p>The same goes for any two equal cards (K-Q, Q-J, J-10): when a defender plays one of them, play that defender for a singleton, not for the other card too.</p>
+      <div class="deal-example" data-deal="restricted"></div>
       <h3 data-key="squeeze">Squeeze</h3>
       <p>A <strong>squeeze</strong> wins a trick from nothing. You cash a winner, and a defender who is guarding two suits has to discard. Whichever guard they throw away, one of your cards becomes a winner.</p>
       <p>A squeeze needs four things:</p>
@@ -2688,6 +2689,7 @@ const LESSONS_HE = [
       </table>
       <p>סינגלטון Q ו-<bdi dir="ltr">Q-J</bdi> סבירים בערך באותה מידה לפני המשחק. אבל עם <bdi dir="ltr">Q-J</bdi> מזרח משחק את ה-J בחצי מהפעמים, ולכן כשה-Q מופיעה, הסינגלטון הוא ההימור הטוב יותר: בערך <strong>62% מול 38%</strong>. <strong>עקפו.</strong></p>
       <p>כך גם עם כל שני קלפים שווים (<bdi dir="ltr">K-Q</bdi>, <bdi dir="ltr">Q-J</bdi>, <bdi dir="ltr">J-10</bdi>): כשמגן משחק אחד מהם, שחקו כאילו יש לו סינגלטון, ולא גם את הקלף השני.</p>
+      <div class="deal-example" data-deal="restricted"></div>
       <h3 data-key="squeeze">לחץ</h3>
       <p><strong>לחץ</strong> (סקוויז) מייצר לקיחה יש מאין. אתם מממשים זוכה, ומגן ששומר על שתי סדרות נאלץ להשליך. על איזו שמירה שלא יוותר, אחד הקלפים שלכם הופך לזוכה.</p>
       <p>לחץ צריך ארבעה דברים:</p>
@@ -6224,6 +6226,64 @@ const DEAL_EXAMPLES = {
           T(['NCA', 'ECJ', 'SC4', 'WHT'], `...the ♣A...`, `...ה-♣A...`),
           T(['NC6', 'ECQ', 'SDQ', 'WHJ'], `...and East's ♣Q wins the last trick: 11 tricks, <strong>down one</strong>. Keep a trump: it is both the ruff that sets up the clubs and the way back to your hand.`,
             `...וה-♣Q של מזרח זוכה בלקיחה האחרונה: 11 לקיחות, <strong>נפילה של לקיחה אחת</strong>. שמרו שליט: הוא גם החיתוך שמפתח את הקלאב וגם הדרך חזרה לידכם.`),
+        ],
+      },
+    };
+  },
+  // Restricted choice: 4♠ with nine trumps, A-8-7-5-2 opposite K-10-9-3. East drops the ♠J under
+  // the ace; finesse the 9 through West's ♠Q-6 rather than play for Q-J. Checked with the
+  // double-dummy solver: the finesse makes 10 tricks, the king (playing for the drop) 9.
+  'restricted': () => {
+    const s = colorSuits;
+    const T = (cards, en, he) => ({ cards, note: s(L(en, he)) });
+    const start = [
+      T(['WCA', 'NC4', 'EC3', 'SC2'], `West leads the ♣A...`, `מערב מוביל את ה-♣A...`),
+      T(['WCK', 'NC6', 'EC7', 'SC9'], `...and the ♣K. That is two losers already.`, `...ואת ה-♣K. אלה כבר שני מפסידים.`),
+      T(['WC5', 'NC8', 'ECQ', 'SS2'], `West leads a third club, and you ruff with the ♠2.`, `מערב מוביל קלאב שלישי, ואתם חותכים עם ה-♠2.`),
+      T(['SSA', 'WS4', 'NS3', 'ESJ'], `Now the trumps: the ♠A, and East drops the <strong>♠J</strong>. The ♠Q and two small trumps are still out. East may have started with Q-J, or with the J alone.`,
+        `עכשיו השליטים: ה-♠A, ומזרח משחק את <strong>ה-♠J</strong>. ה-♠Q ושני שליטים קטנים עדיין בחוץ. למזרח היו אולי Q-J, או ה-J לבד.`),
+    ];
+    return {
+      hands: {
+        N: { S: 'KT93', H: '852', D: 'AKQ', C: '864' },
+        W: { S: 'Q64', H: 'J974', D: 'T93', C: 'AK5' },
+        E: { S: 'J', H: 'QT6', D: '8752', C: 'QJT73' },
+        S: { S: 'A8752', H: 'AK3', D: 'J64', C: '92' },
+      },
+      names: SEAT_LABELS(),
+      dealer: 2, auction: ['1S', 'P', '3S', 'P', '4S', 'P', 'P', 'P'], contract: '4S',
+      count: { seats: ['W'], suit: 'S', label: L("West's trumps left", 'שליטים שנשארו למערב') },
+      intro: s(L(`You are South, declarer in ${bidHtml('4S')}: you need <strong>10 tricks</strong>. You have two club losers and a heart loser, so you can't lose a trump trick too. You have <strong>nine trumps</strong>, ♠A-8-7-5-2 opposite ♠K-10-9-3, missing the ♠Q-J-6-4.`,
+        `אתם בדרום, הכרוז ב-${bidHtml('4S')}: אתם צריכים <strong>10 לקיחות</strong>. יש לכם שני מפסידים בקלאב ומפסיד בהארט, ולכן אסור לכם להפסיד גם לקיחת שליט. יש לכם <strong>תשעה שליטים</strong>, ♠A-8-7-5-2 מול ♠K-10-9-3, וחסרים ה-♠Q-J-6-4.`)),
+      legend: [['sure', 'A', L('your top trumps', 'השליטים הגבוהים שלכם')], ['danger', 'Q', L("the defenders' trump honors", 'ההונורים בשליט של המגינים')]],
+      mark: (seat, suit, r) => {
+        if (suit !== 'S') return;
+        if ((seat === 'S' && r === 'A') || (seat === 'N' && r === 'K')) return 'sure';
+        if ((seat === 'W' && r === 'Q') || (seat === 'E' && r === 'J')) return 'danger';
+      },
+      startNote: s(L(`Press <strong>Next card</strong> to play the hand the right way, or see what happens if you play for the drop.`, `לחצו על <strong>הקלף הבא</strong> כדי לשחק את היד נכון, או ראו מה קורה אם משחקים על נפילה.`)),
+      tricks: [
+        ...start,
+        T(['SS5', 'WS6', 'NS9', 'ED2'], `<strong>Restricted choice</strong>: with Q-J, East could have played either card, but with the J alone East had no choice. So play East for a singleton: lead toward dummy, and when West plays low, <strong>finesse the ♠9</strong>. It wins, and East shows out: West started with ♠Q-6-4.`,
+          `<strong>בחירה מוגבלת</strong>: עם Q-J מזרח היה יכול לשחק כל אחד מהשניים, אבל עם J לבד לא הייתה לו ברירה. לכן שחקו על סינגלטון אצל מזרח: הובילו לכיוון הדומם, וכשמערב משחק נמוך, <strong>עקפו עם ה-♠9</strong>. העקיפה מצליחה, ולמזרח אין ספייד: למערב היו ♠Q-6-4.`),
+        T(['NSK', 'ECT', 'SS7', 'WSQ'], `The ♠K draws West's ♠Q.`, `ה-♠K מוציא את ה-♠Q של מערב.`),
+        T(['NDA', 'ED5', 'SD4', 'WD3'], `Now the diamonds: the ♦A...`, `עכשיו הדיאמונד: ה-♦A...`),
+        T(['NDK', 'ED7', 'SD6', 'WD9'], `...the ♦K...`, `...ה-♦K...`),
+        T(['NDQ', 'ED8', 'SDJ', 'WDT'], `...and the ♦Q.`, `...וה-♦Q.`),
+        T(['NH2', 'EH6', 'SHA', 'WH4'], `The ♥A...`, `ה-♥A...`),
+        T(['SHK', 'WH7', 'NH5', 'EHT'], `...and the ♥K.`, `...וה-♥K.`),
+        T(['SH3', 'WH9', 'NH8', 'EHQ'], `East wins the third heart, your last loser...`, `מזרח זוכה בהארט השלישי, המפסיד האחרון שלכם...`),
+        T(['ECJ', 'SS8', 'WHJ', 'NST'], `...and the last trick is yours. <strong>10 tricks</strong>: ${bidHtml('4S')} made. You lost two clubs and a heart, and no trump.`,
+          `...והלקיחה האחרונה שלכם. <strong>10 לקיחות</strong>: ${bidHtml('4S')} בוצע. הפסדתם שני קלאבים והארט, ואף לא שליט אחד.`),
+      ],
+      alt: {
+        button: L('What if you play for the drop?', 'ומה אם משחקים על נפילה?'),
+        startNote: s(L(`This time you hope East started with ♠Q-J, and cash the king. Press <strong>Next card</strong>.`, `הפעם אתם מקווים שלמזרח היו ♠Q-J, ומממשים את המלך. לחצו על <strong>הקלף הבא</strong>.`)),
+        tricks: [
+          ...start,
+          T(['SS5', 'WS6', 'NSK', 'ED2'], `You lead toward dummy and play the ♠K. East shows out...`, `אתם מובילים לכיוון הדומם ומשחקים את ה-♠K. למזרח אין ספייד...`),
+          T(['NS9', 'ECT', 'SS7', 'WSQ'], `...so West's ♠Q wins a trick. With two clubs and a heart still to lose, you are <strong>down one</strong>. The singleton J is the more likely layout: about 62% against 38%.`,
+            `...ולכן ה-♠Q של מערב זוכה בלקיחה. עם שני קלאבים והארט שעוד צריך להפסיד, זו <strong>נפילה של לקיחה אחת</strong>. סינגלטון J הוא החלוקה הסבירה יותר: בערך 62% מול 38%.`),
         ],
       },
     };
