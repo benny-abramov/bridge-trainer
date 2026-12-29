@@ -422,6 +422,21 @@ from `docs/hebrew-glossary.txt`). The user reviews each candidate and moves the 
   the most tricks (or the best chance of N tricks) over all layouts. The all-layouts check of 5.3
   is exactly what this needs.
 
+  **Where it goes (decided 2026-12-29, to build later):**
+  1. Its own item in the Practice menu, **Suit Combinations** (צירופי קלפים), after Declarer Play:
+     a quick question-and-answer drill like Count Points, not one more topic in the Declarer Play
+     tab, which plays full 13-card deals. It has its own topics: finesses, drop or finesse, safety
+     plays, restricted choice, entries within one suit. You click the card to lead and the cards
+     for each round; the answer shows success or fail and how often your line wins, with the
+     percentages worked out by the solver over every layout of the defenders' cards.
+  2. Short quizzes inside the matching lesson parts (like the lead practice under the leads
+     table), three or four holdings each, with a link to the full drill: Finesses (A-Q-x opposite
+     x-x-x, A-J-10 opposite x-x-x), Safety plays (A-K-10-x-x opposite x-x-x), Restricted choice
+     (the Q falls: finesse or drop?).
+  3. Later, perhaps, a Tools item, **Suit combination analyzer**: type any holding and see the
+     best play and its odds over all layouts, like the Hand Analyzer does for a whole deal.
+  Start with the Practice item and one topic (finesses), then add the lesson quizzes.
+
 - **Offline use**: a service worker could cache the app and add the COOP/COEP headers itself,
   so the whole app, solver included, works offline after the first visit (and can be installed
   on a phone's home screen). Not decided.
