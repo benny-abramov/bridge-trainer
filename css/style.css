@@ -1249,3 +1249,15 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .lq-dummy { display: inline-flex; align-items: baseline; gap: .3em; margin-inline: .15em; }
 .lq-led .lq-dummy span { color: var(--muted); font-weight: 400; opacity: .6; }
 .lq-led .lq-dummy span.played { color: var(--text); font-weight: 800; font-size: 1.35em; opacity: 1; }
+
+/* Declarer Play: step through the tricks (Start, Previous trick, Next trick, Latest), under the table. */
+.trick-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; margin-top: .7rem; }
+.trick-nav .btn { padding: .35rem .75rem; font-size: .88rem; }
+.trick-nav .btn:disabled { opacity: .45; cursor: default; }
+.tn-ico { display: inline-block; font-size: .8em; }
+[dir="rtl"] .tn-ico { transform: scaleX(-1); }
+.tn-at { min-width: 8.5rem; text-align: center; font-size: .88rem; color: var(--muted, #667); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .trick-nav .btn { padding: .3rem .5rem; font-size: .8rem; }
+  .tn-at { order: -1; flex-basis: 100%; min-width: 0; }
+}

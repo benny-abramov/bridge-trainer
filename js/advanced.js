@@ -155,6 +155,8 @@ function makePuzzleSection(prefix, topics, groups) {
       made: false, // the target has been reached
       madeNow: false, // ... with the trick on the table: its winning card glows
       madeAt: 0, // when: the trick is drawn again during the pause, and its burst carries on from there
+      history: [], // the position at the start of each trick: history[i] is after i tricks
+      at: 0, // which of them this trick started from
     };
     // Shown while the first position is solved (with DDS, that includes loading it).
     st.possible = st.bestAtStart = st.target = p.target ?? size;
@@ -165,9 +167,35 @@ function makePuzzleSection(prefix, topics, groups) {
     st.bestAtStart = st.possible;
     // Without a "Need:" line, the target is the most that perfect play can make.
     st.target = p.target ?? st.bestAtStart;
+    st.history = [snapshot()];
     render();
     schedule();
   }
+
+  // The trick navigation (Start, Previous trick, Next trick, Latest): each trick's starting
+  // position is kept, so you can go back and replay from there, or step forward again through
+  // the tricks you played. Playing a card of your own from an earlier position drops the later ones.
+  function snapshot() {
+    return {
+      hands: st.hands.map(h => [...h]), turn: st.turn, tricks: [...st.tricks], verdict: st.verdict, lost: st.lost,
+      greenPoint: st.greenPoint, values: st.values, possible: st.possible, made: st.made, done: st.done,
+    };
+  }
+  function goTo(i) {
+    const g = st.history[i];
+    if (!g || st.solving) return; // wait for the solver, or its answer would land on the old position
+    clearTimeout(timer);
+    Object.assign(st, {
+      hands: g.hands.map(h => [...h]), trick: [], turn: g.turn, tricks: [...g.tricks], verdict: g.verdict, lost: g.lost,
+      greenPoint: g.greenPoint, values: g.values, possible: g.possible, made: g.made, done: g.done, showAll: g.done,
+      busy: false, solving: false, hint: null, madeNow: false, at: i,
+    });
+    render();
+    schedule();
+  }
+  // Previous trick: back to the start of this trick once you have played to it (or it is
+  // complete), otherwise to the start of the trick before.
+  const prevTrick = () => (st.trick.some(t => isHuman(t.seat)) ? st.at : st.at - 1);
 
   // The position being played: during the pause after a trick, the next trick's lead.
   const position = () => ({ hands: st.hands, trick: st.trick.length === 4 ? [] : st.trick, turn: st.turn });
@@ -231,6 +259,7 @@ function makePuzzleSection(prefix, topics, groups) {
     if (st.done || st.busy || st.solving || st.error || seat !== st.turn) return;
     const me = st;
     if (isHuman(seat)) {
+      st.history.length = st.at + 1;
       // While no mistake has been made, remember this position: if this card turns out to be the
       // mistake, "Back to before the mistake" returns here.
       if (!st.lost) {
@@ -277,6 +306,8 @@ function makePuzzleSection(prefix, topics, groups) {
         st.done = true;
         st.showAll = true;
       }
+      st.at++;
+      st.history[st.at] = snapshot();
       render();
       schedule();
     }, st.madeNow ? TRICK_PAUSE * 2 : TRICK_PAUSE); // a longer moment on the trick that makes the contract
@@ -331,7 +362,7 @@ function makePuzzleSection(prefix, topics, groups) {
   }
 
   // The light and the tricks each side has taken. Green while every card you've played kept the
-  // best result; red from your first mistake until the end of the hand (or Reset).
+  // best result; red from your first mistake until the end of the hand (or until you go back to before it).
   function renderMeter() {
     const v = st.verdict;
     const light = st.lost ? 'bad' : v ? 'good' : '';
@@ -386,7 +417,7 @@ function makePuzzleSection(prefix, topics, groups) {
       : L('Preparing the puzzle…', 'מכין את החידה…');
     let warn = '';
     if (st.possible < st.target) {
-      warn = ` <span class="warn">${L('A mistake cost a trick (✕), so the target can no longer be reached. Press ↶ Back to before the mistake, or Reset.', 'טעות עלתה בלקיחה (✕), וכבר אי אפשר להגיע ליעד. לחצו על ↶ חזרה לפני הטעות, או התחילו מחדש.')}</span>`;
+      warn = ` <span class="warn">${L('A mistake cost a trick (✕), so the target can no longer be reached. Press ↶ Back to before the mistake, or go back with the trick buttons under the table.', 'טעות עלתה בלקיחה (✕), וכבר אי אפשר להגיע ליעד. לחצו על ↶ חזרה לפני הטעות, או חזרו אחורה עם כפתורי הלקיחות שמתחת לשולחן.')}</span>`;
     } else if (st.possible < st.bestAtStart) {
       warn = ` <span class="warn">${L('A mistake cost a trick (✕), but you can still reach the target.', 'טעות עלתה בלקיחה (✕), אבל עדיין אפשר להגיע ליעד.')}</span>`;
     }
@@ -421,6 +452,14 @@ function makePuzzleSection(prefix, topics, groups) {
     $('prev').disabled = index === 0;
     $('next').disabled = index === t.puzzles.length - 1;
     $('hint').disabled = st.done || st.busy || st.solving || !!st.error || !isHuman(st.turn);
+    const last = st.history.length - 1;
+    $('to-start').disabled = st.solving || (st.at === 0 && !st.trick.length);
+    $('trick-prev').disabled = st.solving || prevTrick() < 0;
+    $('trick-next').disabled = st.solving || st.at >= last;
+    $('to-end').disabled = st.solving || st.at >= last;
+    const played = st.at + (st.trick.length === 4 ? 1 : 0); // tricks done, the one in the pause included
+    $('trick-at').textContent = st.done ? L(`All ${n} tricks played`, `כל ${n} הלקיחות שוחקו`)
+      : L(`Trick ${Math.min(played + 1, n)} of ${n}`, `לקיחה ${Math.min(played + 1, n)} מתוך ${n}`);
     $('undo').hidden = !(st.lost && st.greenPoint);
     $('undo').disabled = st.solving;
     $('status').innerHTML = statusText();
@@ -516,7 +555,10 @@ function makePuzzleSection(prefix, topics, groups) {
     });
     $('prev').addEventListener('click', () => { index--; start(); });
     $('next').addEventListener('click', () => { index++; start(); });
-    $('reset').addEventListener('click', start);
+    $('to-start').addEventListener('click', () => goTo(0));
+    $('trick-prev').addEventListener('click', () => goTo(prevTrick()));
+    $('trick-next').addEventListener('click', () => goTo(st.at + 1));
+    $('to-end').addEventListener('click', () => goTo(st.history.length - 1));
     // Back to the last position where the light was green: just before your first mistake.
     $('undo').addEventListener('click', () => {
       const g = st.greenPoint;
@@ -528,7 +570,10 @@ function makePuzzleSection(prefix, topics, groups) {
       });
       st.made = st.tricks[0] >= st.target;
       st.madeNow = false;
+      st.at = st.tricks[0] + st.tricks[1];
+      st.history.length = st.at + 1;
       render();
+      schedule();
     });
     $('solution').addEventListener('click', () => { st.showSolution = true; render(); });
     $('hide').addEventListener('click', () => {
