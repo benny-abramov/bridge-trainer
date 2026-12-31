@@ -22,7 +22,7 @@ const LEVELS = {
 };
 const PART_LEVELS = {
   develop: 'basic', finesse: 'basic', entries: 'basic', holdup: 'basic', duck: 'intermediate',
-  draw: 'basic', ruff: 'basic', discard: 'intermediate', crossruff: 'intermediate',
+  draw: 'basic', ruff: 'basic', eightnine: 'intermediate', discard: 'intermediate', crossruff: 'intermediate',
   safety: 'intermediate', reversal: 'tournament', danger: 'tournament', trumps: 'intermediate',
   timing: 'tournament', entryplays: 'basic', loseronloser: 'tournament', restricted: 'tournament', squeeze: 'expert', endplay: 'expert',
   // Defense (lesson 15)
@@ -946,6 +946,19 @@ const LESSONS_EN = [
       <p>With a <strong>5-3 fit</strong>, three rounds of trumps take all of dummy's trumps. Ruff first:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="eightnine">Eight ever, nine never</h3>
+      <p>When you are missing the <strong>queen</strong> of a suit and have the ace, king and jack, you can either <strong>finesse</strong> for the queen or play the ace and king and hope it <strong>drops</strong>. The old rule tells you which: count your cards in the suit, dummy's and yours together.</p>
+      <ul>
+        <li><strong>Eight ever:</strong> with <strong>8 cards</strong> the defenders have 5, and the queen is usually guarded. <strong>Finesse.</strong></li>
+        <li><strong>Nine never:</strong> with <strong>9 cards</strong> the defenders have 4, which split 2-2 or 3-1 most of the time. <strong>Don't finesse:</strong> play the ace and king.</li>
+      </ul>
+      <table class="tbl">
+        <tr><th>Cards</th><th>Holding (dummy / you)</th><th>Play</th><th>Chance</th></tr>
+        <tr><td>8</td><td>A-K-J-x-x / x-x-x</td><td>Cash the ace, then lead toward dummy and finesse the jack</td><td>Finesse about 53%; drop about 35%</td></tr>
+        <tr><td>9</td><td>A-K-J-x-x / x-x-x-x</td><td>Cash the ace and king, and the queen falls when the suit splits 2-2 or the queen is singleton</td><td>Drop about 58%; finesse about 56%</td></tr>
+      </table>
+      <p>In both cases <strong>cash one top honor first</strong>: it catches a singleton queen, and if a defender shows out you know where the queen is and can finesse for sure.</p>
+      <p>With nine cards the two lines are close, so the rule is only the starting point. <strong>Clues come first</strong>: if a defender opened or overcalled and should hold the queen, or the other defender has shown long cards in the suit, play for the queen where the clues say.</p>
       <h3 data-key="duck">Ducking</h3>
       <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
       <ul>
@@ -2236,6 +2249,19 @@ const LESSONS_HE = [
       <p>ב<strong>התאמה 5-3</strong>, שלושה סיבובי שליטים לוקחים את כל השליטים של הדומם. חתכו קודם:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
+      <h3 data-key="eightnine">שמונה תמיד, תשע אף פעם</h3>
+      <p>כשחסרה לכם <strong>המלכה</strong> בסדרה ויש לכם את האס, המלך והנסיך, אפשר <strong>לעקוף</strong> נגד המלכה, או לשחק את האס והמלך ולקוות שהיא <strong>תיפול</strong>. הכלל הוותיק (באנגלית: Eight ever, nine never) אומר מה לבחור: ספרו את הקלפים שלכם בסדרה, של הדומם ושלכם יחד.</p>
+      <ul>
+        <li><strong>שמונה תמיד:</strong> עם <strong>8 קלפים</strong> למגינים יש 5, והמלכה בדרך כלל מוגנת. <strong>עקפו.</strong></li>
+        <li><strong>תשע אף פעם:</strong> עם <strong>9 קלפים</strong> למגינים יש 4, ורוב הזמן הם מתחלקים 2-2 או 3-1. <strong>אל תעקפו:</strong> שחקו את האס והמלך.</li>
+      </ul>
+      <table class="tbl">
+        <tr><th>קלפים</th><th>החזקה (דומם / אתם)</th><th>משחק</th><th>סיכוי</th></tr>
+        <tr><td>8</td><td>A-K-J-x-x / x-x-x</td><td>ממשו את האס, ואז הובילו לעבר הדומם ועקפו עם הנסיך</td><td>עקיפה בערך 53%; הפלה בערך 35%</td></tr>
+        <tr><td>9</td><td>A-K-J-x-x / x-x-x-x</td><td>ממשו את האס והמלך, והמלכה נופלת כשהסדרה מתחלקת 2-2 או כשהמלכה סינגלטון</td><td>הפלה בערך 58%; עקיפה בערך 56%</td></tr>
+      </table>
+      <p>בשני המקרים <strong>ממשו קודם הונור גבוה אחד</strong>: הוא תופס מלכה סינגלטון, ואם אחד המגינים לא משרת בסדרה, אתם יודעים איפה המלכה ויכולים לעקוף בבטחה.</p>
+      <p>עם תשעה קלפים שתי הדרכים קרובות, ולכן הכלל הוא רק נקודת התחלה. <strong>רמזים קודמים לכלל</strong>: אם אחד המגינים פתח או הכריז אוברקול וסביר שהמלכה אצלו, או שהמגן השני הראה קלפים ארוכים בסדרה, שחקו על המלכה איפה שהרמזים אומרים.</p>
       <h3 data-key="duck">ויתור (דאק)</h3>
       <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
       <ul>
