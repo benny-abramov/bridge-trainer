@@ -12,7 +12,7 @@ const splitTable = head => `<table class="tbl split-odds"><tr>${head.map(h => `<
 const B = bidHtml;
 
 // The "Show the distribution probabilities" button and its table of exact split odds, used in
-// Drawing trumps and in Eight ever, nine never.
+// Drawing trumps and in Finesse or drop.
 const ODDS_ROWS = `<tr><td rowspan="4">7</td><td rowspan="4">6</td><td>3-3</td><td>35.5%</td></tr><tr><td><strong>4-2</strong></td><td><strong>48.4%</strong></td></tr><tr><td>5-1</td><td>14.5%</td></tr><tr><td>6-0</td><td>1.5%</td></tr><tr><td rowspan="3">8</td><td rowspan="3">5</td><td><strong>3-2</strong></td><td><strong>67.8%</strong></td></tr><tr><td>4-1</td><td>28.3%</td></tr><tr><td>5-0</td><td>3.9%</td></tr><tr><td rowspan="3">9</td><td rowspan="3">4</td><td>2-2</td><td>40.7%</td></tr><tr><td><strong>3-1</strong></td><td><strong>49.7%</strong></td></tr><tr><td>4-0</td><td>9.6%</td></tr><tr><td rowspan="2">10</td><td rowspan="2">3</td><td><strong>2-1</strong></td><td><strong>78.0%</strong></td></tr><tr><td>3-0</td><td>22.0%</td></tr><tr><td rowspan="2">11</td><td rowspan="2">2</td><td><strong>1-1</strong></td><td><strong>52.0%</strong></td></tr><tr><td>2-0</td><td>48.0%</td></tr><tr><td>12</td><td>1</td><td>1-0</td><td>100%</td></tr>`;
 const oddsDetails = he => he ? `<details class="why-more">
   <summary class="btn secondary">💡 הצגת הסתברויות החלוקה</summary>
@@ -940,8 +940,8 @@ const LESSONS_EN = [
       <p>With a <strong>5-3 fit</strong>, three rounds of trumps take all of dummy's trumps. Ruff first:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
-      <h3 data-key="eightnine">Eight ever, nine never</h3>
-      <p>When you are missing the <strong>queen</strong> of a suit and have the ace, king and jack, you can either <strong>finesse</strong> for the queen or play the ace and king and hope it <strong>drops</strong>. The old rule tells you which: count your cards in the suit, dummy's and yours together.</p>
+      <h3 data-key="eightnine">Finesse or drop</h3>
+      <p>When you are missing the <strong>queen</strong> of a suit and have the ace, king and jack, you can either <strong>finesse</strong> for the queen or play the ace and king and hope it <strong>drops</strong>. The old rule <em>eight ever, nine never</em> tells you which: count your cards in the suit, dummy's and yours together.</p>
       <ul>
         <li><strong>Eight ever:</strong> with <strong>8 cards</strong> the defenders have 5, and the queen is usually guarded. <strong>Finesse.</strong></li>
         <li><strong>Nine never:</strong> with <strong>9 cards</strong> the defenders have 4, which split 2-2 or 3-1 most of the time. <strong>Don't finesse:</strong> play the ace and king.</li>
@@ -2227,8 +2227,8 @@ const LESSONS_HE = [
       <p>ב<strong>התאמה 5-3</strong>, שלושה סיבובי שליטים לוקחים את כל השליטים של הדומם. חתכו קודם:</p>
       <div class="deal-example" data-deal="ruff-53"></div>
       <p class="part-practice" data-topic="ruff"></p>
-      <h3 data-key="eightnine">שמונה תמיד, תשע אף פעם</h3>
-      <p>כשחסרה לכם <strong>המלכה</strong> בסדרה ויש לכם את האס, המלך והנסיך, אפשר <strong>לעקוף</strong> נגד המלכה, או לשחק את האס והמלך ולקוות שהיא <strong>תיפול</strong>. הכלל הוותיק (באנגלית: Eight ever, nine never) אומר מה לבחור: ספרו את הקלפים שלכם בסדרה, של הדומם ושלכם יחד.</p>
+      <h3 data-key="eightnine">עקיפה או הפלה</h3>
+      <p>כשחסרה לכם <strong>המלכה</strong> בסדרה ויש לכם את האס, המלך והנסיך, אפשר <strong>לעקוף</strong> נגד המלכה, או לשחק את האס והמלך ולקוות שהיא <strong>תיפול</strong>. הכלל הוותיק "שמונה תמיד, תשע אף פעם" (באנגלית: Eight ever, nine never) אומר מה לבחור: ספרו את הקלפים שלכם בסדרה, של הדומם ושלכם יחד.</p>
       <ul>
         <li><strong>שמונה תמיד:</strong> עם <strong>8 קלפים</strong> למגינים יש 5, והמלכה בדרך כלל מוגנת. <strong>עקפו.</strong></li>
         <li><strong>תשע אף פעם:</strong> עם <strong>9 קלפים</strong> למגינים יש 4, ורוב הזמן הם מתחלקים 2-2 או 3-1. <strong>אל תעקפו:</strong> שחקו את האס והמלך.</li>
