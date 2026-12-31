@@ -1292,3 +1292,12 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .long-hands .table-toggle { align-self: start; justify-self: center; }
 @media (max-width: 560px) { .table-toggle { justify-self: center; } }
 .card.played-out { filter: grayscale(1) contrast(.35) brightness(1.25); }
+
+/* On a phone the topic buttons (Declarer Play, Defense) wrap as separate pills instead of one
+   joined strip squeezed into narrow columns; each group's label gets its own line. */
+@media (max-width: 700px) {
+  .topic-group { gap: .3rem; }
+  .topic-group-label { min-width: 0; flex-basis: 100%; }
+  .topic-group .segmented { display: flex; flex-wrap: wrap; gap: .35rem; border: 0; border-radius: 0; overflow: visible; }
+  .topic-group .segmented button, .topic-group .segmented button + button { border: 1px solid var(--accent); border-radius: 999px; padding: .32rem .7rem; font-size: .85rem; white-space: nowrap; }
+}
