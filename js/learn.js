@@ -11,6 +11,23 @@ const splitTable = head => `<table class="tbl split-odds"><tr>${head.map(h => `<
   rows.map(([split, pct], i) => `<tr${i ? '' : ' class="group"'}>${i ? '' : `<td rowspan="${rows.length}">${ours}</td><td rowspan="${rows.length}">${13 - ours}</td>`}<td><bdi dir="ltr">${split}</bdi></td><td>${pct}</td></tr>`).join('')).join('')}</table>`;
 const B = bidHtml;
 
+// The "Show the distribution probabilities" button and its table of exact split odds, used in
+// Drawing trumps and in Eight ever, nine never.
+const ODDS_ROWS = `<tr><td rowspan="4">7</td><td rowspan="4">6</td><td>3-3</td><td>35.5%</td></tr><tr><td><strong>4-2</strong></td><td><strong>48.4%</strong></td></tr><tr><td>5-1</td><td>14.5%</td></tr><tr><td>6-0</td><td>1.5%</td></tr><tr><td rowspan="3">8</td><td rowspan="3">5</td><td><strong>3-2</strong></td><td><strong>67.8%</strong></td></tr><tr><td>4-1</td><td>28.3%</td></tr><tr><td>5-0</td><td>3.9%</td></tr><tr><td rowspan="3">9</td><td rowspan="3">4</td><td>2-2</td><td>40.7%</td></tr><tr><td><strong>3-1</strong></td><td><strong>49.7%</strong></td></tr><tr><td>4-0</td><td>9.6%</td></tr><tr><td rowspan="2">10</td><td rowspan="2">3</td><td><strong>2-1</strong></td><td><strong>78.0%</strong></td></tr><tr><td>3-0</td><td>22.0%</td></tr><tr><td rowspan="2">11</td><td rowspan="2">2</td><td><strong>1-1</strong></td><td><strong>52.0%</strong></td></tr><tr><td>2-0</td><td>48.0%</td></tr><tr><td>12</td><td>1</td><td>1-0</td><td>100%</td></tr>`;
+const oddsDetails = he => he ? `<details class="why-more">
+  <summary class="btn secondary">💡 הצגת הסתברויות החלוקה</summary>
+  <div class="why-body">
+    <table class="tbl odds-table"><tr><th>יש לכם</th><th>למגינים יש</th><th>חלוקה</th><th>סיכוי</th></tr>${ODDS_ROWS}</table>
+    <p>הסיכויים הם לפני שמשחקים קלף כלשהו. כל חלוקה לא שווה כוללת את שני הכיוונים: 4-1 פירושו שכל אחד מהמגינים יכול להחזיק את הארבעה.</p>
+  </div>
+</details>` : `<details class="why-more">
+  <summary class="btn secondary">💡 Show the distribution probabilities</summary>
+  <div class="why-body">
+    <table class="tbl odds-table"><tr><th>You hold</th><th>Defenders hold</th><th>Split</th><th>Chance</th></tr>${ODDS_ROWS}</table>
+    <p>The chances are before any card is played. Each uneven split counts both ways: 4-1 means either defender may hold the four.</p>
+  </div>
+</details>`;
+
 // The level of each declarer play technique and defense topic: shown as a colored dot on the lesson's
 // part buttons (lessons 14, 15 and 17) and on the topic buttons in the Declarer Play tab. Keyed by the part's
 // data-key, which is also the Declarer Play section key.
@@ -904,30 +921,7 @@ const LESSONS_EN = [
           How the missing cards split between the two defenders is a matter of chance, and the odds depend on how many cards are missing.
           With five missing, a 3-2 split is the most likely (68%), but 4-1 happens 28% of the time. An odd number of missing cards usually splits as evenly as it can;
           an even number usually doesn't: with four missing, 3-1 is likelier than 2-2, and with six missing, 4-2 is likelier than 3-3. With two missing, 1-1 and 2-0 are close to even.
-          <details class="why-more">
-            <summary class="btn secondary">💡 Show the distribution probabilities</summary>
-            <div class="why-body">
-              <table class="tbl odds-table">
-                <tr><th>You hold</th><th>Defenders hold</th><th>Split</th><th>Chance</th></tr>
-                <tr><td rowspan="4">7</td><td rowspan="4">6</td><td>3-3</td><td>35.5%</td></tr>
-                <tr><td><strong>4-2</strong></td><td><strong>48.4%</strong></td></tr>
-                <tr><td>5-1</td><td>14.5%</td></tr>
-                <tr><td>6-0</td><td>1.5%</td></tr>
-                <tr><td rowspan="3">8</td><td rowspan="3">5</td><td><strong>3-2</strong></td><td><strong>67.8%</strong></td></tr>
-                <tr><td>4-1</td><td>28.3%</td></tr>
-                <tr><td>5-0</td><td>3.9%</td></tr>
-                <tr><td rowspan="3">9</td><td rowspan="3">4</td><td>2-2</td><td>40.7%</td></tr>
-                <tr><td><strong>3-1</strong></td><td><strong>49.7%</strong></td></tr>
-                <tr><td>4-0</td><td>9.6%</td></tr>
-                <tr><td rowspan="2">10</td><td rowspan="2">3</td><td><strong>2-1</strong></td><td><strong>78.0%</strong></td></tr>
-                <tr><td>3-0</td><td>22.0%</td></tr>
-                <tr><td rowspan="2">11</td><td rowspan="2">2</td><td><strong>1-1</strong></td><td><strong>52.0%</strong></td></tr>
-                <tr><td>2-0</td><td>48.0%</td></tr>
-                <tr><td>12</td><td>1</td><td>1-0</td><td>100%</td></tr>
-              </table>
-              <p>The chances are before any card is played. Each uneven split counts both ways: 4-1 means either defender may hold the four.</p>
-            </div>
-          </details></li>
+          ${oddsDetails(false)}</li>
         <li><strong>Draw trumps early</strong>, before cashing winners in the side suits, unless you need dummy's trumps for ruffing (see <em>Ruffing in dummy</em>) or must first get rid of a fast loser.</li>
         <li>You don't have to draw a defender's top trump: leave it, and let them take it when they like.</li>
       </ul>
@@ -965,6 +959,7 @@ const LESSONS_EN = [
         <tr><td>10</td><td>A-Q-J-10-x / x-x-x-x-x</td><td>Lead toward dummy and finesse the queen</td><td>Finesse about 50%; drop about 26%</td></tr>
         <tr><td>11</td><td>A-Q-J-10-x-x / x-x-x-x-x</td><td>Cash the ace: the king falls when the suit splits 1-1</td><td>Drop about 52%; finesse about 50%</td></tr>
       </table>
+      ${oddsDetails(false)}
       <h3 data-key="duck">Ducking</h3>
       <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
       <ul>
@@ -2213,30 +2208,7 @@ const LESSONS_HE = [
           איך הקלפים החסרים מתחלקים בין שני המגינים תלוי במזל, והסיכויים תלויים במספר הקלפים החסרים.
           כשחסרים חמישה, חלוקה של 3-2 היא הסבירה ביותר (68%), אבל 4-1 קורית ב-28% מהמקרים. מספר אי-זוגי של קלפים חסרים מתחלק בדרך כלל באופן הכי שווה שאפשר;
           מספר זוגי בדרך כלל לא: כשחסרים ארבעה, 3-1 סבירה יותר מ-2-2, וכשחסרים שישה, 4-2 סבירה יותר מ-3-3. כשחסרים שניים, 1-1 ו-2-0 קרובות לסיכוי שווה.
-          <details class="why-more">
-            <summary class="btn secondary">💡 הצגת הסתברויות החלוקה</summary>
-            <div class="why-body">
-              <table class="tbl odds-table">
-                <tr><th>יש לכם</th><th>למגינים יש</th><th>חלוקה</th><th>סיכוי</th></tr>
-                <tr><td rowspan="4">7</td><td rowspan="4">6</td><td>3-3</td><td>35.5%</td></tr>
-                <tr><td><strong>4-2</strong></td><td><strong>48.4%</strong></td></tr>
-                <tr><td>5-1</td><td>14.5%</td></tr>
-                <tr><td>6-0</td><td>1.5%</td></tr>
-                <tr><td rowspan="3">8</td><td rowspan="3">5</td><td><strong>3-2</strong></td><td><strong>67.8%</strong></td></tr>
-                <tr><td>4-1</td><td>28.3%</td></tr>
-                <tr><td>5-0</td><td>3.9%</td></tr>
-                <tr><td rowspan="3">9</td><td rowspan="3">4</td><td>2-2</td><td>40.7%</td></tr>
-                <tr><td><strong>3-1</strong></td><td><strong>49.7%</strong></td></tr>
-                <tr><td>4-0</td><td>9.6%</td></tr>
-                <tr><td rowspan="2">10</td><td rowspan="2">3</td><td><strong>2-1</strong></td><td><strong>78.0%</strong></td></tr>
-                <tr><td>3-0</td><td>22.0%</td></tr>
-                <tr><td rowspan="2">11</td><td rowspan="2">2</td><td><strong>1-1</strong></td><td><strong>52.0%</strong></td></tr>
-                <tr><td>2-0</td><td>48.0%</td></tr>
-                <tr><td>12</td><td>1</td><td>1-0</td><td>100%</td></tr>
-              </table>
-              <p>הסיכויים הם לפני שמשחקים קלף כלשהו. כל חלוקה לא שווה כוללת את שני הכיוונים: 4-1 פירושו שכל אחד מהמגינים יכול להחזיק את הארבעה.</p>
-            </div>
-          </details></li>
+          ${oddsDetails(true)}</li>
         <li><strong>הוציאו שליטים מוקדם</strong>, לפני שאתם לוקחים זוכים בסדרות הצד, אלא אם אתם צריכים את השליטים של הדומם לחיתוך (ראו <em>חיתוך בדומם</em>) או שקודם צריך להיפטר ממפסיד מהיר.</li>
         <li>לא חייבים להוציא את השליט הגבוה של מגן: השאירו אותו, ותנו לו לקחת אותו מתי שירצה.</li>
       </ul>
@@ -2274,6 +2246,7 @@ const LESSONS_HE = [
         <tr><td>10</td><td>A-Q-J-10-x / x-x-x-x-x</td><td>הובילו לעבר הדומם ועקפו עם המלכה</td><td>עקיפה בערך 50%; הפלה בערך 26%</td></tr>
         <tr><td>11</td><td>A-Q-J-10-x-x / x-x-x-x-x</td><td>ממשו את האס: המלך נופל כשהסדרה מתחלקת 1-1</td><td>הפלה בערך 52%; עקיפה בערך 50%</td></tr>
       </table>
+      ${oddsDetails(true)}
       <h3 data-key="duck">ויתור (דאק)</h3>
       <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
       <ul>
