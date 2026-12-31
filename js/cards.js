@@ -152,3 +152,45 @@ function renderSuitRows(container, hand, decorate) {
   container.appendChild(rows);
   return rows;
 }
+
+// Any ♠♥♦♣ left as plain text on the page (the logo, a button label, a legend) becomes a suit
+// symbol like the rest, so every suit is drawn from the same pictures (see .suit in style.css).
+// Runs once on the page and then on whatever is added or changed later.
+const SuitText = (() => {
+  const OF = { '♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C' };
+  const FIND = /[♠♥♦♣]\uFE0E?/;
+  const SKIP = '.suit, .card, option, select, script, style, textarea, title, svg';
+  function wrapNode(node) {
+    const p = node.parentElement;
+    if (!p || !FIND.test(node.nodeValue) || p.closest(SKIP)) return;
+    const frag = document.createDocumentFragment();
+    for (const part of node.nodeValue.split(/([♠♥♦♣])\uFE0E?/)) {
+      if (OF[part]) {
+        const s = document.createElement('span');
+        s.className = `suit s-${OF[part]}${isRed(OF[part]) ? ' red' : ''}`;
+        s.textContent = SUIT_SYMBOL[OF[part]];
+        frag.appendChild(s);
+      } else if (part) frag.appendChild(document.createTextNode(part));
+    }
+    node.replaceWith(frag);
+  }
+  function wrap(root) {
+    if (root.nodeType === Node.TEXT_NODE) { wrapNode(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const found = [];
+    while (walker.nextNode()) if (FIND.test(walker.currentNode.nodeValue)) found.push(walker.currentNode);
+    found.forEach(wrapNode);
+  }
+  function start() {
+    wrap(document.body);
+    new MutationObserver(list => {
+      for (const m of list) {
+        if (m.type === 'characterData') wrap(m.target);
+        else m.addedNodes.forEach(wrap);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  return { wrap };
+})();

@@ -97,10 +97,26 @@ p { margin: .6rem 0; }
 .small { font-size: .875rem; }
 [hidden] { display: none !important; }
 
-/* One font for every suit symbol (in text, bids, hands and on the cards), so they all look the same:
-   solid, text-style suits rather than emoji. */
-:root { --suit-font: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Arial Unicode MS", sans-serif; }
-.suit { font-family: var(--suit-font); font-variant-emoji: text; }
+/* Every suit symbol is drawn from the same four pictures (the shapes below), so they look the same
+   on every device: in text, bids, hands and on the cards. The element keeps its ♠♥♦♣ character, for
+   copying and for screen readers, but the character is see-through and the picture, in the text
+   color, is shown in its place. */
+:root {
+  --suit-spade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4C38 20 8 38 8 60c0 15 11 25 24 25 7 0 12-3 15-8-1 9-6 15-15 19h36c-9-4-14-10-15-19 3 5 8 8 15 8 13 0 24-10 24-25C92 38 62 20 50 4z'/%3E%3C/svg%3E");
+  --suit-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 94C36 80 6 58 6 32 6 17 17 6 30 6c9 0 16 5 20 13 4-8 11-13 20-13 13 0 24 11 24 26 0 26-30 48-44 62z'/%3E%3C/svg%3E");
+  --suit-diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3C60 20 74 36 89 50 74 64 60 80 50 97 40 80 26 64 11 50 26 36 40 20 50 3z'/%3E%3C/svg%3E");
+  --suit-club: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6a21 21 0 0 0-17 33A21 21 0 1 0 46 76c-1 8-6 14-15 18h38c-9-4-14-10-15-18a21 21 0 1 0 13-37A21 21 0 0 0 50 6z'/%3E%3C/svg%3E");
+}
+.suit, .card .s, .card .pip {
+  display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: -.08em;
+  -webkit-text-fill-color: transparent; background-color: currentColor;
+  -webkit-mask: var(--suit-shape) center / contain no-repeat; mask: var(--suit-shape) center / contain no-repeat;
+}
+.suit { width: .82em; height: .86em; }
+.suit.s-S, .card.s-S .s, .card.s-S .pip { --suit-shape: var(--suit-spade); }
+.suit.s-H, .card.s-H .s, .card.s-H .pip { --suit-shape: var(--suit-heart); }
+.suit.s-D, .card.s-D .s, .card.s-D .pip { --suit-shape: var(--suit-diamond); }
+.suit.s-C, .card.s-C .s, .card.s-C .pip { --suit-shape: var(--suit-club); }
 .suit.red { color: var(--red-suit); }
 .suit.s-D { color: var(--felt-diamond, var(--diamond-suit)); }
 .suit.s-C { color: var(--felt-club, var(--club-suit)); }
@@ -126,6 +142,7 @@ p { margin: .6rem 0; }
 }
 .brand { display: flex; align-items: center; gap: .3rem; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
 .logo { color: var(--accent); letter-spacing: .05em; }
+.logo .suit { color: inherit; margin-right: .06em; } /* the logo's four suits keep the brand color */
 .lang-switch { display: inline-flex; margin-inline-start: .6rem; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
 .lang-switch button { font: inherit; font-size: .8rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: none; color: var(--muted); cursor: pointer; }
 .lang-switch button:hover:not(.active) { background: var(--accent-soft); color: var(--text); }
@@ -229,7 +246,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .pe-hand { width: 11rem; padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .pe-seat { font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
 .pe-line { direction: ltr; display: flex; align-items: center; gap: .45rem; padding: .1rem .3rem; margin: 0 -.3rem; border-radius: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; letter-spacing: .06em; white-space: nowrap; }
-.pe-line .suit { width: 1em; text-align: center; }
+.pe-line .suit { margin: 0 .09em; }
 .tbl.pe-table { width: auto; max-width: none; margin: 0; }
 .pe-table td, .pe-table th { text-align: center; padding: .35rem .7rem; }
 .pe-table .total td { font-weight: 700; }
@@ -308,7 +325,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .te-center { grid-area: c; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem; border-radius: 10px; background: var(--felt); color: var(--felt-text); font-weight: 700; font-size: 1.3rem; text-align: center; }
 .te-center span { font-size: .75rem; font-weight: 600; }
 .te-center strong { font-size: 1.1rem; }
-.te-center .suit { color: inherit; font-size: 1.35em; line-height: 1; vertical-align: -.08em; } /* the ♠ glyph is drawn small: make it as tall as the 4 */
+.te-center .suit { color: inherit; font-size: 1.3rem; vertical-align: -.04em; } /* not the .75rem of the other spans here */
 /* A hand box grows to fit its longest suit; North and South share a column, so they're the same width. */
 .deal-example .pe-hand { width: auto; min-width: 9.5rem; }
 .deal-example .te-N, .deal-example .te-S { justify-self: stretch; }
@@ -630,6 +647,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .compass .line.ns { left: 50%; top: 12%; bottom: 12%; border-left: 3px dotted var(--ns-line); opacity: .7; }
 .compass .line.ew { top: 50%; left: 12%; right: 12%; border-top: 3px dotted var(--bad); opacity: .7; }
 .compass .mark { position: absolute; font-size: 1.6rem; line-height: 1; color: #d4a72c; opacity: .3; }
+.compass .mark .suit { color: inherit; } /* the four corner suits stay gold */
 .compass .mark.tl { top: 10%; left: 12%; } .compass .mark.tr { top: 10%; right: 12%; }
 .compass .mark.bl { bottom: 10%; left: 12%; } .compass .mark.br { bottom: 10%; right: 12%; }
 .compass .mid { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; font-family: Georgia, serif; font-weight: 700; font-size: .95rem; line-height: 1.1; letter-spacing: .03em; text-transform: uppercase; color: #d4a72c; white-space: nowrap; padding: .2rem .4rem; border-radius: 6px; background: var(--felt-edge); }
@@ -733,9 +751,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .card.s-C { color: #0b5f26; }
 .card .corner { position: absolute; top: 3px; left: 5px; display: flex; flex-direction: column; align-items: center; line-height: 1; }
 .card .r { font-size: calc(var(--cw) * .32); letter-spacing: -.04em; }
-/* The corner suit: large and solid (a font that draws filled suits), so it reads at a glance. */
-.card .s { margin-top: .05em; font-family: var(--suit-font); font-size: calc(var(--cw) * .46); }
-.card .pip { font-family: var(--suit-font); position: absolute; right: 6%; bottom: 4%; font-size: calc(var(--cw) * .62); line-height: 1; }
+.card .s { margin-top: .08em; width: calc(var(--cw) * .36); height: calc(var(--cw) * .38); font-size: calc(var(--cw) * .36); }
+.card .pip { position: absolute; right: 7%; bottom: 6%; width: calc(var(--cw) * .44); height: calc(var(--cw) * .46); font-size: calc(var(--cw) * .44); line-height: 1; }
 .card.back {
   background: repeating-linear-gradient(45deg, #2c5aa8 0 5px, #3a6cc0 5px 10px);
   border: 3px solid #fff;
@@ -1235,7 +1252,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .lq-rows { margin: 0; padding-inline-start: 1.6rem; display: grid; gap: .35rem; }
 .lq-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
 .lq-hand { display: inline-flex; align-items: center; gap: .3rem; }
-.lq-hand .suit { font-size: 1.15rem; width: 1.1rem; text-align: center; }
+.lq-hand .suit { font-size: 1.05rem; margin: 0 .14rem; }
 .lq-hand bdi { display: inline-flex; gap: .25rem; }
 .lq-card { min-width: 2rem; height: 2.1rem; padding: 0 .35rem; border: 1.5px solid var(--border, #c9d3cc); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
 .lq-card:hover:not([disabled]) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }

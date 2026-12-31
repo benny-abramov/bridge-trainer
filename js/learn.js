@@ -191,7 +191,7 @@ const LESSONS_EN = [
       <div class="compass" aria-hidden="true">
         <div class="compass-table"><div class="compass-felt">
           <span class="line ns"></span><span class="line ew"></span>
-          <span class="mark tl">♠</span><span class="mark tr">♡</span><span class="mark bl">♢</span><span class="mark br">♣</span>
+          <span class="mark tl">♠</span><span class="mark tr">♥</span><span class="mark bl">♦</span><span class="mark br">♣</span>
           <span class="mid">Bridge<br>table</span>
         </div></div>
         <span class="seat n">North</span><span class="seat w">West</span><span class="seat e">East</span><span class="seat s">South</span>
@@ -1478,7 +1478,7 @@ const LESSONS_HE = [
       <div class="compass" aria-hidden="true">
         <div class="compass-table"><div class="compass-felt">
           <span class="line ns"></span><span class="line ew"></span>
-          <span class="mark tl">♠</span><span class="mark tr">♡</span><span class="mark bl">♢</span><span class="mark br">♣</span>
+          <span class="mark tl">♠</span><span class="mark tr">♥</span><span class="mark bl">♦</span><span class="mark br">♣</span>
           <span class="mid">שולחן<br>ברידג'</span>
         </div></div>
         <span class="seat n">צפון</span><span class="seat w">מערב</span><span class="seat e">מזרח</span><span class="seat s">דרום</span>
