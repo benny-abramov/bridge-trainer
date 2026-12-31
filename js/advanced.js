@@ -506,16 +506,17 @@ function makePuzzleSection(prefix, topics, groups) {
 
     $('seat-0').parentElement.classList.toggle('long-hands', longHands());
     renderMeter();
-    $('hide').textContent = defendersHidden()
-      ? L("Show the defenders' cards", 'הצגת הקלפים של המגינים')
-      : L("Hide the defenders' cards", 'הסתרת הקלפים של המגינים');
-    $('hide').setAttribute('aria-pressed', defendersHidden());
+    // The icon buttons in the table: the tooltip and the screen-reader label say what a press does.
+    const tool = (id, text) => { $(id).title = text; $(id).setAttribute('aria-label', text); };
+    tool('hint', L('Hint: show a good card to play', 'רמז: הצגת קלף טוב לשחק'));
+    tool('hide', defendersHidden() ? L("Show the defenders' cards", 'הצגת הקלפים של המגינים') : L("Hide the defenders' cards", 'הסתרת הקלפים של המגינים'));
+    $('hide').classList.toggle('shut', defendersHidden());
     $('played').hidden = st.done;
     // Show solution / Hide solution; once the hand is over the solution is shown anyway.
     $('solution').hidden = st.done;
-    $('solution').textContent = st.showSolution ? L('Hide solution', 'הסתרת הפתרון') : L('Show solution', 'הצגת הפתרון');
+    tool('solution', st.showSolution ? L('Hide solution', 'הסתרת הפתרון') : L('Show solution', 'הצגת הפתרון'));
     $('solution').setAttribute('aria-pressed', st.showSolution);
-    $('played').textContent = showPlayed ? L('Hide played cards', 'הסתרת הקלפים ששוחקו') : L('Show played cards', 'הצגת הקלפים ששוחקו');
+    tool('played', showPlayed ? L('Hide played cards', 'הסתרת הקלפים ששוחקו') : L('Show played cards', 'הצגת הקלפים ששוחקו'));
     $('played').setAttribute('aria-pressed', showPlayed);
     [0, 1, 2, 3].forEach(renderSeat);
     renderCenter();
