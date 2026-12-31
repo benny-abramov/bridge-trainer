@@ -729,8 +729,9 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .card.s-D { color: #d35400; }
 .card.s-C { color: #0b5f26; }
 .card .corner { position: absolute; top: 3px; left: 5px; display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.card .r { font-size: calc(var(--cw) * .3); letter-spacing: -.04em; }
-.card .s { font-size: calc(var(--cw) * .36); }
+.card .r { font-size: calc(var(--cw) * .32); letter-spacing: -.04em; }
+/* The corner suit: large and solid (a font that draws filled suits), so it reads at a glance. */
+.card .s { margin-top: .05em; font-family: "Segoe UI Symbol", "DejaVu Sans", "Arial Unicode MS", sans-serif; font-size: calc(var(--cw) * .46); }
 .card .pip { position: absolute; right: 6%; bottom: 4%; font-size: calc(var(--cw) * .62); line-height: 1; }
 .card.back {
   background: repeating-linear-gradient(45deg, #2c5aa8 0 5px, #3a6cc0 5px 10px);
@@ -1263,13 +1264,11 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
   .tn-at { order: -1; flex-basis: 100%; min-width: 0; }
 }
 
-/* "Show played cards" in the Declarer Play table, bottom-left: each hand keeps its played cards, struck out. */
+/* "Show played cards" in the Declarer Play table, bottom-left: each hand keeps its played cards, grayed. */
 .table-toggle { grid-area: p; align-self: end; justify-self: start; padding: .35rem .7rem; border: 1px solid rgba(255, 255, 255, .35); border-radius: 8px; background: rgba(0, 0, 0, .22); color: var(--felt-text); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
 .table-toggle:hover { background: rgba(0, 0, 0, .35); }
 .table-toggle[aria-pressed="true"] { border-color: var(--felt-text); }
 .table-toggle[hidden] { display: none; }
 .long-hands .table-toggle { align-self: start; justify-self: center; }
 @media (max-width: 560px) { .table-toggle { justify-self: center; } }
-.card.played-out { filter: grayscale(.6) brightness(.8); }
-.card.played-out::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(198, 40, 40, .8) calc(50% - 1px), rgba(198, 40, 40, .8) calc(50% + 1px), transparent calc(50% + 1px)); }
+.card.played-out { filter: grayscale(1) contrast(.35) brightness(1.25); }

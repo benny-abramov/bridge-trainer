@@ -121,7 +121,7 @@ function makePuzzleSection(prefix, topics, groups) {
   let st = null;
   let timer = null;
   let hideDefenders = Saved.get(prefix + '-hide') === '1'; // kept in this browser
-  let showPlayed = Saved.get(prefix + '-played') === '1'; // each hand shows its played cards, struck out
+  let showPlayed = Saved.get(prefix + '-played') === '1'; // each hand shows its played cards, grayed
   // Whether West's and East's cards are face down right now. When the hand ends they're turned
   // face up for review (st.showAll), but the button can still hide and show them.
   const defendersHidden = () => hideDefenders && !st.showAll;
@@ -335,7 +335,7 @@ function makePuzzleSection(prefix, topics, groups) {
     el.appendChild(label);
     // Once the hand is over, show the starting cards again so you can look back at the whole position.
     const hand = sortForTrump(st.done ? parseHand(puzzle().hands[seat]) : st.hands[seat], puzzle().trump);
-    // "Show played cards": the cards this hand played in earlier tricks, struck out (the ones on
+    // "Show played cards": the cards this hand played in earlier tricks, grayed (the ones on
     // the table now are left out). Not once the hand is over, when every hand is shown whole.
     const onTable = st.trick.length === 4 ? [] : st.trick.map(t => t.card);
     const gone = showPlayed && !st.done
