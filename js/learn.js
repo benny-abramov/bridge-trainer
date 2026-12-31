@@ -959,6 +959,12 @@ const LESSONS_EN = [
       </table>
       <p>In both cases <strong>cash one top honor first</strong>: it catches a singleton queen, and if a defender shows out you know where the queen is and can finesse for sure.</p>
       <p>With nine cards the two lines are close, so the rule is only the starting point. <strong>Clues come first</strong>: if a defender opened or overcalled and should hold the queen, or the other defender has shown long cards in the suit, play for the queen where the clues say.</p>
+      <p><strong>Missing the king.</strong> With the ace and queen but not the king, the same idea holds with more cards: <strong>finesse</strong> with 10 cards or fewer, and with <strong>11 cards</strong> play the ace and hope the king drops.</p>
+      <table class="tbl">
+        <tr><th>Cards</th><th>Holding (dummy / you)</th><th>Play</th><th>Chance</th></tr>
+        <tr><td>10</td><td>A-Q-J-10-x / x-x-x-x-x</td><td>Lead toward dummy and finesse the queen</td><td>Finesse about 50%; drop about 26%</td></tr>
+        <tr><td>11</td><td>A-Q-J-10-x-x / x-x-x-x-x</td><td>Cash the ace: the king falls when the suit splits 1-1</td><td>Drop about 52%; finesse about 50%</td></tr>
+      </table>
       <h3 data-key="duck">Ducking</h3>
       <p><strong>Ducking</strong> means playing low on purpose and giving up a trick, to gain something later.</p>
       <ul>
@@ -2262,6 +2268,12 @@ const LESSONS_HE = [
       </table>
       <p>בשני המקרים <strong>ממשו קודם הונור גבוה אחד</strong>: הוא תופס מלכה סינגלטון, ואם אחד המגינים לא משרת בסדרה, אתם יודעים איפה המלכה ויכולים לעקוף בבטחה.</p>
       <p>עם תשעה קלפים שתי הדרכים קרובות, ולכן הכלל הוא רק נקודת התחלה. <strong>רמזים קודמים לכלל</strong>: אם אחד המגינים פתח או הכריז אוברקול וסביר שהמלכה אצלו, או שהמגן השני הראה קלפים ארוכים בסדרה, שחקו על המלכה איפה שהרמזים אומרים.</p>
+      <p><strong>כשחסר המלך.</strong> עם האס והמלכה אבל בלי המלך, אותו רעיון עובד עם יותר קלפים: <strong>עקפו</strong> עם 10 קלפים או פחות, ועם <strong>11 קלפים</strong> שחקו את האס וקוו שהמלך ייפול.</p>
+      <table class="tbl">
+        <tr><th>קלפים</th><th>החזקה (דומם / אתם)</th><th>משחק</th><th>סיכוי</th></tr>
+        <tr><td>10</td><td>A-Q-J-10-x / x-x-x-x-x</td><td>הובילו לעבר הדומם ועקפו עם המלכה</td><td>עקיפה בערך 50%; הפלה בערך 26%</td></tr>
+        <tr><td>11</td><td>A-Q-J-10-x-x / x-x-x-x-x</td><td>ממשו את האס: המלך נופל כשהסדרה מתחלקת 1-1</td><td>הפלה בערך 52%; עקיפה בערך 50%</td></tr>
+      </table>
       <h3 data-key="duck">ויתור (דאק)</h3>
       <p><strong>ויתור</strong> (דאק) פירושו לשחק נמוך בכוונה ולמסור לקיחה, כדי להרוויח משהו בהמשך.</p>
       <ul>
