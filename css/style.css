@@ -102,17 +102,17 @@ p { margin: .6rem 0; }
    copying and for screen readers, but the character is see-through and the picture, in the text
    color, is shown in its place. */
 :root {
-  --suit-spade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4C38 20 8 38 8 60c0 15 11 25 24 25 7 0 12-3 15-8-1 9-6 15-15 19h36c-9-4-14-10-15-19 3 5 8 8 15 8 13 0 24-10 24-25C92 38 62 20 50 4z'/%3E%3C/svg%3E");
-  --suit-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 94C36 80 6 58 6 32 6 17 17 6 30 6c9 0 16 5 20 13 4-8 11-13 20-13 13 0 24 11 24 26 0 26-30 48-44 62z'/%3E%3C/svg%3E");
-  --suit-diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3C60 20 74 36 89 50 74 64 60 80 50 97 40 80 26 64 11 50 26 36 40 20 50 3z'/%3E%3C/svg%3E");
-  --suit-club: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6a21 21 0 0 0-17 33A21 21 0 1 0 46 76c-1 8-6 14-15 18h38c-9-4-14-10-15-18a21 21 0 1 0 13-37A21 21 0 0 0 50 6z'/%3E%3C/svg%3E");
+  --suit-spade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(50 0) scale(0.82 1) translate(-50 0)'%3E%3Cpath d='M50 2C43 17 8 37 8 61c0 13 10 22 22 22 8 0 13-4 16-9-1 10-5 18-13 24h34c-8-6-12-14-13-24 3 5 8 9 16 9 12 0 22-9 22-22C92 37 57 17 50 2z'/%3E%3C/g%3E%3C/svg%3E");
+  --suit-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(50 0) scale(0.86 1) translate(-50 0)'%3E%3Cpath d='M50 97C43 83 5 60 5 30 5 15 15 4 28 4c10 0 17 6 22 16C55 10 62 4 72 4c13 0 23 11 23 26 0 30-38 53-45 67z'/%3E%3C/g%3E%3C/svg%3E");
+  --suit-diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 1C58 21 70 37 84 50 70 63 58 79 50 99 42 79 30 63 16 50 30 37 42 21 50 1z'/%3E%3C/svg%3E");
+  --suit-club: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(50 0) scale(0.86 1) translate(-50 0)'%3E%3Ccircle cx='50' cy='26' r='22'/%3E%3Ccircle cx='25' cy='60' r='22'/%3E%3Ccircle cx='75' cy='60' r='22'/%3E%3Cpath d='M40 40h20v26H40z'/%3E%3Cpath d='M46 62c0 15-5 26-14 35h36c-9-9-14-20-14-35z'/%3E%3C/g%3E%3C/svg%3E");
 }
 .suit, .card .s, .card .pip {
   display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: -.08em;
   -webkit-text-fill-color: transparent; background-color: currentColor;
   -webkit-mask: var(--suit-shape) center / contain no-repeat; mask: var(--suit-shape) center / contain no-repeat;
 }
-.suit { width: .82em; height: .86em; }
+.suit { width: .78em; height: .92em; vertical-align: -.12em; }
 .suit.s-S, .card.s-S .s, .card.s-S .pip { --suit-shape: var(--suit-spade); }
 .suit.s-H, .card.s-H .s, .card.s-H .pip { --suit-shape: var(--suit-heart); }
 .suit.s-D, .card.s-D .s, .card.s-D .pip { --suit-shape: var(--suit-diamond); }
@@ -246,7 +246,7 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .pe-hand { width: 11rem; padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .pe-seat { font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: .2rem; }
 .pe-line { direction: ltr; display: flex; align-items: center; gap: .45rem; padding: .1rem .3rem; margin: 0 -.3rem; border-radius: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; letter-spacing: .06em; white-space: nowrap; }
-.pe-line .suit { margin: 0 .09em; }
+.pe-line .suit { margin: 0 .09em; font-size: 1.2em; }
 .tbl.pe-table { width: auto; max-width: none; margin: 0; }
 .pe-table td, .pe-table th { text-align: center; padding: .35rem .7rem; }
 .pe-table .total td { font-weight: 700; }
@@ -751,8 +751,8 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .card.s-C { color: #0b5f26; }
 .card .corner { position: absolute; top: 3px; left: 5px; display: flex; flex-direction: column; align-items: center; line-height: 1; }
 .card .r { font-size: calc(var(--cw) * .32); letter-spacing: -.04em; }
-.card .s { margin-top: .08em; width: calc(var(--cw) * .36); height: calc(var(--cw) * .38); font-size: calc(var(--cw) * .36); }
-.card .pip { position: absolute; right: 7%; bottom: 6%; width: calc(var(--cw) * .44); height: calc(var(--cw) * .46); font-size: calc(var(--cw) * .44); line-height: 1; }
+.card .s { margin-top: .08em; width: calc(var(--cw) * .36); height: calc(var(--cw) * .42); font-size: calc(var(--cw) * .36); }
+.card .pip { position: absolute; right: 7%; bottom: 6%; width: calc(var(--cw) * .46); height: calc(var(--cw) * .54); font-size: calc(var(--cw) * .44); line-height: 1; }
 .card.back {
   background: repeating-linear-gradient(45deg, #2c5aa8 0 5px, #3a6cc0 5px 10px);
   border: 3px solid #fff;
