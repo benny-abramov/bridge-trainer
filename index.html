@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="app-version" content="20270101-081719">
+  <meta name="app-version" content="20270101-082119">
   <title>Bridge Trainer</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠</text></svg>">
-  <link rel="stylesheet" href="css/style.css?v=20270101-081719">
+  <link rel="stylesheet" href="css/style.css?v=20270101-082119">
 </head>
 <body>
   <header class="topbar">
@@ -273,19 +273,19 @@
           <div class="trick-area" id="dp-trick"></div>
           <div class="seat east" id="dp-seat-1"></div>
           <div class="seat south" id="dp-seat-2"></div>
+          <div class="trick-nav" role="group" aria-label="Tricks" data-he-label="לקיחות">
+            <button class="tool nav-tool" type="button" id="dp-to-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg></button>
+            <button class="tool nav-tool" type="button" id="dp-trick-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg></button>
+            <span class="tn-at" id="dp-trick-at" aria-live="polite"></span>
+            <button class="tool nav-tool" type="button" id="dp-trick-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg></button>
+            <button class="tool nav-tool" type="button" id="dp-to-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10.5-7zM16.5 5H19v14h-2.5z"/></svg></button>
+          </div>
           <div class="table-tools">
             <button class="tool" type="button" id="dp-played"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="2"/><path d="M9 3.5h9a2 2 0 0 1 2 2V17"/></svg><span data-he="שוחקו">Played</span></button>
             <button class="tool" type="button" id="dp-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1 1.4 1 2.4h5.6c0-1 .3-1.8 1-2.4A6 6 0 0 0 12 3z"/></svg><span data-he="רמז">Hint</span></button>
             <button class="tool" type="button" id="dp-solution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 4.8 6 4.5 3 5.5v13c3-1 6.5-.7 9 1 2.5-1.7 6-2 9-1v-13c-3-1-6.5-.7-9 1zM12 6.5v13"/></svg><span data-he="פתרון">Solution</span></button>
             <button class="tool" type="button" id="dp-hide"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg><span data-he="המגינים">Defenders</span></button>
           </div>
-        </div>
-        <div class="trick-nav" role="group" aria-label="Tricks" data-he-label="לקיחות">
-          <button class="btn secondary" type="button" id="dp-to-start"><span class="tn-ico" aria-hidden="true">⏮︎</span> <span data-he="התחלה">Start</span></button>
-          <button class="btn secondary" type="button" id="dp-trick-prev"><span class="tn-ico" aria-hidden="true">◀︎</span> <span data-he="הלקיחה הקודמת">Previous trick</span></button>
-          <span class="tn-at" id="dp-trick-at" aria-live="polite"></span>
-          <button class="btn secondary" type="button" id="dp-trick-next"><span data-he="הלקיחה הבאה">Next trick</span> <span class="tn-ico" aria-hidden="true">▶︎</span></button>
-          <button class="btn secondary" type="button" id="dp-to-end"><span data-he="האחרונה">Latest</span> <span class="tn-ico" aria-hidden="true">⏭︎</span></button>
         </div>
         <div class="feedback" id="dp-feedback" aria-live="polite"></div>
       </div>
@@ -404,25 +404,25 @@
     </section>
   </main>
 
-  <script src="js/i18n.js?v=20270101-081719"></script>
-  <script src="js/menu.js?v=20270101-081719"></script>
-  <script src="js/sound.js?v=20270101-081719"></script>
-  <script src="js/cards.js?v=20270101-081719"></script>
-  <script src="js/learn.js?v=20270101-081719"></script>
-  <script src="js/glossary.js?v=20270101-081719"></script>
-  <script src="js/practice-data.js?v=20270101-081719"></script>
-  <script src="js/trainers.js?v=20270101-081719"></script>
-  <script src="js/overcalls.js?v=20270101-081719"></script>
-  <script src="js/conventions.js?v=20270101-081719"></script>
-  <script src="js/defense.js?v=20270101-081719"></script>
-  <script src="js/auction.js?v=20270101-081719"></script>
-  <script src="js/play.js?v=20270101-081719"></script>
-  <script src="js/advanced.js?v=20270101-081719"></script>
-  <script src="js/declarer.js?v=20270101-081719"></script>
-  <script src="js/dds.js?v=20270101-081719"></script>
-  <script src="js/analyzer.js?v=20270101-081719"></script>
-  <script src="js/dealer.js?v=20270101-081719"></script>
-  <script src="js/update-check.js?v=20270101-081719"></script>
-  <script src="js/main.js?v=20270101-081719"></script>
+  <script src="js/i18n.js?v=20270101-082119"></script>
+  <script src="js/menu.js?v=20270101-082119"></script>
+  <script src="js/sound.js?v=20270101-082119"></script>
+  <script src="js/cards.js?v=20270101-082119"></script>
+  <script src="js/learn.js?v=20270101-082119"></script>
+  <script src="js/glossary.js?v=20270101-082119"></script>
+  <script src="js/practice-data.js?v=20270101-082119"></script>
+  <script src="js/trainers.js?v=20270101-082119"></script>
+  <script src="js/overcalls.js?v=20270101-082119"></script>
+  <script src="js/conventions.js?v=20270101-082119"></script>
+  <script src="js/defense.js?v=20270101-082119"></script>
+  <script src="js/auction.js?v=20270101-082119"></script>
+  <script src="js/play.js?v=20270101-082119"></script>
+  <script src="js/advanced.js?v=20270101-082119"></script>
+  <script src="js/declarer.js?v=20270101-082119"></script>
+  <script src="js/dds.js?v=20270101-082119"></script>
+  <script src="js/analyzer.js?v=20270101-082119"></script>
+  <script src="js/dealer.js?v=20270101-082119"></script>
+  <script src="js/update-check.js?v=20270101-082119"></script>
+  <script src="js/main.js?v=20270101-082119"></script>
 </body>
 </html>

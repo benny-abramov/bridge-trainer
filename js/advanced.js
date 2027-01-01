@@ -479,8 +479,13 @@ function makePuzzleSection(prefix, topics, groups) {
     $('trick-next').disabled = st.solving || st.at >= last;
     $('to-end').disabled = st.solving || st.at >= last;
     const played = st.at + (st.trick.length === 4 ? 1 : 0); // tricks done, the one in the pause included
-    $('trick-at').textContent = st.done ? L(`All ${n} tricks played`, `כל ${n} הלקיחות שוחקו`)
-      : L(`Trick ${Math.min(played + 1, n)} of ${n}`, `לקיחה ${Math.min(played + 1, n)} מתוך ${n}`);
+    // Icons only in the table; the tooltip (and the screen-reader label) names each button.
+    [['to-start', L('Back to the start', 'חזרה להתחלה')], ['trick-prev', L('Previous trick', 'הלקיחה הקודמת')],
+      ['trick-next', L('Next trick', 'הלקיחה הבאה')], ['to-end', L('To the last trick you played', 'ללקיחה האחרונה ששיחקתם')]]
+      .forEach(([id, text]) => { $(id).title = text; $(id).setAttribute('aria-label', text); });
+    const trickNo = Math.min(played + 1, n);
+    $('trick-at').textContent = st.done ? `${n} / ${n}` : `${trickNo} / ${n}`;
+    $('trick-at').title = st.done ? L(`All ${n} tricks played`, `כל ${n} הלקיחות שוחקו`) : L(`Trick ${trickNo} of ${n}`, `לקיחה ${trickNo} מתוך ${n}`);
     $('undo').hidden = !(st.lost && st.greenPoint);
     $('undo').disabled = st.solving;
     $('status').innerHTML = statusText();
