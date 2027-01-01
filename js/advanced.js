@@ -122,6 +122,7 @@ function makePuzzleSection(prefix, topics, groups) {
   let timer = null;
   let hideDefenders = Saved.get(prefix + '-hide') === '1'; // kept in this browser
   let showPlayed = Saved.get(prefix + '-played') === '1'; // each hand shows its played cards, grayed
+  let hintOn = false; // Hint is on: each time it's your turn, a good card is marked (until the page is reloaded)
   // Whether West's and East's cards are face down right now. When the hand ends they're turned
   // face up for review (st.showAll), but the button can still hide and show them.
   const defendersHidden = () => hideDefenders && !st.showAll;
@@ -144,7 +145,6 @@ function makePuzzleSection(prefix, topics, groups) {
       tricks: [0, 0],
       busy: false,
       done: false,
-      hint: null,
       dds: size > SMALL_ENDING,
       solver: size > SMALL_ENDING ? null : makeSolver(p.trump),
       showSolution: false,
@@ -191,7 +191,7 @@ function makePuzzleSection(prefix, topics, groups) {
     Object.assign(st, {
       hands: g.hands.map(h => [...h]), trick: [], turn: g.turn, tricks: [...g.tricks], verdict: g.verdict, lost: g.lost,
       greenPoint: g.greenPoint, values: g.values, possible: g.possible, made: g.made, done: g.done, showAll: g.done,
-      busy: false, solving: false, hint: null, madeNow: false, at: i,
+      busy: false, solving: false, madeNow: false, at: i,
     });
     render();
     schedule();
@@ -281,7 +281,6 @@ function makePuzzleSection(prefix, topics, groups) {
     st.madeNow = false;
     Sound.cardPlayed();
     if (isHuman(seat) && !st.verdict.good) setTimeout(() => Sound.wrong(), 120); // after the card's own sound
-    st.hint = null;
     if (st.trick.length < 4) {
       st.turn = (seat + 1) % 4;
       render();
@@ -359,6 +358,7 @@ function makePuzzleSection(prefix, topics, groups) {
 
     const myTurn = isHuman(seat) && !st.done && !st.busy && !st.solving && !st.error && st.turn === seat;
     const legal = myTurn ? legalOf(hand, st.trick) : [];
+    const hintCard = hintOn && myTurn ? bestCards(seat)[0] : null;
     // West and East show one row per suit so they fit beside the trick: on a phone, and always
     // when the hands are longer than an ending.
     const draw = seat % 2 && (longHands() || matchMedia('(max-width: 560px)').matches) ? renderSuitRows : renderFan;
@@ -373,7 +373,7 @@ function makePuzzleSection(prefix, topics, groups) {
       cardEl.classList.add('playable');
       cardEl.tabIndex = 0;
       cardEl.setAttribute('role', 'button');
-      if (card === st.hint) cardEl.classList.add('hint');
+      if (card === hintCard) cardEl.classList.add('hint');
       cardEl.addEventListener('click', () => playCard(seat, card));
       cardEl.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playCard(seat, card); }
@@ -471,7 +471,8 @@ function makePuzzleSection(prefix, topics, groups) {
     }
     $('prev').disabled = index === 0;
     $('next').disabled = index === t.puzzles.length - 1;
-    $('hint').disabled = st.done || st.busy || st.solving || !!st.error || !isHuman(st.turn);
+    $('hint').disabled = st.done || !!st.error;
+    $('hint').setAttribute('aria-pressed', hintOn);
     const last = st.history.length - 1;
     $('to-start').disabled = st.solving || (st.at === 0 && !st.trick.length);
     $('trick-prev').disabled = st.solving || prevTrick() < 0;
@@ -508,7 +509,8 @@ function makePuzzleSection(prefix, topics, groups) {
     renderMeter();
     // The icon buttons in the table: the tooltip and the screen-reader label say what a press does.
     const tool = (id, text) => { $(id).title = text; $(id).setAttribute('aria-label', text); };
-    tool('hint', L('Hint: show a good card to play', 'רמז: הצגת קלף טוב לשחק'));
+    tool('hint', hintOn ? L('Hint is on: press to turn it off', 'הרמז פועל: לחצו כדי לכבות אותו')
+      : L('Hint: mark a good card to play each time', 'רמז: סימון קלף טוב לשחק בכל תור'));
     tool('hide', defendersHidden() ? L("Show the defenders' cards", 'הצגת הקלפים של המגינים') : L("Hide the defenders' cards", 'הסתרת הקלפים של המגינים'));
     $('hide').classList.toggle('shut', defendersHidden());
     $('played').hidden = st.done;
@@ -594,7 +596,7 @@ function makePuzzleSection(prefix, topics, groups) {
       clearTimeout(timer);
       Object.assign(st, {
         hands: [...g.hands], trick: [...g.trick], turn: g.turn, tricks: [...g.tricks], verdict: g.verdict,
-        values: g.values, possible: g.possible, lost: 0, busy: false, done: false, showAll: false, solving: false, hint: null,
+        values: g.values, possible: g.possible, lost: 0, busy: false, done: false, showAll: false, solving: false,
       });
       st.made = st.tricks[0] >= st.target;
       st.madeNow = false;
@@ -624,8 +626,8 @@ function makePuzzleSection(prefix, topics, groups) {
       render();
     });
     $('hint').addEventListener('click', () => {
-      if (st.done || st.busy || st.solving || st.error || !isHuman(st.turn)) return;
-      st.hint = bestCards(st.turn)[0];
+      if (st.done || st.error) return;
+      hintOn = !hintOn;
       render();
     });
     let width = innerWidth;
