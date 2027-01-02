@@ -4297,7 +4297,9 @@ const AuctionDemo = (() => {
       cells.push(`<td class="${i === step - 1 ? 'latest' : ''}">${bidHtml(c)}</td>`);
     });
     if (step < deal.auction.length) cells.push('<td class="ask">?</td>');
-    while (cells.length % 4) cells.push('<td></td>');
+    // As many rows as the whole auction needs, from the first call on, so the table doesn't grow as it goes.
+    const full = Math.ceil((first + deal.auction.length) / 4) * 4;
+    while (cells.length < full || cells.length % 4) cells.push('<td></td>');
     const rows = [];
     for (let i = 0; i < cells.length; i += 4) rows.push(`<tr>${cells.slice(i, i + 4).join('')}</tr>`);
     return `
@@ -4327,16 +4329,18 @@ const AuctionDemo = (() => {
         <span class="practice-count">${L(`Example ${ex + 1} of ${list.length}`, `דוגמה ${ex + 1} מתוך ${list.length}`)}</span>
         ${deal.note ? `<span>${text(deal.note)}</span>` : ''}
       </div>
-      <div class="table puzzle-table deal-table">
+      <div class="table puzzle-table deal-table auction-demo-table">
         ${[0, 3, 1, 2].map(s => `<div class="seat ${['north', 'east', 'south', 'west'][s]}${!done && s === toBid ? ' to-play' : ''}" data-seat="${s}"></div>`).join('')}
         <div class="deal-center">${auctionBox(deal)}</div>
-      </div>
-      <div class="drill-nav">
-        <button class="btn secondary" type="button" data-act="back" ${step === 0 ? 'disabled' : ''}>${L('← Back', '→ אחורה')}</button>
-        <button class="btn" type="button" data-act="next" ${done ? 'disabled' : ''}>${L('Next bid →', 'ההכרזה הבאה ←')}</button>
-        <span class="drill-nav-gap"></span>
-        <button class="btn secondary" type="button" data-act="prev-ex" ${ex === 0 ? 'disabled' : ''}>${L('← Previous example', '→ הדוגמה הקודמת')}</button>
-        <button class="btn secondary" type="button" data-act="next-ex" ${ex === list.length - 1 ? 'disabled' : ''}>${L('Next example →', 'הדוגמה הבאה ←')}</button>
+        <div class="trick-nav" role="group" aria-label="${L('Bids', 'הכרזות')}">
+          <button class="tool" type="button" data-act="back" title="${L('Back one bid', 'הכרזה אחת אחורה')}" ${step === 0 ? 'disabled' : ''}><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg><span>${L('Back', 'אחורה')}</span></button>
+          <button class="tool" type="button" data-act="next" title="${L('Show the next bid', 'הצגת ההכרזה הבאה')}" ${done ? 'disabled' : ''}><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg><span>${L('Next bid', 'ההכרזה הבאה')}</span></button>
+        </div>
+        ${list.length > 1 ? `<div class="table-tools" role="group" aria-label="${L('Examples', 'דוגמאות')}">
+          <button class="tool nav-tool" type="button" data-act="prev-ex" title="${L('Previous example', 'הדוגמה הקודמת')}" aria-label="${L('Previous example', 'הדוגמה הקודמת')}" ${ex === 0 ? 'disabled' : ''}><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="tn-at" title="${L(`Example ${ex + 1} of ${list.length}`, `דוגמה ${ex + 1} מתוך ${list.length}`)}">${L('Example', 'דוגמה')}<br>${ex + 1} / ${list.length}</span>
+          <button class="tool nav-tool" type="button" data-act="next-ex" title="${L('Next example', 'הדוגמה הבאה')}" aria-label="${L('Next example', 'הדוגמה הבאה')}" ${ex === list.length - 1 ? 'disabled' : ''}><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>` : ''}
       </div>
       <div aria-live="polite">${result}</div>`;
     deal.hands.forEach((spec, s) => {

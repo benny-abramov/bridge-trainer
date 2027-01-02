@@ -1305,4 +1305,13 @@ button:focus-visible, input:focus-visible, .card:focus-visible { outline: 3px so
 .tool.shut .eye-shut { display: block; }
 .play-actions:not(:has(> :not([hidden]))) { display: none; } /* only "Back to before the mistake" is left here */
 @media (max-width: 560px) { .table-tools, .long-hands .table-tools, .trick-nav { justify-self: center; } .tool { min-width: 3rem; padding: .25rem; font-size: .62rem; } .tool svg { width: 19px; height: 19px; } }
+/* The auction examples: Back and Next bid in the table's bottom-left corner, the examples in the bottom-right,
+   so they stay put while the auction grows. */
+.table.deal-table.auction-demo-table { grid-template-areas: "w n e" "w c e" "v s q"; }
+.auction-demo-table .trick-nav { gap: .3rem; }
+.auction-demo-table .tool svg.solid { fill: currentColor; stroke: none; }
+.tool.nav-tool svg.chev { fill: none; stroke: currentColor; stroke-width: 2.6; }
+.auction-demo-table .tn-at { min-width: 3.6rem; line-height: 1.2; }
+@media (max-width: 860px) { .table.deal-table.auction-demo-table { grid-template-areas: "n n" "w e" "s s" "c c" "v q"; } }
+@media (max-width: 560px) { .auction-demo-table .trick-nav, .auction-demo-table .table-tools { justify-self: center; } }
 @media (max-width: 560px) { .puzzle-table .fan.backs .card + .card { margin-left: calc(var(--cw) * -.88); } } /* 13 face-down cards fit beside the trick */
