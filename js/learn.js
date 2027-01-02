@@ -3056,12 +3056,12 @@ const OvercallBalanced = (() => {
     const B = bidHtml;
     const rows = L([
       ['15–18', B('1N'), '—'],
-      ['19–22', 'Double', `${B('1N')} or ${B('2N')}: no-trump at the lowest level`],
-      ['23–25', 'Double', `A jump in no-trump (${B('1H')} – X – ${B('1S')} – ${B('2N')})`],
+      ['19–21', 'Double', `${B('1N')} or ${B('2N')}: no-trump at the lowest level`],
+      ['22–24', 'Double', `A jump in no-trump (${B('1H')} – X – ${B('1S')} – ${B('2N')})`],
     ], [
       ['15-18', B('1N'), '—'],
-      ['19-22', 'דאבל', `${B('1N')} או ${B('2N')}: ללא שליט ברמה הנמוכה ביותר`],
-      ['23-25', 'דאבל', `קפיצה בללא שליט (${B('1H')} – דאבל – ${B('1S')} – ${B('2N')})`],
+      ['19-21', 'דאבל', `${B('1N')} או ${B('2N')}: ללא שליט ברמה הנמוכה ביותר`],
+      ['22-24', 'דאבל', `קפיצה בללא שליט (${B('1H')} – דאבל – ${B('1S')} – ${B('2N')})`],
     ]);
     dialog.innerHTML = `
       <h3>${L('Balanced hands after an opponent opens', 'ידיים מאוזנות אחרי פתיחה של היריבים')}</h3>
