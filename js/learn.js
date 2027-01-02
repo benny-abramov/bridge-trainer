@@ -724,7 +724,7 @@ const LESSONS_EN = [
               <p>For more, see the <em>Partner opened 1NT</em> row in <em>Responding to partner</em>, and <em>Over partner's 1NT</em> in <em>Conventions</em>.</p>
             </div>
           </details></td></tr>
-        <tr><td><button class="finesse-link" type="button" data-overcall="strongx">17+ HCP, too strong to overcall</button></td><td>Double, then bid your suit or no-trump</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-overcall="strongx">17+ HCP, too strong to overcall</button></td><td>Double, then bid your suit or no-trump (<strong>big double</strong>) <button class="btn secondary balanced-btn" type="button" data-overcall-balanced>All balanced ranges</button></td></tr>
         <tr class="tbl-section obstructive"><th colspan="2">Obstructive overcalls: 6–10 HCP and a long suit, blocking the opponents</th></tr>
         <tr><td><button class="finesse-link" type="button" data-overcall="wjo">6–10 HCP and a good 6-card suit (two of A, K, Q, J)</button></td><td><strong>Weak jump overcall</strong> at the 2-level: one level higher than needed (1${H} – 2${S}). A jump to the 3-level needs seven cards.</td></tr>
         <tr><td><button class="finesse-link" type="button" data-overcall="pre">6–10 HCP and a good 7-card suit (two of A, K, Q, J)</button></td><td><strong>Preempt</strong> at the 3-level (1${C} – 3${H})</td></tr>
@@ -2011,7 +2011,7 @@ const LESSONS_HE = [
               <p>להרחבה, ראו את השורה <em>השותף פתח 1NT</em> ב<em>תשובה לשותף</em>, ואת <em>מעל 1NT של השותף</em> ב<em>מוסכמות</em>.</p>
             </div>
           </details></td></tr>
-        <tr><td><button class="finesse-link" type="button" data-overcall="strongx">17 נק' ומעלה, חזקה מדי להתערבות</button></td><td>דאבל, ואחר כך הכריזו את הסדרה שלכם או ללא שליט</td></tr>
+        <tr><td><button class="finesse-link" type="button" data-overcall="strongx">17 נק' ומעלה, חזקה מדי להתערבות</button></td><td>דאבל, ואחר כך הכריזו את הסדרה שלכם או ללא שליט (<strong>דאבל גדול</strong>) <button class="btn secondary balanced-btn" type="button" data-overcall-balanced>כל הטווחים של יד מאוזנת</button></td></tr>
         <tr class="tbl-section obstructive"><th colspan="2">הכרזות התערבות חוסמות: 6-10 נק' וסדרה ארוכה, לוקחות ליריבים את מרחב ההכרזה</th></tr>
         <tr><td><button class="finesse-link" type="button" data-overcall="wjo">6-10 נק' וסדרה טובה של 6 קלפים (שניים מ-A, K, Q, J)</button></td><td><strong>קפיצת התערבות חלשה</strong> ברמה 2: רמה אחת מעל הנדרש (<bdi dir="ltr">${B('1H')} – ${B('2S')}</bdi>). קפיצה לרמה 3 דורשת שבעה קלפים.</td></tr>
         <tr><td><button class="finesse-link" type="button" data-overcall="pre">6-10 נק' וסדרה טובה של 7 קלפים (שניים מ-A, K, Q, J)</button></td><td><strong>הכרזת חסימה</strong> ברמה 3 (<bdi dir="ltr">${B('1C')} – ${B('3H')}</bdi>)</td></tr>
@@ -3029,6 +3029,49 @@ const BalancedRanges = (() => {
       <p class="balanced-intro">${L(
         `When you open a suit, choose it as usual: a 5-card major, otherwise your longer minor. If partner shows a fit for your major, or a major you also hold four of, support it instead of bidding no-trump.`,
         `כשפותחים בסדרה, בוחרים אותה כרגיל: מייגור של 5, אחרת המיינור הארוך יותר. אם השותף מראה התאמה למייגור שלכם, או מכריז מייגור שגם לכם יש בו ארבעה קלפים, תמכו בו במקום להכריז ללא שליט.`)}</p>`;
+    const close = document.createElement('button');
+    close.className = 'btn secondary';
+    close.type = 'button';
+    close.textContent = L('Close', 'סגירה');
+    close.addEventListener('click', () => dialog.close());
+    dialog.appendChild(close);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  return { show };
+})();
+
+// The big-double row of "Overcalls": the balanced ranges after an opponent opens.
+const OvercallBalanced = (() => {
+  let dialog;
+
+  function show() {
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'finesse-dialog balanced-dialog';
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); // the backdrop
+      document.body.appendChild(dialog);
+    }
+    const B = bidHtml;
+    const rows = L([
+      ['15–18', B('1N'), '—'],
+      ['19–21', 'Double', `${B('1N')} or ${B('2N')}: no-trump at the lowest level`],
+      ['23–25', 'Double', `A jump in no-trump (${B('1H')} – X – ${B('1S')} – ${B('2N')})`],
+    ], [
+      ['15-18', B('1N'), '—'],
+      ['19-21', 'דאבל', `${B('1N')} או ${B('2N')}: ללא שליט ברמה הנמוכה ביותר`],
+      ['23-25', 'דאבל', `קפיצה בללא שליט (${B('1H')} – דאבל – ${B('1S')} – ${B('2N')})`],
+    ]);
+    dialog.innerHTML = `
+      <h3>${L('Balanced hands after an opponent opens', 'ידיים מאוזנות אחרי פתיחה של היריבים')}</h3>
+      <p class="balanced-intro">${L(
+        'With a balanced hand and a stopper in their suit, 15–18 HCP overcalls 1NT. A stronger hand doubles first (a big double) and then bids no-trump; how high it bids shows its strength.',
+        'עם יד מאוזנת ועוצר בסדרה שלהם, 15-18 נק\' מתערבים ב-1NT. יד חזקה יותר מכריזה קודם דאבל (דאבל גדול) ואחר כך ללא שליט; הגובה של ההכרזה מראה את הכוח.')}</p>
+      <table class="tbl balanced-table">
+        <tr><th>${L('HCP', "נק'")}</th><th>${L('First bid', 'הכרזה ראשונה')}</th><th>${L('Next bid', 'ההכרזה הבאה')}</th></tr>
+        ${rows.map(([pts, first, next]) => `<tr class="${next === '—' ? 'nt-open' : ''}"><td>${pts}</td><td>${first}</td><td>${next}</td></tr>`).join('')}
+      </table>`;
     const close = document.createElement('button');
     close.className = 'btn secondary';
     close.type = 'button';
@@ -6781,6 +6824,7 @@ const Learn = (() => {
     document.querySelectorAll('#lesson-body [data-overcall]').forEach(b => b.addEventListener('click', () => OvercallExamples.show(b.dataset.overcall, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-response]').forEach(b => b.addEventListener('click', () => ResponseExamples.show(b.dataset.response, b.innerHTML)));
     document.querySelectorAll('#lesson-body [data-balanced]').forEach(b => b.addEventListener('click', BalancedRanges.show));
+    document.querySelectorAll('#lesson-body [data-overcall-balanced]').forEach(b => b.addEventListener('click', OvercallBalanced.show));
     document.querySelectorAll('#lesson-body [data-strong2c]').forEach(b => b.addEventListener('click', Strong2C.show));
     // A link to a heading further on in the same lesson.
     document.querySelectorAll('#lesson-body [data-jump]').forEach(b => b.addEventListener('click', () =>
