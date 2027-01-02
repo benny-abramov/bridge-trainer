@@ -271,7 +271,9 @@ const LESSONS_EN = [
   {
     title: 'Scoring basics',
     body: `
-      <p>If declarer takes at least the promised number of tricks, the contract is <strong>made</strong> and declarer's side scores:</p>
+      <p>If declarer takes at least the promised number of tricks, the contract is <strong>made</strong> and declarer's side scores points based on the contract level, suit, and any overtricks.</p>
+      <p>If declarer fails to take the promised number of tricks, the contract is <strong>defeated</strong> (or "goes down") and the defenders' side scores undertrick penalties for each trick declarer fell short: <strong>50 per undertrick</strong> (100 when vulnerable).</p>
+      <p>A made contract scores these points for each trick bid:</p>
       <table class="tbl">
         <tr><th>Strain</th><th>Points per trick bid (over six)</th></tr>
         <tr><td>${C} ${D} minors</td><td>20</td></tr>
@@ -284,7 +286,6 @@ const LESSONS_EN = [
         <li>Smaller contracts are <strong>part-scores</strong> and earn a 50 bonus.</li>
         <li>A <strong>small slam</strong> (6-level) adds 500; a <strong>grand slam</strong> (7-level) adds 1000 (more when vulnerable).</li>
         <li><strong>Overtricks</strong> score the per-trick value.</li>
-        <li>If declarer falls short, the defenders score <strong>50 per undertrick</strong> (100 vulnerable).</li>
       </ul>
       <table class="tbl">
         <tr><th>Contract made</th><th>Bonus, not vulnerable</th><th>Bonus, vulnerable</th></tr>
@@ -1557,7 +1558,9 @@ const LESSONS_HE = [
   {
     title: 'יסודות הניקוד',
     body: `
-      <p>אם הכרוז לוקח לפחות את מספר הלקיחות שהתחייב אליו, החוזה <strong>בוצע</strong> והצד של הכרוז מקבל ניקוד:</p>
+      <p>אם הכרוז לוקח לפחות את מספר הלקיחות שהתחייב אליו, החוזה <strong>בוצע</strong> והצד של הכרוז מקבל נקודות לפי רמת החוזה, הסדרה והלקיחות העודפות.</p>
+      <p>אם הכרוז לא לוקח את מספר הלקיחות שהתחייב אליו, החוזה <strong>הופל</strong> (הכרוז "נופל") והצד של המגינים מקבל נקודות קנס על כל לקיחה חסרה: <strong>50 על כל לקיחה חסרה</strong> (100 כשפגיעים).</p>
+      <p>חוזה שבוצע מקבל את הנקודות האלה על כל לקיחה מוכרזת:</p>
       <table class="tbl">
         <tr><th>סוג הכרזה</th><th>נקודות לכל לקיחה מוכרזת (מעבר לשש)</th></tr>
         <tr><td>${C} ${D} סדרות מיינור</td><td>20</td></tr>
@@ -1570,7 +1573,6 @@ const LESSONS_HE = [
         <li>חוזים קטנים יותר הם <strong>חוזים חלקיים</strong> ומזכים בבונוס של 50.</li>
         <li><strong>סלאם קטן</strong> (רמת 6) מוסיף 500, ו<strong>סלאם גדול</strong> (רמת 7) מוסיף 1000 (יותר כשפגיעים).</li>
         <li><strong>לקיחות עודפות</strong> מקבלות את ערך הלקיחה.</li>
-        <li>אם הכרוז לא מגיע ליעד, המגינים מקבלים <strong>50 על כל לקיחה חסרה</strong> (100 כשפגיעים).</li>
       </ul>
       <table class="tbl">
         <tr><th>חוזה שבוצע</th><th>בונוס, לא פגיעים</th><th>בונוס, פגיעים</th></tr>
